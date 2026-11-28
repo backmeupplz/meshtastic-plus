@@ -1,0 +1,1 @@
+Perbaikan: mengatur "Umumkan nama setiap" ke Default (3 jam) kini tetap 3 jam, tidak lagi berubah menjadi 1 jam setelah node dimulai ulang.

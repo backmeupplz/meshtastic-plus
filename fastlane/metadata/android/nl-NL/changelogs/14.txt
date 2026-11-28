@@ -1,0 +1,1 @@
+Opgelost: "Naam aankondigen elke" op Standaard (3 uur) blijft nu op 3 uur staan in plaats van na het herstarten van de node naar 1 uur te gaan.

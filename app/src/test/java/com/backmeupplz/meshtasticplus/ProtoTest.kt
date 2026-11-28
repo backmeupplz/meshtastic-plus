@@ -53,4 +53,11 @@ class ProtoTest {
         assertArrayEquals(byteArrayOf(9), got[1])
         assertEquals(listOf("INFO | boot"), text) // console log between frames is kept for diagnostics
     }
+
+    @Test fun nodeInfoDefault() {
+        // Unset (0) becomes the 3-hour default; a value the user picked stays.
+        assertEquals(10800L, Msg(nodeInfoDefault(Pb().uint(1, 2).build())).long(7))
+        assertEquals(10800L, Msg(nodeInfoDefault(ByteArray(0))).long(7))
+        assertEquals(3600L, Msg(nodeInfoDefault(Pb().uint(7, 3600).build())).long(7))
+    }
 }

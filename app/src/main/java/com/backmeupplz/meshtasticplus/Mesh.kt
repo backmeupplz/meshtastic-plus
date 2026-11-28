@@ -64,6 +64,12 @@ fun transportName(): String = when (Mesh.transport) {
     else -> Mesh.transport
 }
 
+/**
+ * Device config with node_info_broadcast_secs 0 ("default") made the 3-hour default it stands for: on any device save,
+ * firmware raises values under its 1-hour minimum to 1 hour, so a 0 sent back would turn into hourly announcements.
+ */
+fun nodeInfoDefault(device: ByteArray) = if (Msg(device).long(7) == 0L) device + Pb().set(7, 10800).build() else device
+
 /** Blocking a node hides its room messages and the whole DM conversation with it. */
 fun visible(m: Message, blocked: Collection<Long>) = m.from !in blocked && m.peer !in blocked
 
@@ -396,7 +402,7 @@ object Mesh {
             ni.msg(2)?.let { user(num, it) }
             ni.msg(3)?.let { position(num, it) }
         }
-        fr.msg(5)?.let { c -> c.fields.keys.forEach { configs[it] = c.bytes(it) ?: ByteArray(0) } } // Config: one section per frame
+        fr.msg(5)?.let { c -> c.fields.keys.forEach { configs[it] = c.bytes(it)?.let { b -> if (it == 1) nodeInfoDefault(b) else b } ?: ByteArray(0) } } // Config: one section per frame
         fr.msg(5)?.bytes(6)?.let { region = Msg(it).long(7).toInt() } // Config.lora.region
         fr.msg(6)?.let { Log.i("NodeLog", "${it.str(3)}: ${it.str(1)}") } // LogRecord, when the node's debug log is on
         fr.msg(13)?.let { firmware = it.str(1); hwModel = it.long(9).toInt(); hasWifi = it.long(4) == 1L } // DeviceMetadata

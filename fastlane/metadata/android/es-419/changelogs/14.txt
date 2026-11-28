@@ -1,0 +1,1 @@
+Corregido: "Anunciar nombre cada" en Predeterminado (3 horas) ahora se mantiene en 3 horas en lugar de cambiar a 1 hora al reiniciar el nodo.

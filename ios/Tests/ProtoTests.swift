@@ -62,4 +62,11 @@ final class ProtoTests: XCTestCase {
         XCTAssertEqual(suggestedRegion("DE"), 3)
         XCTAssertEqual(hexId(0x0de3_0001), "!0de30001")
     }
+
+    func testNodeInfoDefault() {
+        // Unset (0) becomes the 3-hour default; a value the user picked stays.
+        XCTAssertEqual(Msg(nodeInfoDefault(Pb().uint(1, 2).build))?.long(7), 10800)
+        XCTAssertEqual(Msg(nodeInfoDefault([]))?.long(7), 10800)
+        XCTAssertEqual(Msg(nodeInfoDefault(Pb().uint(7, 3600).build))?.long(7), 3600)
+    }
 }

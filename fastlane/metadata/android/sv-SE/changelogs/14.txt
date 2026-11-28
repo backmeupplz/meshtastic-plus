@@ -1,0 +1,1 @@
+Åtgärdat: "Intervall för namnannons" satt till Standard (3 timmar) stannar nu på 3 timmar i stället för att bli 1 timme när noden startar om.

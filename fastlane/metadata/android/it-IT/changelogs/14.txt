@@ -1,0 +1,1 @@
+Risolto: impostare "Annuncia il nome ogni" su Predefinito (3 ore) ora mantiene 3 ore invece di passare a 1 ora dopo il riavvio del nodo.

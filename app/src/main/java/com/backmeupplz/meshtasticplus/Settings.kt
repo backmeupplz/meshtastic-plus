@@ -59,8 +59,8 @@ private fun duration(s: Long): String = when {
     else -> plural(R.plurals.seconds, s.toInt(), s)
 }
 
-/** Interval choices; 0 means "firmware default" and is labeled with what that default is. */
-private fun every(default: Long, vararg secs: Long) = listOf(0L to string(R.string.default_value, duration(default))) + secs.map { it to duration(it) }
+/** Interval choices; [key] (0 = "firmware default") is labeled with what that default is. */
+private fun every(default: Long, vararg secs: Long, key: Long = 0) = listOf(key to string(R.string.default_value, duration(default))) + secs.map { it to duration(it) }
 
 private val BT_WARNING get() = "\n\n" + string(R.string.bt_warning)
 
@@ -78,7 +78,7 @@ val SETTINGS get() = listOf(
                 3L to string(R.string.s_known_nodes_only), 5L to string(R.string.s_standard_messages_only), 4L to string(R.string.s_nothing))),
         Setting(1, 7, string(R.string.s_announce_name_every),
             string(R.string.s_how_often_the_node_tells),
-            options = every(10800, 3600, 21600, 43200, 86400)),
+            options = every(10800, 3600, 21600, 43200, 86400, key = 10800)), // see nodeInfoDefault
         Setting(1, 12, string(R.string.s_heartbeat_led),
             string(R.string.s_blinks_the_node_s_led),
             toggle = true, invert = true),

@@ -1,0 +1,1 @@
+Corrigido: definir "Anunciar nome a cada" como Predefinição (3 horas) mantém agora 3 horas em vez de mudar para 1 hora após o nó reiniciar.

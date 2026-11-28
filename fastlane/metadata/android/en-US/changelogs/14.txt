@@ -1,0 +1,1 @@
+Fixed: setting "Announce name every" to Default (3 hours) now keeps 3 hours instead of changing to 1 hour after the node restarts.

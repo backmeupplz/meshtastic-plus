@@ -1,0 +1,1 @@
+Poprawka: ustawienie "Ogłaszaj nazwę co" na Domyślnie (3 godziny) zostaje teraz na 3 godzinach zamiast zmieniać się na 1 godzinę po restarcie węzła.

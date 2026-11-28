@@ -20,6 +20,9 @@ struct Message: Codable, Equatable {
 }
 
 func convoKey(_ channel: Int, _ peer: Int64) -> String { peer != 0 ? "dm:\(peer)" : "ch:\(channel)" }
+/// Device config with node_info_broadcast_secs 0 ("default") made the 3-hour default it stands for: on any device save,
+/// firmware raises values under its 1-hour minimum to 1 hour, so a 0 sent back would turn into hourly announcements.
+func nodeInfoDefault(_ device: [UInt8]) -> [UInt8] { (Msg(device)?.long(7) ?? 0) == 0 ? device + Pb().set(7, 10800).build : device }
 func hexId(_ num: Int64) -> String { String(format: "!%08x", UInt32(truncatingIfNeeded: num)) }
 func nowMs() -> Double { Date().timeIntervalSince1970 * 1000 }
 
@@ -320,7 +323,7 @@ func randomId() -> Int64 { Int64.random(in: 1...0xFFFF_FFFF) }
             if let u = ni.msg(2) { user(num, u) }
         }
         if let c = fr.msg(5) { // Config: one section per frame
-            for k in c.fields.keys { configs[k] = c.bytes(k) ?? [] }
+            for k in c.fields.keys { configs[k] = k == 1 ? nodeInfoDefault(c.bytes(k) ?? []) : c.bytes(k) ?? [] }
             if let lora = c.bytes(6) { region = Int(Msg(lora)?.long(7) ?? 0) }
         }
         if let md = fr.msg(13) { firmware = md.str(1); hwModel = Int(md.long(9)); hasWifi = md.long(4) == 1 } // DeviceMetadata

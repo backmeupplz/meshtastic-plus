@@ -1,0 +1,1 @@
+Corrigé : régler "Intervalle d'annonce du nom" sur Par défaut (3 heures) garde désormais 3 heures au lieu de passer à 1 heure au redémarrage du nœud.

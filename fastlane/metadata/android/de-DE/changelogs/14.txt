@@ -1,0 +1,1 @@
+Behoben: "Namen senden alle" auf Standard (3 Stunden) bleibt jetzt bei 3 Stunden, statt nach dem Neustart des Knotens auf 1 Stunde zu wechseln.

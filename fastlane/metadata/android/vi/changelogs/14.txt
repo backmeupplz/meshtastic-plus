@@ -1,0 +1,1 @@
+Đã sửa: đặt "Thông báo tên mỗi" thành Mặc định (3 giờ) giờ giữ nguyên 3 giờ thay vì chuyển thành 1 giờ sau khi nút khởi động lại.

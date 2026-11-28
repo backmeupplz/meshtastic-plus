@@ -1,0 +1,1 @@
+Corrigido: definir "Anunciar nome a cada" como Padrão (3 horas) agora mantém 3 horas em vez de mudar para 1 hora após o nó reiniciar.

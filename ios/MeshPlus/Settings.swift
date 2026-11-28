@@ -29,8 +29,8 @@ func duration(_ s: Int64) -> String {
 }
 
 /// Interval choices; 0 means "firmware default" and is labeled with what that default is.
-private func every(_ def: Int64, _ secs: Int64...) -> [(Int64, String)] {
-    [(0, String(localized: "Default (\(duration(def)))"))] + secs.map { ($0, duration($0)) }
+private func every(_ def: Int64, _ secs: Int64..., key: Int64 = 0) -> [(Int64, String)] {
+    [(key, String(localized: "Default (\(duration(def)))"))] + secs.map { ($0, duration($0)) }
 }
 
 private let BT_WARNING = "\n\n" + String(localized: "Changing this can drop the Bluetooth connection while the node restarts.")
@@ -75,7 +75,7 @@ let SETTINGS: [SettingGroup] = [
                       (3, String(localized: "Known nodes only")), (5, String(localized: "Standard messages only")), (4, String(localized: "Nothing"))]),
         Setting(section: 1, field: 7, title: String(localized: "Announce name every"), info:
             String(localized: "How often the node tells everyone its name and encryption key. Others need this to show your name and to send you direct messages. More often adds radio traffic for everyone; the default suits most people."),
-            options: every(10800, 3600, 21600, 43200, 86400)),
+            options: every(10800, 3600, 21600, 43200, 86400, key: 10800)), // see nodeInfoDefault
         Setting(section: 1, field: 12, title: String(localized: "Heartbeat LED"), info:
             String(localized: "Blinks the node's LED every few seconds to show it's running. Turn off to keep it dark or save a little battery."),
             toggle: true, invert: true),

@@ -1,0 +1,1 @@
+Düzeltildi: "Adı duyurma sıklığı" Varsayılan (3 saat) olarak ayarlandığında artık düğüm yeniden başladıktan sonra 1 saate düşmüyor, 3 saat kalıyor.
