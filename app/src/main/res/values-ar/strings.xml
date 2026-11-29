@@ -485,4 +485,27 @@
     <string name="theme_system">النظام</string>
     <string name="theme_light">فاتح</string>
     <string name="theme_dark">داكن</string>
+    <string name="s_internet_mqtt">الإنترنت (MQTT)</string>
+    <string name="s_mqtt_info">يربط العقدة بخادم MQTT على الإنترنت، لتصل الغرف التي تربطها إلى أشخاص أبعد بكثير من مدى الراديو، وتصل غرفهم إليك. بعد الحفظ، افتح غرفة واضغط على الكرة الأرضية لربطها. العقدة التي لا تملك Wi-Fi تتصل بالإنترنت عبر هذا الهاتف ما دام Mesh+ متصلًا بها.</string>
+    <string name="s_through_this_phone">عبر هذا الهاتف</string>
+    <string name="s_through_this_phone_info">يستخدم إنترنت هذا الهاتف بدلًا من Wi-Fi العقدة. يعمل فقط ما دام Mesh+ متصلًا بالعقدة.</string>
+    <string name="s_server">الخادم</string>
+    <string name="s_server_info">عنوان خادم MQTT، مع :port إذا لم يكن المنفذ القياسي. اتركه فارغًا لاستخدام خادم Meshtastic العام (mqtt.meshtastic.org). كثير من المجتمعات المحلية تدير خادمها الخاص: اسأل في مجتمعك.</string>
+    <string name="s_username">اسم المستخدم</string>
+    <string name="s_username_info">لخادمك الخاص فقط. الخادم العام لا يحتاج إلى شيء هنا.</string>
+    <string name="s_topic">الموضوع</string>
+    <string name="s_topic_info">المكان الذي تذهب إليه رسائل العقدة على الخادم، والمكان الذي تستمع فيه. تضبط العقدة msh/ مع منطقتك تلقائيًا؛ غيّره فقط إذا كان مجتمعك يستخدم موضوعًا آخر.</string>
+    <string name="s_encrypted_on_server">مشفّر على الخادم</string>
+    <string name="s_encrypted_on_server_info">يرسل الرسائل إلى الخادم وهي لا تزال مقفلة بمفتاح الغرفة، فلا يقرؤها إلا من في الغرفة. عند الإيقاف تُرسل مقروءة لأي شخص على الخادم.</string>
+    <string name="s_tls">اتصال آمن (TLS)</string>
+    <string name="s_tls_info">يشفّر الاتصال بالخادم. يجب أن يدعمه الخادم.</string>
+    <string name="mqtt_no_room">لا توجد غرفة متصلة بالإنترنت بعد. افتح غرفة واضغط على الكرة الأرضية.</string>
+    <string name="mqtt_via_wifi">تتصل العقدة عبر شبكة Wi-Fi الخاصة بها.</string>
+    <string name="mqtt_connecting">جارٍ الاتصال بـ %1$s…</string>
+    <string name="mqtt_connected">متصل بـ %1$s عبر هذا الهاتف</string>
+    <string name="mqtt_failed">تعذّر الوصول إلى %1$s (%2$s). جارٍ إعادة المحاولة…</string>
+    <string name="mqtt_refused">رفض الخادم تسجيل الدخول</string>
+    <string name="room_internet_on">ربط الغرفة بالإنترنت</string>
+    <string name="room_internet_off">فصل الغرفة عن الإنترنت</string>
+    <string name="mqtt_closed">أغلق الخادم الاتصال</string>
 </resources>

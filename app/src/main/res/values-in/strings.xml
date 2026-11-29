@@ -455,4 +455,27 @@
     <string name="theme_system">Sistem</string>
     <string name="theme_light">Terang</string>
     <string name="theme_dark">Gelap</string>
+    <string name="s_internet_mqtt">Internet (MQTT)</string>
+    <string name="s_mqtt_info">Menghubungkan node ke server MQTT di internet, sehingga ruang yang Anda hubungkan menjangkau orang-orang jauh di luar jangkauan radio, dan ruang mereka menjangkau Anda. Setelah menyimpan, buka sebuah ruang dan ketuk ikon bola dunia untuk menghubungkannya. Node tanpa Wi-Fi akan online melalui ponsel ini selama Mesh+ terhubung dengannya.</string>
+    <string name="s_through_this_phone">Melalui ponsel ini</string>
+    <string name="s_through_this_phone_info">Menggunakan internet ponsel ini, bukan Wi-Fi node. Hanya berfungsi selama Mesh+ terhubung ke node.</string>
+    <string name="s_server">Server</string>
+    <string name="s_server_info">Alamat server MQTT, dengan :port jika bukan port standar. Biarkan kosong untuk server publik Meshtastic (mqtt.meshtastic.org). Banyak komunitas lokal punya server sendiri: tanyakan di komunitas Anda.</string>
+    <string name="s_username">Nama pengguna</string>
+    <string name="s_username_info">Hanya untuk server Anda sendiri. Server publik tidak memerlukan apa pun di sini.</string>
+    <string name="s_topic">Topik</string>
+    <string name="s_topic_info">Tempat pesan node dikirim di server, dan tempat node mendengarkan. Node mengatur sendiri msh/ ditambah wilayah Anda; ubah hanya jika komunitas Anda memakai topik lain.</string>
+    <string name="s_encrypted_on_server">Terenkripsi di server</string>
+    <string name="s_encrypted_on_server_info">Mengirim pesan ke server dalam keadaan masih terkunci dengan kunci ruang, sehingga hanya orang di ruang itu yang bisa membacanya. Jika mati, pesan dikirim dalam bentuk yang bisa dibaca siapa pun di server.</string>
+    <string name="s_tls">Koneksi aman (TLS)</string>
+    <string name="s_tls_info">Mengenkripsi koneksi ke server. Server harus mendukungnya.</string>
+    <string name="mqtt_no_room">Belum ada ruang yang terhubung ke internet. Buka sebuah ruang dan ketuk ikon bola dunia.</string>
+    <string name="mqtt_via_wifi">Node terhubung melalui Wi-Fi-nya sendiri.</string>
+    <string name="mqtt_connecting">Menghubungkan ke %1$s…</string>
+    <string name="mqtt_connected">Terhubung ke %1$s melalui ponsel ini</string>
+    <string name="mqtt_failed">Tidak dapat menjangkau %1$s (%2$s). Mencoba lagi…</string>
+    <string name="mqtt_refused">server menolak login</string>
+    <string name="room_internet_on">Hubungkan ruang ke internet</string>
+    <string name="room_internet_off">Putuskan ruang dari internet</string>
+    <string name="mqtt_closed">server menutup koneksi</string>
 </resources>

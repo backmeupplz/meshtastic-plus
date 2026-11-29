@@ -1,0 +1,1 @@
+Novità: collega il tuo nodo a internet tramite MQTT. Attivalo in Impostazioni nodo → Internet (MQTT), poi tocca il globo in una stanza per collegarla. Un nodo senza Wi-Fi può andare online tramite il tuo telefono.

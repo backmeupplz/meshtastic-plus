@@ -69,6 +69,9 @@ let BROADCAST: Int64 = 0xFFFF_FFFF
 private let TEXT_APP: Int64 = 1, POSITION_APP: Int64 = 3, NODEINFO_APP: Int64 = 4, ROUTING_APP: Int64 = 5, ADMIN_APP: Int64 = 6, TELEMETRY_APP: Int64 = 67
 private let INVITE = "https://meshtastic.org/e/#"
 let DEMO = "demo" // `Mesh.current` while the simulated node is in use
+let MODULE = 100 // `Mesh.configs` key offset for ModuleConfig sections
+/// Config.LoRaConfig.ModemPreset → the name the firmware uses for the unnamed primary room's MQTT topic (DisplayFormatters).
+private let PRESET_IDS = ["LongFast", "LongSlow", "", "MediumSlow", "MediumFast", "ShortSlow", "ShortFast", "LongMod", "ShortTurbo", "LongTurbo"]
 
 func randomId() -> Int64 { Int64.random(in: 1...0xFFFF_FFFF) }
 
@@ -97,7 +100,7 @@ func randomId() -> Int64 { Int64.random(in: 1...0xFFFF_FFFF) }
     var myNum: Int64 = 0
     var myLong = ""
     var myShort = ""
-    var configs: [Int: [UInt8]] = [:] // the node's Config sections as received, by oneof field (6 = LoRa)
+    var configs: [Int: [UInt8]] = [:] // the node's Config sections as received, by oneof field (6 = LoRa); ModuleConfig ones at MODULE + field (101 = MQTT)
     var firmware = "" // DeviceMetadata.firmware_version
     var hwModel = 0 // HardwareModel enum
     var pioEnv = "" // exact firmware build target, e.g. heltec-mesh-node-t114 (firmware 2.6+)
@@ -247,6 +250,7 @@ func randomId() -> Int64 { Int64.random(in: 1...0xFFFF_FFFF) }
         heartbeat?.invalidate()
         link?.close()
         link = nil
+        syncMqtt()
     }
 
     func disconnect() {
@@ -292,6 +296,7 @@ func randomId() -> Int64 { Int64.random(in: 1...0xFFFF_FFFF) }
         guard from === link else { return }
         connected = false
         status = reason
+        syncMqtt()
     }
 
     /// The device isn't speaking Meshtastic, or pairing failed: stop retrying, show why.
@@ -326,6 +331,8 @@ func randomId() -> Int64 { Int64.random(in: 1...0xFFFF_FFFF) }
             for k in c.fields.keys { configs[k] = k == 1 ? nodeInfoDefault(c.bytes(k) ?? []) : c.bytes(k) ?? [] }
             if let lora = c.bytes(6) { region = Int(Msg(lora)?.long(7) ?? 0) }
         }
+        if let c = fr.msg(9) { for k in c.fields.keys { configs[MODULE + k] = c.bytes(k) ?? [] } } // ModuleConfig, one section per frame
+        if let m = fr.msg(14) { Mqtt.shared.publish(m.str(1), m.bytes(2) ?? m.bytes(3) ?? [], retain: m.long(4) == 1) } // MqttClientProxyMessage
         if let md = fr.msg(13) { firmware = md.str(1); hwModel = Int(md.long(9)); hasWifi = md.long(4) == 1 } // DeviceMetadata
         if let c = fr.msg(10) {
             let index = Int(c.long(1)), role = c.long(3)
@@ -344,6 +351,7 @@ func randomId() -> Int64 { Int64.random(in: 1...0xFFFF_FFFF) }
                 saveSaved()
             }
             Notify.ask()
+            syncMqtt()
         }
         if let p = fr.msg(2) { packet(p) }
     }
@@ -484,7 +492,9 @@ func randomId() -> Int64 { Int64.random(in: 1...0xFFFF_FFFF) }
     /// to override. Wrapped in an edit transaction so the node saves everything and restarts once.
     func saveSettings(_ changes: [Int: Pb]) {
         admin(Pb().uint(64, 1)) // begin_edit_settings
-        for (section, fields) in changes { admin(Pb().msg(34, Pb().bytes(section, (configs[section] ?? []) + fields.build))) }
+        for (section, fields) in changes { // set_module_config / set_config
+            admin(Pb().msg(section > MODULE ? 35 : 34, Pb().bytes(section % MODULE, (configs[section] ?? []) + fields.build)))
+        }
         admin(Pb().uint(65, 1)) // commit_edit_settings: save + restart
         for (section, fields) in changes { configs[section] = (configs[section] ?? []) + fields.build }
         if let l = configs[6] { region = Int(Msg(l)?.long(7) ?? 0) }
@@ -518,6 +528,59 @@ func randomId() -> Int64 { Int64.random(in: 1...0xFFFF_FFFF) }
     private func setRoom(_ index: Int, _ settings: [UInt8], _ role: Int) {
         admin(Pb().msg(33, Pb().uint(1, Int64(index)).bytes(2, settings).uint(3, Int64(role)))) // set_channel
         rooms[index] = role == 0 ? nil : room(index, settings, role == 1)
+        syncMqtt()
+    }
+
+    // MARK: Internet (MQTT)
+
+    private var mqtt: Msg? { configs[MODULE + 1].flatMap(Msg.init) }
+    /// The node's MQTT module is on (as saved on the node).
+    var mqttOn: Bool { mqtt?.long(1) == 1 }
+    /// The node has Wi-Fi and it's switched on (as saved): otherwise MQTT can only go through the phone.
+    var wifiOn: Bool { hasWifi && configs[4].flatMap(Msg.init)?.long(1) == 1 }
+
+    /// The room goes to and comes from the internet (ChannelSettings uplink + downlink).
+    func online(_ room: Room) -> Bool { Msg(room.settings).map { $0.long(5) == 1 || $0.long(6) == 1 } ?? false }
+
+    func setOnline(_ room: Room, _ on: Bool) {
+        setRoom(room.index, room.settings + Pb().set(5, on ? 1 : 0).set(6, on ? 1 : 0).build, room.primary ? 1 : 2)
+    }
+
+    /// The topic name the firmware uses for a room: its name, or the preset's for the unnamed primary room.
+    private func globalId(_ room: Room) -> String {
+        if !room.name.isEmpty { return room.name }
+        guard let l = lora.flatMap(Msg.init), l.long(1) == 1 else { return "Custom" }
+        let i = Int(l.long(2))
+        return i < PRESET_IDS.count && !PRESET_IDS[i].isEmpty ? PRESET_IDS[i] : "Invalid"
+    }
+
+    /// Where the phone connects for the node in client proxy mode, or nil when it shouldn't. Mirrors the firmware's PubSubConfig.
+    private func mqttTarget() -> MqttTarget? {
+        guard let m = mqtt, link != nil, connected, !demo, !CommandLine.arguments.contains("-uitest"),
+              m.long(1) == 1, m.long(9) == 1, rooms.values.contains(where: online) else { return nil }
+        let tls = m.long(7) == 1, address = m.str(2)
+        var host = address.isEmpty ? "mqtt.meshtastic.org" : address, port: UInt16 = tls ? 8883 : 1883
+        if let colon = address.lastIndex(of: ":"), let p = UInt16(address[address.index(after: colon)...]) { host = String(address[..<colon]); port = p }
+        let root = (m.str(8).isEmpty ? "msh" : m.str(8)) + "/2/e/"
+        let down = rooms.values.filter { Msg($0.settings)?.long(6) == 1 }.sorted { $0.index < $1.index }.map { root + globalId($0) + "/+" }
+        return MqttTarget(host: host, port: port, tls: tls, user: address.isEmpty ? "meshdev" : m.str(3), pass: address.isEmpty ? "large4cats" : m.str(4),
+                          clientId: String(format: "MeshPlus_%08x", myNum), topics: down.isEmpty ? [] : down + [root + "PKI/+"])
+    }
+
+    private func syncMqtt() { Mqtt.shared.sync(mqttTarget()) }
+
+    /// A message from the MQTT server for the node (ToRadio.mqttClientProxyMessage).
+    func mqttDown(_ topic: String, _ payload: [UInt8], retained: Bool) {
+        guard connected else { return }
+        link?.send(Pb().msg(6, Pb().str(1, topic).bytes(2, payload).uint(4, retained ? 1 : 0)).build)
+    }
+
+    /// What Node settings says under Internet, for the MQTT setup saved on the node.
+    var mqttNote: String? {
+        if !mqttOn { return nil }
+        if !rooms.values.contains(where: online) { return String(localized: "No room is connected to the internet yet. Open a room and tap the globe.") }
+        if mqtt?.long(9) == 1 { return Mqtt.shared.state.isEmpty ? nil : Mqtt.shared.state }
+        return String(localized: "The node connects over its own Wi-Fi.")
     }
 
     private func freeSlot() -> Int? { (1...7).first { rooms[$0] == nil } }

@@ -36,20 +36,22 @@ import androidx.compose.ui.unit.dp
 
 /**
  * One editable field of the node's Config. [section] is the Config oneof (1 device, 2 position, 3 power, 4 network,
- * 5 display, 6 LoRa, 7 Bluetooth), [field] the field inside it (config.proto).
+ * 5 display, 6 LoRa, 7 Bluetooth; [MODULE] + n for ModuleConfig, 101 = MQTT), [field] the field inside it (config.proto).
  * Kind: [options] = pick one, [toggle] = switch ([invert] when the field is a "disabled" flag), [pin] = 6 digits, [text] = string.
  */
 class Setting(
     val section: Int, val field: Int, val title: String, val info: String,
     val options: List<Pair<Long, String>>? = null, val toggle: Boolean = false, val invert: Boolean = false,
     val pin: Boolean = false, val text: Boolean = false, val secret: Boolean = false,
+    val max: Int = 64, // text: longest the node accepts, in bytes (*.options max_size minus the terminator)
     val also: Pair<Int, Long>? = null, // another field of the same section to set along with this one
     val visible: (get: (Int, Int) -> Long) -> Boolean = { true },
 ) {
     val key get() = "$section/$field"
 }
 
-class Group(val title: String, val settings: List<Setting>)
+/** [note]: a status line under the header. */
+class Group(val title: String, val settings: List<Setting>, val note: () -> String? = { null })
 
 private fun duration(s: Long): String = when {
     s == 0xFFFFFFFFL -> string(R.string.always)
@@ -162,7 +164,23 @@ val SETTINGS get() = listOf(
         Setting(4, 3, string(R.string.s_network_name), string(R.string.s_the_wi_fi_network_ssid), text = true, visible = { Mesh.hasWifi }),
         Setting(4, 4, string(R.string.s_password), string(R.string.s_the_wi_fi_password), text = true, secret = true, visible = { Mesh.hasWifi }),
     )),
+    Group(string(R.string.s_internet_mqtt), listOf(
+        // Without Wi-Fi on, MQTT can only go through the phone (the firmware refuses it without the proxy on a board with no
+        // Wi-Fi). Turning Wi-Fi on in the same save still sets the proxy; the switch below can turn it off after that.
+        Setting(MQTT, 1, string(R.string.s_internet_mqtt), string(R.string.s_mqtt_info),
+            toggle = true, also = if (Mesh.wifiOn) null else 9 to 1L),
+        Setting(MQTT, 9, string(R.string.s_through_this_phone), string(R.string.s_through_this_phone_info),
+            toggle = true, visible = { get -> Mesh.hasWifi && get(4, 1) == 1L && get(MQTT, 1) == 1L }),
+        Setting(MQTT, 2, string(R.string.s_server), string(R.string.s_server_info), text = true, max = 63, visible = { get -> get(MQTT, 1) == 1L }),
+        Setting(MQTT, 3, string(R.string.s_username), string(R.string.s_username_info), text = true, max = 63, visible = { get -> get(MQTT, 1) == 1L }),
+        Setting(MQTT, 4, string(R.string.s_password), string(R.string.s_username_info), text = true, secret = true, max = 31, visible = { get -> get(MQTT, 1) == 1L }),
+        Setting(MQTT, 8, string(R.string.s_topic), string(R.string.s_topic_info), text = true, max = 31, visible = { get -> get(MQTT, 1) == 1L }),
+        Setting(MQTT, 5, string(R.string.s_encrypted_on_server), string(R.string.s_encrypted_on_server_info), toggle = true, visible = { get -> get(MQTT, 1) == 1L }),
+        Setting(MQTT, 7, string(R.string.s_tls), string(R.string.s_tls_info), toggle = true, visible = { get -> get(MQTT, 1) == 1L }),
+    ), note = { Mesh.mqttNote() }),
 )
+
+private const val MQTT = MODULE + 1
 
 /** Firmware before 2.8.1 deadlocks halfway through a reset on boards with a screen (nested spiLock in MessageStore). */
 fun resetFreezes() = Mesh.firmware.isNotEmpty() && isNewer("2.8.1", Mesh.firmware)
@@ -237,6 +255,9 @@ fun NodeSettingsScreen(onBack: () -> Unit, onUpdate: () -> Unit) {
                 val shown = group.settings.filter { it.section in Mesh.configs && it.visible(get) }
                 if (shown.isEmpty()) return@forEach
                 header(group.title)
+                group.note()?.let { note ->
+                    item { Text(note, Modifier.padding(horizontal = 16.dp, vertical = 4.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary) }
+                }
                 items(shown, key = { it.key }) { s ->
                     val v = value(s)
                     val changed = s.key in edits
@@ -315,7 +336,7 @@ fun EditDialog(s: Setting, current: Any, onDismiss: () -> Unit, onPick: (Any) ->
     }
     var text by remember { mutableStateOf(if (current == 0L) "" else current.toString()) }
     val number = s.pin
-    val ok = if (number) text.length == 6 && text.all { it.isDigit() } && text[0] != '0' else text.toByteArray().size <= 64
+    val ok = if (number) text.length == 6 && text.all { it.isDigit() } && text[0] != '0' else text.toByteArray().size <= s.max
     AlertDialog(
         onDismiss,
         { TextButton({ onPick(if (number) text.toLong() else text) }, enabled = ok) { Text(stringResource(R.string.ok)) } },

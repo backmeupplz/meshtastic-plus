@@ -1,0 +1,1 @@
+Nowość: połącz swój węzeł z internetem przez MQTT. Włączysz to w menu Ustawienia węzła → Internet (MQTT), a potem stuknij globus w pokoju, aby go połączyć. Węzeł bez Wi-Fi może łączyć się z internetem przez Twój telefon.

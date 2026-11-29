@@ -455,4 +455,27 @@
     <string name="theme_system">시스템</string>
     <string name="theme_light">라이트</string>
     <string name="theme_dark">다크</string>
+    <string name="s_internet_mqtt">인터넷(MQTT)</string>
+    <string name="s_mqtt_info">노드를 인터넷의 MQTT 서버에 연결해, 연결한 채팅방이 무선 통신 범위를 훨씬 넘어선 사람들에게 닿고 그들의 채팅방도 내게 닿게 합니다. 저장한 다음 채팅방을 열고 지구본을 탭해 연결하세요. Wi-Fi가 없는 노드는 Mesh+가 연결되어 있는 동안 이 휴대폰을 통해 온라인에 연결됩니다.</string>
+    <string name="s_through_this_phone">이 휴대폰을 통해</string>
+    <string name="s_through_this_phone_info">노드의 Wi-Fi 대신 이 휴대폰의 인터넷을 사용합니다. Mesh+가 노드에 연결되어 있는 동안에만 작동합니다.</string>
+    <string name="s_server">서버</string>
+    <string name="s_server_info">MQTT 서버 주소입니다. 표준 포트가 아니면 :port를 붙이세요. 공개 Meshtastic 서버(mqtt.meshtastic.org)를 쓰려면 비워 두세요. 많은 지역 커뮤니티가 자체 서버를 운영하니 내 커뮤니티에 물어보세요.</string>
+    <string name="s_username">사용자 이름</string>
+    <string name="s_username_info">직접 운영하는 서버에만 필요합니다. 공개 서버는 여기에 아무것도 입력할 필요가 없습니다.</string>
+    <string name="s_topic">토픽</string>
+    <string name="s_topic_info">서버에서 노드의 메시지가 가는 곳이자 노드가 수신하는 곳입니다. 노드가 msh/와 내 지역을 자동으로 설정하니, 커뮤니티가 다른 토픽을 쓸 때만 바꾸세요.</string>
+    <string name="s_encrypted_on_server">서버에서 암호화</string>
+    <string name="s_encrypted_on_server_info">메시지를 채팅방 키로 잠근 상태 그대로 서버에 보내므로 채팅방에 있는 사람만 읽을 수 있습니다. 끄면 서버의 누구나 읽을 수 있는 상태로 보냅니다.</string>
+    <string name="s_tls">보안 연결(TLS)</string>
+    <string name="s_tls_info">서버와의 연결을 암호화합니다. 서버가 지원해야 합니다.</string>
+    <string name="mqtt_no_room">아직 인터넷에 연결된 채팅방이 없습니다. 채팅방을 열고 지구본을 탭하세요.</string>
+    <string name="mqtt_via_wifi">노드가 자체 Wi-Fi로 연결합니다.</string>
+    <string name="mqtt_connecting">%1$s에 연결하는 중…</string>
+    <string name="mqtt_connected">이 휴대폰을 통해 %1$s에 연결됨</string>
+    <string name="mqtt_failed">%1$s에 연결할 수 없습니다(%2$s). 다시 시도하는 중…</string>
+    <string name="mqtt_refused">서버가 로그인을 거부함</string>
+    <string name="room_internet_on">채팅방을 인터넷에 연결</string>
+    <string name="room_internet_off">채팅방의 인터넷 연결 해제</string>
+    <string name="mqtt_closed">서버가 연결을 끊음</string>
 </resources>

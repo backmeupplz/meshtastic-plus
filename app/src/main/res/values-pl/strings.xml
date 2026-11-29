@@ -473,4 +473,27 @@
     <string name="theme_system">Systemowy</string>
     <string name="theme_light">Jasny</string>
     <string name="theme_dark">Ciemny</string>
+    <string name="s_internet_mqtt">Internet (MQTT)</string>
+    <string name="s_mqtt_info">Łączy węzeł z serwerem MQTT w internecie, dzięki czemu połączone pokoje docierają do ludzi daleko poza zasięgiem radia, a ich pokoje – do Ciebie. Po zapisaniu otwórz pokój i stuknij globus, aby go połączyć. Węzeł bez Wi-Fi łączy się z internetem przez ten telefon, gdy Mesh+ jest z nim połączony.</string>
+    <string name="s_through_this_phone">Przez ten telefon</string>
+    <string name="s_through_this_phone_info">Korzysta z internetu tego telefonu zamiast z Wi-Fi węzła. Działa tylko wtedy, gdy Mesh+ jest połączony z węzłem.</string>
+    <string name="s_server">Serwer</string>
+    <string name="s_server_info">Adres serwera MQTT, z :port, jeśli port nie jest standardowy. Zostaw puste, aby użyć publicznego serwera Meshtastic (mqtt.meshtastic.org). Wiele lokalnych społeczności ma własny serwer – zapytaj w swojej.</string>
+    <string name="s_username">Nazwa użytkownika</string>
+    <string name="s_username_info">Tylko dla własnego serwera. Publiczny nie wymaga tu niczego.</string>
+    <string name="s_topic">Temat</string>
+    <string name="s_topic_info">Gdzie na serwerze trafiają wiadomości węzła i gdzie węzeł nasłuchuje. Węzeł sam ustawia msh/ i Twój region; zmieniaj to tylko wtedy, gdy Twoja społeczność używa innego.</string>
+    <string name="s_encrypted_on_server">Szyfrowane na serwerze</string>
+    <string name="s_encrypted_on_server_info">Wysyła wiadomości na serwer wciąż zaszyfrowane kluczem pokoju, więc mogą je przeczytać tylko osoby w pokoju. Po wyłączeniu są wysyłane w formie czytelnej dla każdego na serwerze.</string>
+    <string name="s_tls">Bezpieczne połączenie (TLS)</string>
+    <string name="s_tls_info">Szyfruje połączenie z serwerem. Serwer musi to obsługiwać.</string>
+    <string name="mqtt_no_room">Żaden pokój nie jest jeszcze połączony z internetem. Otwórz pokój i stuknij globus.</string>
+    <string name="mqtt_via_wifi">Węzeł łączy się przez własne Wi-Fi.</string>
+    <string name="mqtt_connecting">Łączenie z %1$s…</string>
+    <string name="mqtt_connected">Połączono z %1$s przez ten telefon</string>
+    <string name="mqtt_failed">Nie można połączyć się z %1$s (%2$s). Ponawianie…</string>
+    <string name="mqtt_refused">serwer odrzucił logowanie</string>
+    <string name="room_internet_on">Połącz pokój z internetem</string>
+    <string name="room_internet_off">Odłącz pokój od internetu</string>
+    <string name="mqtt_closed">serwer zamknął połączenie</string>
 </resources>

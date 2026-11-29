@@ -1,0 +1,1 @@
+Nytt: anslut din nod till internet via MQTT. Slå på det i Nodinställningar → Internet (MQTT) och tryck sedan på jordgloben i ett rum för att ansluta det. En nod utan Wi-Fi kan gå ut på internet via din telefon.

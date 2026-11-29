@@ -30,6 +30,7 @@ final class DemoLink: RadioLink {
         6: Pb().uint(1, 1).uint(7, 1).uint(8, 3).uint(9, 1).uint(13, 1).build, // LoRa: US, Long Fast, 3 hops
         7: Pb().uint(1, 1).build, // Bluetooth on, PIN on screen
     ]
+    private var modules: [Int: [UInt8]] = [1: Pb().uint(5, 1).build] // ModuleConfig oneof field -> section: MQTT off, encrypted
     private var channels: [Int: (settings: [UInt8], role: Int)] = [
         0: (Pb().bytes(2, [1]).build, 1), // Public
         1: (Pb().bytes(2, (0..<32).map { UInt8(truncatingIfNeeded: $0 * 37 + 11) }).str(3, String(localized: "Hiking").replacingOccurrences(of: " ", with: "").fitBytes(11)).build, 2),
@@ -87,6 +88,7 @@ final class DemoLink: RadioLink {
         }
         emit(Pb().msg(13, Pb().str(1, "2.7.26.54e0d8d").uint(5, 1).uint(9, 69))) // metadata: firmware, Bluetooth, T114
         for (section, bytes) in sections.sorted(by: { $0.key < $1.key }) { emit(Pb().msg(5, Pb().bytes(section, bytes))) }
+        for (section, bytes) in modules { emit(Pb().msg(9, Pb().bytes(section, bytes))) }
         for (index, ch) in channels.sorted(by: { $0.key < $1.key }) {
             emit(Pb().msg(10, Pb().uint(1, Int64(index)).bytes(2, ch.settings).uint(3, Int64(ch.role))))
         }
@@ -127,6 +129,10 @@ final class DemoLink: RadioLink {
         if let o = a.msg(32) { myLong = o.str(2); myShort = o.str(3); restart() } // set_owner
         if let c = a.msg(34) { // set_config: merge like protobuf does (later fields win)
             for s in c.fields.keys { sections[s] = (sections[s] ?? []) + (c.bytes(s) ?? []) }
+            if !inTransaction { restart() }
+        }
+        if let c = a.msg(35) { // set_module_config, same merge
+            for s in c.fields.keys { modules[s] = (modules[s] ?? []) + (c.bytes(s) ?? []) }
             if !inTransaction { restart() }
         }
         if let ch = a.msg(33) { // set_channel

@@ -467,4 +467,27 @@
     <string name="theme_system">Sistema</string>
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Escuro</string>
+    <string name="s_internet_mqtt">Internet (MQTT)</string>
+    <string name="s_mqtt_info">Conecta o nó a um servidor MQTT na internet, para que as salas que você conectar alcancem pessoas muito além do alcance do rádio, e as delas alcancem você. Depois de salvar, abra uma sala e toque no globo para conectá-la. Um nó sem Wi-Fi fica online por este celular enquanto o Mesh+ estiver conectado a ele.</string>
+    <string name="s_through_this_phone">Por este celular</string>
+    <string name="s_through_this_phone_info">Usa a internet deste celular em vez do Wi-Fi do nó. Só funciona enquanto o Mesh+ estiver conectado ao nó.</string>
+    <string name="s_server">Servidor</string>
+    <string name="s_server_info">O endereço do servidor MQTT, com :port se não for a porta padrão. Deixe vazio para usar o servidor público do Meshtastic (mqtt.meshtastic.org). Muitas comunidades locais têm o próprio servidor: pergunte na sua.</string>
+    <string name="s_username">Nome de usuário</string>
+    <string name="s_username_info">Só para o seu próprio servidor. O público não precisa de nada aqui.</string>
+    <string name="s_topic">Tópico</string>
+    <string name="s_topic_info">Para onde vão as mensagens do nó no servidor e onde ele escuta. O nó define sozinho msh/ mais a sua região; mude só se a sua comunidade usar outro.</string>
+    <string name="s_encrypted_on_server">Criptografado no servidor</string>
+    <string name="s_encrypted_on_server_info">Envia as mensagens ao servidor ainda trancadas com a chave da sala, para que só as pessoas da sala possam lê-las. Desativado envia legíveis para qualquer pessoa no servidor.</string>
+    <string name="s_tls">Conexão segura (TLS)</string>
+    <string name="s_tls_info">Criptografa a conexão com o servidor. O servidor precisa ser compatível.</string>
+    <string name="mqtt_no_room">Nenhuma sala está conectada à internet ainda. Abra uma sala e toque no globo.</string>
+    <string name="mqtt_via_wifi">O nó se conecta pelo próprio Wi-Fi.</string>
+    <string name="mqtt_connecting">Conectando a %1$s…</string>
+    <string name="mqtt_connected">Conectado a %1$s por este celular</string>
+    <string name="mqtt_failed">Não foi possível alcançar %1$s (%2$s). Tentando de novo…</string>
+    <string name="mqtt_refused">o servidor recusou o login</string>
+    <string name="room_internet_on">Conectar sala à internet</string>
+    <string name="room_internet_off">Desconectar sala da internet</string>
+    <string name="mqtt_closed">o servidor encerrou a conexão</string>
 </resources>

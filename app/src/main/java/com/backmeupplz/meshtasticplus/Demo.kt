@@ -36,6 +36,7 @@ class DemoLink : Link {
         6 to Pb().uint(1, 1).uint(7, 1).uint(8, 3).uint(9, 1).uint(13, 1).build(), // LoRa: US, Long Fast, 3 hops
         7 to Pb().uint(1, 1).build(), // Bluetooth on, PIN on screen
     )
+    private val modules = mutableMapOf(1 to Pb().uint(5, 1).build()) // ModuleConfig oneof field -> section: MQTT off, encrypted
     private val channels = mutableMapOf(
         0 to (Pb().bytes(2, byteArrayOf(1)).build() to 1), // Public
         1 to (Pb().bytes(2, ByteArray(32) { (it * 37 + 11).toByte() }).str(3, string(R.string.demo_room).replace(" ", "").fitBytes(11)).build() to 2),
@@ -83,6 +84,7 @@ class DemoLink : Link {
         }
         emit(Pb().msg(13, Pb().str(1, "2.7.26.54e0d8d").uint(5, 1).uint(9, 69))) // metadata: firmware, Bluetooth, T114
         sections.forEach { (section, bytes) -> emit(Pb().msg(5, Pb().bytes(section, bytes))) }
+        modules.forEach { (section, bytes) -> emit(Pb().msg(9, Pb().bytes(section, bytes))) }
         channels.forEach { (index, ch) -> emit(Pb().msg(10, Pb().uint(1, index.toLong()).bytes(2, ch.first).uint(3, ch.second.toLong()))) }
         emit(Pb().uint(7, id)) // config_complete_id
         // A little history so the screens aren't empty, oldest first per conversation (stable ids: the app skips ones it
@@ -152,6 +154,10 @@ class DemoLink : Link {
         a.msg(32)?.let { myLong = it.str(2); myShort = it.str(3); restart() } // set_owner
         a.msg(34)?.let { c -> // set_config: merge like protobuf does (later fields win)
             c.fields.keys.forEach { s -> sections[s] = (sections[s] ?: ByteArray(0)) + (c.bytes(s) ?: ByteArray(0)) }
+            if (!inTransaction) restart()
+        }
+        a.msg(35)?.let { c -> // set_module_config, same merge
+            c.fields.keys.forEach { s -> modules[s] = (modules[s] ?: ByteArray(0)) + (c.bytes(s) ?: ByteArray(0)) }
             if (!inTransaction) restart()
         }
         a.msg(33)?.let { ch -> // set_channel

@@ -1,0 +1,1 @@
+Novidade: ligue o seu nó à internet por MQTT. Ative-o em Definições do nó → Internet (MQTT) e depois toque no globo numa sala para a ligar. Um nó sem Wi-Fi pode ficar online através do seu telemóvel.

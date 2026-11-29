@@ -1,0 +1,1 @@
+New: connect your node to the internet over MQTT. Turn it on in Node settings → Internet (MQTT), then tap the globe in a room to connect it. A node without Wi-Fi can go online through your phone.

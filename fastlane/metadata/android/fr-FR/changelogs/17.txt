@@ -1,0 +1,1 @@
+Nouveau : connectez votre nœud à internet via MQTT. Activez-le dans Réglages du nœud → Internet (MQTT), puis touchez le globe dans un salon pour le connecter. Un nœud sans Wi-Fi peut se connecter à internet via votre téléphone.

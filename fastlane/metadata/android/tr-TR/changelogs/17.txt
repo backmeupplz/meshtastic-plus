@@ -1,0 +1,1 @@
+Yeni: Düğümünü MQTT üzerinden internete bağla. Düğüm ayarları → İnternet (MQTT) bölümünden aç, ardından bağlamak için bir odada dünya simgesine dokun. Wi-Fi bağlantısı olmayan bir düğüm telefonun üzerinden internete çıkabilir.

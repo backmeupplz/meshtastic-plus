@@ -461,4 +461,27 @@
     <string name="theme_system">Systeem</string>
     <string name="theme_light">Licht</string>
     <string name="theme_dark">Donker</string>
+    <string name="s_internet_mqtt">Internet (MQTT)</string>
+    <string name="s_mqtt_info">Verbindt de node met een MQTT-server op internet, zodat de ruimtes die je verbindt mensen ver buiten radiobereik bereiken, en hun ruimtes jou. Open na het opslaan een ruimte en tik op de wereldbol om die te verbinden. Een node zonder wifi gaat online via deze telefoon zolang Mesh+ ermee verbonden is.</string>
+    <string name="s_through_this_phone">Via deze telefoon</string>
+    <string name="s_through_this_phone_info">Gebruikt het internet van deze telefoon in plaats van de wifi van de node. Werkt alleen zolang Mesh+ met de node verbonden is.</string>
+    <string name="s_server">Server</string>
+    <string name="s_server_info">Het adres van de MQTT-server, met :port als het niet de standaardpoort is. Laat leeg voor de openbare Meshtastic-server (mqtt.meshtastic.org). Veel lokale community\'s hebben een eigen server: vraag het in de jouwe.</string>
+    <string name="s_username">Gebruikersnaam</string>
+    <string name="s_username_info">Alleen voor je eigen server. De openbare heeft hier niets nodig.</string>
+    <string name="s_topic">Topic</string>
+    <string name="s_topic_info">Waar de berichten van de node op de server terechtkomen, en waar hij luistert. De node stelt zelf msh/ plus je regio in; wijzig dit alleen als je community een ander gebruikt.</string>
+    <string name="s_encrypted_on_server">Versleuteld op de server</string>
+    <string name="s_encrypted_on_server_info">Stuurt berichten naar de server nog versleuteld met de sleutel van de ruimte, zodat alleen mensen in de ruimte ze kunnen lezen. ‘Uit’ stuurt ze leesbaar voor iedereen op de server.</string>
+    <string name="s_tls">Beveiligde verbinding (TLS)</string>
+    <string name="s_tls_info">Versleutelt de verbinding met de server. De server moet dit ondersteunen.</string>
+    <string name="mqtt_no_room">Er is nog geen ruimte met internet verbonden. Open een ruimte en tik op de wereldbol.</string>
+    <string name="mqtt_via_wifi">De node maakt verbinding via zijn eigen wifi.</string>
+    <string name="mqtt_connecting">Verbinden met %1$s…</string>
+    <string name="mqtt_connected">Verbonden met %1$s via deze telefoon</string>
+    <string name="mqtt_failed">Kan %1$s niet bereiken (%2$s). Opnieuw proberen…</string>
+    <string name="mqtt_refused">de server weigerde de aanmelding</string>
+    <string name="room_internet_on">Ruimte met internet verbinden</string>
+    <string name="room_internet_off">Ruimte loskoppelen van internet</string>
+    <string name="mqtt_closed">de server verbrak de verbinding</string>
 </resources>

@@ -461,4 +461,27 @@
     <string name="theme_system">System</string>
     <string name="theme_light">Ljust</string>
     <string name="theme_dark">Mörkt</string>
+    <string name="s_internet_mqtt">Internet (MQTT)</string>
+    <string name="s_mqtt_info">Ansluter noden till en MQTT-server på internet, så att rummen du ansluter når människor långt utanför radioräckvidden, och deras rum når dig. Öppna ett rum efter att du har sparat och tryck på jordgloben för att ansluta det. En nod utan Wi-Fi går ut på internet via den här telefonen medan Mesh+ är ansluten till den.</string>
+    <string name="s_through_this_phone">Via den här telefonen</string>
+    <string name="s_through_this_phone_info">Använder den här telefonens internet i stället för nodens Wi-Fi. Fungerar bara medan Mesh+ är ansluten till noden.</string>
+    <string name="s_server">Server</string>
+    <string name="s_server_info">MQTT-serverns adress, med :port om det inte är standardporten. Lämna tomt för Meshtastics offentliga server (mqtt.meshtastic.org). Många lokala grupper kör en egen: fråga i din.</string>
+    <string name="s_username">Användarnamn</string>
+    <string name="s_username_info">Bara för din egen server. Den offentliga behöver inget här.</string>
+    <string name="s_topic">Ämne</string>
+    <string name="s_topic_info">Var nodens meddelanden hamnar på servern, och var den lyssnar. Noden sätter själv msh/ plus din region; ändra bara om din grupp använder ett annat.</string>
+    <string name="s_encrypted_on_server">Krypterat på servern</string>
+    <string name="s_encrypted_on_server_info">Skickar meddelanden till servern fortfarande låsta med rummets nyckel, så att bara de i rummet kan läsa dem. Av skickar dem läsbara för alla på servern.</string>
+    <string name="s_tls">Säker anslutning (TLS)</string>
+    <string name="s_tls_info">Krypterar anslutningen till servern. Servern måste ha stöd för det.</string>
+    <string name="mqtt_no_room">Inget rum är anslutet till internet än. Öppna ett rum och tryck på jordgloben.</string>
+    <string name="mqtt_via_wifi">Noden ansluter via sitt eget Wi-Fi.</string>
+    <string name="mqtt_connecting">Ansluter till %1$s…</string>
+    <string name="mqtt_connected">Ansluten till %1$s via den här telefonen</string>
+    <string name="mqtt_failed">Når inte %1$s (%2$s). Försöker igen…</string>
+    <string name="mqtt_refused">servern nekade inloggningen</string>
+    <string name="room_internet_on">Anslut rummet till internet</string>
+    <string name="room_internet_off">Koppla bort rummet från internet</string>
+    <string name="mqtt_closed">servern stängde anslutningen</string>
 </resources>

@@ -461,4 +461,27 @@
     <string name="theme_system">Sistem</string>
     <string name="theme_light">Açık</string>
     <string name="theme_dark">Koyu</string>
+    <string name="s_internet_mqtt">İnternet (MQTT)</string>
+    <string name="s_mqtt_info">Düğümü internetteki bir MQTT sunucusuna bağlar; böylece bağladığın odalar telsiz menzilinin çok ötesindeki insanlara ulaşır, onların odaları da sana. Kaydettikten sonra bir oda aç ve bağlamak için dünya simgesine dokun. Wi-Fi bağlantısı olmayan bir düğüm, Mesh+ ona bağlıyken bu telefon üzerinden internete çıkar.</string>
+    <string name="s_through_this_phone">Bu telefon üzerinden</string>
+    <string name="s_through_this_phone_info">Düğümün Wi-Fi bağlantısı yerine bu telefonun internetini kullanır. Yalnızca Mesh+ düğüme bağlıyken çalışır.</string>
+    <string name="s_server">Sunucu</string>
+    <string name="s_server_info">MQTT sunucusunun adresi; standart port değilse :port ile birlikte. Herkese açık Meshtastic sunucusu (mqtt.meshtastic.org) için boş bırak. Birçok yerel topluluk kendi sunucusunu çalıştırır: kendi topluluğuna sor.</string>
+    <string name="s_username">Kullanıcı adı</string>
+    <string name="s_username_info">Yalnızca kendi sunucun için. Herkese açık sunucu burada bir şey gerektirmez.</string>
+    <string name="s_topic">Konu</string>
+    <string name="s_topic_info">Düğümün mesajlarının sunucuda gittiği ve düğümün dinlediği yer. Düğüm msh/ ile bölgeni kendisi ayarlar; yalnızca topluluğun başka bir konu kullanıyorsa değiştir.</string>
+    <string name="s_encrypted_on_server">Sunucuda şifreli</string>
+    <string name="s_encrypted_on_server_info">Mesajları sunucuya hâlâ odanın anahtarıyla kilitli olarak gönderir; böylece onları yalnızca odadakiler okuyabilir. Kapalıyken sunucudaki herkesin okuyabileceği şekilde gönderilir.</string>
+    <string name="s_tls">Güvenli bağlantı (TLS)</string>
+    <string name="s_tls_info">Sunucuyla bağlantıyı şifreler. Sunucunun bunu desteklemesi gerekir.</string>
+    <string name="mqtt_no_room">Henüz internete bağlı bir oda yok. Bir oda aç ve dünya simgesine dokun.</string>
+    <string name="mqtt_via_wifi">Düğüm kendi Wi-Fi bağlantısı üzerinden bağlanır.</string>
+    <string name="mqtt_connecting">%1$s sunucusuna bağlanılıyor…</string>
+    <string name="mqtt_connected">Bu telefon üzerinden %1$s sunucusuna bağlı</string>
+    <string name="mqtt_failed">%1$s sunucusuna ulaşılamıyor (%2$s). Yeniden deneniyor…</string>
+    <string name="mqtt_refused">sunucu girişi reddetti</string>
+    <string name="room_internet_on">Odayı internete bağla</string>
+    <string name="room_internet_off">Odanın internet bağlantısını kes</string>
+    <string name="mqtt_closed">sunucu bağlantıyı kapattı</string>
 </resources>

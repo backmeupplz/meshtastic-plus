@@ -1,12 +1,13 @@
 import SwiftUI
 
 /// One editable field of the node's Config. `section` is the Config oneof (1 device, 2 position, 3 power, 4 network,
-/// 5 display, 6 LoRa, 7 Bluetooth), `field` the field inside it (config.proto).
+/// 5 display, 6 LoRa, 7 Bluetooth; MODULE + n for ModuleConfig, 101 = MQTT), `field` the field inside it (config.proto).
 /// Kind: `options` = pick one, `toggle` = switch (`invert` when the field is a "disabled" flag), `pin` = 6 digits, `text` = string.
 struct Setting: Identifiable {
     let section: Int, field: Int, title: String, info: String
     var options: [(Int64, String)]?
     var toggle = false, invert = false, pin = false, text = false, secret = false
+    var max = 64 // text: longest the node accepts, in bytes (*.options max_size minus the terminator)
     var also: (Int, Int64)? // another field of the same section to set along with this one
     var visible: ((Int, Int) -> Int64) -> Bool = { _ in true }
     var id: String { "\(section)/\(field)" }
@@ -14,6 +15,7 @@ struct Setting: Identifiable {
 
 struct SettingGroup: Identifiable {
     let title: String, settings: [Setting]
+    var note: () -> String? = { nil } // a status line under the header
     var id: String { title }
 }
 
@@ -63,7 +65,11 @@ func suggestedRegion(_ country: String) -> Int {
 
 func regionName(_ code: Int) -> String { REGIONS.first { $0.0 == code }?.1 ?? String(localized: "Not set") }
 
-let SETTINGS: [SettingGroup] = [
+private let MQTT = MODULE + 1
+private let mqttOnly: ((Int, Int) -> Int64) -> Bool = { get in get(MQTT, 1) == 1 }
+
+/// Computed, so the MQTT switch can depend on whether the connected node has Wi-Fi.
+var SETTINGS: [SettingGroup] { [
     SettingGroup(title: String(localized: "Role"), settings: [
         Setting(section: 1, field: 1, title: String(localized: "Role"), info:
             String(localized: "What job this node does on the mesh.\n\n• Client: the normal choice for a node you carry and chat from. It relays other people's messages too.\n• Client (mute): doesn't relay. Use it when another node of yours nearby already does.\n• Client (hidden): stays quiet and only talks when needed, for privacy or battery.\n• Client base: a home node that relays eagerly for your favorites.\n• Router / Router (late): for nodes in high, well-placed spots that exist to extend the mesh. Late waits for others to relay first.\n• Tracker / Sensor: sends its position or sensor readings first.\n• Lost and found: keeps announcing its location so you can find it.\n\nRouter roles may turn on power saving, which switches Bluetooth off most of the time."),
@@ -148,7 +154,30 @@ let SETTINGS: [SettingGroup] = [
         Setting(section: 4, field: 3, title: String(localized: "Network name"), info: String(localized: "The Wi-Fi network (SSID) to join."), text: true, visible: { _ in Mesh.shared.hasWifi }),
         Setting(section: 4, field: 4, title: String(localized: "Password"), info: String(localized: "The Wi-Fi password."), text: true, secret: true, visible: { _ in Mesh.shared.hasWifi }),
     ]),
-]
+    SettingGroup(title: String(localized: "Internet (MQTT)"), settings: [
+        // Without Wi-Fi on, MQTT can only go through the phone (the firmware refuses it without the proxy on a board with no
+        // Wi-Fi). Turning Wi-Fi on in the same save still sets the proxy; the switch below can turn it off after that.
+        Setting(section: MQTT, field: 1, title: String(localized: "Internet (MQTT)"), info:
+            String(localized: "Connects the node to an MQTT server on the internet, so the rooms you connect reach people far beyond radio range, and theirs reach you. After saving, open a room and tap the globe to connect it. A node without Wi-Fi goes online through this phone while Mesh+ is connected to it."),
+            toggle: true, also: Mesh.shared.wifiOn ? nil : (9, 1)),
+        Setting(section: MQTT, field: 9, title: String(localized: "Through this phone"), info:
+            String(localized: "Uses this phone's internet instead of the node's Wi-Fi. Works only while Mesh+ is connected to the node."),
+            toggle: true, visible: { get in Mesh.shared.hasWifi && get(4, 1) == 1 && get(MQTT, 1) == 1 }),
+        Setting(section: MQTT, field: 2, title: String(localized: "Server"), info:
+            String(localized: "The MQTT server's address, with :port if it isn't the standard one. Leave it empty for the public Meshtastic server (mqtt.meshtastic.org). Many local communities run their own: ask in yours."),
+            text: true, max: 63, visible: mqttOnly),
+        Setting(section: MQTT, field: 3, title: String(localized: "Username"), info: String(localized: "Only for your own server. The public one needs nothing here."), text: true, max: 63, visible: mqttOnly),
+        Setting(section: MQTT, field: 4, title: String(localized: "Password"), info: String(localized: "Only for your own server. The public one needs nothing here."), text: true, secret: true, max: 31, visible: mqttOnly),
+        Setting(section: MQTT, field: 8, title: String(localized: "Topic"), info:
+            String(localized: "Where the node's messages go on the server, and where it listens. The node sets msh/ plus your region by itself; change it only if your community uses another."),
+            text: true, max: 31, visible: mqttOnly),
+        Setting(section: MQTT, field: 5, title: String(localized: "Encrypted on the server"), info:
+            String(localized: "Sends messages to the server still locked with the room's key, so only people in the room can read them. Off sends them readable to anyone on the server."),
+            toggle: true, visible: mqttOnly),
+        Setting(section: MQTT, field: 7, title: String(localized: "Secure connection (TLS)"), info:
+            String(localized: "Encrypts the connection to the server. The server must support it."), toggle: true, visible: mqttOnly),
+    ], note: { Mesh.shared.mqttNote }),
+] }
 
 /// A board from Meshtastic's hardware list (hardware.json, from api.meshtastic.org/resource/deviceHardware).
 struct Board {
@@ -252,7 +281,10 @@ struct NodeSettingsView: View {
             ForEach(SETTINGS) { group in
                 let shown = group.settings.filter { mesh.configs[$0.section] != nil && $0.visible(get) }
                 if !shown.isEmpty {
-                    Section(group.title) { ForEach(shown) { row($0) } }
+                    Section {
+                        if let note = group.note() { Text(note).font(.subheadline).foregroundStyle(Color.accentColor) }
+                        ForEach(shown) { row($0) }
+                    } header: { Text(group.title) }
                 }
             }
             if !mesh.configs.isEmpty {
@@ -293,7 +325,7 @@ struct NodeSettingsView: View {
                 guard let s = editing else { return }
                 if s.pin {
                     if draft.count == 6, draft.allSatisfy(\.isNumber), draft.first != "0", let n = Int64(draft) { set(s, .int(n)) }
-                } else if draft.utf8.count <= 64 { set(s, .text(draft)) }
+                } else if draft.utf8.count <= s.max { set(s, .text(draft)) }
                 editing = nil
             }
             Button("Cancel", role: .cancel) { editing = nil }

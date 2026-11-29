@@ -80,6 +80,7 @@ import androidx.compose.material.icons.outlined.Router
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.outlined.PublicOff
 import androidx.compose.material.icons.outlined.SignalCellularAlt
 import androidx.compose.material.icons.outlined.Sms
 import androidx.compose.material.icons.outlined.StarBorder
@@ -1329,6 +1330,12 @@ fun ConversationScreen(convo: String, onBack: () -> Unit, onProfile: (Long) -> U
                     if (peer != 0L && node != null) {
                         IconButton({ Mesh.setFavorite(peer, !node.favorite) }, enabled = Mesh.connected) {
                             Icon(if (node.favorite) Icons.Rounded.Star else Icons.Outlined.StarBorder, stringResource(R.string.favorite))
+                        }
+                    }
+                    if (room != null && Mesh.mqttOn) {
+                        val online = Mesh.online(room)
+                        IconButton({ Mesh.setOnline(room, !online) }, enabled = Mesh.connected) {
+                            Icon(if (online) Icons.Outlined.Public else Icons.Outlined.PublicOff, stringResource(if (online) R.string.room_internet_off else R.string.room_internet_on))
                         }
                     }
                     if (room != null) IconButton({ invite = true }) { Icon(Icons.Rounded.QrCode2, stringResource(R.string.invite)) }

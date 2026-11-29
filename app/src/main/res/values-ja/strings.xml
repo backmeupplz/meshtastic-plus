@@ -455,4 +455,27 @@
     <string name="theme_system">システム</string>
     <string name="theme_light">ライト</string>
     <string name="theme_dark">ダーク</string>
+    <string name="s_internet_mqtt">インターネット（MQTT）</string>
+    <string name="s_mqtt_info">ノードをインターネット上のMQTTサーバーに接続し、接続したルームが無線の届く範囲をはるかに超えた人々に届くようにします。相手のルームもあなたに届きます。保存したら、ルームを開いて地球儀をタップすると接続できます。Wi-Fiのないノードは、Mesh+が接続している間、このスマートフォン経由でオンラインになります。</string>
+    <string name="s_through_this_phone">このスマートフォン経由</string>
+    <string name="s_through_this_phone_info">ノードのWi-Fiの代わりにこのスマートフォンのインターネットを使います。Mesh+がノードに接続している間のみ機能します。</string>
+    <string name="s_server">サーバー</string>
+    <string name="s_server_info">MQTTサーバーのアドレスです。標準以外のポートを使う場合は:portを付けます。空欄にすると公開Meshtasticサーバー（mqtt.meshtastic.org）を使います。多くの地域コミュニティが独自のサーバーを運営しているので、所属するコミュニティで尋ねてみてください。</string>
+    <string name="s_username">ユーザー名</string>
+    <string name="s_username_info">独自のサーバーの場合のみ入力します。公開サーバーではここに何も入力する必要はありません。</string>
+    <string name="s_topic">トピック</string>
+    <string name="s_topic_info">サーバー上でノードのメッセージが送られる場所であり、ノードが受信する場所です。ノードがmsh/と地域を自動で設定します。コミュニティが別のトピックを使っている場合のみ変更してください。</string>
+    <string name="s_encrypted_on_server">サーバー上で暗号化</string>
+    <string name="s_encrypted_on_server_info">メッセージをルームの鍵で暗号化したままサーバーに送るので、ルームのメンバーだけが読めます。オフにすると、サーバー上の誰でも読める状態で送ります。</string>
+    <string name="s_tls">安全な接続（TLS）</string>
+    <string name="s_tls_info">サーバーへの接続を暗号化します。サーバーが対応している必要があります。</string>
+    <string name="mqtt_no_room">インターネットに接続しているルームはまだありません。ルームを開いて地球儀をタップしてください。</string>
+    <string name="mqtt_via_wifi">ノードは自身のWi-Fiで接続します。</string>
+    <string name="mqtt_connecting">%1$sに接続中…</string>
+    <string name="mqtt_connected">このスマートフォン経由で%1$sに接続済み</string>
+    <string name="mqtt_failed">%1$sに接続できません（%2$s）。再試行しています…</string>
+    <string name="mqtt_refused">サーバーがログインを拒否しました</string>
+    <string name="room_internet_on">ルームをインターネットに接続</string>
+    <string name="room_internet_off">ルームをインターネットから切断</string>
+    <string name="mqtt_closed">サーバーが接続を切断しました</string>
 </resources>

@@ -1,0 +1,1 @@
+Mới: kết nối node của bạn với internet qua MQTT. Bật trong Cài đặt node → Internet (MQTT), rồi chạm vào quả địa cầu trong một phòng để kết nối phòng đó. Node không có Wi-Fi có thể lên mạng qua điện thoại của bạn.

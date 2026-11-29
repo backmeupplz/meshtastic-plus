@@ -1,0 +1,1 @@
+Nieuw: verbind je node via MQTT met internet. Zet het aan in Node-instellingen → Internet (MQTT) en tik daarna in een ruimte op de wereldbol om die te verbinden. Een node zonder wifi kan online via je telefoon.

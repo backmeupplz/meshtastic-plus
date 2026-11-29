@@ -455,4 +455,27 @@
     <string name="theme_system">Hệ thống</string>
     <string name="theme_light">Sáng</string>
     <string name="theme_dark">Tối</string>
+    <string name="s_internet_mqtt">Internet (MQTT)</string>
+    <string name="s_mqtt_info">Kết nối node với máy chủ MQTT trên internet, để các phòng bạn kết nối đến được với mọi người ở xa ngoài tầm phủ sóng radio, và phòng của họ cũng đến được với bạn. Sau khi lưu, hãy mở một phòng và chạm vào quả địa cầu để kết nối phòng đó. Node không có Wi-Fi sẽ lên mạng qua điện thoại này khi Mesh+ đang kết nối với node.</string>
+    <string name="s_through_this_phone">Qua điện thoại này</string>
+    <string name="s_through_this_phone_info">Dùng internet của điện thoại này thay cho Wi-Fi của node. Chỉ hoạt động khi Mesh+ đang kết nối với node.</string>
+    <string name="s_server">Máy chủ</string>
+    <string name="s_server_info">Địa chỉ máy chủ MQTT, kèm :port nếu không phải cổng mặc định. Để trống để dùng máy chủ công cộng của Meshtastic (mqtt.meshtastic.org). Nhiều cộng đồng địa phương có máy chủ riêng: hãy hỏi trong cộng đồng của bạn.</string>
+    <string name="s_username">Tên người dùng</string>
+    <string name="s_username_info">Chỉ dành cho máy chủ riêng của bạn. Máy chủ công cộng không cần điền gì ở đây.</string>
+    <string name="s_topic">Chủ đề</string>
+    <string name="s_topic_info">Nơi tin nhắn của node được gửi đến trên máy chủ, và nơi node lắng nghe. Node tự đặt msh/ cùng khu vực của bạn; chỉ thay đổi nếu cộng đồng của bạn dùng chủ đề khác.</string>
+    <string name="s_encrypted_on_server">Mã hóa trên máy chủ</string>
+    <string name="s_encrypted_on_server_info">Gửi tin nhắn lên máy chủ mà vẫn khóa bằng khóa của phòng, nên chỉ những người trong phòng mới đọc được. Khi tắt, tin nhắn được gửi ở dạng ai trên máy chủ cũng đọc được.</string>
+    <string name="s_tls">Kết nối bảo mật (TLS)</string>
+    <string name="s_tls_info">Mã hóa kết nối đến máy chủ. Máy chủ phải hỗ trợ tính năng này.</string>
+    <string name="mqtt_no_room">Chưa có phòng nào được kết nối với internet. Hãy mở một phòng và chạm vào quả địa cầu.</string>
+    <string name="mqtt_via_wifi">Node kết nối qua Wi-Fi của chính nó.</string>
+    <string name="mqtt_connecting">Đang kết nối với %1$s…</string>
+    <string name="mqtt_connected">Đã kết nối với %1$s qua điện thoại này</string>
+    <string name="mqtt_failed">Không thể kết nối tới %1$s (%2$s). Đang thử lại…</string>
+    <string name="mqtt_refused">máy chủ đã từ chối đăng nhập</string>
+    <string name="room_internet_on">Kết nối phòng với internet</string>
+    <string name="room_internet_off">Ngắt kết nối phòng khỏi internet</string>
+    <string name="mqtt_closed">máy chủ đã đóng kết nối</string>
 </resources>

@@ -5179,6 +5179,148 @@
         }
       }
     },
+    "Can't reach %@ (%@). Trying again…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر الوصول إلى %1$@ (%2$@). جارٍ إعادة المحاولة…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ nicht erreichbar (%2$@). Neuer Versuch…"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can't reach %1$@ (%2$@). Trying again…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se puede conectar con %1$@ (%2$@). Reintentando…"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se puede conectar con %1$@ (%2$@). Reintentando…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de joindre %1$@ (%2$@). Nouvelle tentative…"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ तक नहीं पहुँच पा रहे (%2$@)। फिर से कोशिश कर रहे हैं…"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak dapat menjangkau %1$@ (%2$@). Mencoba lagi…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile raggiungere %1$@ (%2$@). Nuovo tentativo…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@に接続できません（%2$@）。再試行しています…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@에 연결할 수 없습니다(%2$@). 다시 시도하는 중…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kan %1$@ niet bereiken (%2$@). Opnieuw proberen…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie można połączyć się z %1$@ (%2$@). Ponawianie…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível alcançar %1$@ (%2$@). Tentando de novo…"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível contactar %1$@ (%2$@). A tentar novamente…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удаётся связаться с %1$@ (%2$@). Повторная попытка…"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Når inte %1$@ (%2$@). Försöker igen…"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ติดต่อ %1$@ ไม่ได้ (%2$@) กำลังลองอีกครั้ง…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ sunucusuna ulaşılamıyor (%2$@). Yeniden deneniyor…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдається зв’язатися з %1$@ (%2$@). Повторна спроба…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể kết nối tới %1$@ (%2$@). Đang thử lại…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法连接到 %1$@（%2$@）。正在重试…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法連上 %1$@（%2$@）。正在重試…"
+          }
+        }
+      }
+    },
     "Cancel" : {
       "localizations" : {
         "ar" : {
@@ -7168,6 +7310,148 @@
         }
       }
     },
+    "Connect room to the internet" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ربط الغرفة بالإنترنت"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raum mit dem Internet verbinden"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect room to the internet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectar la sala a internet"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectar la sala a internet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecter le salon à internet"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रूम को इंटरनेट से जोड़ें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hubungkan ruang ke internet"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collega la stanza a internet"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ルームをインターネットに接続"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "채팅방을 인터넷에 연결"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruimte met internet verbinden"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Połącz pokój z internetem"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectar sala à internet"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ligar sala à internet"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключить комнату к интернету"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anslut rummet till internet"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เชื่อมต่อห้องกับอินเทอร์เน็ต"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odayı internete bağla"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Під’єднати кімнату до інтернету"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kết nối phòng với internet"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将房间连接到互联网"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將聊天室連上網際網路"
+          }
+        }
+      }
+    },
     "Connect with Bluetooth" : {
       "localizations" : {
         "ar" : {
@@ -7732,6 +8016,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已透過藍牙連線 · 點一下即可切換"
+          }
+        }
+      }
+    },
+    "Connected to %@ through this phone" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متصل بـ %1$@ عبر هذا الهاتف"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über dieses Telefon mit %1$@ verbunden"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connected to %1$@ through this phone"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectado a %1$@ a través de este móvil"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectado a %1$@ a través de este celular"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecté à %1$@ via ce téléphone"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस फ़ोन के ज़रिए %1$@ से कनेक्टेड"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terhubung ke %1$@ melalui ponsel ini"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connesso a %1$@ tramite questo telefono"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このスマートフォン経由で%1$@に接続済み"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 휴대폰을 통해 %1$@에 연결됨"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbonden met %1$@ via deze telefoon"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Połączono z %1$@ przez ten telefon"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectado a %1$@ por este celular"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ligado a %1$@ através deste telemóvel"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключено к %1$@ через этот телефон"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ansluten till %1$@ via den här telefonen"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เชื่อมต่อกับ %1$@ ผ่านโทรศัพท์เครื่องนี้แล้ว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu telefon üzerinden %1$@ sunucusuna bağlı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Під’єднано до %1$@ через цей телефон"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã kết nối với %1$@ qua điện thoại này"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已通过这部手机连接到 %1$@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已透過這支手機連線到 %1$@"
           }
         }
       }
@@ -8443,6 +8869,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "將節點連上 Wi-Fi 網路，作為網際網路閘道器使用。在 ESP32 板上，開啟 Wi-Fi 會關閉藍牙。"
+          }
+        }
+      }
+    },
+    "Connects the node to an MQTT server on the internet, so the rooms you connect reach people far beyond radio range, and theirs reach you. After saving, open a room and tap the globe to connect it. A node without Wi-Fi goes online through this phone while Mesh+ is connected to it." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يربط العقدة بخادم MQTT على الإنترنت، لتصل الغرف التي تربطها إلى أشخاص أبعد بكثير من مدى الراديو، وتصل غرفهم إليك. بعد الحفظ، افتح غرفة واضغط على الكرة الأرضية لربطها. العقدة التي لا تملك Wi-Fi تتصل بالإنترنت عبر هذا الهاتف ما دام Mesh+ متصلًا بها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindet den Knoten mit einem MQTT-Server im Internet, damit die Räume, die du verbindest, Menschen weit über die Funkreichweite hinaus erreichen und deren Räume dich. Öffne nach dem Speichern einen Raum und tippe auf den Globus, um ihn zu verbinden. Ein Knoten ohne WLAN geht über dieses Telefon online, solange Mesh+ mit ihm verbunden ist."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connects the node to an MQTT server on the internet, so the rooms you connect reach people far beyond radio range, and theirs reach you. After saving, open a room and tap the globe to connect it. A node without Wi-Fi goes online through this phone while Mesh+ is connected to it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecta el nodo a un servidor MQTT en internet, para que las salas que conectes lleguen a gente mucho más allá del alcance de la radio, y las suyas lleguen a ti. Después de guardar, abre una sala y toca el globo para conectarla. Un nodo sin Wi-Fi se conecta a internet a través de este móvil mientras Mesh+ está conectado a él."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecta el nodo a un servidor MQTT en internet, para que las salas que conectes lleguen a gente mucho más allá del alcance de la radio, y las suyas lleguen a ti. Después de guardar, abre una sala y toca el globo para conectarla. Un nodo sin Wi-Fi se conecta a internet a través de este celular mientras Mesh+ está conectado a él."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecte le nœud à un serveur MQTT sur internet, pour que les salons que vous connectez touchent des gens bien au-delà de la portée radio, et que les leurs vous parviennent. Après l'enregistrement, ouvrez un salon et touchez le globe pour le connecter. Un nœud sans Wi-Fi se connecte à internet via ce téléphone tant que Mesh+ y est connecté."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नोड को इंटरनेट पर किसी MQTT सर्वर से जोड़ता है, ताकि आपके जोड़े गए रूम रेडियो की पहुँच से बहुत दूर के लोगों तक पहुँचें, और उनके रूम आप तक। सहेजने के बाद कोई रूम खोलें और उसे जोड़ने के लिए ग्लोब पर टैप करें। बिना Wi-Fi वाला नोड इस फ़ोन के ज़रिए ऑनलाइन जाता है, जब तक Mesh+ उससे कनेक्टेड है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menghubungkan node ke server MQTT di internet, sehingga ruang yang Anda hubungkan menjangkau orang-orang jauh di luar jangkauan radio, dan ruang mereka menjangkau Anda. Setelah menyimpan, buka sebuah ruang dan ketuk ikon bola dunia untuk menghubungkannya. Node tanpa Wi-Fi akan online melalui ponsel ini selama Mesh+ terhubung dengannya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collega il nodo a un server MQTT su internet, così le stanze che colleghi raggiungono persone ben oltre la portata radio, e le loro raggiungono te. Dopo aver salvato, apri una stanza e tocca il globo per collegarla. Un nodo senza Wi-Fi va online tramite questo telefono finché Mesh+ è connesso al nodo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノードをインターネット上のMQTTサーバーに接続し、接続したルームが無線の届く範囲をはるかに超えた人々に届くようにします。相手のルームもあなたに届きます。保存したら、ルームを開いて地球儀をタップすると接続できます。Wi-Fiのないノードは、Mesh+が接続している間、このスマートフォン経由でオンラインになります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "노드를 인터넷의 MQTT 서버에 연결해, 연결한 채팅방이 무선 통신 범위를 훨씬 넘어선 사람들에게 닿고 그들의 채팅방도 내게 닿게 합니다. 저장한 다음 채팅방을 열고 지구본을 탭해 연결하세요. Wi-Fi가 없는 노드는 Mesh+가 연결되어 있는 동안 이 휴대폰을 통해 온라인에 연결됩니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindt de node met een MQTT-server op internet, zodat de ruimtes die je verbindt mensen ver buiten radiobereik bereiken, en hun ruimtes jou. Open na het opslaan een ruimte en tik op de wereldbol om die te verbinden. Een node zonder wifi gaat online via deze telefoon zolang Mesh+ ermee verbonden is."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Łączy węzeł z serwerem MQTT w internecie, dzięki czemu połączone pokoje docierają do ludzi daleko poza zasięgiem radia, a ich pokoje – do Ciebie. Po zapisaniu otwórz pokój i stuknij globus, aby go połączyć. Węzeł bez Wi-Fi łączy się z internetem przez ten telefon, gdy Mesh+ jest z nim połączony."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecta o nó a um servidor MQTT na internet, para que as salas que você conectar alcancem pessoas muito além do alcance do rádio, e as delas alcancem você. Depois de salvar, abra uma sala e toque no globo para conectá-la. Um nó sem Wi-Fi fica online por este celular enquanto o Mesh+ estiver conectado a ele."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liga o nó a um servidor MQTT na internet, para que as salas que ligar cheguem a pessoas muito para além do alcance do rádio, e as delas cheguem a si. Depois de guardar, abra uma sala e toque no globo para a ligar. Um nó sem Wi-Fi fica online através deste telemóvel enquanto o Mesh+ estiver ligado a ele."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключает узел к MQTT-серверу в интернете, чтобы подключённые комнаты доходили до людей далеко за пределами радиосвязи, а их комнаты — до вас. После сохранения откройте комнату и нажмите на глобус, чтобы подключить её. Узел без Wi-Fi выходит в интернет через этот телефон, пока Mesh+ подключён к нему."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ansluter noden till en MQTT-server på internet, så att rummen du ansluter når människor långt utanför radioräckvidden, och deras rum når dig. Öppna ett rum efter att du har sparat och tryck på jordgloben för att ansluta det. En nod utan Wi-Fi går ut på internet via den här telefonen medan Mesh+ är ansluten till den."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เชื่อมต่อโหนดกับเซิร์ฟเวอร์ MQTT บนอินเทอร์เน็ต เพื่อให้ห้องที่คุณเชื่อมต่อไปถึงผู้คนที่อยู่ไกลเกินระยะวิทยุ และห้องของพวกเขาก็มาถึงคุณ หลังบันทึกแล้ว ให้เปิดห้องและแตะลูกโลกเพื่อเชื่อมต่อ โหนดที่ไม่มี Wi-Fi จะออนไลน์ผ่านโทรศัพท์เครื่องนี้ขณะที่ Mesh+ เชื่อมต่อกับโหนดอยู่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Düğümü internetteki bir MQTT sunucusuna bağlar; böylece bağladığın odalar telsiz menzilinin çok ötesindeki insanlara ulaşır, onların odaları da sana. Kaydettikten sonra bir oda aç ve bağlamak için dünya simgesine dokun. Wi-Fi bağlantısı olmayan bir düğüm, Mesh+ ona bağlıyken bu telefon üzerinden internete çıkar."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Під’єднує вузол до MQTT-сервера в інтернеті, щоб під’єднані кімнати досягали людей далеко за межами радіозв’язку, а їхні кімнати — вас. Після збереження відкрийте кімнату й торкніться глобуса, щоб під’єднати її. Вузол без Wi-Fi виходить в інтернет через цей телефон, поки Mesh+ під’єднано до нього."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kết nối node với máy chủ MQTT trên internet, để các phòng bạn kết nối đến được với mọi người ở xa ngoài tầm phủ sóng radio, và phòng của họ cũng đến được với bạn. Sau khi lưu, hãy mở một phòng và chạm vào quả địa cầu để kết nối phòng đó. Node không có Wi-Fi sẽ lên mạng qua điện thoại này khi Mesh+ đang kết nối với node."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将节点连接到互联网上的 MQTT 服务器，让你连接的房间触达无线电范围之外很远的人，他们的房间也能触达你。保存后，打开一个房间并轻点地球图标即可连接。没有 Wi-Fi 的节点会在 Mesh+ 与其连接时通过这部手机上网。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將節點連上網際網路上的 MQTT 伺服器，讓你連線的聊天室觸及無線電範圍以外很遠的人，他們的聊天室也能觸及你。儲存後，開啟聊天室並點一下地球圖示即可連線。沒有 Wi-Fi 的節點會在 Mesh+ 與其連線時透過這支手機上網。"
           }
         }
       }
@@ -10437,6 +11005,148 @@
         }
       }
     },
+    "Disconnect room from the internet" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فصل الغرفة عن الإنترنت"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raum vom Internet trennen"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disconnect room from the internet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desconectar la sala de internet"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desconectar la sala de internet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déconnecter le salon d'internet"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रूम को इंटरनेट से डिस्कनेक्ट करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Putuskan ruang dari internet"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scollega la stanza da internet"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ルームをインターネットから切断"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "채팅방의 인터넷 연결 해제"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruimte loskoppelen van internet"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odłącz pokój od internetu"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desconectar sala da internet"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desligar sala da internet"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отключить комнату от интернета"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koppla bort rummet från internet"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ยกเลิกการเชื่อมต่อห้องกับอินเทอร์เน็ต"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odanın internet bağlantısını kes"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Від’єднати кімнату від інтернету"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ngắt kết nối phòng khỏi internet"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "断开房间与互联网的连接"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中斷聊天室與網際網路的連線"
+          }
+        }
+      }
+    },
     "Distances and altitudes on the node's screen." : {
       "localizations" : {
         "ar" : {
@@ -10717,6 +11427,290 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "完成"
+          }
+        }
+      }
+    },
+    "Encrypted on the server" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مشفّر على الخادم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf dem Server verschlüsselt"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encrypted on the server"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cifrado en el servidor"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cifrado en el servidor"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiffré sur le serveur"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सर्वर पर एन्क्रिप्टेड"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terenkripsi di server"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crittografato sul server"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サーバー上で暗号化"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서버에서 암호화"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versleuteld op de server"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szyfrowane na serwerze"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criptografado no servidor"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encriptado no servidor"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зашифровано на сервере"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Krypterat på servern"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เข้ารหัสบนเซิร์ฟเวอร์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunucuda şifreli"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зашифровано на сервері"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mã hóa trên máy chủ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在服务器上保持加密"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在伺服器上保持加密"
+          }
+        }
+      }
+    },
+    "Encrypts the connection to the server. The server must support it." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يشفّر الاتصال بالخادم. يجب أن يدعمه الخادم."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verschlüsselt die Verbindung zum Server. Der Server muss das unterstützen."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encrypts the connection to the server. The server must support it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cifra la conexión con el servidor. El servidor debe admitirlo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cifra la conexión con el servidor. El servidor debe admitirlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiffre la connexion au serveur. Le serveur doit la prendre en charge."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सर्वर से कनेक्शन को एन्क्रिप्ट करता है। सर्वर में इसका सपोर्ट होना चाहिए।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengenkripsi koneksi ke server. Server harus mendukungnya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crittografa la connessione al server. Il server deve supportarla."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サーバーへの接続を暗号化します。サーバーが対応している必要があります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서버와의 연결을 암호화합니다. 서버가 지원해야 합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versleutelt de verbinding met de server. De server moet dit ondersteunen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szyfruje połączenie z serwerem. Serwer musi to obsługiwać."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criptografa a conexão com o servidor. O servidor precisa ser compatível."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encripta a ligação ao servidor. O servidor tem de a suportar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шифрует соединение с сервером. Сервер должен это поддерживать."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Krypterar anslutningen till servern. Servern måste ha stöd för det."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เข้ารหัสการเชื่อมต่อกับเซิร์ฟเวอร์ เซิร์ฟเวอร์ต้องรองรับด้วย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunucuyla bağlantıyı şifreler. Sunucunun bunu desteklemesi gerekir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шифрує з’єднання із сервером. Сервер має це підтримувати."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mã hóa kết nối đến máy chủ. Máy chủ phải hỗ trợ tính năng này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加密与服务器之间的连接。服务器必须支持。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加密與伺服器之間的連線。伺服器必須支援。"
           }
         }
       }
@@ -16541,6 +17535,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "印度"
+          }
+        }
+      }
+    },
+    "Internet (MQTT)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإنترنت (MQTT)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Internet (MQTT)"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Internet (MQTT)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Internet (MQTT)"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Internet (MQTT)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Internet (MQTT)"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इंटरनेट (MQTT)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Internet (MQTT)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Internet (MQTT)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インターネット（MQTT）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인터넷(MQTT)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Internet (MQTT)"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Internet (MQTT)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Internet (MQTT)"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Internet (MQTT)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Интернет (MQTT)"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Internet (MQTT)"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อินเทอร์เน็ต (MQTT)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İnternet (MQTT)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Інтернет (MQTT)"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Internet (MQTT)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "互联网（MQTT）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "網際網路（MQTT）"
           }
         }
       }
@@ -25635,6 +26771,148 @@
         }
       }
     },
+    "No room is connected to the internet yet. Open a room and tap the globe." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد غرفة متصلة بالإنترنت بعد. افتح غرفة واضغط على الكرة الأرضية."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch ist kein Raum mit dem Internet verbunden. Öffne einen Raum und tippe auf den Globus."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No room is connected to the internet yet. Open a room and tap the globe."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todavía no hay ninguna sala conectada a internet. Abre una sala y toca el globo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todavía no hay ninguna sala conectada a internet. Abre una sala y toca el globo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun salon n'est encore connecté à internet. Ouvrez un salon et touchez le globe."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अभी कोई रूम इंटरनेट से नहीं जुड़ा है। कोई रूम खोलें और ग्लोब पर टैप करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belum ada ruang yang terhubung ke internet. Buka sebuah ruang dan ketuk ikon bola dunia."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna stanza è ancora collegata a internet. Apri una stanza e tocca il globo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インターネットに接続しているルームはまだありません。ルームを開いて地球儀をタップしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 인터넷에 연결된 채팅방이 없습니다. 채팅방을 열고 지구본을 탭하세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er is nog geen ruimte met internet verbonden. Open een ruimte en tik op de wereldbol."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Żaden pokój nie jest jeszcze połączony z internetem. Otwórz pokój i stuknij globus."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma sala está conectada à internet ainda. Abra uma sala e toque no globo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda nenhuma sala está ligada à internet. Abra uma sala e toque no globo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ни одна комната ещё не подключена к интернету. Откройте комнату и нажмите на глобус."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inget rum är anslutet till internet än. Öppna ett rum och tryck på jordgloben."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ยังไม่มีห้องที่เชื่อมต่อกับอินเทอร์เน็ต เปิดห้องแล้วแตะลูกโลก"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Henüz internete bağlı bir oda yok. Bir oda aç ve dünya simgesine dokun."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жодну кімнату ще не під’єднано до інтернету. Відкрийте кімнату й торкніться глобуса."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa có phòng nào được kết nối với internet. Hãy mở một phòng và chạm vào quả địa cầu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "还没有房间连接到互联网。打开一个房间并轻点地球图标。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前還沒有聊天室連上網際網路。開啟聊天室並點一下地球圖示。"
+          }
+        }
+      }
+    },
     "Node" : {
       "localizations" : {
         "ar" : {
@@ -28613,6 +29891,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "線上"
+          }
+        }
+      }
+    },
+    "Only for your own server. The public one needs nothing here." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لخادمك الخاص فقط. الخادم العام لا يحتاج إلى شيء هنا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur für deinen eigenen Server. Der öffentliche braucht hier nichts."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only for your own server. The public one needs nothing here."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo para tu propio servidor. El público no necesita nada aquí."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo para tu propio servidor. El público no necesita nada aquí."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uniquement pour votre propre serveur. Le serveur public n'a besoin de rien ici."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सिर्फ़ आपके अपने सर्वर के लिए। सार्वजनिक सर्वर के लिए यहाँ कुछ नहीं चाहिए।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hanya untuk server Anda sendiri. Server publik tidak memerlukan apa pun di sini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo per il tuo server. Quello pubblico non richiede nulla qui."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "独自のサーバーの場合のみ入力します。公開サーバーではここに何も入力する必要はありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "직접 운영하는 서버에만 필요합니다. 공개 서버는 여기에 아무것도 입력할 필요가 없습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alleen voor je eigen server. De openbare heeft hier niets nodig."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tylko dla własnego serwera. Publiczny nie wymaga tu niczego."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só para o seu próprio servidor. O público não precisa de nada aqui."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só para o seu próprio servidor. O público não precisa de nada aqui."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Только для собственного сервера. Публичному здесь ничего не нужно."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bara för din egen server. Den offentliga behöver inget här."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "สำหรับเซิร์ฟเวอร์ของคุณเองเท่านั้น เซิร์ฟเวอร์สาธารณะไม่ต้องกรอกอะไรที่นี่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnızca kendi sunucun için. Herkese açık sunucu burada bir şey gerektirmez."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лише для власного сервера. Публічному тут нічого не потрібно."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ dành cho máy chủ riêng của bạn. Máy chủ công cộng không cần điền gì ở đây."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅用于你自己的服务器。公共服务器无需在此填写。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "僅用於你自己的伺服器。公開伺服器不需要在此填寫。"
           }
         }
       }
@@ -36920,6 +38340,148 @@
         }
       }
     },
+    "Secure connection (TLS)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اتصال آمن (TLS)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichere Verbindung (TLS)"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Secure connection (TLS)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conexión segura (TLS)"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conexión segura (TLS)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connexion sécurisée (TLS)"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सुरक्षित कनेक्शन (TLS)"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koneksi aman (TLS)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connessione sicura (TLS)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安全な接続（TLS）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보안 연결(TLS)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beveiligde verbinding (TLS)"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bezpieczne połączenie (TLS)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conexão segura (TLS)"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ligação segura (TLS)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Защищённое соединение (TLS)"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Säker anslutning (TLS)"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การเชื่อมต่อที่ปลอดภัย (TLS)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güvenli bağlantı (TLS)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Захищене з’єднання (TLS)"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kết nối bảo mật (TLS)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安全连接（TLS）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安全連線（TLS）"
+          }
+        }
+      }
+    },
     "Send" : {
       "localizations" : {
         "ar" : {
@@ -37488,6 +39050,148 @@
         }
       }
     },
+    "Sends messages to the server still locked with the room's key, so only people in the room can read them. Off sends them readable to anyone on the server." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يرسل الرسائل إلى الخادم وهي لا تزال مقفلة بمفتاح الغرفة، فلا يقرؤها إلا من في الغرفة. عند الإيقاف تُرسل مقروءة لأي شخص على الخادم."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schickt Nachrichten noch mit dem Schlüssel des Raums verschlüsselt an den Server, sodass nur Leute im Raum sie lesen können. „Aus“ schickt sie für alle auf dem Server lesbar."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sends messages to the server still locked with the room's key, so only people in the room can read them. Off sends them readable to anyone on the server."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envía los mensajes al servidor aún cifrados con la clave de la sala, para que solo la gente de la sala pueda leerlos. Desactivado, los envía legibles para cualquiera en el servidor."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envía los mensajes al servidor aún cifrados con la clave de la sala, para que solo la gente de la sala pueda leerlos. Desactivado, los envía legibles para cualquiera en el servidor."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoie les messages au serveur toujours chiffrés avec la clé du salon, pour que seuls les membres du salon puissent les lire. Désactivé, ils sont envoyés lisibles par tous sur le serveur."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मैसेज को रूम की कुंजी से लॉक रखते हुए ही सर्वर पर भेजता है, ताकि सिर्फ़ रूम के लोग उन्हें पढ़ सकें। बंद करने पर वे ऐसे भेजे जाते हैं कि सर्वर पर कोई भी उन्हें पढ़ सके।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengirim pesan ke server dalam keadaan masih terkunci dengan kunci ruang, sehingga hanya orang di ruang itu yang bisa membacanya. Jika mati, pesan dikirim dalam bentuk yang bisa dibaca siapa pun di server."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invia i messaggi al server ancora protetti dalla chiave della stanza, così solo chi è nella stanza può leggerli. Se disattivato, li invia leggibili da chiunque sul server."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メッセージをルームの鍵で暗号化したままサーバーに送るので、ルームのメンバーだけが読めます。オフにすると、サーバー上の誰でも読める状態で送ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "메시지를 채팅방 키로 잠근 상태 그대로 서버에 보내므로 채팅방에 있는 사람만 읽을 수 있습니다. 끄면 서버의 누구나 읽을 수 있는 상태로 보냅니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stuurt berichten naar de server nog versleuteld met de sleutel van de ruimte, zodat alleen mensen in de ruimte ze kunnen lezen. ‘Uit’ stuurt ze leesbaar voor iedereen op de server."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wysyła wiadomości na serwer wciąż zaszyfrowane kluczem pokoju, więc mogą je przeczytać tylko osoby w pokoju. Po wyłączeniu są wysyłane w formie czytelnej dla każdego na serwerze."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envia as mensagens ao servidor ainda trancadas com a chave da sala, para que só as pessoas da sala possam lê-las. Desativado envia legíveis para qualquer pessoa no servidor."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envia as mensagens para o servidor ainda trancadas com a chave da sala, para que só as pessoas da sala as possam ler. Desativado envia-as legíveis para qualquer pessoa no servidor."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправляет сообщения на сервер по-прежнему зашифрованными ключом комнаты, так что прочитать их могут только участники комнаты. Если выключено, они уходят в открытом виде, доступном любому на сервере."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skickar meddelanden till servern fortfarande låsta med rummets nyckel, så att bara de i rummet kan läsa dem. Av skickar dem läsbara för alla på servern."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ส่งข้อความไปยังเซิร์ฟเวอร์โดยยังล็อกด้วยกุญแจของห้อง จึงมีเพียงคนในห้องที่อ่านได้ หากปิด จะส่งข้อความแบบที่ทุกคนบนเซิร์ฟเวอร์อ่านได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesajları sunucuya hâlâ odanın anahtarıyla kilitli olarak gönderir; böylece onları yalnızca odadakiler okuyabilir. Kapalıyken sunucudaki herkesin okuyabileceği şekilde gönderilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Надсилає повідомлення на сервер і далі зашифрованими ключем кімнати, тож прочитати їх можуть лише учасники кімнати. Якщо вимкнено, вони надходять у відкритому вигляді, доступному будь-кому на сервері."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gửi tin nhắn lên máy chủ mà vẫn khóa bằng khóa của phòng, nên chỉ những người trong phòng mới đọc được. Khi tắt, tin nhắn được gửi ở dạng ai trên máy chủ cũng đọc được."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "发送到服务器的消息仍用房间密钥加密，只有房间里的人才能读取。关闭后，服务器上的任何人都能读取。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "傳送到伺服器的訊息仍以聊天室的金鑰加密，只有聊天室裡的人才能讀取。關閉則會以伺服器上任何人都能讀取的形式傳送。"
+          }
+        }
+      }
+    },
     "Sensor" : {
       "localizations" : {
         "ar" : {
@@ -37626,6 +39330,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "感測器"
+          }
+        }
+      }
+    },
+    "Server" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخادم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servidor"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servidor"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serveur"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सर्वर"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サーバー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서버"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serwer"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servidor"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servidor"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เซิร์ฟเวอร์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunucu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy chủ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "服务器"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "伺服器"
           }
         }
       }
@@ -42177,6 +44023,148 @@
         }
       }
     },
+    "The MQTT server's address, with :port if it isn't the standard one. Leave it empty for the public Meshtastic server (mqtt.meshtastic.org). Many local communities run their own: ask in yours." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عنوان خادم MQTT، مع :port إذا لم يكن المنفذ القياسي. اتركه فارغًا لاستخدام خادم Meshtastic العام (mqtt.meshtastic.org). كثير من المجتمعات المحلية تدير خادمها الخاص: اسأل في مجتمعك."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Adresse des MQTT-Servers, mit :port, falls es nicht der Standardport ist. Leer lassen für den öffentlichen Meshtastic-Server (mqtt.meshtastic.org). Viele lokale Communitys betreiben einen eigenen: frag in deiner nach."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The MQTT server's address, with :port if it isn't the standard one. Leave it empty for the public Meshtastic server (mqtt.meshtastic.org). Many local communities run their own: ask in yours."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La dirección del servidor MQTT, con :port si no es el puerto estándar. Déjalo vacío para usar el servidor público de Meshtastic (mqtt.meshtastic.org). Muchas comunidades locales tienen el suyo: pregunta en la tuya."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La dirección del servidor MQTT, con :port si no es el puerto estándar. Déjalo vacío para usar el servidor público de Meshtastic (mqtt.meshtastic.org). Muchas comunidades locales tienen el suyo: pregunta en la tuya."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'adresse du serveur MQTT, avec :port si ce n'est pas le port standard. Laissez vide pour le serveur public de Meshtastic (mqtt.meshtastic.org). Beaucoup de communautés locales ont le leur : renseignez-vous dans la vôtre."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MQTT सर्वर का पता, और अगर पोर्ट स्टैंडर्ड नहीं है तो :port के साथ। सार्वजनिक Meshtastic सर्वर (mqtt.meshtastic.org) के लिए इसे खाली छोड़ें। कई स्थानीय कम्युनिटी अपना सर्वर चलाती हैं: अपनी कम्युनिटी में पूछें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alamat server MQTT, dengan :port jika bukan port standar. Biarkan kosong untuk server publik Meshtastic (mqtt.meshtastic.org). Banyak komunitas lokal punya server sendiri: tanyakan di komunitas Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'indirizzo del server MQTT, con :port se la porta non è quella standard. Lascialo vuoto per il server pubblico di Meshtastic (mqtt.meshtastic.org). Molte comunità locali ne gestiscono uno proprio: chiedi nella tua."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MQTTサーバーのアドレスです。標準以外のポートを使う場合は:portを付けます。空欄にすると公開Meshtasticサーバー（mqtt.meshtastic.org）を使います。多くの地域コミュニティが独自のサーバーを運営しているので、所属するコミュニティで尋ねてみてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MQTT 서버 주소입니다. 표준 포트가 아니면 :port를 붙이세요. 공개 Meshtastic 서버(mqtt.meshtastic.org)를 쓰려면 비워 두세요. 많은 지역 커뮤니티가 자체 서버를 운영하니 내 커뮤니티에 물어보세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het adres van de MQTT-server, met :port als het niet de standaardpoort is. Laat leeg voor de openbare Meshtastic-server (mqtt.meshtastic.org). Veel lokale community's hebben een eigen server: vraag het in de jouwe."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adres serwera MQTT, z :port, jeśli port nie jest standardowy. Zostaw puste, aby użyć publicznego serwera Meshtastic (mqtt.meshtastic.org). Wiele lokalnych społeczności ma własny serwer – zapytaj w swojej."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O endereço do servidor MQTT, com :port se não for a porta padrão. Deixe vazio para usar o servidor público do Meshtastic (mqtt.meshtastic.org). Muitas comunidades locais têm o próprio servidor: pergunte na sua."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O endereço do servidor MQTT, com :port se não for a porta padrão. Deixe vazio para usar o servidor público do Meshtastic (mqtt.meshtastic.org). Muitas comunidades locais têm o seu próprio servidor: pergunte na sua."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Адрес MQTT-сервера, с :port, если порт нестандартный. Оставьте пустым для публичного сервера Meshtastic (mqtt.meshtastic.org). Многие местные сообщества держат свой — спросите в вашем."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MQTT-serverns adress, med :port om det inte är standardporten. Lämna tomt för Meshtastics offentliga server (mqtt.meshtastic.org). Många lokala grupper kör en egen: fråga i din."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ที่อยู่ของเซิร์ฟเวอร์ MQTT พร้อม :port หากไม่ใช่พอร์ตมาตรฐาน เว้นว่างไว้เพื่อใช้เซิร์ฟเวอร์สาธารณะของ Meshtastic (mqtt.meshtastic.org) ชุมชนท้องถิ่นหลายแห่งมีเซิร์ฟเวอร์ของตัวเอง ลองถามในชุมชนของคุณ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MQTT sunucusunun adresi; standart port değilse :port ile birlikte. Herkese açık Meshtastic sunucusu (mqtt.meshtastic.org) için boş bırak. Birçok yerel topluluk kendi sunucusunu çalıştırır: kendi topluluğuna sor."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Адреса MQTT-сервера, з :port, якщо порт нестандартний. Залиште порожнім для публічного сервера Meshtastic (mqtt.meshtastic.org). Багато місцевих спільнот мають власний — запитайте у своїй."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Địa chỉ máy chủ MQTT, kèm :port nếu không phải cổng mặc định. Để trống để dùng máy chủ công cộng của Meshtastic (mqtt.meshtastic.org). Nhiều cộng đồng địa phương có máy chủ riêng: hãy hỏi trong cộng đồng của bạn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MQTT 服务器的地址，如果不是标准端口，请加上 :port。留空则使用公共 Meshtastic 服务器（mqtt.meshtastic.org）。许多本地社区都有自己的服务器，可以在你的社区里问问。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MQTT 伺服器的位址，若不是標準連接埠，請加上 :port。留空則使用公開的 Meshtastic 伺服器（mqtt.meshtastic.org）。許多在地社群都有自己的伺服器，可以在你的社群裡問問。"
+          }
+        }
+      }
+    },
     "The Wi-Fi network (SSID) to join." : {
       "localizations" : {
         "ar" : {
@@ -42457,6 +44445,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wi-Fi 密碼。"
+          }
+        }
+      }
+    },
+    "The node connects over its own Wi-Fi." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تتصل العقدة عبر شبكة Wi-Fi الخاصة بها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Knoten verbindet sich über sein eigenes WLAN."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The node connects over its own Wi-Fi."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El nodo se conecta por su propio Wi-Fi."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El nodo se conecta por su propio Wi-Fi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le nœud se connecte via son propre Wi-Fi."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नोड अपने Wi-Fi से कनेक्ट होता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Node terhubung melalui Wi-Fi-nya sendiri."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il nodo si connette tramite il proprio Wi-Fi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノードは自身のWi-Fiで接続します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "노드가 자체 Wi-Fi로 연결합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De node maakt verbinding via zijn eigen wifi."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Węzeł łączy się przez własne Wi-Fi."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O nó se conecta pelo próprio Wi-Fi."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O nó liga-se através do seu próprio Wi-Fi."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Узел подключается через собственный Wi-Fi."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noden ansluter via sitt eget Wi-Fi."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "โหนดเชื่อมต่อผ่าน Wi-Fi ของตัวเอง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Düğüm kendi Wi-Fi bağlantısı üzerinden bağlanır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вузол під’єднується через власний Wi-Fi."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Node kết nối qua Wi-Fi của chính nó."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "节点通过自己的 Wi-Fi 连接。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "節點透過自己的 Wi-Fi 連線。"
           }
         }
       }
@@ -43739,6 +45869,148 @@
         }
       }
     },
+    "Through this phone" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عبر هذا الهاتف"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über dieses Telefon"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Through this phone"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A través de este móvil"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A través de este celular"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Via ce téléphone"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस फ़ोन के ज़रिए"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melalui ponsel ini"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tramite questo telefono"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このスマートフォン経由"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 휴대폰을 통해"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Via deze telefoon"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przez ten telefon"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por este celular"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Através deste telemóvel"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Через этот телефон"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Via den här telefonen"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ผ่านโทรศัพท์เครื่องนี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu telefon üzerinden"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Через цей телефон"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qua điện thoại này"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通过这部手机"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "透過這支手機"
+          }
+        }
+      }
+    },
     "To update its firmware, use the web flasher at flasher.meshtastic.org on a computer." : {
       "localizations" : {
         "ar" : {
@@ -44161,6 +46433,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "內容太長，無法用一則 Mesh 訊息傳送"
+          }
+        }
+      }
+    },
+    "Topic" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الموضوع"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Topic"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Topic"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tema"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tema"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Topic"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "टॉपिक"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Topik"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Topic"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "トピック"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "토픽"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Topic"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temat"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tópico"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tópico"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Топик"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ämne"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หัวข้อ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Топік"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chủ đề"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主题"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主題"
           }
         }
       }
@@ -46437,6 +48851,290 @@
         }
       }
     },
+    "Username" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسم المستخدم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benutzername"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Username"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nombre de usuario"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nombre de usuario"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom d'utilisateur"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यूज़रनेम"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nama pengguna"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome utente"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ユーザー名"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사용자 이름"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebruikersnaam"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nazwa użytkownika"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome de usuário"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome de utilizador"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Имя пользователя"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Användarnamn"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ชื่อผู้ใช้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kullanıcı adı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ім’я користувача"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tên người dùng"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用户名"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用者名稱"
+          }
+        }
+      }
+    },
+    "Uses this phone's internet instead of the node's Wi-Fi. Works only while Mesh+ is connected to the node." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستخدم إنترنت هذا الهاتف بدلًا من Wi-Fi العقدة. يعمل فقط ما دام Mesh+ متصلًا بالعقدة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutzt das Internet dieses Telefons statt des WLANs des Knotens. Funktioniert nur, solange Mesh+ mit dem Knoten verbunden ist."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uses this phone's internet instead of the node's Wi-Fi. Works only while Mesh+ is connected to the node."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa la conexión a internet de este móvil en lugar del Wi-Fi del nodo. Solo funciona mientras Mesh+ está conectado al nodo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa la conexión a internet de este celular en lugar del Wi-Fi del nodo. Solo funciona mientras Mesh+ está conectado al nodo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilise la connexion internet de ce téléphone au lieu du Wi-Fi du nœud. Ne fonctionne que tant que Mesh+ est connecté au nœud."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नोड के Wi-Fi की जगह इस फ़ोन का इंटरनेट इस्तेमाल करता है। सिर्फ़ तभी काम करता है जब Mesh+ नोड से कनेक्टेड हो।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menggunakan internet ponsel ini, bukan Wi-Fi node. Hanya berfungsi selama Mesh+ terhubung ke node."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa la connessione internet di questo telefono invece del Wi-Fi del nodo. Funziona solo finché Mesh+ è connesso al nodo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノードのWi-Fiの代わりにこのスマートフォンのインターネットを使います。Mesh+がノードに接続している間のみ機能します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "노드의 Wi-Fi 대신 이 휴대폰의 인터넷을 사용합니다. Mesh+가 노드에 연결되어 있는 동안에만 작동합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebruikt het internet van deze telefoon in plaats van de wifi van de node. Werkt alleen zolang Mesh+ met de node verbonden is."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Korzysta z internetu tego telefonu zamiast z Wi-Fi węzła. Działa tylko wtedy, gdy Mesh+ jest połączony z węzłem."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa a internet deste celular em vez do Wi-Fi do nó. Só funciona enquanto o Mesh+ estiver conectado ao nó."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa a internet deste telemóvel em vez do Wi-Fi do nó. Só funciona enquanto o Mesh+ estiver ligado ao nó."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Использует интернет этого телефона вместо Wi-Fi узла. Работает, только пока Mesh+ подключён к узлу."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Använder den här telefonens internet i stället för nodens Wi-Fi. Fungerar bara medan Mesh+ är ansluten till noden."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ใช้อินเทอร์เน็ตของโทรศัพท์เครื่องนี้แทน Wi-Fi ของโหนด ใช้ได้เฉพาะขณะที่ Mesh+ เชื่อมต่อกับโหนดอยู่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Düğümün Wi-Fi bağlantısı yerine bu telefonun internetini kullanır. Yalnızca Mesh+ düğüme bağlıyken çalışır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Використовує інтернет цього телефона замість Wi-Fi вузла. Працює, лише поки Mesh+ під’єднано до вузла."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dùng internet của điện thoại này thay cho Wi-Fi của node. Chỉ hoạt động khi Mesh+ đang kết nối với node."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用这部手机的网络，而不是节点的 Wi-Fi。仅在 Mesh+ 连接到节点时有效。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用這支手機的網路，而非節點的 Wi-Fi。僅在 Mesh+ 連線到節點時有效。"
+          }
+        }
+      }
+    },
     "Waiting for the node's settings…" : {
       "localizations" : {
         "ar" : {
@@ -47143,6 +49841,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你在哪裡？"
+          }
+        }
+      }
+    },
+    "Where the node's messages go on the server, and where it listens. The node sets msh/ plus your region by itself; change it only if your community uses another." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المكان الذي تذهب إليه رسائل العقدة على الخادم، والمكان الذي تستمع فيه. تضبط العقدة msh/ مع منطقتك تلقائيًا؛ غيّره فقط إذا كان مجتمعك يستخدم موضوعًا آخر."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wohin die Nachrichten des Knotens auf dem Server gehen und wo er mithört. Der Knoten setzt selbst msh/ plus deine Region; ändere es nur, wenn deine Community ein anderes nutzt."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Where the node's messages go on the server, and where it listens. The node sets msh/ plus your region by itself; change it only if your community uses another."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adónde van los mensajes del nodo en el servidor y dónde escucha. El nodo pone msh/ más tu región por sí solo; cámbialo solo si tu comunidad usa otro."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adónde van los mensajes del nodo en el servidor y dónde escucha. El nodo pone msh/ más tu región por sí solo; cámbialo solo si tu comunidad usa otro."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Où vont les messages du nœud sur le serveur, et où il écoute. Le nœud met de lui-même msh/ suivi de votre région ; ne le changez que si votre communauté en utilise un autre."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सर्वर पर नोड के मैसेज कहाँ जाते हैं, और वह कहाँ सुनता है। नोड खुद msh/ और आपका क्षेत्र सेट करता है; इसे सिर्फ़ तभी बदलें जब आपकी कम्युनिटी कोई दूसरा टॉपिक इस्तेमाल करती हो।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempat pesan node dikirim di server, dan tempat node mendengarkan. Node mengatur sendiri msh/ ditambah wilayah Anda; ubah hanya jika komunitas Anda memakai topik lain."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dove vanno i messaggi del nodo sul server, e dove il nodo resta in ascolto. Il nodo imposta da solo msh/ più la tua regione; cambialo solo se la tua comunità ne usa un altro."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サーバー上でノードのメッセージが送られる場所であり、ノードが受信する場所です。ノードがmsh/と地域を自動で設定します。コミュニティが別のトピックを使っている場合のみ変更してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서버에서 노드의 메시지가 가는 곳이자 노드가 수신하는 곳입니다. 노드가 msh/와 내 지역을 자동으로 설정하니, 커뮤니티가 다른 토픽을 쓸 때만 바꾸세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waar de berichten van de node op de server terechtkomen, en waar hij luistert. De node stelt zelf msh/ plus je regio in; wijzig dit alleen als je community een ander gebruikt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gdzie na serwerze trafiają wiadomości węzła i gdzie węzeł nasłuchuje. Węzeł sam ustawia msh/ i Twój region; zmieniaj to tylko wtedy, gdy Twoja społeczność używa innego."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para onde vão as mensagens do nó no servidor e onde ele escuta. O nó define sozinho msh/ mais a sua região; mude só se a sua comunidade usar outro."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para onde vão as mensagens do nó no servidor e onde ele escuta. O nó define sozinho msh/ mais a sua região; altere-o só se a sua comunidade usar outro."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Куда на сервере уходят сообщения узла и где он слушает. Узел сам ставит msh/ и ваш регион; меняйте, только если ваше сообщество использует другой."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Var nodens meddelanden hamnar på servern, och var den lyssnar. Noden sätter själv msh/ plus din region; ändra bara om din grupp använder ett annat."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตำแหน่งบนเซิร์ฟเวอร์ที่ข้อความของโหนดถูกส่งไป และที่โหนดรับฟัง โหนดจะตั้งค่า msh/ ตามด้วยภูมิภาคของคุณเอง เปลี่ยนเฉพาะเมื่อชุมชนของคุณใช้หัวข้ออื่น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Düğümün mesajlarının sunucuda gittiği ve düğümün dinlediği yer. Düğüm msh/ ile bölgeni kendisi ayarlar; yalnızca topluluğun başka bir konu kullanıyorsa değiştir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Куди на сервері надходять повідомлення вузла і де він слухає. Вузол сам ставить msh/ і ваш регіон; змінюйте, лише якщо ваша спільнота використовує інший."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nơi tin nhắn của node được gửi đến trên máy chủ, và nơi node lắng nghe. Node tự đặt msh/ cùng khu vực của bạn; chỉ thay đổi nếu cộng đồng của bạn dùng chủ đề khác."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "节点的消息在服务器上的去处，也是节点监听的位置。节点会自动设置为 msh/ 加上你的地区；只有你的社区使用其他主题时才需更改。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "節點的訊息在伺服器上的去處，也是節點監聽的位置。節點會自動設為 msh/ 加上你的地區；只有你的社群使用其他主題時才需要更改。"
           }
         }
       }
@@ -48989,6 +51829,290 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "角色、無線電、藍牙"
+          }
+        }
+      }
+    },
+    "the server closed the connection" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أغلق الخادم الاتصال"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "der Server hat die Verbindung getrennt"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "the server closed the connection"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "el servidor cerró la conexión"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "el servidor cerró la conexión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "le serveur a fermé la connexion"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सर्वर ने कनेक्शन बंद कर दिया"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "server menutup koneksi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "il server ha chiuso la connessione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サーバーが接続を切断しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서버가 연결을 끊음"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de server verbrak de verbinding"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "serwer zamknął połączenie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "o servidor encerrou a conexão"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "o servidor terminou a ligação"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "сервер закрыл соединение"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "servern stängde anslutningen"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เซิร์ฟเวอร์ปิดการเชื่อมต่อ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sunucu bağlantıyı kapattı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "сервер закрив з’єднання"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "máy chủ đã đóng kết nối"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "服务器关闭了连接"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "伺服器關閉了連線"
+          }
+        }
+      }
+    },
+    "the server refused the login" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رفض الخادم تسجيل الدخول"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "der Server hat die Anmeldung abgelehnt"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "the server refused the login"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "el servidor rechazó el inicio de sesión"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "el servidor rechazó el inicio de sesión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "le serveur a refusé l'identification"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सर्वर ने लॉगिन अस्वीकार कर दिया"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "server menolak login"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "il server ha rifiutato l'accesso"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サーバーがログインを拒否しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서버가 로그인을 거부함"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de server weigerde de aanmelding"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "serwer odrzucił logowanie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "o servidor recusou o login"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "o servidor recusou o início de sessão"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "сервер отклонил вход"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "servern nekade inloggningen"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เซิร์ฟเวอร์ปฏิเสธการเข้าสู่ระบบ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sunucu girişi reddetti"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "сервер відхилив вхід"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "máy chủ đã từ chối đăng nhập"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "服务器拒绝了登录"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "伺服器拒絕了登入"
           }
         }
       }

@@ -467,4 +467,27 @@
     <string name="theme_system">Sistema</string>
     <string name="theme_light">Chiaro</string>
     <string name="theme_dark">Scuro</string>
+    <string name="s_internet_mqtt">Internet (MQTT)</string>
+    <string name="s_mqtt_info">Collega il nodo a un server MQTT su internet, così le stanze che colleghi raggiungono persone ben oltre la portata radio, e le loro raggiungono te. Dopo aver salvato, apri una stanza e tocca il globo per collegarla. Un nodo senza Wi-Fi va online tramite questo telefono finché Mesh+ è connesso al nodo.</string>
+    <string name="s_through_this_phone">Tramite questo telefono</string>
+    <string name="s_through_this_phone_info">Usa la connessione internet di questo telefono invece del Wi-Fi del nodo. Funziona solo finché Mesh+ è connesso al nodo.</string>
+    <string name="s_server">Server</string>
+    <string name="s_server_info">L\'indirizzo del server MQTT, con :port se la porta non è quella standard. Lascialo vuoto per il server pubblico di Meshtastic (mqtt.meshtastic.org). Molte comunità locali ne gestiscono uno proprio: chiedi nella tua.</string>
+    <string name="s_username">Nome utente</string>
+    <string name="s_username_info">Solo per il tuo server. Quello pubblico non richiede nulla qui.</string>
+    <string name="s_topic">Topic</string>
+    <string name="s_topic_info">Dove vanno i messaggi del nodo sul server, e dove il nodo resta in ascolto. Il nodo imposta da solo msh/ più la tua regione; cambialo solo se la tua comunità ne usa un altro.</string>
+    <string name="s_encrypted_on_server">Crittografato sul server</string>
+    <string name="s_encrypted_on_server_info">Invia i messaggi al server ancora protetti dalla chiave della stanza, così solo chi è nella stanza può leggerli. Se disattivato, li invia leggibili da chiunque sul server.</string>
+    <string name="s_tls">Connessione sicura (TLS)</string>
+    <string name="s_tls_info">Crittografa la connessione al server. Il server deve supportarla.</string>
+    <string name="mqtt_no_room">Nessuna stanza è ancora collegata a internet. Apri una stanza e tocca il globo.</string>
+    <string name="mqtt_via_wifi">Il nodo si connette tramite il proprio Wi-Fi.</string>
+    <string name="mqtt_connecting">Connessione a %1$s…</string>
+    <string name="mqtt_connected">Connesso a %1$s tramite questo telefono</string>
+    <string name="mqtt_failed">Impossibile raggiungere %1$s (%2$s). Nuovo tentativo…</string>
+    <string name="mqtt_refused">il server ha rifiutato l\'accesso</string>
+    <string name="room_internet_on">Collega la stanza a internet</string>
+    <string name="room_internet_off">Scollega la stanza da internet</string>
+    <string name="mqtt_closed">il server ha chiuso la connessione</string>
 </resources>

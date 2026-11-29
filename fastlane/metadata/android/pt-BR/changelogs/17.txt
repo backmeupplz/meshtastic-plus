@@ -1,0 +1,1 @@
+Novidade: conecte seu nó à internet por MQTT. Ative em Configurações do nó → Internet (MQTT) e toque no globo em uma sala para conectá-la. Um nó sem Wi-Fi pode ficar online pelo seu celular.

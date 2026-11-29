@@ -461,4 +461,27 @@
     <string name="theme_system">System</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
+    <string name="s_internet_mqtt">Internet (MQTT)</string>
+    <string name="s_mqtt_info">Connects the node to an MQTT server on the internet, so the rooms you connect reach people far beyond radio range, and theirs reach you. After saving, open a room and tap the globe to connect it. A node without Wi-Fi goes online through this phone while Mesh+ is connected to it.</string>
+    <string name="s_through_this_phone">Through this phone</string>
+    <string name="s_through_this_phone_info">Uses this phone\'s internet instead of the node\'s Wi-Fi. Works only while Mesh+ is connected to the node.</string>
+    <string name="s_server">Server</string>
+    <string name="s_server_info">The MQTT server\'s address, with :port if it isn\'t the standard one. Leave it empty for the public Meshtastic server (mqtt.meshtastic.org). Many local communities run their own: ask in yours.</string>
+    <string name="s_username">Username</string>
+    <string name="s_username_info">Only for your own server. The public one needs nothing here.</string>
+    <string name="s_topic">Topic</string>
+    <string name="s_topic_info">Where the node\'s messages go on the server, and where it listens. The node sets msh/ plus your region by itself; change it only if your community uses another.</string>
+    <string name="s_encrypted_on_server">Encrypted on the server</string>
+    <string name="s_encrypted_on_server_info">Sends messages to the server still locked with the room\'s key, so only people in the room can read them. Off sends them readable to anyone on the server.</string>
+    <string name="s_tls">Secure connection (TLS)</string>
+    <string name="s_tls_info">Encrypts the connection to the server. The server must support it.</string>
+    <string name="mqtt_no_room">No room is connected to the internet yet. Open a room and tap the globe.</string>
+    <string name="mqtt_via_wifi">The node connects over its own Wi-Fi.</string>
+    <string name="mqtt_connecting">Connecting to %1$s…</string>
+    <string name="mqtt_connected">Connected to %1$s through this phone</string>
+    <string name="mqtt_failed">Can\'t reach %1$s (%2$s). Trying again…</string>
+    <string name="mqtt_refused">the server refused the login</string>
+    <string name="room_internet_on">Connect room to the internet</string>
+    <string name="room_internet_off">Disconnect room from the internet</string>
+    <string name="mqtt_closed">the server closed the connection</string>
 </resources>

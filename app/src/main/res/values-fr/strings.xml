@@ -467,4 +467,27 @@
     <string name="theme_system">Système</string>
     <string name="theme_light">Clair</string>
     <string name="theme_dark">Sombre</string>
+    <string name="s_internet_mqtt">Internet (MQTT)</string>
+    <string name="s_mqtt_info">Connecte le nœud à un serveur MQTT sur internet, pour que les salons que vous connectez touchent des gens bien au-delà de la portée radio, et que les leurs vous parviennent. Après l\'enregistrement, ouvrez un salon et touchez le globe pour le connecter. Un nœud sans Wi-Fi se connecte à internet via ce téléphone tant que Mesh+ y est connecté.</string>
+    <string name="s_through_this_phone">Via ce téléphone</string>
+    <string name="s_through_this_phone_info">Utilise la connexion internet de ce téléphone au lieu du Wi-Fi du nœud. Ne fonctionne que tant que Mesh+ est connecté au nœud.</string>
+    <string name="s_server">Serveur</string>
+    <string name="s_server_info">L\'adresse du serveur MQTT, avec :port si ce n\'est pas le port standard. Laissez vide pour le serveur public de Meshtastic (mqtt.meshtastic.org). Beaucoup de communautés locales ont le leur : renseignez-vous dans la vôtre.</string>
+    <string name="s_username">Nom d\'utilisateur</string>
+    <string name="s_username_info">Uniquement pour votre propre serveur. Le serveur public n\'a besoin de rien ici.</string>
+    <string name="s_topic">Topic</string>
+    <string name="s_topic_info">Où vont les messages du nœud sur le serveur, et où il écoute. Le nœud met de lui-même msh/ suivi de votre région ; ne le changez que si votre communauté en utilise un autre.</string>
+    <string name="s_encrypted_on_server">Chiffré sur le serveur</string>
+    <string name="s_encrypted_on_server_info">Envoie les messages au serveur toujours chiffrés avec la clé du salon, pour que seuls les membres du salon puissent les lire. Désactivé, ils sont envoyés lisibles par tous sur le serveur.</string>
+    <string name="s_tls">Connexion sécurisée (TLS)</string>
+    <string name="s_tls_info">Chiffre la connexion au serveur. Le serveur doit la prendre en charge.</string>
+    <string name="mqtt_no_room">Aucun salon n\'est encore connecté à internet. Ouvrez un salon et touchez le globe.</string>
+    <string name="mqtt_via_wifi">Le nœud se connecte via son propre Wi-Fi.</string>
+    <string name="mqtt_connecting">Connexion à %1$s…</string>
+    <string name="mqtt_connected">Connecté à %1$s via ce téléphone</string>
+    <string name="mqtt_failed">Impossible de joindre %1$s (%2$s). Nouvelle tentative…</string>
+    <string name="mqtt_refused">le serveur a refusé l\'identification</string>
+    <string name="room_internet_on">Connecter le salon à internet</string>
+    <string name="room_internet_off">Déconnecter le salon d\'internet</string>
+    <string name="mqtt_closed">le serveur a fermé la connexion</string>
 </resources>

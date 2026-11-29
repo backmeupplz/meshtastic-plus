@@ -159,6 +159,12 @@ struct ConversationView: View {
                 }
             }
             ToolbarItemGroup(placement: .topBarTrailing) {
+                if let room, mesh.mqttOn { // dimmed globe = the room stays off the internet
+                    let online = mesh.online(room)
+                    Button { mesh.setOnline(room, !online) } label: { Image(systemName: "globe").foregroundStyle(online ? Color.accentColor : .secondary) }
+                        .disabled(!mesh.connected)
+                        .accessibilityLabel(online ? String(localized: "Disconnect room from the internet") : String(localized: "Connect room to the internet"))
+                }
                 if room != nil { Button { model.sheet = .invite(channel) } label: { Image(systemName: "qrcode") }.accessibilityLabel("Invite") }
                 Menu {
                     Button { mesh.toggleMute(convo) } label: {

@@ -461,4 +461,27 @@
     <string name="theme_system">System</string>
     <string name="theme_light">Hell</string>
     <string name="theme_dark">Dunkel</string>
+    <string name="s_internet_mqtt">Internet (MQTT)</string>
+    <string name="s_mqtt_info">Verbindet den Knoten mit einem MQTT-Server im Internet, damit die Räume, die du verbindest, Menschen weit über die Funkreichweite hinaus erreichen und deren Räume dich. Öffne nach dem Speichern einen Raum und tippe auf den Globus, um ihn zu verbinden. Ein Knoten ohne WLAN geht über dieses Telefon online, solange Mesh+ mit ihm verbunden ist.</string>
+    <string name="s_through_this_phone">Über dieses Telefon</string>
+    <string name="s_through_this_phone_info">Nutzt das Internet dieses Telefons statt des WLANs des Knotens. Funktioniert nur, solange Mesh+ mit dem Knoten verbunden ist.</string>
+    <string name="s_server">Server</string>
+    <string name="s_server_info">Die Adresse des MQTT-Servers, mit :port, falls es nicht der Standardport ist. Leer lassen für den öffentlichen Meshtastic-Server (mqtt.meshtastic.org). Viele lokale Communitys betreiben einen eigenen: frag in deiner nach.</string>
+    <string name="s_username">Benutzername</string>
+    <string name="s_username_info">Nur für deinen eigenen Server. Der öffentliche braucht hier nichts.</string>
+    <string name="s_topic">Topic</string>
+    <string name="s_topic_info">Wohin die Nachrichten des Knotens auf dem Server gehen und wo er mithört. Der Knoten setzt selbst msh/ plus deine Region; ändere es nur, wenn deine Community ein anderes nutzt.</string>
+    <string name="s_encrypted_on_server">Auf dem Server verschlüsselt</string>
+    <string name="s_encrypted_on_server_info">Schickt Nachrichten noch mit dem Schlüssel des Raums verschlüsselt an den Server, sodass nur Leute im Raum sie lesen können. „Aus“ schickt sie für alle auf dem Server lesbar.</string>
+    <string name="s_tls">Sichere Verbindung (TLS)</string>
+    <string name="s_tls_info">Verschlüsselt die Verbindung zum Server. Der Server muss das unterstützen.</string>
+    <string name="mqtt_no_room">Noch ist kein Raum mit dem Internet verbunden. Öffne einen Raum und tippe auf den Globus.</string>
+    <string name="mqtt_via_wifi">Der Knoten verbindet sich über sein eigenes WLAN.</string>
+    <string name="mqtt_connecting">Verbinde mit %1$s…</string>
+    <string name="mqtt_connected">Über dieses Telefon mit %1$s verbunden</string>
+    <string name="mqtt_failed">%1$s nicht erreichbar (%2$s). Neuer Versuch…</string>
+    <string name="mqtt_refused">der Server hat die Anmeldung abgelehnt</string>
+    <string name="room_internet_on">Raum mit dem Internet verbinden</string>
+    <string name="room_internet_off">Raum vom Internet trennen</string>
+    <string name="mqtt_closed">der Server hat die Verbindung getrennt</string>
 </resources>

@@ -455,4 +455,27 @@
     <string name="theme_system">跟隨系統</string>
     <string name="theme_light">淺色</string>
     <string name="theme_dark">深色</string>
+    <string name="s_internet_mqtt">網際網路（MQTT）</string>
+    <string name="s_mqtt_info">將節點連上網際網路上的 MQTT 伺服器，讓你連線的聊天室觸及無線電範圍以外很遠的人，他們的聊天室也能觸及你。儲存後，開啟聊天室並點一下地球圖示即可連線。沒有 Wi-Fi 的節點會在 Mesh+ 與其連線時透過這支手機上網。</string>
+    <string name="s_through_this_phone">透過這支手機</string>
+    <string name="s_through_this_phone_info">使用這支手機的網路，而非節點的 Wi-Fi。僅在 Mesh+ 連線到節點時有效。</string>
+    <string name="s_server">伺服器</string>
+    <string name="s_server_info">MQTT 伺服器的位址，若不是標準連接埠，請加上 :port。留空則使用公開的 Meshtastic 伺服器（mqtt.meshtastic.org）。許多在地社群都有自己的伺服器，可以在你的社群裡問問。</string>
+    <string name="s_username">使用者名稱</string>
+    <string name="s_username_info">僅用於你自己的伺服器。公開伺服器不需要在此填寫。</string>
+    <string name="s_topic">主題</string>
+    <string name="s_topic_info">節點的訊息在伺服器上的去處，也是節點監聽的位置。節點會自動設為 msh/ 加上你的地區；只有你的社群使用其他主題時才需要更改。</string>
+    <string name="s_encrypted_on_server">在伺服器上保持加密</string>
+    <string name="s_encrypted_on_server_info">傳送到伺服器的訊息仍以聊天室的金鑰加密，只有聊天室裡的人才能讀取。關閉則會以伺服器上任何人都能讀取的形式傳送。</string>
+    <string name="s_tls">安全連線（TLS）</string>
+    <string name="s_tls_info">加密與伺服器之間的連線。伺服器必須支援。</string>
+    <string name="mqtt_no_room">目前還沒有聊天室連上網際網路。開啟聊天室並點一下地球圖示。</string>
+    <string name="mqtt_via_wifi">節點透過自己的 Wi-Fi 連線。</string>
+    <string name="mqtt_connecting">正在連線到 %1$s…</string>
+    <string name="mqtt_connected">已透過這支手機連線到 %1$s</string>
+    <string name="mqtt_failed">無法連上 %1$s（%2$s）。正在重試…</string>
+    <string name="mqtt_refused">伺服器拒絕了登入</string>
+    <string name="room_internet_on">將聊天室連上網際網路</string>
+    <string name="room_internet_off">中斷聊天室與網際網路的連線</string>
+    <string name="mqtt_closed">伺服器關閉了連線</string>
 </resources>

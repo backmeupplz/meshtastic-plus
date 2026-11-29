@@ -473,4 +473,27 @@
     <string name="theme_system">Системна</string>
     <string name="theme_light">Світла</string>
     <string name="theme_dark">Темна</string>
+    <string name="s_internet_mqtt">Інтернет (MQTT)</string>
+    <string name="s_mqtt_info">Під’єднує вузол до MQTT-сервера в інтернеті, щоб під’єднані кімнати досягали людей далеко за межами радіозв’язку, а їхні кімнати — вас. Після збереження відкрийте кімнату й торкніться глобуса, щоб під’єднати її. Вузол без Wi-Fi виходить в інтернет через цей телефон, поки Mesh+ під’єднано до нього.</string>
+    <string name="s_through_this_phone">Через цей телефон</string>
+    <string name="s_through_this_phone_info">Використовує інтернет цього телефона замість Wi-Fi вузла. Працює, лише поки Mesh+ під’єднано до вузла.</string>
+    <string name="s_server">Сервер</string>
+    <string name="s_server_info">Адреса MQTT-сервера, з :port, якщо порт нестандартний. Залиште порожнім для публічного сервера Meshtastic (mqtt.meshtastic.org). Багато місцевих спільнот мають власний — запитайте у своїй.</string>
+    <string name="s_username">Ім’я користувача</string>
+    <string name="s_username_info">Лише для власного сервера. Публічному тут нічого не потрібно.</string>
+    <string name="s_topic">Топік</string>
+    <string name="s_topic_info">Куди на сервері надходять повідомлення вузла і де він слухає. Вузол сам ставить msh/ і ваш регіон; змінюйте, лише якщо ваша спільнота використовує інший.</string>
+    <string name="s_encrypted_on_server">Зашифровано на сервері</string>
+    <string name="s_encrypted_on_server_info">Надсилає повідомлення на сервер і далі зашифрованими ключем кімнати, тож прочитати їх можуть лише учасники кімнати. Якщо вимкнено, вони надходять у відкритому вигляді, доступному будь-кому на сервері.</string>
+    <string name="s_tls">Захищене з’єднання (TLS)</string>
+    <string name="s_tls_info">Шифрує з’єднання із сервером. Сервер має це підтримувати.</string>
+    <string name="mqtt_no_room">Жодну кімнату ще не під’єднано до інтернету. Відкрийте кімнату й торкніться глобуса.</string>
+    <string name="mqtt_via_wifi">Вузол під’єднується через власний Wi-Fi.</string>
+    <string name="mqtt_connecting">Під’єднання до %1$s…</string>
+    <string name="mqtt_connected">Під’єднано до %1$s через цей телефон</string>
+    <string name="mqtt_failed">Не вдається зв’язатися з %1$s (%2$s). Повторна спроба…</string>
+    <string name="mqtt_refused">сервер відхилив вхід</string>
+    <string name="room_internet_on">Під’єднати кімнату до інтернету</string>
+    <string name="room_internet_off">Від’єднати кімнату від інтернету</string>
+    <string name="mqtt_closed">сервер закрив з’єднання</string>
 </resources>

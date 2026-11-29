@@ -1,0 +1,1 @@
+Novedad: conecta tu nodo a internet por MQTT. Actívalo en Configuración del nodo → Internet (MQTT) y luego toca el globo en una sala para conectarla. Un nodo sin Wi-Fi puede conectarse a internet a través de tu celular.

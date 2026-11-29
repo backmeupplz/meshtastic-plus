@@ -103,6 +103,9 @@ interface Link {
 }
 
 const val BROADCAST = 0xFFFFFFFFL
+const val MODULE = 100 // [Mesh.configs] key offset for ModuleConfig sections
+// Config.LoRaConfig.ModemPreset → the name the firmware uses for the unnamed primary room's MQTT topic (DisplayFormatters).
+private val PRESET_IDS = listOf("LongFast", "LongSlow", "", "MediumSlow", "MediumFast", "ShortSlow", "ShortFast", "LongMod", "ShortTurbo", "LongTurbo")
 private const val TEXT_APP = 1L
 private const val NODEINFO_APP = 4L
 private const val ROUTING_APP = 5L
@@ -145,7 +148,7 @@ object Mesh {
     var myNum by mutableStateOf(0L)
     var myLong by mutableStateOf("")
     var myShort by mutableStateOf("")
-    val configs = mutableStateMapOf<Int, ByteArray>() // the node's Config sections as received, by oneof field (6 = LoRa)
+    val configs = mutableStateMapOf<Int, ByteArray>() // the node's Config sections as received, by oneof field (6 = LoRa); ModuleConfig ones at 100 + field (101 = MQTT)
     var firmware by mutableStateOf("") // DeviceMetadata.firmware_version
     var hwModel by mutableIntStateOf(0) // HardwareModel enum
     var pioEnv by mutableStateOf("") // exact firmware build target, e.g. heltec-mesh-node-t114 (firmware 2.6+)
@@ -317,6 +320,7 @@ object Mesh {
         main.removeCallbacks(resync)
         link?.let { runCatching { it.close() } }
         link = null
+        syncMqtt()
     }
 
     fun disconnect() {
@@ -379,6 +383,7 @@ object Mesh {
         if (from is UsbLink) closeLink() // dead port; usbAttached() reopens it when the node is back
         connected = false
         status = reason
+        syncMqtt()
     }
 
     /** The device isn't speaking Meshtastic (e.g. a node waiting in its bootloader): stop retrying, show why. */
@@ -418,6 +423,8 @@ object Mesh {
         }
         fr.msg(5)?.let { c -> c.fields.keys.forEach { configs[it] = c.bytes(it)?.let { b -> if (it == 1) nodeInfoDefault(b) else b } ?: ByteArray(0) } } // Config: one section per frame
         fr.msg(5)?.bytes(6)?.let { region = Msg(it).long(7).toInt() } // Config.lora.region
+        fr.msg(9)?.let { c -> c.fields.keys.forEach { configs[MODULE + it] = c.bytes(it) ?: ByteArray(0) } } // ModuleConfig, one section per frame
+        fr.msg(14)?.let { Mqtt.publish(it.str(1), it.bytes(2) ?: it.bytes(3) ?: ByteArray(0), it.long(4) == 1L) } // MqttClientProxyMessage
         fr.msg(6)?.let { Log.i("NodeLog", "${it.str(3)}: ${it.str(1)}") } // LogRecord, when the node's debug log is on
         fr.msg(13)?.let { firmware = it.str(1); hwModel = it.long(9).toInt(); hasWifi = it.long(4) == 1L } // DeviceMetadata
         fr.msg(10)?.let { c ->
@@ -439,6 +446,7 @@ object Mesh {
                 saveSaved()
             }
             MeshService.refresh(ctx)
+            syncMqtt()
             Relay.flush() // SMS/calls that came in while the node was still connecting
         }
         fr.msg(2)?.let(::packet)
@@ -594,7 +602,10 @@ object Mesh {
     fun saveSettings(changes: Map<Int, Pb>) {
         admin(Pb().uint(64, 1)) // begin_edit_settings
         // Appending fields overrides earlier values (protobuf last-one-wins), keeping the rest of each section.
-        changes.forEach { (section, fields) -> admin(Pb().msg(34, Pb().bytes(section, (configs[section] ?: ByteArray(0)) + fields.build()))) }
+        changes.forEach { (section, fields) ->
+            val config = Pb().bytes(section % MODULE, (configs[section] ?: ByteArray(0)) + fields.build())
+            admin(Pb().msg(if (section > MODULE) 35 else 34, config)) // set_module_config / set_config
+        }
         admin(Pb().uint(65, 1)) // commit_edit_settings: save + restart
         changes.forEach { (section, fields) -> configs[section] = (configs[section] ?: ByteArray(0)) + fields.build() }
         configs[6]?.let { region = Msg(it).long(7).toInt() }
@@ -662,6 +673,58 @@ object Mesh {
     private fun setRoom(index: Int, settings: ByteArray, role: Int) {
         admin(Pb().msg(33, Pb().uint(1, index.toLong()).bytes(2, settings).uint(3, role.toLong()))) // set_channel
         if (role == 0) rooms.remove(index) else rooms[index] = room(index, settings, role == 1)
+        syncMqtt()
+    }
+
+    private val mqtt get() = configs[MODULE + 1]?.let(::Msg)
+    /** The node's MQTT module is on (as saved on the node). */
+    val mqttOn get() = mqtt?.long(1) == 1L
+    /** The node has Wi-Fi and it's switched on (as saved): otherwise MQTT can only go through the phone. */
+    val wifiOn get() = hasWifi && configs[4]?.let { Msg(it).long(1) } == 1L
+
+    /** The room goes to and comes from the internet (ChannelSettings uplink + downlink). */
+    fun online(room: Room) = Msg(room.settings).let { it.long(5) == 1L || it.long(6) == 1L }
+
+    fun setOnline(room: Room, on: Boolean) {
+        val v = if (on) 1L else 0L
+        setRoom(room.index, room.settings + Pb().set(5, v).set(6, v).build(), if (room.primary) 1 else 2)
+    }
+
+    /** The topic name the firmware uses for a room: its name, or the preset's for the unnamed primary room. */
+    private fun globalId(room: Room): String = room.name.ifEmpty {
+        val l = lora?.let(::Msg)
+        if (l == null || l.long(1) != 1L) "Custom"
+        else PRESET_IDS.getOrNull(l.long(2).toInt())?.ifEmpty { null } ?: "Invalid"
+    }
+
+    /** Where the phone connects for the node in client proxy mode, or null when it shouldn't. Mirrors the firmware's PubSubConfig. */
+    private fun mqttTarget(): MqttTarget? {
+        val m = mqtt ?: return null
+        if (link == null || !connected || demo || m.long(1) != 1L || m.long(9) != 1L || rooms.values.none(::online)) return null
+        val tls = m.long(7) == 1L
+        val address = m.str(2)
+        val (host, port) = address.substringBeforeLast(':').takeIf { address.substringAfterLast(':', "").toIntOrNull() != null }
+            ?.let { it to address.substringAfterLast(':').toInt() } ?: (address.ifEmpty { "mqtt.meshtastic.org" } to if (tls) 8883 else 1883)
+        val (user, pass) = if (address.isEmpty()) "meshdev" to "large4cats" else m.str(3) to m.str(4)
+        val root = m.str(8).ifEmpty { "msh" } + "/2/e/"
+        val down = rooms.values.filter { Msg(it.settings).long(6) == 1L }.sortedBy { it.index }.map { root + globalId(it) + "/+" }
+        return MqttTarget(host, port, tls, user, pass, "MeshPlus_%08x".format(myNum),
+            if (down.isEmpty()) down else down + (root + "PKI/+"))
+    }
+
+    private fun syncMqtt() = Mqtt.sync(mqttTarget())
+
+    /** A message from the MQTT server for the node (ToRadio.mqttClientProxyMessage). */
+    fun mqttDown(topic: String, payload: ByteArray, retained: Boolean) {
+        if (connected) link?.send(Pb().msg(6, Pb().str(1, topic).bytes(2, payload).uint(4, if (retained) 1 else 0)).build())
+    }
+
+    /** What Node settings says under Internet, for the MQTT setup saved on the node. */
+    fun mqttNote(): String? = when {
+        !mqttOn -> null
+        rooms.values.none(::online) -> string(R.string.mqtt_no_room)
+        mqtt?.long(9) == 1L -> Mqtt.state.ifEmpty { null }
+        else -> string(R.string.mqtt_via_wifi)
     }
 
     private fun freeSlot() = (1..7).firstOrNull { it !in rooms }

@@ -1,0 +1,1 @@
+Baru: hubungkan node Anda ke internet melalui MQTT. Aktifkan di Pengaturan node → Internet (MQTT), lalu ketuk ikon bola dunia di sebuah ruang untuk menghubungkannya. Node tanpa Wi-Fi bisa online melalui ponsel Anda.

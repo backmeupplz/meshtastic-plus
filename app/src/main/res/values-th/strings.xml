@@ -455,4 +455,27 @@
     <string name="theme_system">ระบบ</string>
     <string name="theme_light">สว่าง</string>
     <string name="theme_dark">มืด</string>
+    <string name="s_internet_mqtt">อินเทอร์เน็ต (MQTT)</string>
+    <string name="s_mqtt_info">เชื่อมต่อโหนดกับเซิร์ฟเวอร์ MQTT บนอินเทอร์เน็ต เพื่อให้ห้องที่คุณเชื่อมต่อไปถึงผู้คนที่อยู่ไกลเกินระยะวิทยุ และห้องของพวกเขาก็มาถึงคุณ หลังบันทึกแล้ว ให้เปิดห้องและแตะลูกโลกเพื่อเชื่อมต่อ โหนดที่ไม่มี Wi-Fi จะออนไลน์ผ่านโทรศัพท์เครื่องนี้ขณะที่ Mesh+ เชื่อมต่อกับโหนดอยู่</string>
+    <string name="s_through_this_phone">ผ่านโทรศัพท์เครื่องนี้</string>
+    <string name="s_through_this_phone_info">ใช้อินเทอร์เน็ตของโทรศัพท์เครื่องนี้แทน Wi-Fi ของโหนด ใช้ได้เฉพาะขณะที่ Mesh+ เชื่อมต่อกับโหนดอยู่</string>
+    <string name="s_server">เซิร์ฟเวอร์</string>
+    <string name="s_server_info">ที่อยู่ของเซิร์ฟเวอร์ MQTT พร้อม :port หากไม่ใช่พอร์ตมาตรฐาน เว้นว่างไว้เพื่อใช้เซิร์ฟเวอร์สาธารณะของ Meshtastic (mqtt.meshtastic.org) ชุมชนท้องถิ่นหลายแห่งมีเซิร์ฟเวอร์ของตัวเอง ลองถามในชุมชนของคุณ</string>
+    <string name="s_username">ชื่อผู้ใช้</string>
+    <string name="s_username_info">สำหรับเซิร์ฟเวอร์ของคุณเองเท่านั้น เซิร์ฟเวอร์สาธารณะไม่ต้องกรอกอะไรที่นี่</string>
+    <string name="s_topic">หัวข้อ</string>
+    <string name="s_topic_info">ตำแหน่งบนเซิร์ฟเวอร์ที่ข้อความของโหนดถูกส่งไป และที่โหนดรับฟัง โหนดจะตั้งค่า msh/ ตามด้วยภูมิภาคของคุณเอง เปลี่ยนเฉพาะเมื่อชุมชนของคุณใช้หัวข้ออื่น</string>
+    <string name="s_encrypted_on_server">เข้ารหัสบนเซิร์ฟเวอร์</string>
+    <string name="s_encrypted_on_server_info">ส่งข้อความไปยังเซิร์ฟเวอร์โดยยังล็อกด้วยกุญแจของห้อง จึงมีเพียงคนในห้องที่อ่านได้ หากปิด จะส่งข้อความแบบที่ทุกคนบนเซิร์ฟเวอร์อ่านได้</string>
+    <string name="s_tls">การเชื่อมต่อที่ปลอดภัย (TLS)</string>
+    <string name="s_tls_info">เข้ารหัสการเชื่อมต่อกับเซิร์ฟเวอร์ เซิร์ฟเวอร์ต้องรองรับด้วย</string>
+    <string name="mqtt_no_room">ยังไม่มีห้องที่เชื่อมต่อกับอินเทอร์เน็ต เปิดห้องแล้วแตะลูกโลก</string>
+    <string name="mqtt_via_wifi">โหนดเชื่อมต่อผ่าน Wi-Fi ของตัวเอง</string>
+    <string name="mqtt_connecting">กำลังเชื่อมต่อกับ %1$s…</string>
+    <string name="mqtt_connected">เชื่อมต่อกับ %1$s ผ่านโทรศัพท์เครื่องนี้แล้ว</string>
+    <string name="mqtt_failed">ติดต่อ %1$s ไม่ได้ (%2$s) กำลังลองอีกครั้ง…</string>
+    <string name="mqtt_refused">เซิร์ฟเวอร์ปฏิเสธการเข้าสู่ระบบ</string>
+    <string name="room_internet_on">เชื่อมต่อห้องกับอินเทอร์เน็ต</string>
+    <string name="room_internet_off">ยกเลิกการเชื่อมต่อห้องกับอินเทอร์เน็ต</string>
+    <string name="mqtt_closed">เซิร์ฟเวอร์ปิดการเชื่อมต่อ</string>
 </resources>

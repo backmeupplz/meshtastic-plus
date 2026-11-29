@@ -1,0 +1,1 @@
+Neu: Verbinde deinen Knoten über MQTT mit dem Internet. Schalte es in Knoteneinstellungen → Internet (MQTT) ein und tippe dann in einem Raum auf den Globus, um ihn zu verbinden. Ein Knoten ohne WLAN kann über dein Telefon online gehen.

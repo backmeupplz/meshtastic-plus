@@ -455,4 +455,27 @@
     <string name="theme_system">跟随系统</string>
     <string name="theme_light">浅色</string>
     <string name="theme_dark">深色</string>
+    <string name="s_internet_mqtt">互联网（MQTT）</string>
+    <string name="s_mqtt_info">将节点连接到互联网上的 MQTT 服务器，让你连接的房间触达无线电范围之外很远的人，他们的房间也能触达你。保存后，打开一个房间并轻点地球图标即可连接。没有 Wi-Fi 的节点会在 Mesh+ 与其连接时通过这部手机上网。</string>
+    <string name="s_through_this_phone">通过这部手机</string>
+    <string name="s_through_this_phone_info">使用这部手机的网络，而不是节点的 Wi-Fi。仅在 Mesh+ 连接到节点时有效。</string>
+    <string name="s_server">服务器</string>
+    <string name="s_server_info">MQTT 服务器的地址，如果不是标准端口，请加上 :port。留空则使用公共 Meshtastic 服务器（mqtt.meshtastic.org）。许多本地社区都有自己的服务器，可以在你的社区里问问。</string>
+    <string name="s_username">用户名</string>
+    <string name="s_username_info">仅用于你自己的服务器。公共服务器无需在此填写。</string>
+    <string name="s_topic">主题</string>
+    <string name="s_topic_info">节点的消息在服务器上的去处，也是节点监听的位置。节点会自动设置为 msh/ 加上你的地区；只有你的社区使用其他主题时才需更改。</string>
+    <string name="s_encrypted_on_server">在服务器上保持加密</string>
+    <string name="s_encrypted_on_server_info">发送到服务器的消息仍用房间密钥加密，只有房间里的人才能读取。关闭后，服务器上的任何人都能读取。</string>
+    <string name="s_tls">安全连接（TLS）</string>
+    <string name="s_tls_info">加密与服务器之间的连接。服务器必须支持。</string>
+    <string name="mqtt_no_room">还没有房间连接到互联网。打开一个房间并轻点地球图标。</string>
+    <string name="mqtt_via_wifi">节点通过自己的 Wi-Fi 连接。</string>
+    <string name="mqtt_connecting">正在连接到 %1$s…</string>
+    <string name="mqtt_connected">已通过这部手机连接到 %1$s</string>
+    <string name="mqtt_failed">无法连接到 %1$s（%2$s）。正在重试…</string>
+    <string name="mqtt_refused">服务器拒绝了登录</string>
+    <string name="room_internet_on">将房间连接到互联网</string>
+    <string name="room_internet_off">断开房间与互联网的连接</string>
+    <string name="mqtt_closed">服务器关闭了连接</string>
 </resources>

@@ -461,4 +461,27 @@
     <string name="theme_system">सिस्टम</string>
     <string name="theme_light">लाइट</string>
     <string name="theme_dark">डार्क</string>
+    <string name="s_internet_mqtt">इंटरनेट (MQTT)</string>
+    <string name="s_mqtt_info">नोड को इंटरनेट पर किसी MQTT सर्वर से जोड़ता है, ताकि आपके जोड़े गए रूम रेडियो की पहुँच से बहुत दूर के लोगों तक पहुँचें, और उनके रूम आप तक। सहेजने के बाद कोई रूम खोलें और उसे जोड़ने के लिए ग्लोब पर टैप करें। बिना Wi-Fi वाला नोड इस फ़ोन के ज़रिए ऑनलाइन जाता है, जब तक Mesh+ उससे कनेक्टेड है।</string>
+    <string name="s_through_this_phone">इस फ़ोन के ज़रिए</string>
+    <string name="s_through_this_phone_info">नोड के Wi-Fi की जगह इस फ़ोन का इंटरनेट इस्तेमाल करता है। सिर्फ़ तभी काम करता है जब Mesh+ नोड से कनेक्टेड हो।</string>
+    <string name="s_server">सर्वर</string>
+    <string name="s_server_info">MQTT सर्वर का पता, और अगर पोर्ट स्टैंडर्ड नहीं है तो :port के साथ। सार्वजनिक Meshtastic सर्वर (mqtt.meshtastic.org) के लिए इसे खाली छोड़ें। कई स्थानीय कम्युनिटी अपना सर्वर चलाती हैं: अपनी कम्युनिटी में पूछें।</string>
+    <string name="s_username">यूज़रनेम</string>
+    <string name="s_username_info">सिर्फ़ आपके अपने सर्वर के लिए। सार्वजनिक सर्वर के लिए यहाँ कुछ नहीं चाहिए।</string>
+    <string name="s_topic">टॉपिक</string>
+    <string name="s_topic_info">सर्वर पर नोड के मैसेज कहाँ जाते हैं, और वह कहाँ सुनता है। नोड खुद msh/ और आपका क्षेत्र सेट करता है; इसे सिर्फ़ तभी बदलें जब आपकी कम्युनिटी कोई दूसरा टॉपिक इस्तेमाल करती हो।</string>
+    <string name="s_encrypted_on_server">सर्वर पर एन्क्रिप्टेड</string>
+    <string name="s_encrypted_on_server_info">मैसेज को रूम की कुंजी से लॉक रखते हुए ही सर्वर पर भेजता है, ताकि सिर्फ़ रूम के लोग उन्हें पढ़ सकें। बंद करने पर वे ऐसे भेजे जाते हैं कि सर्वर पर कोई भी उन्हें पढ़ सके।</string>
+    <string name="s_tls">सुरक्षित कनेक्शन (TLS)</string>
+    <string name="s_tls_info">सर्वर से कनेक्शन को एन्क्रिप्ट करता है। सर्वर में इसका सपोर्ट होना चाहिए।</string>
+    <string name="mqtt_no_room">अभी कोई रूम इंटरनेट से नहीं जुड़ा है। कोई रूम खोलें और ग्लोब पर टैप करें।</string>
+    <string name="mqtt_via_wifi">नोड अपने Wi-Fi से कनेक्ट होता है।</string>
+    <string name="mqtt_connecting">%1$s से कनेक्ट हो रहा है…</string>
+    <string name="mqtt_connected">इस फ़ोन के ज़रिए %1$s से कनेक्टेड</string>
+    <string name="mqtt_failed">%1$s तक नहीं पहुँच पा रहे (%2$s)। फिर से कोशिश कर रहे हैं…</string>
+    <string name="mqtt_refused">सर्वर ने लॉगिन अस्वीकार कर दिया</string>
+    <string name="room_internet_on">रूम को इंटरनेट से जोड़ें</string>
+    <string name="room_internet_off">रूम को इंटरनेट से डिस्कनेक्ट करें</string>
+    <string name="mqtt_closed">सर्वर ने कनेक्शन बंद कर दिया</string>
 </resources>
