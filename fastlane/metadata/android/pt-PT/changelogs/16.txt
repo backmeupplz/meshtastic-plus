@@ -1,0 +1,1 @@
+Corrigido: com alguns nós, a app já não fica presa em "A reiniciar para aplicar as alterações…" depois de guardar as definições ou quando o nó reinicia. Agora volta a ligar-se sozinha.

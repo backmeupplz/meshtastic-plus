@@ -1,0 +1,1 @@
+Fixed: with some nodes, the app no longer stays stuck on "Restarting to apply changes…" after you save settings or the node restarts. It now reconnects by itself.

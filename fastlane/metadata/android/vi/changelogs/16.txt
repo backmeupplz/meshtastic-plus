@@ -1,0 +1,1 @@
+Đã sửa: với một số node, ứng dụng không còn kẹt ở "Đang khởi động lại để áp dụng thay đổi…" sau khi lưu cài đặt hoặc khi node khởi động lại. Giờ ứng dụng tự kết nối lại.

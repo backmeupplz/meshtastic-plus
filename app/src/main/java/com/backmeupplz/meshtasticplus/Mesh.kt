@@ -21,6 +21,7 @@ import android.hardware.usb.UsbManager
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -165,6 +166,17 @@ object Mesh {
         }
     }
 
+    private var lastRx = 0L // uptime of the last FromRadio frame
+    /** Asks a node that just restarted for its state until it answers: it drops frames that arrive before its config has loaded. */
+    private val resync = object : Runnable {
+        override fun run() {
+            val l = link ?: return
+            if (connected) return
+            if (SystemClock.uptimeMillis() - lastRx > 4000) l.send(Pb().uint(3, Random.nextLong(1, 0xFFFFFFFF)).build()) // want_config_id
+            main.postDelayed(this, 5000)
+        }
+    }
+
     fun init(context: Context) {
         if (::ctx.isInitialized) return
         ctx = context.applicationContext
@@ -302,6 +314,7 @@ object Mesh {
 
     private fun closeLink() {
         main.removeCallbacks(heartbeat)
+        main.removeCallbacks(resync)
         link?.let { runCatching { it.close() } }
         link = null
     }
@@ -379,6 +392,7 @@ object Mesh {
 
     fun fromRadio(from: Link, bytes: ByteArray) = main.post {
         if (from !== link) return@post
+        lastRx = SystemClock.uptimeMillis()
         try {
             handle(Msg(bytes))
         } catch (e: Exception) {
@@ -428,6 +442,15 @@ object Mesh {
             Relay.flush() // SMS/calls that came in while the node was still connecting
         }
         fr.msg(2)?.let(::packet)
+        // FromRadio.rebooted, sent by the node's serial API on every boot. Behind a USB-serial chip (CP210x/CH340) the
+        // cable stays up while the node restarts, so nothing else tells us to sync again.
+        if (fr.has(8)) {
+            if (connected) status = string(R.string.reconnecting)
+            connected = false
+            lastRx = 0
+            main.removeCallbacks(resync)
+            main.post(resync)
+        }
     }
 
     /** DeviceMetrics.voltage (a float, so it arrives as fixed32 bits). */

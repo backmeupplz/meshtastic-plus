@@ -1,0 +1,1 @@
+Poprawka: przy niektórych węzłach aplikacja nie zawiesza się już na "Ponowne uruchamianie, aby zastosować zmiany…" po zapisaniu ustawień lub ponownym uruchomieniu węzła. Teraz sama łączy się ponownie.

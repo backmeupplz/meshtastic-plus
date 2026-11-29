@@ -1,0 +1,1 @@
+Åtgärdat: med vissa noder fastnar appen inte längre på "Startar om för att verkställa ändringarna…" efter att du sparat inställningar eller noden startat om. Den ansluter nu igen av sig själv.

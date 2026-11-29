@@ -1,0 +1,1 @@
+Perbaikan: pada beberapa node, aplikasi tidak lagi macet di "Memulai ulang untuk menerapkan perubahan…" setelah pengaturan disimpan atau node dimulai ulang. Kini aplikasi tersambung kembali dengan sendirinya.

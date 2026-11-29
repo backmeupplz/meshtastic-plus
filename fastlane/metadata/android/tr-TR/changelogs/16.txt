@@ -1,0 +1,1 @@
+Düzeltildi: bazı node'larda, ayarları kaydettikten veya node yeniden başladıktan sonra uygulama artık "Değişiklikleri uygulamak için yeniden başlatılıyor…" ekranında takılı kalmıyor. Artık kendiliğinden yeniden bağlanıyor.

@@ -2,6 +2,7 @@ package com.backmeupplz.meshtasticplus
 
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ProtoTest {
@@ -29,6 +30,8 @@ class ProtoTest {
         val patched = Msg(lora + Pb().uint(7, 3).build())
         assertEquals(3L, patched.long(7))
         assertEquals(3L, patched.long(8))
+        // FromRadio { rebooted = true } as the serial API sends it on boot (StreamAPI::emitRebooted).
+        assertTrue(Msg(byteArrayOf(0x40, 0x01)).has(8))
     }
 
     @Test fun parsesOfficialInvite() {

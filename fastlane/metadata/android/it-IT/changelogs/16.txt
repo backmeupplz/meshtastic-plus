@@ -1,0 +1,1 @@
+Risolto: con alcuni nodi, l'app non resta più bloccata su "Riavvio per applicare le modifiche…" dopo aver salvato le impostazioni o dopo un riavvio del nodo. Ora si riconnette da sola.

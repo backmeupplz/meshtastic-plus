@@ -1,0 +1,1 @@
+Behoben: Bei manchen Nodes hängt die App nach dem Speichern von Einstellungen oder einem Neustart des Nodes nicht mehr bei "Neustart zum Übernehmen …". Sie verbindet sich jetzt von selbst neu.

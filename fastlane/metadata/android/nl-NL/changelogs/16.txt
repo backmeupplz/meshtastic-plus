@@ -1,0 +1,1 @@
+Opgelost: bij sommige nodes blijft de app niet meer hangen op "Herstarten om wijzigingen toe te passen…" nadat je instellingen opslaat of de node herstart. De app maakt nu zelf opnieuw verbinding.

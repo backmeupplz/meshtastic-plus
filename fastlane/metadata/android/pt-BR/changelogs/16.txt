@@ -1,0 +1,1 @@
+Corrigido: com alguns nós, o app não fica mais travado em "Reiniciando para aplicar as alterações…" depois de salvar as configurações ou quando o nó reinicia. Agora ele se reconecta sozinho.

@@ -1,0 +1,1 @@
+Corrigé : avec certains nœuds, l'app ne reste plus bloquée sur "Redémarrage pour appliquer les modifications…" après l'enregistrement des réglages ou un redémarrage du nœud. Elle se reconnecte désormais toute seule.
