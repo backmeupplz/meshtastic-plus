@@ -13,6 +13,9 @@ function limited(ip: string) {
   return recent.length >= 30
 }
 
+// Tugport overwrites X-Real-IP with the visitor's address; the first X-Forwarded-For entry is whatever the client wrote
+export const clientIp = (req: Request) => req.headers.get("x-real-ip")?.trim() ?? ""
+
 const str = (v: unknown, max: number) => (typeof v === "string" ? v : "").slice(0, max)
 export function message(r: any) {
   const node = str(r.node, 9)
@@ -38,7 +41,7 @@ if (import.meta.main) Bun.serve({
     const { pathname } = new URL(req.url)
     if (pathname === "/health") return new Response("ok")
     if (req.method !== "POST" || pathname !== "/report") return new Response("Not found", { status: 404 })
-    if (limited(req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "")) return new Response("Too many reports", { status: 429 })
+    if (limited(clientIp(req))) return new Response("Too many reports", { status: 429 })
     const raw = await req.text()
     if (raw.length > 16_000) return new Response("Too large", { status: 413 })
     let data
