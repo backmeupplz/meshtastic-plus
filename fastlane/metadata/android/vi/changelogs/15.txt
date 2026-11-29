@@ -1,0 +1,1 @@
+Đã sửa: đổi khu vực hoặc lưu tên mà không thay đổi không còn khiến ứng dụng kẹt ở "Đang khởi động lại để áp dụng thay đổi…".

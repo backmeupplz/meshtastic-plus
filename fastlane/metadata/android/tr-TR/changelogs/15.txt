@@ -1,0 +1,1 @@
+Düzeltildi: bölgeyi değiştirmek veya adınızı değiştirmeden kaydetmek artık uygulamayı "Değişiklikleri uygulamak için yeniden başlatılıyor…" ekranında takılı bırakmıyor.

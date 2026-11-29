@@ -22,7 +22,7 @@ final class ProtoTests: XCTestCase {
         // Known bytes: ToRadio { want_config_id = 150 } and an empty Heartbeat.
         XCTAssertEqual(Pb().uint(3, 150).build, [0x18, 0x96, 0x01])
         XCTAssertEqual(Pb().msg(7, Pb()).build, [0x3A, 0x00])
-        // saveRegion relies on an appended field overriding the original (protobuf last-one-wins).
+        // saveSettings relies on an appended field overriding the original (protobuf last-one-wins).
         let lora = Pb().uint(1, 1).uint(7, 0).uint(8, 3).build
         let patched = try XCTUnwrap(Msg(lora + Pb().uint(7, 3).build))
         XCTAssertEqual(patched.long(7), 3)

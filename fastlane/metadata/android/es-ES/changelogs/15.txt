@@ -1,0 +1,1 @@
+Corregido: cambiar la región o guardar tu nombre sin cambios ya no deja la app atascada en "Reiniciando para aplicar los cambios…".

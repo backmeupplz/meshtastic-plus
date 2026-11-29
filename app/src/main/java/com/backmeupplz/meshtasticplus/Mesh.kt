@@ -551,6 +551,7 @@ object Mesh {
     }
 
     fun setOwner(long: String, short: String) {
+        if (long == myLong && short == myShort) return nameAsked() // the node ignores an unchanged name: no restart
         admin(Pb().msg(32, Pb().str(2, long).str(3, short))) // set_owner
         myLong = long; myShort = short
         status = string(R.string.restarting_apply)
@@ -558,12 +559,9 @@ object Mesh {
         nameAsked()
     }
 
+    /** In a transaction like any other setting: firmware 2.8+ applies a bare LoRa set_config live and never restarts. */
     fun saveRegion(code: Int) {
-        val config = lora ?: return
-        // Appending a field overrides the earlier value (protobuf last-one-wins), keeping the rest of the LoRa config.
-        admin(Pb().msg(34, Pb().bytes(6, config + Pb().uint(7, code.toLong()).build()))) // set_config
-        region = code
-        status = string(R.string.restarting_apply)
+        if (lora != null) saveSettings(mapOf(6 to Pb().uint(7, code.toLong())))
     }
 
     /**

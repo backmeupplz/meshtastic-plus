@@ -1,0 +1,1 @@
+Risolto: cambiare la regione o salvare il nome senza modifiche non blocca più l'app su "Riavvio per applicare le modifiche…".

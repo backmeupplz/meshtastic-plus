@@ -1,0 +1,1 @@
+Poprawka: zmiana regionu lub zapisanie niezmienionej nazwy nie zostawia już aplikacji zawieszonej na "Ponowne uruchamianie, aby zastosować zmiany…".

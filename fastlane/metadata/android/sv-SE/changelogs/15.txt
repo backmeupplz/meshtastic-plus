@@ -1,0 +1,1 @@
+Åtgärdat: att byta region eller spara namnet utan ändringar lämnar inte längre appen fast på "Startar om för att verkställa ändringarna…".

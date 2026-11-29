@@ -465,6 +465,7 @@ func randomId() -> Int64 { Int64.random(in: 1...0xFFFF_FFFF) }
     }
 
     func setOwner(_ long: String, _ short: String) {
+        if long == myLong && short == myShort { return nameAsked() } // the node ignores an unchanged name: no restart
         admin(Pb().msg(32, Pb().str(2, long).str(3, short))) // set_owner
         myLong = long; myShort = short
         status = String(localized: "Restarting to apply changes…")
@@ -474,12 +475,9 @@ func randomId() -> Int64 { Int64.random(in: 1...0xFFFF_FFFF) }
         nameAsked()
     }
 
+    /// In a transaction like any other setting: firmware 2.8+ applies a bare LoRa set_config live and never restarts.
     func saveRegion(_ code: Int) {
-        guard let config = lora else { return }
-        // Appending a field overrides the earlier value (protobuf last-one-wins), keeping the rest of the LoRa config.
-        admin(Pb().msg(34, Pb().bytes(6, config + Pb().uint(7, Int64(code)).build))) // set_config
-        region = code
-        status = String(localized: "Restarting to apply changes…")
+        if lora != nil { saveSettings([6: Pb().uint(7, Int64(code))]) }
     }
 
     /// Changes several config fields at once: `changes` maps Config section (1 = device … 7 = bluetooth) to the fields

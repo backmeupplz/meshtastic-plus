@@ -1,0 +1,1 @@
+Perbaikan: mengubah wilayah atau menyimpan nama tanpa perubahan tidak lagi membuat aplikasi macet di "Memulai ulang untuk menerapkan perubahan…".

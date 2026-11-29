@@ -1,0 +1,1 @@
+Fixed: changing the region, or saving your name without changes, no longer leaves the app stuck on "Restarting to apply changes…".

@@ -1,0 +1,1 @@
+Corrigé : changer la région ou enregistrer votre nom sans le modifier ne bloque plus l'app sur "Redémarrage pour appliquer les modifications…".

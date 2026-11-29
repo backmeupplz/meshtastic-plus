@@ -1,0 +1,1 @@
+Corrigido: mudar a região ou guardar o seu nome sem alterações já não deixa a app presa em "A reiniciar para aplicar as alterações…".

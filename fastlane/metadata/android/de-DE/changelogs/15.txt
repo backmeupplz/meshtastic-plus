@@ -1,0 +1,1 @@
+Behoben: Nach dem Ändern der Region oder dem Speichern des unveränderten Namens hängt die App nicht mehr bei "Neustart zum Übernehmen …".
