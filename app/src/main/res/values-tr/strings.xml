@@ -497,4 +497,6 @@
     <string name="wifi_switching">Düğüm Wi-Fi\'da aranıyor…</string>
     <string name="wifi_not_found">Düğüm Wi-Fi\'da görünmedi. Ekranında bir adres varsa onunla Wi-Fi üzerinden bağlan. Ağa katılamıyorsa Bluetooth\'u kapalı kalır: USB kabloyla bağla ve Wi-Fi\'ı kapat.</string>
     <string name="wifi_off_use_bluetooth">Düğümün Wi-Fi\'ı artık kapalı, yani yeniden Bluetooth\'ta. Bluetooth ile bağlan.</string>
+    <string name="s_store_forward">Store &amp; Forward</string>
+    <string name="s_store_forward_info">Düğümün aldığı mesajları saklar ve bu telefon yeniden bağlandığında ona iletir; böylece düğümden uzaktayken gelenleri kaçırmazsınız. PSRAM\'li bir ESP32 kartı gerekir, örneğin LILYGO T-Beam, T-Deck veya Station G2; diğer kartlar bunu yok sayar. Kapalıyken düğüm telefon için yalnızca son birkaç mesajı tutar.</string>
 </resources>

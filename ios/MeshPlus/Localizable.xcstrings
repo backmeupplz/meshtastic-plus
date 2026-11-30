@@ -37630,6 +37630,148 @@
         }
       }
     },
+    "Saves the messages the node hears and hands them to this phone when it connects again, so you don't miss what came in while you were away from the node. Needs an ESP32 board with PSRAM, such as a LILYGO T-Beam, T-Deck or Station G2; other boards ignore it. Without it, the node keeps only the last few messages for the phone." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحفظ الرسائل التي تلتقطها العقدة ويسلّمها إلى هذا الهاتف عندما يتصل مجددًا، فلا يفوتك ما وصل وأنت بعيد عن العقدة. يحتاج إلى لوحة ESP32 مع PSRAM، مثل LILYGO T-Beam أو T-Deck أو Station G2؛ وتتجاهله اللوحات الأخرى. من دونه تحتفظ العقدة للهاتف بآخر بضع رسائل فقط."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speichert die Nachrichten, die der Knoten empfängt, und gibt sie an dieses Telefon weiter, sobald es sich wieder verbindet. So verpasst du nichts, was ankam, während du nicht beim Knoten warst. Braucht ein ESP32-Board mit PSRAM, etwa LILYGO T-Beam, T-Deck oder Station G2; andere Boards ignorieren es. Ohne das hält der Knoten nur die letzten paar Nachrichten für das Telefon bereit."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saves the messages the node hears and hands them to this phone when it connects again, so you don't miss what came in while you were away from the node. Needs an ESP32 board with PSRAM, such as a LILYGO T-Beam, T-Deck or Station G2; other boards ignore it. Without it, the node keeps only the last few messages for the phone."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda los mensajes que recibe el nodo y se los entrega a este móvil cuando vuelve a conectarse, así no te pierdes lo que llegó mientras estabas lejos del nodo. Necesita una placa ESP32 con PSRAM, como LILYGO T-Beam, T-Deck o Station G2; las demás placas lo ignoran. Sin esto, el nodo guarda para el móvil solo los últimos mensajes."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda los mensajes que recibe el nodo y se los entrega a este celular cuando vuelve a conectarse, así no te pierdes lo que llegó mientras estabas lejos del nodo. Necesita una placa ESP32 con PSRAM, como LILYGO T-Beam, T-Deck o Station G2; las demás placas lo ignoran. Sin esto, el nodo guarda para el celular solo los últimos mensajes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistre les messages que capte le nœud et les transmet à ce téléphone quand il se reconnecte : vous ne manquez rien de ce qui est arrivé pendant que vous étiez loin du nœud. Nécessite une carte ESP32 avec PSRAM, comme un LILYGO T-Beam, un T-Deck ou un Station G2 ; les autres cartes l’ignorent. Sans cela, le nœud ne garde pour le téléphone que les derniers messages."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नोड को मिलने वाले संदेश सहेजता है और यह फ़ोन दोबारा कनेक्ट होने पर उसे दे देता है, ताकि नोड से दूर रहते हुए आए संदेश आपसे न छूटें। इसके लिए PSRAM वाला ESP32 बोर्ड चाहिए, जैसे LILYGO T-Beam, T-Deck या Station G2; दूसरे बोर्ड इसे अनदेखा करते हैं। इसके बिना नोड फ़ोन के लिए सिर्फ़ आख़िरी कुछ संदेश रखता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menyimpan pesan yang diterima node dan menyerahkannya ke ponsel ini saat tersambung lagi, jadi Anda tidak melewatkan pesan yang masuk selama jauh dari node. Butuh papan ESP32 dengan PSRAM, misalnya LILYGO T-Beam, T-Deck, atau Station G2; papan lain mengabaikannya. Tanpa ini, node hanya menyimpan beberapa pesan terakhir untuk ponsel."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva i messaggi che il nodo riceve e li consegna a questo telefono quando si ricollega, così non perdi ciò che è arrivato mentre eri lontano dal nodo. Serve una scheda ESP32 con PSRAM, come LILYGO T-Beam, T-Deck o Station G2; le altre schede la ignorano. Senza, il nodo conserva per il telefono solo gli ultimi messaggi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノードが受信したメッセージを保存し、このスマートフォンが再接続したときに渡します。ノードから離れている間に届いたメッセージも見逃しません。PSRAM搭載のESP32ボード（LILYGO T-Beam、T-Deck、Station G2など）が必要で、ほかのボードでは無視されます。オフのとき、ノードがスマートフォン用に保持するのは直近の数件だけです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "노드가 받은 메시지를 저장해 두었다가 이 휴대폰이 다시 연결되면 전달합니다. 노드에서 떨어져 있는 동안 온 메시지도 놓치지 않습니다. PSRAM이 있는 ESP32 보드(예: LILYGO T-Beam, T-Deck, Station G2)가 필요하며, 다른 보드는 이 설정을 무시합니다. 끄면 노드는 휴대폰을 위해 최근 메시지 몇 개만 보관합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewaart de berichten die de node ontvangt en geeft ze aan deze telefoon zodra die weer verbindt, zodat je niets mist van wat binnenkwam terwijl je niet bij de node was. Vereist een ESP32-bord met PSRAM, zoals een LILYGO T-Beam, T-Deck of Station G2; andere borden negeren het. Zonder dit bewaart de node alleen de laatste paar berichten voor de telefoon."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisuje wiadomości odbierane przez węzeł i przekazuje je temu telefonowi, gdy znów się połączy, więc nie przegapisz tego, co przyszło, gdy byłeś z dala od węzła. Wymaga płytki ESP32 z PSRAM, np. LILYGO T-Beam, T-Deck lub Station G2; inne płytki to ignorują. Bez tego węzeł przechowuje dla telefonu tylko kilka ostatnich wiadomości."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda as mensagens que o nó recebe e as entrega a este celular quando ele se conecta de novo, para você não perder o que chegou enquanto estava longe do nó. Precisa de uma placa ESP32 com PSRAM, como LILYGO T-Beam, T-Deck ou Station G2; as outras placas ignoram. Sem isso, o nó guarda para o celular só as últimas mensagens."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda as mensagens que o nó recebe e entrega-as a este telemóvel quando ele se volta a ligar, para não perder o que chegou enquanto estava longe do nó. Precisa de uma placa ESP32 com PSRAM, como LILYGO T-Beam, T-Deck ou Station G2; as outras placas ignoram-no. Sem isto, o nó guarda para o telemóvel apenas as últimas mensagens."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохраняет сообщения, которые слышит узел, и передаёт их этому телефону, когда он снова подключится, так что вы не пропустите то, что пришло, пока вас не было рядом с узлом. Нужна плата ESP32 с PSRAM, например LILYGO T-Beam, T-Deck или Station G2; другие платы эту настройку игнорируют. Без неё узел хранит для телефона только несколько последних сообщений."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sparar meddelandena som noden tar emot och lämnar över dem till den här telefonen när den ansluter igen, så att du inte missar det som kom medan du var borta från noden. Kräver ett ESP32-kort med PSRAM, till exempel LILYGO T-Beam, T-Deck eller Station G2; andra kort ignorerar det. Utan det sparar noden bara de senaste meddelandena åt telefonen."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "บันทึกข้อความที่โหนดได้รับไว้ แล้วส่งให้โทรศัพท์เครื่องนี้เมื่อเชื่อมต่ออีกครั้ง คุณจึงไม่พลาดข้อความที่เข้ามาระหว่างที่อยู่ห่างจากโหนด ต้องใช้บอร์ด ESP32 ที่มี PSRAM เช่น LILYGO T-Beam, T-Deck หรือ Station G2 บอร์ดอื่นจะไม่สนใจการตั้งค่านี้ หากปิดไว้ โหนดจะเก็บไว้ให้โทรศัพท์เพียงไม่กี่ข้อความล่าสุด"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Düğümün aldığı mesajları saklar ve bu telefon yeniden bağlandığında ona iletir; böylece düğümden uzaktayken gelenleri kaçırmazsınız. PSRAM'li bir ESP32 kartı gerekir, örneğin LILYGO T-Beam, T-Deck veya Station G2; diğer kartlar bunu yok sayar. Kapalıyken düğüm telefon için yalnızca son birkaç mesajı tutar."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зберігає повідомлення, які чує вузол, і передає їх цьому телефону, коли він знову під’єднається, тож ви не пропустите те, що прийшло, поки вас не було поруч із вузлом. Потрібна плата ESP32 з PSRAM, наприклад LILYGO T-Beam, T-Deck або Station G2; інші плати це налаштування ігнорують. Без нього вузол зберігає для телефона лише кілька останніх повідомлень."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lưu các tin nhắn mà node nhận được và chuyển cho điện thoại này khi kết nối lại, để bạn không bỏ lỡ những gì đến trong lúc ở xa node. Cần bo mạch ESP32 có PSRAM, như LILYGO T-Beam, T-Deck hoặc Station G2; các bo khác sẽ bỏ qua. Nếu tắt, node chỉ giữ vài tin nhắn gần nhất cho điện thoại."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存节点收到的消息，并在这部手机重新连接时交给它，这样你离开节点期间收到的消息也不会错过。需要带 PSRAM 的 ESP32 开发板，例如 LILYGO T-Beam、T-Deck 或 Station G2；其他开发板会忽略此设置。关闭时，节点只为手机保留最近几条消息。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存節點收到的訊息，並在這支手機重新連線時交給它，這樣你離開節點期間收到的訊息也不會錯過。需要附 PSRAM 的 ESP32 開發板，例如 LILYGO T-Beam、T-Deck 或 Station G2；其他開發板會忽略此設定。關閉時，節點只為手機保留最近幾則訊息。"
+          }
+        }
+      }
+    },
     "Say hi! Everyone in this room will see it." : {
       "localizations" : {
         "ar" : {
@@ -41887,6 +42029,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "僅限標準訊息"
+          }
+        }
+      }
+    },
+    "Store & Forward" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Store & Forward"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Store & Forward"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Store & Forward"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Store & Forward"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Store & Forward"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Store & Forward"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Store & Forward"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Store & Forward"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Store & Forward"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Store & Forward"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Store & Forward"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Store & Forward"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Store & Forward"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Store & Forward"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Store & Forward"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Store & Forward"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Store & Forward"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Store & Forward"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Store & Forward"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Store & Forward"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Store & Forward"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Store & Forward"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Store & Forward"
           }
         }
       }

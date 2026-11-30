@@ -491,4 +491,6 @@
     <string name="wifi_switching">正在 Wi-Fi 中尋找節點…</string>
     <string name="wifi_not_found">沒有在 Wi-Fi 中找到節點。如果節點螢幕上顯示了位址，請用該位址透過 Wi-Fi 連線。如果節點無法加入網路，它的藍牙會保持關閉：請用 USB 線連接並關閉 Wi-Fi。</string>
     <string name="wifi_off_use_bluetooth">節點的 Wi-Fi 已關閉，已恢復藍牙。請透過藍牙連線。</string>
+    <string name="s_store_forward">Store &amp; Forward</string>
+    <string name="s_store_forward_info">儲存節點收到的訊息，並在這支手機重新連線時交給它，這樣你離開節點期間收到的訊息也不會錯過。需要附 PSRAM 的 ESP32 開發板，例如 LILYGO T-Beam、T-Deck 或 Station G2；其他開發板會忽略此設定。關閉時，節點只為手機保留最近幾則訊息。</string>
 </resources>

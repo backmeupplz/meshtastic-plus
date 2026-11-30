@@ -177,6 +177,13 @@ var SETTINGS: [SettingGroup] { [
         Setting(section: MQTT, field: 7, title: String(localized: "Secure connection (TLS)"), info:
             String(localized: "Encrypts the connection to the server. The server must support it."), toggle: true, visible: mqttOnly),
     ], note: { Mesh.shared.mqttNote }),
+    SettingGroup(title: String(localized: "Store & Forward"), settings: [
+        // is_server too, or only router roles run the server. The firmware runs it on ESP32 alone (with PSRAM) and replays
+        // its history to the phone by itself on every connect; packet() drops what we already have.
+        Setting(section: MODULE + 4, field: 1, title: String(localized: "Store & Forward"), info:
+            String(localized: "Saves the messages the node hears and hands them to this phone when it connects again, so you don't miss what came in while you were away from the node. Needs an ESP32 board with PSRAM, such as a LILYGO T-Beam, T-Deck or Station G2; other boards ignore it. Without it, the node keeps only the last few messages for the phone."),
+            toggle: true, also: (6, 1), visible: { _ in currentBoard()?.arch.hasPrefix("esp32") == true }),
+    ]),
 ] }
 
 /// A board from Meshtastic's hardware list (hardware.json, from api.meshtastic.org/resource/deviceHardware).

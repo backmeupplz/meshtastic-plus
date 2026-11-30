@@ -497,4 +497,6 @@
     <string name="wifi_switching">Letar efter noden på Wi-Fi…</string>
     <string name="wifi_not_found">Noden dök inte upp på Wi-Fi. Om dess skärm visar en adress, anslut via Wi-Fi med den. Om den inte kommer in på nätverket förblir dess Bluetooth avstängd: anslut den med en USB-kabel och stäng av Wi-Fi.</string>
     <string name="wifi_off_use_bluetooth">Nodens Wi-Fi är nu avstängt, så den nås via Bluetooth igen. Anslut med Bluetooth.</string>
+    <string name="s_store_forward">Store &amp; Forward</string>
+    <string name="s_store_forward_info">Sparar meddelandena som noden tar emot och lämnar över dem till den här telefonen när den ansluter igen, så att du inte missar det som kom medan du var borta från noden. Kräver ett ESP32-kort med PSRAM, till exempel LILYGO T-Beam, T-Deck eller Station G2; andra kort ignorerar det. Utan det sparar noden bara de senaste meddelandena åt telefonen.</string>
 </resources>

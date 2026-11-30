@@ -503,4 +503,6 @@
     <string name="wifi_switching">Recherche du nœud sur le Wi-Fi…</string>
     <string name="wifi_not_found">Le nœud n\'est pas apparu sur le Wi-Fi. Si son écran affiche une adresse, connectez-vous via Wi-Fi avec celle-ci. S\'il ne peut pas rejoindre le réseau, son Bluetooth reste éteint : branchez-le avec un câble USB et désactivez le Wi-Fi.</string>
     <string name="wifi_off_use_bluetooth">Le Wi-Fi du nœud est maintenant désactivé, il est de nouveau joignable en Bluetooth. Connectez-vous en Bluetooth.</string>
+    <string name="s_store_forward">Store &amp; Forward</string>
+    <string name="s_store_forward_info">Enregistre les messages que capte le nœud et les transmet à ce téléphone quand il se reconnecte : vous ne manquez rien de ce qui est arrivé pendant que vous étiez loin du nœud. Nécessite une carte ESP32 avec PSRAM, comme un LILYGO T-Beam, un T-Deck ou un Station G2 ; les autres cartes l’ignorent. Sans cela, le nœud ne garde pour le téléphone que les derniers messages.</string>
 </resources>

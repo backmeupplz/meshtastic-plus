@@ -509,4 +509,6 @@
     <string name="wifi_switching">Ищем узел в Wi-Fi…</string>
     <string name="wifi_not_found">Узел не появился в Wi-Fi. Если на его экране есть адрес, подключитесь по Wi-Fi с этим адресом. Если узел не может подключиться к сети, его Bluetooth остаётся выключенным: подключите его USB-кабелем и выключите Wi-Fi.</string>
     <string name="wifi_off_use_bluetooth">Wi-Fi узла теперь выключен, и он снова доступен по Bluetooth. Подключитесь по Bluetooth.</string>
+    <string name="s_store_forward">Store &amp; Forward</string>
+    <string name="s_store_forward_info">Сохраняет сообщения, которые слышит узел, и передаёт их этому телефону, когда он снова подключится, так что вы не пропустите то, что пришло, пока вас не было рядом с узлом. Нужна плата ESP32 с PSRAM, например LILYGO T-Beam, T-Deck или Station G2; другие платы эту настройку игнорируют. Без неё узел хранит для телефона только несколько последних сообщений.</string>
 </resources>

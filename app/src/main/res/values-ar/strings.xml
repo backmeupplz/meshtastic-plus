@@ -521,4 +521,6 @@
     <string name="wifi_switching">جارٍ البحث عن العقدة على Wi-Fi…</string>
     <string name="wifi_not_found">لم تظهر العقدة على Wi-Fi. إن كانت شاشتها تعرض عنوانًا فاتصل عبر Wi-Fi باستخدامه. وإن لم تستطع الانضمام إلى الشبكة يبقى البلوتوث فيها متوقفًا: وصِّلها بكابل USB وأوقف Wi-Fi.</string>
     <string name="wifi_off_use_bluetooth">أصبح Wi-Fi العقدة متوقفًا، فعادت متاحة عبر البلوتوث. اتصل عبر البلوتوث.</string>
+    <string name="s_store_forward">Store &amp; Forward</string>
+    <string name="s_store_forward_info">يحفظ الرسائل التي تلتقطها العقدة ويسلّمها إلى هذا الهاتف عندما يتصل مجددًا، فلا يفوتك ما وصل وأنت بعيد عن العقدة. يحتاج إلى لوحة ESP32 مع PSRAM، مثل LILYGO T-Beam أو T-Deck أو Station G2؛ وتتجاهله اللوحات الأخرى. من دونه تحتفظ العقدة للهاتف بآخر بضع رسائل فقط.</string>
 </resources>

@@ -509,4 +509,6 @@
     <string name="wifi_switching">Szukam węzła w Wi-Fi…</string>
     <string name="wifi_not_found">Węzeł nie pojawił się w Wi-Fi. Jeśli jego ekran pokazuje adres, połącz się z nim przez Wi-Fi. Jeśli nie może dołączyć do sieci, jego Bluetooth pozostaje wyłączony: podłącz go kablem USB i wyłącz Wi-Fi.</string>
     <string name="wifi_off_use_bluetooth">Wi-Fi węzła jest teraz wyłączone, więc znów działa przez Bluetooth. Połącz się przez Bluetooth.</string>
+    <string name="s_store_forward">Store &amp; Forward</string>
+    <string name="s_store_forward_info">Zapisuje wiadomości odbierane przez węzeł i przekazuje je temu telefonowi, gdy znów się połączy, więc nie przegapisz tego, co przyszło, gdy byłeś z dala od węzła. Wymaga płytki ESP32 z PSRAM, np. LILYGO T-Beam, T-Deck lub Station G2; inne płytki to ignorują. Bez tego węzeł przechowuje dla telefonu tylko kilka ostatnich wiadomości.</string>
 </resources>

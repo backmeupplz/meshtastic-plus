@@ -503,4 +503,6 @@
     <string name="wifi_switching">Procurando o nó no Wi-Fi…</string>
     <string name="wifi_not_found">O nó não apareceu no Wi-Fi. Se a tela dele mostra um endereço, conecte por Wi-Fi com ele. Se ele não consegue entrar na rede, o Bluetooth dele continua desligado: conecte-o com um cabo USB e desligue o Wi-Fi.</string>
     <string name="wifi_off_use_bluetooth">O Wi-Fi do nó está desligado agora, então ele voltou ao Bluetooth. Conecte com Bluetooth.</string>
+    <string name="s_store_forward">Store &amp; Forward</string>
+    <string name="s_store_forward_info">Guarda as mensagens que o nó recebe e as entrega a este celular quando ele se conecta de novo, para você não perder o que chegou enquanto estava longe do nó. Precisa de uma placa ESP32 com PSRAM, como LILYGO T-Beam, T-Deck ou Station G2; as outras placas ignoram. Sem isso, o nó guarda para o celular só as últimas mensagens.</string>
 </resources>

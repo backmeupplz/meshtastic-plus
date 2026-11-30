@@ -497,4 +497,6 @@
     <string name="wifi_switching">Looking for the node on Wi-Fi…</string>
     <string name="wifi_not_found">The node didn\'t show up on Wi-Fi. If its screen shows an address, connect over Wi-Fi with it. If it can\'t join the network, its Bluetooth stays off: plug it in with a USB cable and turn Wi-Fi off.</string>
     <string name="wifi_off_use_bluetooth">The node\'s Wi-Fi is off now, so it\'s back on Bluetooth. Connect with Bluetooth.</string>
+    <string name="s_store_forward">Store &amp; Forward</string>
+    <string name="s_store_forward_info">Saves the messages the node hears and hands them to this phone when it connects again, so you don\'t miss what came in while you were away from the node. Needs an ESP32 board with PSRAM, such as a LILYGO T-Beam, T-Deck or Station G2; other boards ignore it. Without it, the node keeps only the last few messages for the phone.</string>
 </resources>

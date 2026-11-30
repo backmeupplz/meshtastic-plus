@@ -491,4 +491,6 @@
     <string name="wifi_switching">Mencari node di Wi-Fi…</string>
     <string name="wifi_not_found">Node tidak muncul di Wi-Fi. Jika layarnya menampilkan alamat, hubungkan lewat Wi-Fi dengan alamat itu. Jika node tidak bisa masuk ke jaringan, Bluetooth-nya tetap mati: colokkan dengan kabel USB lalu matikan Wi-Fi.</string>
     <string name="wifi_off_use_bluetooth">Wi-Fi node kini mati, jadi node kembali lewat Bluetooth. Hubungkan dengan Bluetooth.</string>
+    <string name="s_store_forward">Store &amp; Forward</string>
+    <string name="s_store_forward_info">Menyimpan pesan yang diterima node dan menyerahkannya ke ponsel ini saat tersambung lagi, jadi Anda tidak melewatkan pesan yang masuk selama jauh dari node. Butuh papan ESP32 dengan PSRAM, misalnya LILYGO T-Beam, T-Deck, atau Station G2; papan lain mengabaikannya. Tanpa ini, node hanya menyimpan beberapa pesan terakhir untuk ponsel.</string>
 </resources>

@@ -503,4 +503,6 @@
     <string name="wifi_switching">Buscando el nodo en la Wi-Fi…</string>
     <string name="wifi_not_found">El nodo no apareció en la Wi-Fi. Si su pantalla muestra una dirección, conéctate por Wi-Fi con ella. Si no puede unirse a la red, su Bluetooth sigue apagado: conéctalo con un cable USB y apaga la Wi-Fi.</string>
     <string name="wifi_off_use_bluetooth">La Wi-Fi del nodo está apagada, así que vuelve a estar en Bluetooth. Conéctate con Bluetooth.</string>
+    <string name="s_store_forward">Store &amp; Forward</string>
+    <string name="s_store_forward_info">Guarda los mensajes que recibe el nodo y se los entrega a este celular cuando vuelve a conectarse, así no te pierdes lo que llegó mientras estabas lejos del nodo. Necesita una placa ESP32 con PSRAM, como LILYGO T-Beam, T-Deck o Station G2; las demás placas lo ignoran. Sin esto, el nodo guarda para el celular solo los últimos mensajes.</string>
 </resources>

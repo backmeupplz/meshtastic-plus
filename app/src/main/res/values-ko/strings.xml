@@ -491,4 +491,6 @@
     <string name="wifi_switching">Wi-Fi에서 노드를 찾는 중…</string>
     <string name="wifi_not_found">노드가 Wi-Fi에 나타나지 않았습니다. 노드 화면에 주소가 표시되면 그 주소로 Wi-Fi 연결하세요. 네트워크에 연결하지 못하면 Bluetooth가 꺼진 상태로 남습니다. USB 케이블로 연결한 뒤 Wi-Fi를 끄세요.</string>
     <string name="wifi_off_use_bluetooth">노드의 Wi-Fi가 꺼져서 다시 Bluetooth로 연결할 수 있습니다. Bluetooth로 연결하세요.</string>
+    <string name="s_store_forward">Store &amp; Forward</string>
+    <string name="s_store_forward_info">노드가 받은 메시지를 저장해 두었다가 이 휴대폰이 다시 연결되면 전달합니다. 노드에서 떨어져 있는 동안 온 메시지도 놓치지 않습니다. PSRAM이 있는 ESP32 보드(예: LILYGO T-Beam, T-Deck, Station G2)가 필요하며, 다른 보드는 이 설정을 무시합니다. 끄면 노드는 휴대폰을 위해 최근 메시지 몇 개만 보관합니다.</string>
 </resources>

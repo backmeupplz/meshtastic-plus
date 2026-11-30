@@ -497,4 +497,6 @@
     <string name="wifi_switching">Wi-Fi पर नोड खोजा जा रहा है…</string>
     <string name="wifi_not_found">नोड Wi-Fi पर नहीं दिखा। अगर उसकी स्क्रीन पर कोई पता दिखता है, तो उससे Wi-Fi पर कनेक्ट करें। अगर वह नेटवर्क से नहीं जुड़ पाता, तो उसका Bluetooth बंद रहता है: उसे USB केबल से जोड़ें और Wi-Fi बंद करें।</string>
     <string name="wifi_off_use_bluetooth">नोड का Wi-Fi अब बंद है, इसलिए वह फिर से Bluetooth पर है। Bluetooth से कनेक्ट करें।</string>
+    <string name="s_store_forward">Store &amp; Forward</string>
+    <string name="s_store_forward_info">नोड को मिलने वाले संदेश सहेजता है और यह फ़ोन दोबारा कनेक्ट होने पर उसे दे देता है, ताकि नोड से दूर रहते हुए आए संदेश आपसे न छूटें। इसके लिए PSRAM वाला ESP32 बोर्ड चाहिए, जैसे LILYGO T-Beam, T-Deck या Station G2; दूसरे बोर्ड इसे अनदेखा करते हैं। इसके बिना नोड फ़ोन के लिए सिर्फ़ आख़िरी कुछ संदेश रखता है।</string>
 </resources>

@@ -491,4 +491,6 @@
     <string name="wifi_switching">Wi-Fiでノードを探しています…</string>
     <string name="wifi_not_found">ノードがWi-Fi上に見つかりませんでした。ノードの画面にアドレスが表示されていれば、それを使ってWi-Fiで接続してください。ネットワークに接続できない場合、Bluetoothはオフのままです。USBケーブルで接続してWi-Fiをオフにしてください。</string>
     <string name="wifi_off_use_bluetooth">ノードのWi-Fiがオフになったため、Bluetoothに戻りました。Bluetoothで接続してください。</string>
+    <string name="s_store_forward">Store &amp; Forward</string>
+    <string name="s_store_forward_info">ノードが受信したメッセージを保存し、このスマートフォンが再接続したときに渡します。ノードから離れている間に届いたメッセージも見逃しません。PSRAM搭載のESP32ボード（LILYGO T-Beam、T-Deck、Station G2など）が必要で、ほかのボードでは無視されます。オフのとき、ノードがスマートフォン用に保持するのは直近の数件だけです。</string>
 </resources>

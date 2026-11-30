@@ -179,6 +179,12 @@ val SETTINGS get() = listOf(
         Setting(MQTT, 5, string(R.string.s_encrypted_on_server), string(R.string.s_encrypted_on_server_info), toggle = true, visible = { get -> get(MQTT, 1) == 1L }),
         Setting(MQTT, 7, string(R.string.s_tls), string(R.string.s_tls_info), toggle = true, visible = { get -> get(MQTT, 1) == 1L }),
     ), note = { Mesh.mqttNote() }),
+    Group(string(R.string.s_store_forward), listOf(
+        // is_server too, or only router roles run the server. The firmware runs it on ESP32 alone (with PSRAM) and replays
+        // its history to the phone by itself on every connect; packet() drops what we already have.
+        Setting(MODULE + 4, 1, string(R.string.s_store_forward), string(R.string.s_store_forward_info),
+            toggle = true, also = 6 to 1L, visible = { currentBoard()?.arch?.startsWith("esp32") == true }),
+    )),
 )
 
 private const val MQTT = MODULE + 1

@@ -497,4 +497,6 @@
     <string name="wifi_switching">Node zoeken op wifi…</string>
     <string name="wifi_not_found">De node is niet op wifi verschenen. Staat er een adres op zijn scherm, verbind dan via wifi met dat adres. Komt hij niet op het netwerk, dan blijft zijn bluetooth uit: sluit hem aan met een USB-kabel en zet wifi uit.</string>
     <string name="wifi_off_use_bluetooth">De wifi van de node staat nu uit, dus hij is weer via bluetooth bereikbaar. Verbind via bluetooth.</string>
+    <string name="s_store_forward">Store &amp; Forward</string>
+    <string name="s_store_forward_info">Bewaart de berichten die de node ontvangt en geeft ze aan deze telefoon zodra die weer verbindt, zodat je niets mist van wat binnenkwam terwijl je niet bij de node was. Vereist een ESP32-bord met PSRAM, zoals een LILYGO T-Beam, T-Deck of Station G2; andere borden negeren het. Zonder dit bewaart de node alleen de laatste paar berichten voor de telefoon.</string>
 </resources>

@@ -491,4 +491,6 @@
     <string name="wifi_switching">Đang tìm node trên Wi-Fi…</string>
     <string name="wifi_not_found">Không thấy node trên Wi-Fi. Nếu màn hình của node hiện địa chỉ, hãy kết nối qua Wi-Fi bằng địa chỉ đó. Nếu node không vào được mạng, Bluetooth của nó vẫn tắt: hãy cắm cáp USB và tắt Wi-Fi.</string>
     <string name="wifi_off_use_bluetooth">Wi-Fi của node đã tắt nên node đã quay lại Bluetooth. Hãy kết nối bằng Bluetooth.</string>
+    <string name="s_store_forward">Store &amp; Forward</string>
+    <string name="s_store_forward_info">Lưu các tin nhắn mà node nhận được và chuyển cho điện thoại này khi kết nối lại, để bạn không bỏ lỡ những gì đến trong lúc ở xa node. Cần bo mạch ESP32 có PSRAM, như LILYGO T-Beam, T-Deck hoặc Station G2; các bo khác sẽ bỏ qua. Nếu tắt, node chỉ giữ vài tin nhắn gần nhất cho điện thoại.</string>
 </resources>

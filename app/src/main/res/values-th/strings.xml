@@ -491,4 +491,6 @@
     <string name="wifi_switching">กำลังค้นหาโหนดบน Wi-Fi…</string>
     <string name="wifi_not_found">ไม่พบโหนดบน Wi-Fi ถ้าหน้าจอของโหนดแสดงที่อยู่ ให้เชื่อมต่อผ่าน Wi-Fi ด้วยที่อยู่นั้น ถ้าโหนดเข้าร่วมเครือข่ายไม่ได้ Bluetooth ของโหนดจะยังปิดอยู่ ให้เสียบสาย USB แล้วปิด Wi-Fi</string>
     <string name="wifi_off_use_bluetooth">ตอนนี้ Wi-Fi ของโหนดปิดแล้ว จึงกลับมาใช้ Bluetooth ได้ เชื่อมต่อด้วย Bluetooth</string>
+    <string name="s_store_forward">Store &amp; Forward</string>
+    <string name="s_store_forward_info">บันทึกข้อความที่โหนดได้รับไว้ แล้วส่งให้โทรศัพท์เครื่องนี้เมื่อเชื่อมต่ออีกครั้ง คุณจึงไม่พลาดข้อความที่เข้ามาระหว่างที่อยู่ห่างจากโหนด ต้องใช้บอร์ด ESP32 ที่มี PSRAM เช่น LILYGO T-Beam, T-Deck หรือ Station G2 บอร์ดอื่นจะไม่สนใจการตั้งค่านี้ หากปิดไว้ โหนดจะเก็บไว้ให้โทรศัพท์เพียงไม่กี่ข้อความล่าสุด</string>
 </resources>
