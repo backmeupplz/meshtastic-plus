@@ -376,6 +376,7 @@ object Mesh {
             return
         }
         closeLink()
+        connected = false // whatever we were on, this node hasn't synced yet
         prefs().edit { remove("ble"); remove("tcp") }
         try {
             val port = driver.ports[0]
@@ -399,12 +400,25 @@ object Mesh {
 
     /** A node was plugged in (or came back after rebooting): pick it up if we're not busy with another link. */
     fun usbAttached() {
-        if (!updating && link == null && (viaUsb || !active)) connectUsb(ask = false)
+        if (updating) return
+        (link as? UsbLink)?.takeIf { it.gone() }?.let { usbGone() }
+        if (link == null && (viaUsb || !active)) connectUsb(ask = false)
+    }
+
+    /**
+     * Native-USB boards (Heltec V4, T114) come back as a new USB device when they restart, and the old port doesn't
+     * always report an error: let go of it so the node can be picked up again.
+     */
+    private fun usbGone() {
+        closeLink()
+        connected = false
+        status = string(R.string.node_unplugged)
     }
 
     private fun closeLink() {
         main.removeCallbacks(heartbeat)
         main.removeCallbacks(resync)
+        main.removeCallbacks(bootCheck)
         link?.let { runCatching { it.close() } }
         link = null
         syncMqtt()
@@ -455,6 +469,10 @@ object Mesh {
         if (from !== link) return@post
         status = syncing?.takeIf { it.first == status }?.second ?: status.ifEmpty { string(R.string.syncing) }
         from.send(Pb().uint(3, Random.nextLong(1, 0xFFFFFFFF)).build()) // want_config_id: node replays its state + queued messages
+        // A node picked up while it's still booting drops that request: ask again until it answers.
+        lastRx = SystemClock.uptimeMillis()
+        main.removeCallbacks(resync)
+        main.postDelayed(resync, 5000)
         main.removeCallbacks(heartbeat)
         main.postDelayed(heartbeat, heartbeatMs)
     }
@@ -482,6 +500,7 @@ object Mesh {
     fun linkDown(from: Link, reason: String) = main.post {
         if (from !== link) return@post
         if (from is UsbLink) closeLink() // dead port; usbAttached() reopens it when the node is back
+        main.removeCallbacks(resync) // linkUp starts it again
         connected = false
         status = reason
         syncMqtt()
@@ -498,7 +517,6 @@ object Mesh {
 
     fun fromRadio(from: Link, bytes: ByteArray) = main.post {
         if (from !== link) return@post
-        lastRx = SystemClock.uptimeMillis()
         try {
             handle(Msg(bytes))
         } catch (e: Exception) {
@@ -507,6 +525,7 @@ object Mesh {
     }
 
     private fun handle(fr: Msg) {
+        if (!fr.has(6)) lastRx = SystemClock.uptimeMillis() // debug log lines keep coming from a node that ignores us
         fr.msg(3)?.let { myNum = it.long(1); pioEnv = it.str(13) }
         fr.msg(4)?.let { ni ->
             val num = ni.long(1)
@@ -555,6 +574,7 @@ object Mesh {
         // FromRadio.rebooted, sent by the node's serial API on every boot. Behind a USB-serial chip (CP210x/CH340) the
         // cable stays up while the node restarts, so nothing else tells us to sync again.
         if (fr.has(8)) {
+            main.removeCallbacks(bootCheck)
             if (connected) status = string(R.string.reconnecting)
             connected = false
             lastRx = 0
@@ -750,12 +770,26 @@ object Mesh {
     }
 
     /**
-     * A node on Wi-Fi restarts without closing its socket, so ours would wait for the next heartbeat to notice. Drop it
-     * once the node is down (it restarts ~7 s after the request): the link then reconnects as soon as it's back.
+     * The node restarts ~7 s after the request, and over USB or Wi-Fi nothing may tell us. Over USB the `rebooted` frame
+     * it sends while booting can get lost, and a native-USB board's old port can go quiet instead of failing; a node on
+     * Wi-Fi keeps its socket open. By 10 s pick the node up again ourselves. Each request restarts the countdown.
      */
     private fun restarting() {
-        val l = link as? TcpLink ?: return
-        main.postDelayed({ if (link === l) l.drop() }, 10_000)
+        if (link !is UsbLink && link !is TcpLink) return
+        main.removeCallbacks(bootCheck)
+        main.postDelayed(bootCheck, 10_000)
+    }
+
+    private val bootCheck = Runnable {
+        if (updating) return@Runnable
+        (link as? TcpLink)?.let { it.drop(); return@Runnable } // the link reconnects as soon as the node is back
+        val l = link as? UsbLink ?: return@Runnable
+        if (l.gone()) { usbGone(); connectUsb(ask = false); return@Runnable }
+        connected = false
+        status = string(R.string.reconnecting)
+        lastRx = 0
+        main.removeCallbacks(resync)
+        main.post(resync)
     }
 
     /** nRF52: the node reboots into its bootloader, which takes new firmware over the same USB cable. */
@@ -1073,6 +1107,9 @@ class BleLink(ctx: Context, private val device: BluetoothDevice) : BluetoothGatt
 
 /** Meshtastic serial API over USB (CP210x on Heltec V3, native USB CDC on newer boards). */
 class UsbLink(private val port: UsbSerialPort) : Link, SerialInputOutputManager.Listener {
+    /** The device this port was opened on is no longer attached (it came back as a new one, or was unplugged). */
+    fun gone() = Mesh.appContext.getSystemService(UsbManager::class.java).deviceList.values.none { it.deviceName == port.driver.device.deviceName }
+
     private val deframer = Deframer({ Mesh.fromRadio(this, it) }) { Log.i("NodeLog", it) } // boot/console text between frames
     private val io = SerialInputOutputManager(port, this)
 
