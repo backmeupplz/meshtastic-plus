@@ -1,0 +1,1 @@
+Nowość: gdy Twój węzeł wraca do sieci po byciu poza zasięgiem lub wyłączonym, Mesh+ prosi węzły Store & Forward w Twoich prywatnych pokojach o przegapione wiadomości. Węzły ESP32 z PSRAM mogą same nim zostać: Ustawienia węzła → Store & Forward. Poza tym: na tabletach i składanych telefonach lista czatów jest teraz obok otwartego czatu.

@@ -1,0 +1,1 @@
+Nytt: när din nod är tillbaka i meshen efter att ha varit utom räckhåll eller avstängd ber Mesh+ Store & Forward-noder i dina privata rum om meddelandena du missat. ESP32-noder med PSRAM kan själva bli en: Nodinställningar → Store & Forward. Dessutom: på surfplattor och vikbara telefoner visas chattlistan nu bredvid den öppna chatten.

@@ -1,0 +1,1 @@
+Yeni: düğümünüz menzil dışında kaldıktan ya da kapalı olduktan sonra ağa döndüğünde Mesh+, özel odalarınızdaki Store & Forward düğümlerinden kaçırdığınız mesajları ister. PSRAM'li ESP32 düğümleri böyle bir düğüm olabilir: Düğüm ayarları → Store & Forward. Ayrıca: tabletlerde ve katlanabilir telefonlarda sohbet listesi artık açık sohbetin yanında.

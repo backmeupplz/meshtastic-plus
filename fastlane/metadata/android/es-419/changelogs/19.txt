@@ -1,0 +1,1 @@
+Novedad: cuando tu nodo vuelve a la malla después de estar fuera de alcance o apagado, Mesh+ pide a los nodos Store & Forward de tus salas privadas los mensajes que te perdiste. Los nodos ESP32 con PSRAM pueden ser uno: Ajustes del nodo → Store & Forward. Además: en tabletas y plegables, la lista de chats ahora aparece junto al chat abierto.

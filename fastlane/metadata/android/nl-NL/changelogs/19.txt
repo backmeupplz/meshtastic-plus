@@ -1,0 +1,1 @@
+Nieuw: als je node weer in de mesh is na buiten bereik of uit te zijn geweest, vraagt Mesh+ de Store & Forward-nodes in je privéruimtes om de gemiste berichten. ESP32-nodes met PSRAM kunnen er zelf een worden: Node-instellingen → Store & Forward. Ook: op tablets en vouwtelefoons staat de chatlijst nu naast de geopende chat.

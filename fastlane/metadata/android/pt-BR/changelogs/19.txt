@@ -1,0 +1,1 @@
+Novo: quando seu nó volta à malha depois de ficar fora de alcance ou desligado, o Mesh+ pede aos nós Store & Forward das suas salas privadas as mensagens que você perdeu. Nós ESP32 com PSRAM podem virar um: Configurações do nó → Store & Forward. Além disso: em tablets e dobráveis, a lista de conversas agora fica ao lado da conversa aberta.

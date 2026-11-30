@@ -1,0 +1,1 @@
+Nouveau : quand votre nœud revient dans le maillage après avoir été hors de portée ou éteint, Mesh+ demande aux nœuds Store & Forward de vos salons privés les messages manqués. Les nœuds ESP32 avec PSRAM peuvent en devenir un : Réglages du nœud → Store & Forward. Aussi : sur tablettes et pliables, la liste des discussions s’affiche désormais à côté de la discussion ouverte.

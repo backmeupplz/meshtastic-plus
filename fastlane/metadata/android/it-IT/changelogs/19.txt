@@ -1,0 +1,1 @@
+Novità: quando il tuo nodo torna nella mesh dopo essere stato fuori portata o spento, Mesh+ chiede ai nodi Store & Forward delle tue stanze private i messaggi persi. I nodi ESP32 con PSRAM possono diventarlo: Impostazioni nodo → Store & Forward. Inoltre: su tablet e pieghevoli l’elenco delle chat ora sta accanto alla chat aperta.

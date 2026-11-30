@@ -1,0 +1,1 @@
+Baru: saat node Anda kembali ke mesh setelah di luar jangkauan atau mati, Mesh+ meminta pesan yang terlewat dari node Store & Forward di room pribadi Anda. Node ESP32 dengan PSRAM bisa menjadi salah satunya: Pengaturan node → Store & Forward. Juga: di tablet dan ponsel lipat, daftar chat kini tampil di samping chat yang terbuka.

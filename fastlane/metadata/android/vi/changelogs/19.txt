@@ -1,0 +1,1 @@
+Mới: khi node của bạn quay lại mạng mesh sau lúc ngoài vùng phủ sóng hoặc tắt máy, Mesh+ sẽ xin các node Store & Forward trong phòng riêng của bạn những tin nhắn đã bỏ lỡ. Node ESP32 có PSRAM có thể trở thành một node như vậy: Cài đặt node → Store & Forward. Ngoài ra: trên máy tính bảng và điện thoại gập, danh sách trò chuyện giờ nằm cạnh cuộc trò chuyện đang mở.

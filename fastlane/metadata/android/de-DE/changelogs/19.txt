@@ -1,0 +1,1 @@
+Neu: Wenn dein Knoten nach einer Zeit außer Reichweite oder ausgeschaltet wieder im Mesh ist, fragt Mesh+ Store-&-Forward-Knoten in deinen privaten Räumen nach den verpassten Nachrichten. ESP32-Knoten mit PSRAM können selbst einer werden: Knoteneinstellungen → Store & Forward. Außerdem: Auf Tablets und Foldables steht die Chatliste jetzt neben dem geöffneten Chat.

@@ -1,0 +1,1 @@
+New: when your node is back in the mesh after being out of range or switched off, Mesh+ asks Store & Forward nodes in your private rooms for the messages you missed. ESP32 nodes with PSRAM can become one: Node settings → Store & Forward. Also: on tablets and foldables the chat list now sits next to the open chat.
