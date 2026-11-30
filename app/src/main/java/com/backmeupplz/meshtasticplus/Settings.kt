@@ -224,6 +224,8 @@ fun NodeSettingsScreen(onBack: () -> Unit, onUpdate: () -> Unit) {
             s.also?.let { (f, v) -> pb.set(f, v) }
         }
         // MQTT on and no Wi-Fi or Ethernet to reach it (none, or switched off): only the phone can, whichever switch was flipped.
+        // New region, power untouched: back to "Maximum allowed", as in Mesh.saveRegion.
+        if ("6/7" in edits && "6/10" !in edits) changes.getOrPut(6) { Pb() }.set(10, 0)
         if (get(MQTT, 1) == 1L && !(Mesh.hasWifi && get(4, 1) == 1L) && get(4, 6) != 1L && get(MQTT, 9) != 1L) changes.getOrPut(MQTT) { Pb() }.set(9, 1)
         Mesh.saveSettings(changes)
         onBack()
