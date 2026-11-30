@@ -221,8 +221,8 @@ fun NodeSettingsScreen(onBack: () -> Unit, onUpdate: () -> Unit) {
             when (val v = edits[s.key]) { is String -> pb.str(s.field, v); is Long -> pb.set(s.field, v) }
             s.also?.let { (f, v) -> pb.set(f, v) }
         }
-        // MQTT on and no Wi-Fi to reach it (none, or switched off): only the phone can, whichever switch was flipped.
-        if (get(MQTT, 1) == 1L && !(Mesh.hasWifi && get(4, 1) == 1L) && get(MQTT, 9) != 1L) changes.getOrPut(MQTT) { Pb() }.set(9, 1)
+        // MQTT on and no Wi-Fi or Ethernet to reach it (none, or switched off): only the phone can, whichever switch was flipped.
+        if (get(MQTT, 1) == 1L && !(Mesh.hasWifi && get(4, 1) == 1L) && get(4, 6) != 1L && get(MQTT, 9) != 1L) changes.getOrPut(MQTT) { Pb() }.set(9, 1)
         Mesh.saveSettings(changes)
         onBack()
     }

@@ -1766,7 +1766,7 @@ fun rememberWifiNodes(): List<Pair<String, String>> {
             override fun onStopDiscoveryFailed(type: String, error: Int) {}
         }
         runCatching { nsd.discoverServices("_meshtastic._tcp", NsdManager.PROTOCOL_DNS_SD, listener) }
-        onDispose { runCatching { nsd.stopServiceDiscovery(listener) }; main.removeCallbacksAndMessages(null) }
+        onDispose { pending.clear(); runCatching { nsd.stopServiceDiscovery(listener) }; main.removeCallbacksAndMessages(null) }
     }
     return found
 }

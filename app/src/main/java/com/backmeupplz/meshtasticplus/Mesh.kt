@@ -118,6 +118,17 @@ private const val INVITE = "https://meshtastic.org/e/#"
 const val USB = "usb" // [Mesh.saved] key for whatever node is on the cable
 const val TCP = "tcp:" // [Mesh.saved] key prefix for a node on the Wi-Fi network, followed by its address
 const val TCP_PORT = 4403
+
+/** A typed node address as saved: no scheme or path (`http://192.168.1.20/` → `192.168.1.20`). */
+fun tcpAddress(typed: String) = typed.trim().substringAfter("://").substringBefore('/')
+
+/** A saved node address to host and port: `192.168.1.20`, `node.local:4403`, `fe80::1`, `[fe80::1]:4403`. */
+fun tcpEndpoint(address: String): Pair<String, Int> {
+    val port = address.substringAfterLast(':', "").toIntOrNull()
+    // Bare IPv6 has several colons and no port: split one off only after a single colon or a bracketed host.
+    return if (port != null && (address.count { it == ':' } == 1 || address.startsWith('['))) address.substringBeforeLast(':').removeSurrounding("[", "]") to port
+    else address.removeSurrounding("[", "]") to TCP_PORT
+}
 private val DEFAULT_NAME = Regex("Meshtastic [0-9a-f]{4}")
 
 /** The whole app state. Lives as long as the process, so rotation/backgrounding keeps the connection. */
@@ -251,7 +262,8 @@ object Mesh {
     }
 
     /** A node on the same Wi-Fi network, by IP address or host name. */
-    fun connectTcp(host: String) {
+    fun connectTcp(typed: String) {
+        val host = tcpAddress(typed)
         disconnect()
         MeshService.start(ctx)
         active = true
@@ -607,6 +619,7 @@ object Mesh {
         admin(Pb().msg(32, Pb().str(2, long).str(3, short))) // set_owner
         myLong = long; myShort = short
         status = string(R.string.restarting_apply)
+        restarting()
         nodes[myNum] = (nodes[myNum] ?: Node(myNum)).copy(long = long, short = short)
         nameAsked()
     }
@@ -628,9 +641,19 @@ object Mesh {
             admin(Pb().msg(if (section > MODULE) 35 else 34, config)) // set_module_config / set_config
         }
         admin(Pb().uint(65, 1)) // commit_edit_settings: save + restart
+        restarting()
         changes.forEach { (section, fields) -> configs[section] = (configs[section] ?: ByteArray(0)) + fields.build() }
         configs[6]?.let { region = Msg(it).long(7).toInt() }
         status = string(R.string.restarting_apply)
+    }
+
+    /**
+     * A node on Wi-Fi restarts without closing its socket, so ours would wait for the next heartbeat to notice. Drop it
+     * once the node is down (it restarts ~7 s after the request): the link then reconnects as soon as it's back.
+     */
+    private fun restarting() {
+        val l = link as? TcpLink ?: return
+        main.postDelayed({ if (link === l) l.drop() }, 10_000)
     }
 
     /** nRF52: the node reboots into its bootloader, which takes new firmware over the same USB cable. */
@@ -656,6 +679,7 @@ object Mesh {
     /** 100 = clear node list (favorites stay), 99 = settings back to defaults, 94 = everything incl. keys and Bluetooth pairings. */
     fun reset(kind: Int) {
         admin(Pb().uint(kind, 1)) // nodedb_reset / factory_reset_config / factory_reset_device
+        if (kind != 100) restarting()
         // T114s (2.6/2.7) often hang right after wiping, with Bluetooth already off: they only come back on a reset press.
         // The confirmation dialog says so; the status line only fits ~40 characters.
         status = if (kind == 100) string(R.string.clearing_nodes) else string(R.string.resetting_node)
@@ -988,7 +1012,8 @@ class TcpLink(private val host: String) : Link {
                 val s = java.net.Socket()
                 socket = s
                 if (closed) return s.close()
-                s.connect(java.net.InetSocketAddress(host, TCP_PORT), 5000)
+                val (h, port) = tcpEndpoint(host)
+                s.connect(java.net.InetSocketAddress(h, port), 5000)
                 s.tcpNoDelay = true
                 val deframer = Deframer({ Mesh.fromRadio(this, it) })
                 s.getOutputStream().write(ByteArray(32) { 0xC3.toByte() }) // same wake-up as the serial API
@@ -1014,6 +1039,9 @@ class TcpLink(private val host: String) : Link {
         val s = socket ?: return
         writer.execute { runCatching { s.getOutputStream().write(frame(toRadio)) } } // a dead socket: the reader notices and reconnects
     }
+
+    /** Drops the current socket; the loop reconnects. */
+    fun drop() { socket?.let { runCatching { it.close() } } }
 
     override fun close() {
         closed = true
