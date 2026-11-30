@@ -478,4 +478,10 @@
     <string name="room_internet_on">Hubungkan ruang ke internet</string>
     <string name="room_internet_off">Putuskan ruang dari internet</string>
     <string name="mqtt_closed">server menutup koneksi</string>
+    <string name="connect_wifi">Hubungkan lewat Wi-Fi</string>
+    <string name="wifi_hint">Node di jaringan Wi-Fi ini muncul di sini. Anda juga bisa mengetik alamat node yang tampil di layarnya.</string>
+    <string name="node_address">Alamat node</string>
+    <string name="connect">Hubungkan</string>
+    <string name="more_options">Opsi lainnya</string>
+    <string name="remove_device_wifi_body">Node akan hilang dari Perangkat Anda. Node-nya sendiri tidak berubah; hubungkan lagi lewat Wi-Fi untuk menggunakannya.</string>
 </resources>

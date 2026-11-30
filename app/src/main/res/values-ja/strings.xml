@@ -478,4 +478,10 @@
     <string name="room_internet_on">ルームをインターネットに接続</string>
     <string name="room_internet_off">ルームをインターネットから切断</string>
     <string name="mqtt_closed">サーバーが接続を切断しました</string>
+    <string name="connect_wifi">Wi-Fiで接続</string>
+    <string name="wifi_hint">このWi-Fiネットワーク上のノードがここに表示されます。ノードの画面に表示されたアドレスを入力することもできます。</string>
+    <string name="node_address">ノードのアドレス</string>
+    <string name="connect">接続</string>
+    <string name="more_options">その他のオプション</string>
+    <string name="remove_device_wifi_body">「マイデバイス」に表示されなくなります。ノード自体は変更されません。再び使うには、もう一度Wi-Fiで接続してください。</string>
 </resources>

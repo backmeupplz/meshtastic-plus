@@ -508,4 +508,10 @@
     <string name="room_internet_on">ربط الغرفة بالإنترنت</string>
     <string name="room_internet_off">فصل الغرفة عن الإنترنت</string>
     <string name="mqtt_closed">أغلق الخادم الاتصال</string>
+    <string name="connect_wifi">الاتصال عبر Wi-Fi</string>
+    <string name="wifi_hint">تظهر هنا العقد الموجودة على شبكة Wi-Fi هذه. ويمكنك أيضًا كتابة عنوان العقدة الظاهر على شاشتها.</string>
+    <string name="node_address">عنوان العقدة</string>
+    <string name="connect">اتصال</string>
+    <string name="more_options">خيارات إضافية</string>
+    <string name="remove_device_wifi_body">ستختفي من «أجهزتك». لن تتغير العقدة نفسها، اتصل بها مجددًا عبر Wi-Fi لاستخدامها.</string>
 </resources>

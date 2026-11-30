@@ -484,4 +484,10 @@
     <string name="room_internet_on">रूम को इंटरनेट से जोड़ें</string>
     <string name="room_internet_off">रूम को इंटरनेट से डिस्कनेक्ट करें</string>
     <string name="mqtt_closed">सर्वर ने कनेक्शन बंद कर दिया</string>
+    <string name="connect_wifi">Wi-Fi से कनेक्ट करें</string>
+    <string name="wifi_hint">इस Wi-Fi नेटवर्क के नोड यहाँ दिखेंगे। आप नोड का पता भी टाइप कर सकते हैं, जो उसकी स्क्रीन पर दिखता है।</string>
+    <string name="node_address">नोड का पता</string>
+    <string name="connect">कनेक्ट करें</string>
+    <string name="more_options">और विकल्प</string>
+    <string name="remove_device_wifi_body">यह \"आपके डिवाइस\" से हट जाएगा। नोड में कोई बदलाव नहीं होगा; इसे फिर से इस्तेमाल करने के लिए Wi-Fi से दोबारा कनेक्ट करें।</string>
 </resources>

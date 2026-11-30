@@ -484,4 +484,10 @@
     <string name="room_internet_on">Raum mit dem Internet verbinden</string>
     <string name="room_internet_off">Raum vom Internet trennen</string>
     <string name="mqtt_closed">der Server hat die Verbindung getrennt</string>
+    <string name="connect_wifi">Über WLAN verbinden</string>
+    <string name="wifi_hint">Knoten in diesem WLAN erscheinen hier. Du kannst auch die Adresse des Knotens eingeben, sie steht auf seinem Display.</string>
+    <string name="node_address">Adresse des Knotens</string>
+    <string name="connect">Verbinden</string>
+    <string name="more_options">Weitere Optionen</string>
+    <string name="remove_device_wifi_body">Er verschwindet aus „Deine Geräte“. Der Knoten selbst wird nicht verändert; verbinde ihn wieder über WLAN, um ihn zu nutzen.</string>
 </resources>

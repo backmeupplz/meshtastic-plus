@@ -57,10 +57,11 @@ fun string(@StringRes id: Int, vararg args: Any): String = Mesh.appContext.getSt
 
 fun plural(@PluralsRes id: Int, count: Int, vararg args: Any): String = Mesh.appContext.resources.getQuantityString(id, count, *args)
 
-/** [Mesh.transport] is a key ("Bluetooth", "USB cable", "Demo"); this is how it reads on screen. */
+/** [Mesh.transport] is a key ("Bluetooth", "USB cable", "Wi-Fi", "Demo"); this is how it reads on screen. */
 fun transportName(): String = when (Mesh.transport) {
     "Bluetooth" -> string(R.string.bluetooth)
     "USB cable" -> string(R.string.usb_cable)
+    "Wi-Fi" -> string(R.string.wifi)
     "Demo" -> string(R.string.demo)
     else -> Mesh.transport
 }
@@ -115,6 +116,19 @@ private const val TELEMETRY_APP = 67L
 private const val USB_PERMISSION = "com.backmeupplz.meshtasticplus.USB_PERMISSION"
 private const val INVITE = "https://meshtastic.org/e/#"
 const val USB = "usb" // [Mesh.saved] key for whatever node is on the cable
+const val TCP = "tcp:" // [Mesh.saved] key prefix for a node on the Wi-Fi network, followed by its address
+const val TCP_PORT = 4403
+
+/** A typed node address as saved: no scheme or path (`http://192.168.1.20/` → `192.168.1.20`). */
+fun tcpAddress(typed: String) = typed.trim().substringAfter("://").substringBefore('/')
+
+/** A saved node address to host and port: `192.168.1.20`, `node.local:4403`, `fe80::1`, `[fe80::1]:4403`. */
+fun tcpEndpoint(address: String): Pair<String, Int> {
+    val port = address.substringAfterLast(':', "").toIntOrNull()
+    // Bare IPv6 has several colons and no port: split one off only after a single colon or a bracketed host.
+    return if (port != null && (address.count { it == ':' } == 1 || address.startsWith('['))) address.substringBeforeLast(':').removeSurrounding("[", "]") to port
+    else address.removeSurrounding("[", "]") to TCP_PORT
+}
 private val DEFAULT_NAME = Regex("Meshtastic [0-9a-f]{4}")
 
 /** The whole app state. Lives as long as the process, so rotation/backgrounding keeps the connection. */
@@ -131,7 +145,7 @@ object Mesh {
     var agreed by mutableStateOf(false) // accepted the terms of use (no objectionable content or abuse)
     var theme by mutableIntStateOf(0) // Settings → Theme: 0 follows the system, 1 light, 2 dark
         private set
-    val saved = mutableStateListOf<Pair<String, String>>() // devices used before: Bluetooth address (or USB) to name
+    val saved = mutableStateListOf<Pair<String, String>>() // devices used before: Bluetooth address (or USB, or tcp:address) to name
     var current by mutableStateOf<String?>(null) // key of the device we're on, as in [saved]
     private val statusState = mutableStateOf("")
     var status: String
@@ -139,7 +153,7 @@ object Mesh {
         set(v) { statusState.value = v; if (::ctx.isInitialized) MeshService.refresh(ctx) }
     var visible = false // an activity is on screen
     var openConvo: String? = null // conversation on screen, so its messages don't notify
-    var transport by mutableStateOf("") // "Bluetooth" / "USB cable"
+    var transport by mutableStateOf("") // "Bluetooth" / "USB cable" / "Wi-Fi"
     var active by mutableStateOf(false) // a link exists: pairing, connecting or connected
     var ready by mutableStateOf(false) // synced with the node at least once on this link
     var connected by mutableStateOf(false) // link is up right now
@@ -224,9 +238,10 @@ object Mesh {
         val bond = IntentFilter(BluetoothDevice.ACTION_BOND_STATE_CHANGED)
         ContextCompat.registerReceiver(ctx, receiver, bond, ContextCompat.RECEIVER_EXPORTED)
 
-        // Reconnect on launch: last Bluetooth node, else a node already plugged in.
+        // Reconnect on launch: last Wi-Fi or Bluetooth node, else a node already plugged in.
         val last = prefs().getString("ble", null)
-        if (last != null && canUseBluetooth()) connectBle(last) else connectUsb(ask = false)
+        val tcp = prefs().getString("tcp", null)
+        if (tcp != null) connectTcp(tcp) else if (last != null && canUseBluetooth()) connectBle(last) else connectUsb(ask = false)
     }
 
     val appContext: Context get() = ctx
@@ -240,7 +255,24 @@ object Mesh {
         ctx.checkSelfPermission(android.Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED
 
     /** Connects to a device from [saved]. */
-    fun connect(key: String) = if (key == USB) connectUsb() else connectBle(key)
+    fun connect(key: String) = when {
+        key == USB -> connectUsb()
+        key.startsWith(TCP) -> connectTcp(key.removePrefix(TCP))
+        else -> connectBle(key)
+    }
+
+    /** A node on the same Wi-Fi network, by IP address or host name. */
+    fun connectTcp(typed: String) {
+        val host = tcpAddress(typed)
+        disconnect()
+        MeshService.start(ctx)
+        active = true
+        transport = "Wi-Fi"
+        current = TCP + host
+        prefs().edit { remove("ble"); putString("tcp", host) }
+        connecting(R.string.connecting_to, R.string.syncing_with, savedName(TCP + host) ?: host)
+        link = TcpLink(host)
+    }
 
     fun connectBle(address: String) {
         ctx.getSystemService(BluetoothManager::class.java).adapter?.let { connectBle(it.getRemoteDevice(address)) }
@@ -252,7 +284,7 @@ object Mesh {
         active = true
         transport = "Bluetooth"
         current = device.address
-        prefs().edit { putString("ble", device.address) }
+        prefs().edit { remove("tcp"); putString("ble", device.address) }
         if (device.bondState != BluetoothDevice.BOND_BONDED) {
             status = string(R.string.type_pin)
             device.createBond() // continues in the bond receiver above
@@ -289,7 +321,7 @@ object Mesh {
             return
         }
         closeLink()
-        prefs().edit { remove("ble") }
+        prefs().edit { remove("ble"); remove("tcp") }
         try {
             val port = driver.ports[0]
             port.open(usb.openDevice(driver.device))
@@ -340,7 +372,7 @@ object Mesh {
 
     /** User pressed Disconnect: also forget the node so we don't auto-reconnect next launch. */
     fun forget() {
-        prefs().edit { remove("ble") }
+        prefs().edit { remove("ble"); remove("tcp") }
         disconnect()
         MeshService.stop(ctx)
     }
@@ -513,7 +545,8 @@ object Mesh {
                 val i = all.indexOfFirst { it.mine && it.me == myNum && it.id == d.long(6) }
                 if (i >= 0) {
                     // Broadcast: implicit ack = someone rebroadcast it. DM: real ack from the recipient. error_reason != 0 = gave up.
-                    all[i] = all[i].copy(status = if (Msg(payload).long(3) == 0L) "✓" else "✗")
+                    // Once delivered stays delivered: a broadcast that reached the internet can still time out on the radio side.
+                    if (all[i].status != "✓") all[i] = all[i].copy(status = if (Msg(payload).long(3) == 0L) "✓" else "✗")
                     save()
                 }
             }
@@ -586,6 +619,7 @@ object Mesh {
         admin(Pb().msg(32, Pb().str(2, long).str(3, short))) // set_owner
         myLong = long; myShort = short
         status = string(R.string.restarting_apply)
+        restarting()
         nodes[myNum] = (nodes[myNum] ?: Node(myNum)).copy(long = long, short = short)
         nameAsked()
     }
@@ -607,9 +641,19 @@ object Mesh {
             admin(Pb().msg(if (section > MODULE) 35 else 34, config)) // set_module_config / set_config
         }
         admin(Pb().uint(65, 1)) // commit_edit_settings: save + restart
+        restarting()
         changes.forEach { (section, fields) -> configs[section] = (configs[section] ?: ByteArray(0)) + fields.build() }
         configs[6]?.let { region = Msg(it).long(7).toInt() }
         status = string(R.string.restarting_apply)
+    }
+
+    /**
+     * A node on Wi-Fi restarts without closing its socket, so ours would wait for the next heartbeat to notice. Drop it
+     * once the node is down (it restarts ~7 s after the request): the link then reconnects as soon as it's back.
+     */
+    private fun restarting() {
+        val l = link as? TcpLink ?: return
+        main.postDelayed({ if (link === l) l.drop() }, 10_000)
     }
 
     /** nRF52: the node reboots into its bootloader, which takes new firmware over the same USB cable. */
@@ -629,12 +673,13 @@ object Mesh {
     fun resumeAfterUpdate() {
         updating = false
         status = string(R.string.restarting_new_firmware)
-        main.postDelayed({ if (link == null) current?.let { if (it == USB) connectUsb(ask = false) else connectBle(it) } }, 4000)
+        main.postDelayed({ if (link == null) current?.let { if (it == USB) connectUsb(ask = false) else connect(it) } }, 4000)
     }
 
     /** 100 = clear node list (favorites stay), 99 = settings back to defaults, 94 = everything incl. keys and Bluetooth pairings. */
     fun reset(kind: Int) {
         admin(Pb().uint(kind, 1)) // nodedb_reset / factory_reset_config / factory_reset_device
+        restarting() // every reset restarts the node, clearing the node list too
         // T114s (2.6/2.7) often hang right after wiping, with Bluetooth already off: they only come back on a reset press.
         // The confirmation dialog says so; the status line only fits ~40 characters.
         status = if (kind == 100) string(R.string.clearing_nodes) else string(R.string.resetting_node)
@@ -642,7 +687,7 @@ object Mesh {
         else prefs().edit { remove("named") } // its name is back to the default: offer to pick one again
         val address = current
         val freezes = resetFreezes() // before disconnect() forgets the firmware version
-        if (kind == 94 && address != null && address != USB) {
+        if (kind == 94 && address != null && address != USB && !address.startsWith(TCP)) {
             // The node erased its half of our pairing, so this device entry is dead: drop it and let the user pair the
             // node again as a new one (it shows up in the scan once it's no longer in Your devices).
             main.postDelayed({
@@ -948,4 +993,59 @@ class UsbLink(private val port: UsbSerialPort) : Link, SerialInputOutputManager.
 
     override fun onNewData(data: ByteArray) = deframer.feed(data)
     override fun onRunError(e: Exception) { Mesh.linkDown(this, string(R.string.node_unplugged)) }
+}
+
+/**
+ * Meshtastic serial API over TCP (port 4403), for nodes on the same Wi-Fi network. Same framing as USB.
+ * Keeps reconnecting until closed: the node drops the socket every time it restarts (e.g. after saving settings).
+ */
+class TcpLink(private val host: String) : Link {
+    @Volatile private var closed = false
+    @Volatile private var socket: java.net.Socket? = null
+    private val writer = java.util.concurrent.Executors.newSingleThreadExecutor()
+
+    init { Thread(::run, "tcp").start() }
+
+    private fun run() {
+        while (!closed) {
+            try {
+                val s = java.net.Socket()
+                socket = s
+                if (closed) return s.close()
+                val (h, port) = tcpEndpoint(host)
+                s.connect(java.net.InetSocketAddress(h, port), 5000)
+                s.tcpNoDelay = true
+                val deframer = Deframer({ Mesh.fromRadio(this, it) })
+                s.getOutputStream().write(ByteArray(32) { 0xC3.toByte() }) // same wake-up as the serial API
+                Mesh.linkUp(this)
+                val input = s.getInputStream()
+                val buf = ByteArray(1024)
+                while (true) {
+                    val n = input.read(buf)
+                    if (n < 0) break
+                    deframer.feed(buf.copyOf(n))
+                }
+            } catch (e: Exception) {
+                if (!closed) Log.w("TcpLink", "$host: ${e.message}")
+            }
+            socket?.let { runCatching { it.close() } }
+            if (closed) return
+            Mesh.linkDown(this, string(R.string.out_of_reach))
+            Thread.sleep(3000)
+        }
+    }
+
+    override fun send(toRadio: ByteArray) {
+        val s = socket ?: return
+        writer.execute { runCatching { s.getOutputStream().write(frame(toRadio)) } } // a dead socket: the reader notices and reconnects
+    }
+
+    /** Drops the current socket; the loop reconnects. */
+    fun drop() { socket?.let { runCatching { it.close() } } }
+
+    override fun close() {
+        closed = true
+        socket?.let { runCatching { it.close() } }
+        writer.shutdown()
+    }
 }

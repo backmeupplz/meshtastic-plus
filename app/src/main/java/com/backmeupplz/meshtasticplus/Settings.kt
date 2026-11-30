@@ -165,10 +165,8 @@ val SETTINGS get() = listOf(
         Setting(4, 4, string(R.string.s_password), string(R.string.s_the_wi_fi_password), text = true, secret = true, visible = { Mesh.hasWifi }),
     )),
     Group(string(R.string.s_internet_mqtt), listOf(
-        // Without Wi-Fi on, MQTT can only go through the phone (the firmware refuses it without the proxy on a board with no
-        // Wi-Fi). Turning Wi-Fi on in the same save still sets the proxy; the switch below can turn it off after that.
-        Setting(MQTT, 1, string(R.string.s_internet_mqtt), string(R.string.s_mqtt_info),
-            toggle = true, also = if (Mesh.wifiOn) null else 9 to 1L),
+        // Without Wi-Fi on, MQTT can only go through the phone: NodeSettingsScreen's save turns the proxy on then.
+        Setting(MQTT, 1, string(R.string.s_internet_mqtt), string(R.string.s_mqtt_info), toggle = true),
         Setting(MQTT, 9, string(R.string.s_through_this_phone), string(R.string.s_through_this_phone_info),
             toggle = true, visible = { get -> Mesh.hasWifi && get(4, 1) == 1L && get(MQTT, 1) == 1L }),
         Setting(MQTT, 2, string(R.string.s_server), string(R.string.s_server_info), text = true, max = 63, visible = { get -> get(MQTT, 1) == 1L }),
@@ -223,6 +221,8 @@ fun NodeSettingsScreen(onBack: () -> Unit, onUpdate: () -> Unit) {
             when (val v = edits[s.key]) { is String -> pb.str(s.field, v); is Long -> pb.set(s.field, v) }
             s.also?.let { (f, v) -> pb.set(f, v) }
         }
+        // MQTT on and no Wi-Fi or Ethernet to reach it (none, or switched off): only the phone can, whichever switch was flipped.
+        if (get(MQTT, 1) == 1L && !(Mesh.hasWifi && get(4, 1) == 1L) && get(4, 6) != 1L && get(MQTT, 9) != 1L) changes.getOrPut(MQTT) { Pb() }.set(9, 1)
         Mesh.saveSettings(changes)
         onBack()
     }

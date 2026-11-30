@@ -478,4 +478,10 @@
     <string name="room_internet_on">เชื่อมต่อห้องกับอินเทอร์เน็ต</string>
     <string name="room_internet_off">ยกเลิกการเชื่อมต่อห้องกับอินเทอร์เน็ต</string>
     <string name="mqtt_closed">เซิร์ฟเวอร์ปิดการเชื่อมต่อ</string>
+    <string name="connect_wifi">เชื่อมต่อผ่าน Wi-Fi</string>
+    <string name="wifi_hint">โหนดในเครือข่าย Wi-Fi นี้จะแสดงที่นี่ หรือพิมพ์ที่อยู่ของโหนดที่แสดงบนหน้าจอของโหนดก็ได้</string>
+    <string name="node_address">ที่อยู่ของโหนด</string>
+    <string name="connect">เชื่อมต่อ</string>
+    <string name="more_options">ตัวเลือกเพิ่มเติม</string>
+    <string name="remove_device_wifi_body">โหนดจะหายไปจากอุปกรณ์ของคุณ ตัวโหนดเองไม่มีการเปลี่ยนแปลง เชื่อมต่อผ่าน Wi-Fi อีกครั้งเพื่อใช้งาน</string>
 </resources>

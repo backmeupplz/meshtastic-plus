@@ -486,4 +486,10 @@
     <string name="room_internet_on">Connect room to the internet</string>
     <string name="room_internet_off">Disconnect room from the internet</string>
     <string name="mqtt_closed">the server closed the connection</string>
+    <string name="connect_wifi">Connect over Wi-Fi</string>
+    <string name="wifi_hint">Nodes on this Wi-Fi network show up here. You can also type the node\'s address, shown on its screen.</string>
+    <string name="node_address">Node address</string>
+    <string name="connect">Connect</string>
+    <string name="more_options">More options</string>
+    <string name="remove_device_wifi_body">It disappears from Your devices. The node itself isn\'t changed; connect over Wi-Fi again to use it.</string>
 </resources>
