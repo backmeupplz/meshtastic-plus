@@ -679,7 +679,7 @@ object Mesh {
     /** 100 = clear node list (favorites stay), 99 = settings back to defaults, 94 = everything incl. keys and Bluetooth pairings. */
     fun reset(kind: Int) {
         admin(Pb().uint(kind, 1)) // nodedb_reset / factory_reset_config / factory_reset_device
-        if (kind != 100) restarting()
+        restarting() // every reset restarts the node, clearing the node list too
         // T114s (2.6/2.7) often hang right after wiping, with Bluetooth already off: they only come back on a reset press.
         // The confirmation dialog says so; the status line only fits ~40 characters.
         status = if (kind == 100) string(R.string.clearing_nodes) else string(R.string.resetting_node)
