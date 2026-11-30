@@ -2,8 +2,7 @@ import XCTest
 
 /// Folding an iPhone Duo flips the width size class while the app runs. The app, launched with `-foldtest`, flips it on
 /// every `FoldTest` Darwin notification; this checks the open conversation, its draft, the keyboard and a sheet all
-/// come through a fold and an unfold. Runs on any simulator: compact phones fold "open", iPads (in a
-/// `TARGETED_DEVICE_FAMILY=1,2` build) fold "shut".
+/// come through a fold and an unfold. Runs on any simulator: compact phones fold "open", iPads fold "shut".
 final class FoldTests: XCTestCase {
     private let app = XCUIApplication()
 

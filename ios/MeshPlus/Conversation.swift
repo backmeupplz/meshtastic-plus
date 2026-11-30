@@ -136,6 +136,7 @@ struct ConversationView: View {
                         model.drafts[convo] = nil
                     } label: { Image(systemName: "arrow.up.circle.fill").font(.system(size: 34)) }
                         .disabled(!canSend).accessibilityLabel("Send")
+                        .keyboardShortcut(.return, modifiers: .command) // hardware keyboards; Return alone starts a new line
                 }
                 if tooLong { Text("Too long for one mesh message").font(.caption).foregroundStyle(.red).padding(.leading, 14) }
             }

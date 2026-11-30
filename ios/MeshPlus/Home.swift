@@ -587,6 +587,8 @@ final class ScannerController: UIViewController, AVCaptureMetadataOutputObjectsD
     private var onCode: ((String) -> Void)?
     private let session = AVCaptureSession()
     private let preview = AVCaptureVideoPreviewLayer()
+    private var rotation: AVCaptureDevice.RotationCoordinator? // keeps the picture upright as an iPad turns
+    private var turning: NSKeyValueObservation?
 
     init(onCode: @escaping (String) -> Void) {
         self.onCode = onCode
@@ -612,9 +614,16 @@ final class ScannerController: UIViewController, AVCaptureMetadataOutputObjectsD
         session.addOutput(output)
         output.setMetadataObjectsDelegate(self, queue: .main)
         output.metadataObjectTypes = [.qr]
+        if session.isMultitaskingCameraAccessSupported { session.isMultitaskingCameraAccessEnabled = true } // iPad Split View
         preview.session = session
         preview.videoGravity = .resizeAspectFill
         view.layer.addSublayer(preview)
+        let rotation = AVCaptureDevice.RotationCoordinator(device: device, previewLayer: preview)
+        turning = rotation.observe(\.videoRotationAngleForHorizonLevelPreview, options: [.initial, .new]) { [weak self] r, _ in
+            let angle = r.videoRotationAngleForHorizonLevelPreview
+            DispatchQueue.main.async { self?.preview.connection?.videoRotationAngle = angle }
+        }
+        self.rotation = rotation
         DispatchQueue.global(qos: .userInitiated).async { self.session.startRunning() }
     }
 

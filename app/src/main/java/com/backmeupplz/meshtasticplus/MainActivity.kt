@@ -102,13 +102,16 @@ import androidx.compose.material.icons.rounded.Usb
 import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.SaveableStateHolder
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -177,7 +180,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         Mesh.init(this)
-        handle(intent)
+        // Not again when a fold, rotation or resize recreates the activity: that would reopen a dismissed invite.
+        if (savedInstanceState == null) handle(intent)
         setContent {
             val ctx = LocalContext.current
             val dark = darkTheme()
@@ -220,24 +224,28 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun App() {
     val activity = LocalContext.current as Activity
-    var editingName by remember { mutableStateOf(false) }
-    var editingRegion by remember { mutableStateOf(false) }
+    var editingName by rememberSaveable { mutableStateOf(false) }
+    var editingRegion by rememberSaveable { mutableStateOf(false) }
     var open by rememberSaveable { mutableStateOf<String?>(null) }
     var profile by rememberSaveable { mutableStateOf<Long?>(null) }
     var nodeSettings by rememberSaveable { mutableStateOf(false) }
     var firmware by rememberSaveable { mutableStateOf<Boolean?>(null) } // true = rescue a node stuck in update mode
+    // Each conversation's draft, SMS reply, scroll and dialogs, by conversation: the phone and wide layouts show it in
+    // different places, and they stay while Home makes way for settings or the conversation is closed (like iOS's drafts).
+    val conversations = rememberSaveableStateHolder()
     when {
-        !Mesh.agreed -> TermsScreen()
-        firmware != null -> FirmwareScreen(firmware!!) { firmware = null }
-        editingName -> NameScreen(editing = true) { editingName = false }
-        !Mesh.ready -> SetupScreen { firmware = true }
-        Mesh.region == 0 || editingRegion -> RegionScreen(editing = editingRegion) { editingRegion = false }
-        Mesh.askName -> NameScreen(editing = false) {}
-        nodeSettings -> NodeSettingsScreen({ nodeSettings = false }) { firmware = false }
-        relayScreen.value -> RelayScreen { relayScreen.value = false }
-        open != null -> ConversationScreen(open!!, onBack = { open = null; Rating.maybeAsk(activity) }, onProfile = { profile = it })
+        !Mesh.agreed -> Centered { TermsScreen() }
+        firmware != null -> Centered { FirmwareScreen(firmware!!) { firmware = null } }
+        editingName -> Centered { NameScreen(editing = true) { editingName = false } }
+        !Mesh.ready -> Centered { SetupScreen { firmware = true } }
+        Mesh.region == 0 || editingRegion -> Centered { RegionScreen(editing = editingRegion) { editingRegion = false } }
+        Mesh.askName -> Centered { NameScreen(editing = false) {} }
+        nodeSettings -> Centered { NodeSettingsScreen({ nodeSettings = false }) { firmware = false } }
+        relayScreen.value -> Centered { RelayScreen { relayScreen.value = false } }
         else -> HomeScreen(
+            open, conversations,
             onOpen = { open = it },
+            onClose = { open = null; Rating.maybeAsk(activity) },
             onProfile = { profile = it },
             onEditName = { editingName = true },
             onEditRegion = { editingRegion = true },
@@ -253,14 +261,20 @@ fun App() {
         }
     }
     LaunchedEffect(pendingConvo.value, Mesh.ready) {
-        if (Mesh.ready) pendingConvo.value?.let { open = it; pendingConvo.value = null }
+        if (Mesh.ready) pendingConvo.value?.let { open = it; profile = null; pendingConvo.value = null }
     }
     if (Mesh.ready) {
         profile?.let { num ->
             ProfileSheet(num, onDismiss = { profile = null }, onMessage = { profile = null; open = convoKey(0, num) })
         }
-        pendingInvite.value?.let { link -> JoinDialog(link) { joined -> pendingInvite.value = null; joined?.let { open = it } } }
+        pendingInvite.value?.let { link -> JoinDialog(link) { joined -> pendingInvite.value = null; joined?.let { open = it; profile = null } } }
     }
+}
+
+/** A one-column screen: capped at a readable width in the middle of a wide window, unchanged on a phone. */
+@Composable
+fun Centered(content: @Composable () -> Unit) = Surface(Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize(), Alignment.TopCenter) { Box(Modifier.widthIn(max = 640.dp)) { content() } }
 }
 
 // ---------- Terms: once, before anything else (chat apps need rules, blocking and reporting) ----------
@@ -383,8 +397,8 @@ fun DeviceRow(
 
 @Composable
 fun SetupScreen(onRescue: () -> Unit) {
-    var scanning by remember { mutableStateOf(false) }
-    var wifi by remember { mutableStateOf(false) }
+    var scanning by remember { mutableStateOf(false) } // not restored: Bluetooth permission may be gone by then
+    var wifi by rememberSaveable { mutableStateOf(false) }
     if (wifi) WifiDialog({ wifi = false }) { wifi = false; scanning = false; Mesh.connectTcp(it) }
     val askBluetooth = rememberBluetooth { scanning = true }
     val scroll = rememberScrollState()
@@ -618,9 +632,9 @@ fun initials(name: String): String {
 
 @Composable
 fun NameScreen(editing: Boolean, onClose: () -> Unit) {
-    var long by remember { mutableStateOf(if (editing) Mesh.myLong else "") }
-    var short by remember { mutableStateOf(if (editing) Mesh.myShort else "") }
-    var shortEdited by remember { mutableStateOf(editing) }
+    var long by rememberSaveable { mutableStateOf(if (editing) Mesh.myLong else "") }
+    var short by rememberSaveable { mutableStateOf(if (editing) Mesh.myShort else "") }
+    var shortEdited by rememberSaveable { mutableStateOf(editing) }
     val canSave = long.isNotBlank() && short.isNotBlank() && Mesh.connected
     val save = { Mesh.setOwner(long.trim(), short.trim()); onClose() }
     if (editing) BackHandler(onBack = onClose)
@@ -706,47 +720,85 @@ fun StatusTitle(title: String, subtitle: String, ok: Boolean) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen(onOpen: (String) -> Unit, onProfile: (Long) -> Unit, onEditName: () -> Unit, onEditRegion: () -> Unit, onNodeSettings: () -> Unit) {
+fun HomeScreen(
+    open: String?, conversations: SaveableStateHolder, onOpen: (String) -> Unit, onClose: () -> Unit, onProfile: (Long) -> Unit,
+    onEditName: () -> Unit, onEditRegion: () -> Unit, onNodeSettings: () -> Unit,
+) {
+    // Saveable, and Home stays composed under an open conversation: rotating, folding or resizing the window recreates
+    // the activity, and the layout that comes in keeps the same tab, sheet and conversation.
     var tab by rememberSaveable { mutableIntStateOf(0) }
-    var settings by remember { mutableStateOf(false) }
-    var devices by remember { mutableStateOf(false) }
-    var newRoom by remember { mutableStateOf(false) }
+    var settings by rememberSaveable { mutableStateOf(false) }
+    var devices by rememberSaveable { mutableStateOf(false) }
+    var newRoom by rememberSaveable { mutableStateOf(false) }
+    // A conversation opened from outside (a notification, an invite) comes up without Home's sheets over it, as on iOS.
+    var shown by rememberSaveable { mutableStateOf(open) }
+    LaunchedEffect(open) { if (open != shown) { shown = open; if (open != null) { settings = false; devices = false; newRoom = false } } }
     val now = rememberNow()
     val online = Mesh.nodes.values.count { it.num != Mesh.myNum && it.online(now) }
     val unread = Mesh.messages.filter { !it.mine }.map { it.convo }.distinct().sumOf { Mesh.unread(it) }
-    Scaffold(
-        topBar = {
-            Column {
-                TopAppBar(
-                    title = {
-                        Row(Modifier.clickable { devices = true }, verticalAlignment = Alignment.CenterVertically) {
-                            StatusTitle(Mesh.myLong, Mesh.status, Mesh.connected)
-                            Icon(Icons.Rounded.ExpandMore, stringResource(R.string.switch_device), Modifier.padding(start = 4.dp))
-                        }
-                    },
-                    actions = { IconButton({ settings = true }) { Icon(Icons.Outlined.Settings, stringResource(R.string.settings)) } },
-                )
-                PrimaryTabRow(selectedTabIndex = tab) {
-                    Tab(tab == 0, { tab = 0 }, text = { Text(stringResource(R.string.chats)) }, icon = {
-                        BadgedBox({ if (unread > 0) Badge { Text("$unread") } }) { Icon(Icons.AutoMirrored.Outlined.Chat, null) }
-                    })
-                    Tab(tab == 1, { tab = 1 }, text = { Text(stringResource(R.string.nodes)) }, icon = {
-                        BadgedBox({ if (online > 0) Badge(containerColor = Green, contentColor = Color.White) { Text("$online") } }) {
-                            Icon(Icons.Outlined.Hub, null)
-                        }
-                    })
-                    Tab(tab == 2, { tab = 2 }, text = { Text(stringResource(R.string.map)) }, icon = { Icon(Icons.Outlined.Map, null) })
+    // The window's width, not the screen's: split screen, a resized window and an unfolded foldable all count.
+    val width = LocalConfiguration.current.screenWidthDp
+    val twoPane = width >= 600 // the list next to the open conversation
+    val rail = width >= 840 // and the tabs move to a navigation rail
+    val tabs = listOf<Triple<String, ImageVector, Int>>(
+        Triple(stringResource(R.string.chats), Icons.AutoMirrored.Outlined.Chat, unread),
+        Triple(stringResource(R.string.nodes), Icons.Outlined.Hub, -online), // negative: a green count of who's online
+        Triple(stringResource(R.string.map), Icons.Outlined.Map, 0),
+    )
+    @Composable fun TabIcon(i: Int) = BadgedBox({
+        val n = tabs[i].third
+        if (n > 0) Badge { Text("$n") } else if (n < 0) Badge(containerColor = Green, contentColor = Color.White) { Text("${-n}") }
+    }) { Icon(tabs[i].second, null) }
+
+    val alone = open != null && !twoPane // a phone-width window shows the conversation instead of the list
+    Row(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        if (rail) NavigationRail(windowInsets = WindowInsets.systemBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Vertical + WindowInsetsSides.Start)) {
+            tabs.forEachIndexed { i, t -> NavigationRailItem(tab == i, { tab = i }, { TabIcon(i) }, label = { Text(t.first) }) }
+        }
+        val sides = if (rail) WindowInsetsSides.Horizontal else WindowInsetsSides.End // the rail has the start inset
+        if (!alone) Scaffold(
+            if (!twoPane) Modifier.weight(1f)
+            else Modifier.width((width * 0.4f).coerceIn(300f, 360f).dp).consumeWindowInsets(WindowInsets.safeDrawing.only(sides)),
+            topBar = {
+                Column {
+                    TopAppBar(
+                        title = {
+                            Row(Modifier.clickable { devices = true }, verticalAlignment = Alignment.CenterVertically) {
+                                StatusTitle(Mesh.myLong, Mesh.status, Mesh.connected)
+                                Icon(Icons.Rounded.ExpandMore, stringResource(R.string.switch_device), Modifier.padding(start = 4.dp))
+                            }
+                        },
+                        actions = { IconButton({ settings = true }) { Icon(Icons.Outlined.Settings, stringResource(R.string.settings)) } },
+                    )
+                    if (!rail) PrimaryTabRow(selectedTabIndex = tab) {
+                        tabs.forEachIndexed { i, t -> Tab(tab == i, { tab = i }, text = { Text(t.first, maxLines = 1, overflow = TextOverflow.Ellipsis) }, icon = { TabIcon(i) }) }
+                    }
                 }
+            },
+            floatingActionButton = {
+                if (tab == 0) ExtendedFloatingActionButton(text = { Text(stringResource(R.string.room)) }, icon = { Icon(Icons.Rounded.Add, null) }, onClick = { newRoom = true })
+            },
+        ) { padding ->
+            when (tab) {
+                0 -> ChatsTab(padding, if (twoPane) open else null, onOpen)
+                1 -> NodesTab(padding, now, onProfile)
+                else -> MapTab(padding, now, onProfile)
             }
-        },
-        floatingActionButton = {
-            if (tab == 0) ExtendedFloatingActionButton(text = { Text(stringResource(R.string.room)) }, icon = { Icon(Icons.Rounded.Add, null) }, onClick = { newRoom = true })
-        },
-    ) { padding ->
-        when (tab) {
-            0 -> ChatsTab(padding, onOpen)
-            1 -> NodesTab(padding, now, onProfile)
-            else -> MapTab(padding, now, onProfile)
+        }
+        if (twoPane) VerticalDivider()
+        // One place for the conversation in every layout: saved state is keyed by where it's composed, so a fold or a
+        // resize between the layouts keeps its draft, SMS reply and scroll.
+        if (twoPane || alone) {
+            val insets = if (twoPane) Modifier.consumeWindowInsets(WindowInsets.safeDrawing.only(WindowInsetsSides.Start)) else Modifier
+            Box(Modifier.weight(1f).fillMaxHeight().then(insets), Alignment.Center) {
+                // Nothing opens by itself: a conversation shown here is marked read.
+                // By node too: room slots are numbered per node and reused after leaving.
+                val state = "${Mesh.myNum}/$open"
+                if (open != null) conversations.SaveableStateProvider(state) {
+                    ConversationScreen(open, back = !twoPane, onBack = onClose, onProfile = onProfile, onLeft = { conversations.removeState(state) })
+                }
+                else Icon(Icons.AutoMirrored.Outlined.Chat, null, Modifier.size(56.dp), tint = MaterialTheme.colorScheme.outlineVariant)
+            }
         }
     }
     if (settings) SettingsSheet({ settings = false }, onEditName, onEditRegion, onNodeSettings) { devices = true }
@@ -777,7 +829,7 @@ fun LazyListScope.header(text: String) = item(text) {
 }
 
 @Composable
-fun ConversationRow(icon: ImageVector, title: String, convo: String, onOpen: (String) -> Unit) {
+fun ConversationRow(icon: ImageVector, title: String, convo: String, selected: Boolean, onOpen: (String) -> Unit) {
     val last = Mesh.messages.lastOrNull { it.convo == convo && relayLine(it.text) !is RelayLine.Status } // a send receipt marks its text, it isn't news
     val unread = Mesh.unread(convo)
     ListItem(
@@ -803,6 +855,7 @@ fun ConversationRow(icon: ImageVector, title: String, convo: String, onOpen: (St
             }
         },
         modifier = Modifier.clickable { onOpen(convo) },
+        colors = if (selected) ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.secondaryContainer) else ListItemDefaults.colors(),
     )
 }
 
@@ -810,7 +863,7 @@ fun shortTime(t: Long): String =
     DateUtils.formatSameDayTime(t, System.currentTimeMillis(), DateFormat.SHORT, DateFormat.SHORT).toString()
 
 @Composable
-fun ChatsTab(padding: PaddingValues, onOpen: (String) -> Unit) {
+fun ChatsTab(padding: PaddingValues, selected: String?, onOpen: (String) -> Unit) {
     val rooms = Mesh.rooms.values.sortedBy { it.index }
     // DMs: everyone we've talked to, plus favorites so they're one tap away.
     val peers = (Mesh.messages.filter { it.peer != 0L }.sortedByDescending { it.time }.map { it.peer } +
@@ -818,7 +871,7 @@ fun ChatsTab(padding: PaddingValues, onOpen: (String) -> Unit) {
     LazyColumn(Modifier.fillMaxSize().padding(padding), contentPadding = PaddingValues(bottom = 96.dp)) {
         header(string(R.string.rooms))
         items(rooms, key = { "room${it.index}" }) { r ->
-            ConversationRow(if (r.public) Icons.Outlined.Public else Icons.Outlined.Lock, r.title, convoKey(r.index, 0), onOpen)
+            ConversationRow(if (r.public) Icons.Outlined.Public else Icons.Outlined.Lock, r.title, convoKey(r.index, 0), selected == convoKey(r.index, 0), onOpen)
         }
         header(string(R.string.direct_messages))
         if (peers.isEmpty()) {
@@ -832,7 +885,7 @@ fun ChatsTab(padding: PaddingValues, onOpen: (String) -> Unit) {
         }
         items(peers, key = { "dm$it" }) { num ->
             val n = Mesh.nodes[num]
-            ConversationRow(if (n?.favorite == true) Icons.Rounded.Star else Icons.Outlined.Person, n?.name ?: "!%08x".format(num), convoKey(0, num), onOpen)
+            ConversationRow(if (n?.favorite == true) Icons.Rounded.Star else Icons.Outlined.Person, n?.name ?: "!%08x".format(num), convoKey(0, num), selected == convoKey(0, num), onOpen)
         }
     }
 }
@@ -917,7 +970,7 @@ fun ProfileSheet(num: Long, onDismiss: () -> Unit, onMessage: () -> Unit) {
     val n = Mesh.nodes[num] ?: Node(num)
     val now = rememberNow()
     val blocked = num in Mesh.blocked
-    var block by remember { mutableStateOf(false) }
+    var block by rememberSaveable { mutableStateOf(false) }
     if (block) BlockDialog(num) { block = false }
     ModalBottomSheet(onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.padding(horizontal = 24.dp).padding(bottom = 24.dp)) {
@@ -993,7 +1046,7 @@ fun reportEmail(m: Message): Intent {
 fun ReportDialog(m: Message, onDone: () -> Unit) {
     val ctx = LocalContext.current
     val sender = (Mesh.nodes[m.from] ?: Node(m.from)).name
-    var alsoBlock by remember { mutableStateOf(true) }
+    var alsoBlock by rememberSaveable { mutableStateOf(true) }
     val noEmailApp = stringResource(R.string.no_email_app, SUPPORT)
     AlertDialog(
         onDone,
@@ -1033,7 +1086,7 @@ fun Detail(icon: ImageVector, text: String, onClick: (() -> Unit)? = null) {
 @Composable
 fun SettingsSheet(onDismiss: () -> Unit, onEditName: () -> Unit, onEditRegion: () -> Unit, onNodeSettings: () -> Unit, onDevices: () -> Unit) {
     val ctx = LocalContext.current
-    var blockedList by remember { mutableStateOf(false) }
+    var blockedList by rememberSaveable { mutableStateOf(false) }
     if (blockedList) AlertDialog(
         { blockedList = false },
         confirmButton = { TextButton({ blockedList = false }) { Text(stringResource(R.string.done)) } },
@@ -1118,8 +1171,8 @@ fun SettingsSheet(onDismiss: () -> Unit, onEditName: () -> Unit, onEditRegion: (
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DevicesSheet(onDismiss: () -> Unit) {
-    var adding by remember { mutableStateOf(false) }
-    var wifi by remember { mutableStateOf(false) }
+    var adding by remember { mutableStateOf(false) } // not restored: Bluetooth permission may be gone by then
+    var wifi by rememberSaveable { mutableStateOf(false) }
     val askBluetooth = rememberBluetooth { adding = true }
     val switch = { key: String -> onDismiss(); Mesh.connect(key) }
     if (wifi) WifiDialog({ wifi = false }) { wifi = false; switch(TCP + it) }
@@ -1165,8 +1218,8 @@ fun DevicesSheet(onDismiss: () -> Unit) {
 @Composable
 fun NewRoomSheet(onDismiss: () -> Unit, onOpen: (String) -> Unit) {
     val ctx = LocalContext.current
-    var name by remember { mutableStateOf("") }
-    var error by remember { mutableStateOf("") }
+    var name by rememberSaveable { mutableStateOf("") }
+    var error by rememberSaveable { mutableStateOf("") }
     val join = { link: String ->
         val (message, index) = Mesh.join(link)
         if (index != null) { onDismiss(); onOpen(convoKey(index, 0)) } else error = message
@@ -1302,15 +1355,15 @@ private fun day(t: Long) = Instant.ofEpochMilli(t).atZone(ZoneId.systemDefault()
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ConversationScreen(convo: String, onBack: () -> Unit, onProfile: (Long) -> Unit) {
+fun ConversationScreen(convo: String, back: Boolean, onBack: () -> Unit, onProfile: (Long) -> Unit, onLeft: () -> Unit) {
     BackHandler(onBack = onBack)
     val peer = convo.removePrefix("dm:").takeIf { convo.startsWith("dm:") }?.toLong() ?: 0L
     val channel = convo.removePrefix("ch:").takeIf { convo.startsWith("ch:") }?.toInt() ?: 0
     val room = if (peer == 0L) Mesh.rooms[channel] else null
     val node = Mesh.nodes[peer]
     val now = rememberNow()
-    var invite by remember { mutableStateOf(false) }
-    var leave by remember { mutableStateOf(false) }
+    var invite by rememberSaveable { mutableStateOf(false) }
+    var leave by rememberSaveable { mutableStateOf(false) }
     val messages = Mesh.messages.filter { it.convo == convo }
     LaunchedEffect(messages.size) { Mesh.markRead(convo) }
     DisposableEffect(convo) {
@@ -1321,14 +1374,14 @@ fun ConversationScreen(convo: String, onBack: () -> Unit, onProfile: (Long) -> U
     // A room someone's phone relays SMS into (or this phone's own relay room): offer to text through it.
     val ownRelay = room != null && Relay.enabled && channel == Relay.channel()
     val relayed = ownRelay || room != null && messages.any { m -> !m.mine && RELAY_PREFIXES.any { m.text.startsWith(it) } }
-    var sms by remember { mutableStateOf(false) }
-    var replyTo by rememberSaveable(convo) { mutableStateOf<String?>(null) }
+    var sms by rememberSaveable { mutableStateOf(false) }
+    var replyTo by rememberSaveable { mutableStateOf<String?>(null) }
     val send = { text: String -> Rating.sent(); if (ownRelay && text.startsWith("$SMS_COMMAND ")) Relay.sendOwn(text) else Mesh.send(text, channel, peer) }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                navigationIcon = { IconButton(onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.back)) } },
+                navigationIcon = { if (back) IconButton(onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.back)) } },
                 title = {
                     if (peer != 0L) {
                         Box(Modifier.clickable { onProfile(peer) }) {
@@ -1404,7 +1457,7 @@ fun ConversationScreen(convo: String, onBack: () -> Unit, onProfile: (Long) -> U
     if (leave && room != null) {
         AlertDialog(
             { leave = false },
-            confirmButton = { TextButton({ Mesh.leaveRoom(room.index); leave = false; onBack() }) { Text(stringResource(R.string.leave)) } },
+            confirmButton = { TextButton({ Mesh.leaveRoom(room.index); leave = false; onLeft(); onBack() }) { Text(stringResource(R.string.leave)) } },
             dismissButton = { TextButton({ leave = false }) { Text(stringResource(R.string.cancel)) } },
             title = { Text(stringResource(R.string.leave_room_title, room.title)) },
             text = { Text(stringResource(R.string.leave_room_body)) },
@@ -1435,12 +1488,20 @@ fun MessageList(
         }
         Triple(joined.filter { it.id !in hidden }, lines, sent)
     }
+    // Kept through a fold or rotation: scrolled up stays scrolled up, and only a new message scrolls to the bottom.
     val list = rememberLazyListState()
-    LaunchedEffect(messages.size) { list.animateScrollToItem(messages.lastIndex) }
+    var seen by rememberSaveable { mutableIntStateOf(0) }
+    LaunchedEffect(messages.size) {
+        val fresh = messages.size != seen
+        seen = messages.size // before scrolling: a drag that cancels the scroll mustn't leave it counted as new
+        if (fresh) list.animateScrollToItem(messages.lastIndex)
+    }
+    // A readable column in the middle of a wide pane, like the composer under it; the sides still scroll it.
+    BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
     LazyColumn(
-        Modifier.fillMaxSize().padding(padding),
+        Modifier.fillMaxSize(),
         state = list,
-        contentPadding = PaddingValues(12.dp),
+        contentPadding = PaddingValues(horizontal = maxOf(12.dp, (maxWidth - 720.dp) / 2), vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         itemsIndexed(messages) { i, m ->
@@ -1455,6 +1516,7 @@ fun MessageList(
                 null -> Bubble(m, showName = showNames && (newDay || prev.from != m.from || prev.mine != m.mine))
             }
         }
+    }
     }
 }
 
@@ -1584,8 +1646,9 @@ fun Bubble(m: Message, showName: Boolean) {
     val time = remember(m.time) { DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(m.time)) }
     val failed = m.mine && m.status == "✗"
     var menu by remember { mutableStateOf(false) }
-    var report by remember { mutableStateOf(false) }
-    var block by remember { mutableStateOf(false) }
+    // By message, not only by place in the list: a resend or a block moves the bubbles.
+    var report by rememberSaveable(m.id) { mutableStateOf(false) }
+    var block by rememberSaveable(m.id) { mutableStateOf(false) }
     if (report) ReportDialog(m) { report = false }
     if (block) BlockDialog(m.from) { block = false }
     Column(
@@ -1658,7 +1721,7 @@ fun Composer(
     val tooLong = payload.toByteArray().size > 200 // firmware text payload limit
     val canSend = Mesh.connected && text.isNotBlank() && !tooLong
     Surface(tonalElevation = 3.dp) {
-      Column(Modifier.navigationBarsPadding().imePadding()) {
+      Column(Modifier.navigationBarsPadding().imePadding().fillMaxWidth().wrapContentWidth().widthIn(max = 720.dp)) {
         if (replyTo != null) {
             Row(Modifier.padding(start = 20.dp, end = 8.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.AutoMirrored.Rounded.Reply, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)

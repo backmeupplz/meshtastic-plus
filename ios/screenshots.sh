@@ -1,7 +1,8 @@
 #!/bin/sh
 # Takes the App Store screenshots (UITests/Screenshots) from a release build in every app language on one simulator,
 # into $OUT/<language>/<n>-<name>.png. scripts/shots/compose.py then puts them under each locale's captions.
-#   DEVICE  simulator udid (default: the booted iPhone 18 Pro Max, for the 6.9" set); an iPhone Duo gives its cover display
+#   DEVICE  simulator udid (default: the booted iPhone 18 Pro Max, for the 6.9" set); an iPhone Duo gives its cover display,
+#           a 13" iPad (portrait) the ipad-13 set
 #   LANGS   languages to take, e.g. "de ar" (default: every language in Localizable.xcstrings)
 #   OUT     output folder (default ./store-shots)
 set -e

@@ -7,7 +7,8 @@
 # (https://github.com/senzhk/ADBKeyBoard, its keyboardservice-debug.apk in ADB_KEYBOARD_APK), since `input text` only
 # takes ASCII; the emulator needs a hardware keyboard (hw.keyboard=yes) to hide the stock one for the shots. Languages
 # default to every one the app has. Run it once per device size (phone, 7" and 10" tablet) into
-# <raw dir>/{phone,tab7,tab10} for compose.py, from the play-flavor release APK (the app Play ships).
+# <raw dir>/{phone,tab7,tab10} for compose.py, from the fdroid-flavor release APK: the Play build has no SMS relay, and the
+# Listings workflow leaves shots 2-4 out of Play.
 import base64, os, re, shutil, subprocess, sys, time
 import xml.etree.ElementTree as ET
 
@@ -223,7 +224,7 @@ def walk(language):
     time.sleep(1)
     shot(folder, '3-sms')
     tap(f(exactly(t['cancel'])))
-    adb('shell', 'input', 'keyevent', '4')  # back to the list (the keyboard is gone with the dialog)
+    adb('shell', 'input', 'keyevent', '4')  # back to the list (the keyboard is gone with the dialog); a tablet closes the room
     time.sleep(1)
     if any(n.get('content-desc') == t['back'] for n in nodes()):
         adb('shell', 'input', 'keyevent', '4')
@@ -231,7 +232,8 @@ def walk(language):
     tap(f(exactly(hiking)))
     f(containing(t['demo_history_4'][:12]))
     shot(folder, '5-room')
-    adb('shell', 'input', 'keyevent', '4')
+    if not tablet:  # a tablet shows the list next to the room, and the nodes next to it make a fuller shot
+        adb('shell', 'input', 'keyevent', '4')
 
     tap(f(exactly(t['nodes'])))
     f(containing(t['demo_maya'][:8]))
@@ -268,7 +270,9 @@ for scale in ('window_animation_scale', 'transition_animation_scale', 'animator_
 adb('shell', 'settings', 'put', 'global', 'heads_up_notifications_enabled', '0')  # demo replies notify
 # Tablets pin the launcher's taskbar over every app: without a launcher (Settings' fallback home) there's none until the end
 LAUNCHER = 'com.google.android.apps.nexuslauncher'
-tablet = int(adb('shell', 'wm', 'size').split(b'x')[0].split()[-1]) >= 1200
+# The app shows two panes from 600 dp: a 7" or 10" tablet in portrait
+size = [int(v) for v in re.findall(rb'(\d+)x(\d+)', adb('shell', 'wm', 'size'))[-1]]
+tablet = min(size) * 160 / int(re.findall(rb'\d+', adb('shell', 'wm', 'density'))[-1]) >= 600
 if tablet:
     adb('shell', 'pm', 'disable-user', '--user', '0', LAUNCHER, check=False)
 adb('install', '-r', apk)

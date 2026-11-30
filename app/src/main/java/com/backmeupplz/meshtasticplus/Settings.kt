@@ -27,6 +27,8 @@ import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.mapSaver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -204,11 +206,17 @@ private val RESETS get() = listOf(
 @Composable
 fun NodeSettingsScreen(onBack: () -> Unit, onUpdate: () -> Unit) {
     BackHandler(onBack = onBack)
-    val edits = remember { mutableStateMapOf<String, Any>() }
-    var info by remember { mutableStateOf<Setting?>(null) }
-    var editing by remember { mutableStateOf<Setting?>(null) }
-    var resetting by remember { mutableStateOf<Reset?>(null) }
-    var cutOff by remember { mutableStateOf(false) }
+    // Unsaved edits and open dialogs (by key) survive a fold, rotation or resize.
+    val edits = rememberSaveable(saver = mapSaver({ it.toMap() }, { m -> mutableStateMapOf<String, Any>().apply { m.forEach { (k, v) -> if (v != null) put(k, v) } } })) {
+        mutableStateMapOf<String, Any>()
+    }
+    var infoKey by rememberSaveable { mutableStateOf<String?>(null) }
+    var editingKey by rememberSaveable { mutableStateOf<String?>(null) }
+    var resettingKind by rememberSaveable { mutableStateOf<Int?>(null) }
+    var cutOff by rememberSaveable { mutableStateOf(false) }
+    val info = infoKey?.let { k -> SETTINGS.flatMap { it.settings }.find { it.key == k } }
+    val editing = editingKey?.let { k -> SETTINGS.flatMap { it.settings }.find { it.key == k } }
+    val resetting = resettingKind?.let { k -> RESETS.find { it.kind == k } }
     val sections = Mesh.configs.mapValues { Msg(it.value) }
     fun value(s: Setting): Any = edits[s.key] ?: sections[s.section]?.let { if (s.text) it.str(s.field) else it.long(s.field) } ?: if (s.text) "" else 0L
     val get = { section: Int, field: Int -> (edits["$section/$field"] ?: sections[section]?.long(field) ?: 0L) as Long }
@@ -274,7 +282,7 @@ fun NodeSettingsScreen(onBack: () -> Unit, onUpdate: () -> Unit) {
                         headlineContent = {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(s.title, fontWeight = if (changed) FontWeight.SemiBold else null)
-                                IconButton({ info = s }, Modifier.size(32.dp)) {
+                                IconButton({ infoKey = s.key }, Modifier.size(32.dp)) {
                                     Icon(Icons.Outlined.Info, stringResource(R.string.about_setting, s.title), Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                             }
@@ -293,7 +301,7 @@ fun NodeSettingsScreen(onBack: () -> Unit, onUpdate: () -> Unit) {
                             Switch((v == 1L) != s.invert, { on -> set(s, if (on != s.invert) 1L else 0L) })
                         }) else null,
                         modifier = Modifier.clickable {
-                            if (s.toggle) set(s, if ((v == 1L)) 0L else 1L) else editing = s
+                            if (s.toggle) set(s, if ((v == 1L)) 0L else 1L) else editingKey = s.key
                         },
                     )
                 }
@@ -304,22 +312,22 @@ fun NodeSettingsScreen(onBack: () -> Unit, onUpdate: () -> Unit) {
                     ListItem(
                         headlineContent = { Text(r.title, color = if (r.kind == 100) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error) },
                         supportingContent = { Text(r.summary) },
-                        modifier = Modifier.clickable(enabled = Mesh.connected) { resetting = r },
+                        modifier = Modifier.clickable(enabled = Mesh.connected) { resettingKind = r.kind },
                     )
                 }
             }
         }
     }
     info?.let { s ->
-        AlertDialog({ info = null }, { TextButton({ info = null }) { Text(stringResource(R.string.got_it)) } },
+        AlertDialog({ infoKey = null }, { TextButton({ infoKey = null }) { Text(stringResource(R.string.got_it)) } },
             icon = { Icon(Icons.Outlined.Info, null) }, title = { Text(s.title) },
             text = { Text(s.info, Modifier.verticalScroll(rememberScrollState())) })
     }
     resetting?.let { r ->
         AlertDialog(
-            { resetting = null },
-            confirmButton = { TextButton({ Mesh.reset(r.kind); resetting = null; onBack() }) { Text(r.confirm, color = MaterialTheme.colorScheme.error) } },
-            dismissButton = { TextButton({ resetting = null }) { Text(stringResource(R.string.cancel)) } },
+            { resettingKind = null },
+            confirmButton = { TextButton({ Mesh.reset(r.kind); resettingKind = null; onBack() }) { Text(r.confirm, color = MaterialTheme.colorScheme.error) } },
+            dismissButton = { TextButton({ resettingKind = null }) { Text(stringResource(R.string.cancel)) } },
             icon = { Icon(Icons.Rounded.RestartAlt, null) },
             title = { Text(stringResource(R.string.confirm_title, r.title)) },
             text = {
@@ -337,7 +345,7 @@ fun NodeSettingsScreen(onBack: () -> Unit, onUpdate: () -> Unit) {
         icon = { Icon(Icons.Rounded.Wifi, null) },
         text = { Text(stringResource(R.string.wifi_cut_off)) },
     )
-    editing?.let { s -> EditDialog(s, value(s), { editing = null }) { set(s, it); editing = null } }
+    editing?.let { s -> EditDialog(s, value(s), { editingKey = null }) { set(s, it); editingKey = null } }
 }
 
 @Composable
@@ -355,7 +363,7 @@ fun EditDialog(s: Setting, current: Any, onDismiss: () -> Unit, onPick: (Any) ->
         })
         return
     }
-    var text by remember { mutableStateOf(if (current == 0L) "" else current.toString()) }
+    var text by rememberSaveable { mutableStateOf(if (current == 0L) "" else current.toString()) }
     val number = s.pin
     val ok = if (number) text.length == 6 && text.all { it.isDigit() } && text[0] != '0' else text.toByteArray().size <= s.max
     AlertDialog(
@@ -575,8 +583,8 @@ fun RelayScreen(onBack: () -> Unit) {
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val hasPhone = ctx.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_TELEPHONY)
     val rooms = Mesh.rooms.values.filter { !it.public }.sortedBy { it.index }
-    var error by remember { mutableStateOf("") }
-    var consent by remember { mutableStateOf(false) }
+    var error by rememberSaveable { mutableStateOf("") }
+    var consent by rememberSaveable { mutableStateOf(false) }
     val ask = androidx.activity.compose.rememberLauncherForActivityResult(
         androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions(),
     ) {
@@ -667,8 +675,8 @@ fun RelayScreen(onBack: () -> Unit) {
 /** Write an SMS that the room's relay phone sends: becomes "/sms <number> <text>". */
 @Composable
 fun SmsDialog(onDismiss: () -> Unit, onSend: (String) -> Unit) {
-    var number by remember { mutableStateOf("") }
-    var text by remember { mutableStateOf("") }
+    var number by rememberSaveable { mutableStateOf("") }
+    var text by rememberSaveable { mutableStateOf("") }
     val digits = dialable(number)
     val ctx = LocalContext.current
     // The system picker hands back just the chosen number, so no contacts permission is needed.

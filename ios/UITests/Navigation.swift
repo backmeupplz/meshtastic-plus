@@ -2,8 +2,7 @@ import XCTest
 
 /// Moving around Home the same way on every display. Compact widths show Chats and Nodes as tabs (a tab bar on most
 /// phones, a floating rail on iPhone Duo's cover display) and push conversations; regular ones (Duo's inner display,
-/// iPad in a `TARGETED_DEVICE_FAMILY=1,2` build) switch Chats and Nodes in the sidebar and show the conversation next
-/// to it. Either way they're buttons; the sidebar's Chats carries the unread count in its label.
+/// iPad) switch Chats and Nodes in the sidebar and show the conversation next to it. Either way they're buttons; the sidebar's Chats carries the unread count in its label.
 extension XCUIApplication {
     /// An exact label wins: in Indonesian and Vietnamese, Nodes is "Node", which the "Node Demo" device row also starts with.
     func tab(_ name: String) {
