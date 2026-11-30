@@ -18,10 +18,15 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.hardware.usb.UsbManager
+import android.net.nsd.NsdManager
+import android.net.nsd.NsdServiceInfo
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.ParcelFileDescriptor
 import android.os.SystemClock
+import android.system.Os
+import android.system.OsConstants
 import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -122,12 +127,59 @@ const val TCP_PORT = 4403
 /** A typed node address as saved: no scheme or path (`http://192.168.1.20/` → `192.168.1.20`). */
 fun tcpAddress(typed: String) = typed.trim().substringAfter("://").substringBefore('/')
 
-/** A saved node address to host and port: `192.168.1.20`, `node.local:4403`, `fe80::1`, `[fe80::1]:4403`. */
-fun tcpEndpoint(address: String): Pair<String, Int> {
-    val port = address.substringAfterLast(':', "").toIntOrNull()
+/**
+ * A saved node address to host and port: `192.168.1.20`, `node.local:4403`, `fe80::1`, `[fe80::1]:4403`.
+ * Null when it can't be one (`host:abc`, `host:99999`, `:4403`).
+ */
+fun tcpEndpoint(address: String): Pair<String, Int>? {
     // Bare IPv6 has several colons and no port: split one off only after a single colon or a bracketed host.
-    return if (port != null && (address.count { it == ':' } == 1 || address.startsWith('['))) address.substringBeforeLast(':').removeSurrounding("[", "]") to port
-    else address.removeSurrounding("[", "]") to TCP_PORT
+    val split = if (address.startsWith('[')) "]:" in address else address.count { it == ':' } == 1
+    val host = (if (split) address.substringBeforeLast(':') else address).removeSurrounding("[", "]")
+    val port = if (split) address.substringAfterLast(':').toIntOrNull()?.takeIf { it in 1..65535 } ?: return null else TCP_PORT
+    return if (host.isEmpty() || host.any { it.isWhitespace() || it in "[]/" }) null else host to port
+}
+
+/**
+ * Nodes with Wi-Fi announce their API over mDNS as _meshtastic._tcp. Calls [found] on the main thread with each one's
+ * short name, address and node id (`!a1b2c3d4`) until the returned function stops it. Every node calls itself
+ * "Meshtastic" there, so the short name and id come from its TXT record.
+ */
+@Suppress("DEPRECATION") // resolveService/host: the API 34 replacements don't exist on 31-33
+fun browseWifiNodes(ctx: Context, found: (name: String, host: String, id: String) -> Unit): () -> Unit {
+    val nsd = ctx.getSystemService(NsdManager::class.java)
+    val main = Handler(Looper.getMainLooper())
+    val pending = ArrayDeque<NsdServiceInfo>()
+    var resolving = false
+    var stopped = false
+    fun txt(i: NsdServiceInfo, key: String) = i.attributes[key]?.let { String(it) }.orEmpty()
+    fun next() { // resolves one at a time: older Android refuses a second resolve while one is running
+        if (resolving || stopped) return
+        val s = pending.removeFirstOrNull() ?: return
+        resolving = true
+        nsd.resolveService(s, object : NsdManager.ResolveListener {
+            override fun onServiceResolved(i: NsdServiceInfo) = main.post {
+                val host = i.host?.hostAddress
+                if (host != null && !stopped) found(txt(i, "shortname").ifEmpty { i.serviceName }, host, txt(i, "id"))
+                resolving = false; next()
+            }.let {}
+            override fun onResolveFailed(i: NsdServiceInfo, error: Int) = main.post { resolving = false; next() }.let {}
+        })
+    }
+    val listener = object : NsdManager.DiscoveryListener {
+        override fun onServiceFound(s: NsdServiceInfo) = main.post { pending += s; next() }.let {}
+        override fun onServiceLost(s: NsdServiceInfo) {}
+        override fun onDiscoveryStarted(type: String) {}
+        override fun onDiscoveryStopped(type: String) {}
+        override fun onStartDiscoveryFailed(type: String, error: Int) {}
+        override fun onStopDiscoveryFailed(type: String, error: Int) {}
+    }
+    runCatching { nsd.discoverServices("_meshtastic._tcp", NsdManager.PROTOCOL_DNS_SD, listener) }
+    return {
+        main.post {
+            stopped = true; pending.clear()
+            runCatching { nsd.stopServiceDiscovery(listener) }
+        }
+    }
 }
 private val DEFAULT_NAME = Regex("Meshtastic [0-9a-f]{4}")
 
@@ -179,9 +231,12 @@ object Mesh {
     private val heartbeat = object : Runnable {
         override fun run() {
             link?.send(Pb().msg(7, Pb()).build()) // keeps the serial API session alive
-            main.postDelayed(this, 60_000)
+            main.postDelayed(this, heartbeatMs)
         }
     }
+
+    // Wi-Fi: often enough that a node gone dead fails it (see [TcpLink]) in well under a minute.
+    private val heartbeatMs get() = if (link is TcpLink) TcpLink.HEARTBEAT_MS else 60_000L
 
     private var lastRx = 0L // uptime of the last FromRadio frame
     /** Asks a node that just restarted for its state until it answers: it drops frames that arrive before its config has loaded. */
@@ -261,8 +316,8 @@ object Mesh {
         else -> connectBle(key)
     }
 
-    /** A node on the same Wi-Fi network, by IP address or host name. */
-    fun connectTcp(typed: String) {
+    /** A node on the same Wi-Fi network, by IP address or host name. [name] shows while connecting to a new address. */
+    fun connectTcp(typed: String, name: String? = null) {
         val host = tcpAddress(typed)
         disconnect()
         MeshService.start(ctx)
@@ -270,8 +325,8 @@ object Mesh {
         transport = "Wi-Fi"
         current = TCP + host
         prefs().edit { remove("ble"); putString("tcp", host) }
-        connecting(R.string.connecting_to, R.string.syncing_with, savedName(TCP + host) ?: host)
-        link = TcpLink(host)
+        connecting(R.string.connecting_to, R.string.syncing_with, savedName(TCP + host) ?: name ?: host)
+        link = TcpLink(host, prefs().getLong("num:$TCP$host", 0))
     }
 
     fun connectBle(address: String) {
@@ -356,6 +411,8 @@ object Mesh {
     }
 
     fun disconnect() {
+        stopFinding?.invoke(); stopFinding = null
+        main.removeCallbacks(notOnWifi)
         closeLink()
         current = null
         viaUsb = false
@@ -399,7 +456,19 @@ object Mesh {
         status = syncing?.takeIf { it.first == status }?.second ?: status.ifEmpty { string(R.string.syncing) }
         from.send(Pb().uint(3, Random.nextLong(1, 0xFFFFFFFF)).build()) // want_config_id: node replays its state + queued messages
         main.removeCallbacks(heartbeat)
-        main.postDelayed(heartbeat, 60_000)
+        main.postDelayed(heartbeat, heartbeatMs)
+    }
+
+    /** The Wi-Fi node turned up at a new address (a new DHCP lease): keep it under that one. */
+    fun tcpMoved(from: Link, host: String) = main.post {
+        if (from !== link) return@post
+        val old = current ?: return@post
+        val key = TCP + host
+        saved.removeAll { it.first == key }
+        saved.indexOfFirst { it.first == old }.takeIf { it >= 0 }?.let { saved[it] = key to saved[it].second }
+        saveSaved()
+        current = key
+        prefs().edit { putString("tcp", host); putLong("num:$key", prefs().getLong("num:$old", 0)); remove("num:$old") }
     }
 
     fun restartBle(from: Link, device: BluetoothDevice) = main.postDelayed({
@@ -472,6 +541,7 @@ object Mesh {
             if (!ready) askName = DEFAULT_NAME.matches(myLong) && !prefs().getBoolean("named", false)
             ready = true
             if (current == USB) prefs().edit { putLong("usbNum", myNum) }
+            if (current?.startsWith(TCP) == true) prefs().edit { putLong("num:$current", myNum) } // finds it again after an address change
             current?.takeIf { it != DEMO }?.let { key ->
                 saved.removeAll { it.first == key }
                 saved.add(0, key to myLong)
@@ -642,9 +712,41 @@ object Mesh {
         }
         admin(Pb().uint(65, 1)) // commit_edit_settings: save + restart
         restarting()
+        val wifiBefore = wifiJoins()
         changes.forEach { (section, fields) -> configs[section] = (configs[section] ?: ByteArray(0)) + fields.build() }
         configs[6]?.let { region = Msg(it).long(7).toInt() }
         status = string(R.string.restarting_apply)
+        // ESP32 firmware switches Bluetooth off while Wi-Fi is set up, and back on without it: follow the node.
+        val key = current
+        if (transport == "Bluetooth" && !wifiBefore && wifiJoins()) main.postDelayed({ if (current == key) findOnWifi() }, 1500)
+        if (transport == "Wi-Fi" && wifiBefore && !wifiJoins()) backToBluetooth()
+    }
+
+    /** The node will join a Wi-Fi network (as saved): on ESP32 that also means its Bluetooth is off. */
+    private fun wifiJoins() = hasWifi && configs[4]?.let(::Msg)?.let { it.long(1) == 1L && it.str(3).isNotEmpty() } == true
+
+    private var stopFinding: (() -> Unit)? = null
+    private val notOnWifi = Runnable { disconnect(); status = string(R.string.wifi_not_found) }
+
+    /** Just turned Wi-Fi on over Bluetooth: drop the dead Bluetooth link and wait for the node to show up on the network. */
+    private fun findOnWifi() {
+        val id = "!%08x".format(myNum)
+        val name = myLong
+        closeLink()
+        connected = false
+        status = string(R.string.wifi_switching)
+        stopFinding = browseWifiNodes(ctx) { _, host, found -> if (found == id && stopFinding != null) connectTcp(host, name) }
+        main.postDelayed(notOnWifi, 120_000) // a wrong password: the node never joins (and its Bluetooth stays off)
+    }
+
+    /** Wi-Fi off (or settings reset) over Wi-Fi: the node comes back on Bluetooth only, so stop knocking at its address. */
+    private fun backToBluetooth() {
+        val key = current
+        main.postDelayed({
+            if (current != key) return@postDelayed
+            disconnect()
+            status = string(R.string.wifi_off_use_bluetooth)
+        }, 1500) // let the request reach the node before we drop the link
     }
 
     /**
@@ -686,6 +788,7 @@ object Mesh {
         if (kind == 100) nodes.values.filter { !it.favorite && it.num != myNum }.forEach { nodes.remove(it.num) }
         else prefs().edit { remove("named") } // its name is back to the default: offer to pick one again
         val address = current
+        if (kind != 100 && address?.startsWith(TCP) == true) backToBluetooth() // the reset turns Wi-Fi off
         val freezes = resetFreezes() // before disconnect() forgets the firmware version
         if (kind == 94 && address != null && address != USB && !address.startsWith(TCP)) {
             // The node erased its half of our pairing, so this device entry is dead: drop it and let the user pair the
@@ -998,8 +1101,9 @@ class UsbLink(private val port: UsbSerialPort) : Link, SerialInputOutputManager.
 /**
  * Meshtastic serial API over TCP (port 4403), for nodes on the same Wi-Fi network. Same framing as USB.
  * Keeps reconnecting until closed: the node drops the socket every time it restarts (e.g. after saving settings).
+ * [num] is the node's number once known: if it stops answering at [host], it's looked up by mDNS at a new address.
  */
-class TcpLink(private val host: String) : Link {
+class TcpLink(@Volatile private var host: String, private val num: Long) : Link {
     @Volatile private var closed = false
     @Volatile private var socket: java.net.Socket? = null
     private val writer = java.util.concurrent.Executors.newSingleThreadExecutor()
@@ -1007,14 +1111,26 @@ class TcpLink(private val host: String) : Link {
     init { Thread(::run, "tcp").start() }
 
     private fun run() {
+        var failures = 0
         while (!closed) {
+            val (h, port) = tcpEndpoint(host) ?: return Mesh.failed(this, string(R.string.bad_address)).let {}
             try {
                 val s = java.net.Socket()
                 socket = s
                 if (closed) return s.close()
-                val (h, port) = tcpEndpoint(host)
                 s.connect(java.net.InetSocketAddress(h, port), 5000)
                 s.tcpNoDelay = true
+                // The firmware answers every heartbeat (QueueStatus), so silence while its TCP stack still ACKs means the
+                // node is hung: TCP_USER_TIMEOUT below can't see that, a read timeout can.
+                s.soTimeout = (3 * HEARTBEAT_MS).toInt()
+                failures = 0
+                // A node that loses power or leaves the network never closes the socket, and Android would keep resending
+                // for ~15 min. Give up on data it doesn't acknowledge for DEAD_MS instead: a heartbeat goes every HEARTBEAT_MS.
+                try {
+                    ParcelFileDescriptor.fromSocket(s).use { Os.setsockoptInt(it.fileDescriptor, OsConstants.IPPROTO_TCP, OsConstants.TCP_USER_TIMEOUT, DEAD_MS) }
+                } catch (e: Exception) {
+                    Log.w("TcpLink", "TCP_USER_TIMEOUT: ${e.message}")
+                }
                 val deframer = Deframer({ Mesh.fromRadio(this, it) })
                 s.getOutputStream().write(ByteArray(32) { 0xC3.toByte() }) // same wake-up as the serial API
                 Mesh.linkUp(this)
@@ -1027,12 +1143,26 @@ class TcpLink(private val host: String) : Link {
                 }
             } catch (e: Exception) {
                 if (!closed) Log.w("TcpLink", "$host: ${e.message}")
+                failures++
             }
             socket?.let { runCatching { it.close() } }
             if (closed) return
             Mesh.linkDown(this, string(R.string.out_of_reach))
+            // Maybe it got a new address from the router: ask mDNS, right away and then every ~2 min while it's away.
+            if (num != 0L && failures % 15 == 1) find()?.takeIf { it != host }?.let { host = it; Mesh.tcpMoved(this, it) }
             Thread.sleep(3000)
         }
+    }
+
+    /** The address the node with [num] announces over mDNS, if it shows up within a few seconds. */
+    private fun find(): String? {
+        val id = "!%08x".format(num)
+        val done = java.util.concurrent.CountDownLatch(1)
+        var at: String? = null
+        val stop = browseWifiNodes(Mesh.appContext) { _, h, i -> if (i == id && at == null) { at = h; done.countDown() } }
+        done.await(8, java.util.concurrent.TimeUnit.SECONDS)
+        stop()
+        return at
     }
 
     override fun send(toRadio: ByteArray) {
@@ -1047,5 +1177,10 @@ class TcpLink(private val host: String) : Link {
         closed = true
         socket?.let { runCatching { it.close() } }
         writer.shutdown()
+    }
+
+    companion object {
+        const val HEARTBEAT_MS = 30_000L
+        const val DEAD_MS = 20_000
     }
 }

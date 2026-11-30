@@ -16,8 +16,6 @@ import android.content.ClipboardManager
 import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
-import android.net.nsd.NsdManager
-import android.net.nsd.NsdServiceInfo
 import android.hardware.usb.UsbManager
 import android.os.Build
 import android.os.Bundle
@@ -1705,9 +1703,10 @@ fun Composer(
 fun WifiDialog(onDismiss: () -> Unit, onConnect: (String) -> Unit) {
     var address by rememberSaveable { mutableStateOf("") }
     val found = rememberWifiNodes()
+    val valid = tcpEndpoint(tcpAddress(address)) != null
     AlertDialog(
         onDismiss,
-        { TextButton({ onConnect(address.trim()) }, enabled = address.isNotBlank()) { Text(stringResource(R.string.connect)) } },
+        { TextButton({ onConnect(address.trim()) }, enabled = valid) { Text(stringResource(R.string.connect)) } },
         dismissButton = { TextButton(onDismiss) { Text(stringResource(R.string.cancel)) } },
         icon = { Icon(Icons.Rounded.Wifi, null) },
         title = { Text(stringResource(R.string.connect_wifi)) },
@@ -1725,48 +1724,26 @@ fun WifiDialog(onDismiss: () -> Unit, onConnect: (String) -> Unit) {
                 OutlinedTextField(
                     address, { address = it }, Modifier.fillMaxWidth(), singleLine = true,
                     label = { Text(stringResource(R.string.node_address)) }, placeholder = { Text("192.168.1.20") },
+                    isError = address.isNotBlank() && !valid,
+                    supportingText = if (address.isNotBlank() && !valid) { { Text(stringResource(R.string.bad_address)) } } else null,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go),
-                    keyboardActions = KeyboardActions(onGo = { if (address.isNotBlank()) onConnect(address.trim()) }),
+                    keyboardActions = KeyboardActions(onGo = { if (valid) onConnect(address.trim()) }),
                 )
             }
         },
     )
 }
 
-/** Nodes with Wi-Fi announce their API over mDNS as _meshtastic._tcp: name to address, while on screen. */
-@Suppress("DEPRECATION") // resolveService/host: the API 34 replacements don't exist on 31-33
+/** Nodes on the Wi-Fi network (see [browseWifiNodes]): name to address, while on screen. */
 @Composable
 fun rememberWifiNodes(): List<Pair<String, String>> {
     val ctx = LocalContext.current
     val found = remember { mutableStateListOf<Pair<String, String>>() }
     DisposableEffect(Unit) {
-        val nsd = ctx.getSystemService(NsdManager::class.java)
-        val main = android.os.Handler(android.os.Looper.getMainLooper())
-        val pending = ArrayDeque<NsdServiceInfo>()
-        var resolving = false
-        fun next() { // resolves one at a time: older Android refuses a second resolve while one is running
-            if (resolving) return
-            val s = pending.removeFirstOrNull() ?: return
-            resolving = true
-            nsd.resolveService(s, object : NsdManager.ResolveListener {
-                override fun onServiceResolved(i: NsdServiceInfo) = main.post {
-                    val host = i.host?.hostAddress
-                    if (host != null && found.none { it.second == host }) found += i.serviceName to host
-                    resolving = false; next()
-                }.let {}
-                override fun onResolveFailed(i: NsdServiceInfo, error: Int) = main.post { resolving = false; next() }.let {}
-            })
+        val stop = browseWifiNodes(ctx) { name, host, id ->
+            if (found.none { it.second == host }) found += listOf(name, id).filter { it.isNotEmpty() }.joinToString(" · ") to host
         }
-        val listener = object : NsdManager.DiscoveryListener {
-            override fun onServiceFound(s: NsdServiceInfo) = main.post { pending += s; next() }.let {}
-            override fun onServiceLost(s: NsdServiceInfo) {}
-            override fun onDiscoveryStarted(type: String) {}
-            override fun onDiscoveryStopped(type: String) {}
-            override fun onStartDiscoveryFailed(type: String, error: Int) {}
-            override fun onStopDiscoveryFailed(type: String, error: Int) {}
-        }
-        runCatching { nsd.discoverServices("_meshtastic._tcp", NsdManager.PROTOCOL_DNS_SD, listener) }
-        onDispose { pending.clear(); runCatching { nsd.stopServiceDiscovery(listener) }; main.removeCallbacksAndMessages(null) }
+        onDispose { stop() }
     }
     return found
 }

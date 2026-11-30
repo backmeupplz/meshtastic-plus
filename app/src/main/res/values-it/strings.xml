@@ -496,4 +496,11 @@
     <string name="connect">Connetti</string>
     <string name="more_options">Altre opzioni</string>
     <string name="remove_device_wifi_body">Sparisce da I tuoi dispositivi. Il nodo in sé non viene modificato; ricollegalo via Wi-Fi per usarlo.</string>
+    <string name="bad_address">Non è un indirizzo di nodo</string>
+    <string name="wifi_cut_off">Sei collegato a questo nodo via Wi-Fi. Dopo questa modifica potrebbe lasciare questa rete, e l\'app non potrà raggiungerlo finché non lo colleghi via Bluetooth o con un cavo USB.</string>
+    <string name="reset_wifi_note">Sei collegato via Wi-Fi, e questo cancella anche le impostazioni Wi-Fi del nodo: dopo collegalo via Bluetooth o con un cavo USB.</string>
+    <string name="update_not_over_wifi">Gli aggiornamenti passano via Bluetooth o cavo USB, non via Wi-Fi: prima collega il nodo in uno di questi modi.</string>
+    <string name="wifi_switching">Cerco il nodo sul Wi-Fi…</string>
+    <string name="wifi_not_found">Il nodo non è comparso sul Wi-Fi. Se il suo schermo mostra un indirizzo, connettiti via Wi-Fi con quello. Se non riesce a entrare nella rete, il suo Bluetooth resta spento: collegalo con un cavo USB e disattiva il Wi-Fi.</string>
+    <string name="wifi_off_use_bluetooth">Il Wi-Fi del nodo ora è spento, quindi è di nuovo su Bluetooth. Connettiti con Bluetooth.</string>
 </resources>

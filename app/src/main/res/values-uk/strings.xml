@@ -502,4 +502,11 @@
     <string name="connect">Підключити</string>
     <string name="more_options">Більше</string>
     <string name="remove_device_wifi_body">Пристрій зникне з розділу «Ваші пристрої». Сам вузол не зміниться; щоб знову ним користуватися, підключіть його через Wi-Fi.</string>
+    <string name="bad_address">Це не адреса вузла</string>
+    <string name="wifi_cut_off">Ви підключені до цього вузла через Wi-Fi. Після цієї зміни він може залишити цю мережу, і застосунок не дістанеться до нього, доки ви не підключитеся через Bluetooth або USB-кабель.</string>
+    <string name="reset_wifi_note">Ви підключені через Wi-Fi, і це також зітре налаштування Wi-Fi вузла: після цього підключіться до нього через Bluetooth або USB-кабель.</string>
+    <string name="update_not_over_wifi">Оновлення йдуть через Bluetooth або USB-кабель, а не через Wi-Fi: спершу підключіться до вузла одним із цих способів.</string>
+    <string name="wifi_switching">Шукаємо вузол у Wi-Fi…</string>
+    <string name="wifi_not_found">Вузол не з’явився у Wi-Fi. Якщо на його екрані є адреса, підключіться через Wi-Fi з цією адресою. Якщо вузол не може під’єднатися до мережі, його Bluetooth залишається вимкненим: підключіть його USB-кабелем і вимкніть Wi-Fi.</string>
+    <string name="wifi_off_use_bluetooth">Wi-Fi вузла тепер вимкнено, і він знову доступний через Bluetooth. Підключіться через Bluetooth.</string>
 </resources>

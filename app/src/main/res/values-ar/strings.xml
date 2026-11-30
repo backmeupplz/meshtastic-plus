@@ -514,4 +514,11 @@
     <string name="connect">اتصال</string>
     <string name="more_options">خيارات إضافية</string>
     <string name="remove_device_wifi_body">ستختفي من «أجهزتك». لن تتغير العقدة نفسها، اتصل بها مجددًا عبر Wi-Fi لاستخدامها.</string>
+    <string name="bad_address">هذا ليس عنوان عقدة</string>
+    <string name="wifi_cut_off">أنت متصل بهذه العقدة عبر Wi-Fi. بعد هذا التغيير قد تغادر هذه الشبكة، ولن يصل إليها التطبيق حتى تتصل بها عبر Bluetooth أو كابل USB.</string>
+    <string name="reset_wifi_note">أنت متصل عبر Wi-Fi، وهذا يمسح أيضًا إعدادات Wi-Fi في العقدة: اتصل بها بعد ذلك عبر Bluetooth أو كابل USB.</string>
+    <string name="update_not_over_wifi">تتم التحديثات عبر Bluetooth أو كابل USB، وليس عبر Wi-Fi: اتصل بالعقدة بإحدى هاتين الطريقتين أولًا.</string>
+    <string name="wifi_switching">جارٍ البحث عن العقدة على Wi-Fi…</string>
+    <string name="wifi_not_found">لم تظهر العقدة على Wi-Fi. إن كانت شاشتها تعرض عنوانًا فاتصل عبر Wi-Fi باستخدامه. وإن لم تستطع الانضمام إلى الشبكة يبقى البلوتوث فيها متوقفًا: وصِّلها بكابل USB وأوقف Wi-Fi.</string>
+    <string name="wifi_off_use_bluetooth">أصبح Wi-Fi العقدة متوقفًا، فعادت متاحة عبر البلوتوث. اتصل عبر البلوتوث.</string>
 </resources>

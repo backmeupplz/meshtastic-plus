@@ -484,4 +484,11 @@
     <string name="connect">连接</string>
     <string name="more_options">更多选项</string>
     <string name="remove_device_wifi_body">它会从“我的设备”中消失。节点本身不会改变；重新通过 Wi-Fi 连接即可再次使用。</string>
+    <string name="bad_address">不是有效的节点地址</string>
+    <string name="wifi_cut_off">你正通过 Wi-Fi 连接这个节点。更改后它可能会离开这个网络，在你通过蓝牙或 USB 数据线连接之前，应用将无法找到它。</string>
+    <string name="reset_wifi_note">你正通过 Wi-Fi 连接，这也会清除节点的 Wi-Fi 设置：之后请通过蓝牙或 USB 数据线连接它。</string>
+    <string name="update_not_over_wifi">更新需要通过蓝牙或 USB 数据线进行，不能通过 Wi-Fi：请先用其中一种方式连接节点。</string>
+    <string name="wifi_switching">正在 Wi-Fi 中查找节点…</string>
+    <string name="wifi_not_found">没有在 Wi-Fi 中找到节点。如果节点屏幕上显示了地址，请用该地址通过 Wi-Fi 连接。如果节点无法加入网络，它的蓝牙会保持关闭：请用 USB 线连接并关闭 Wi-Fi。</string>
+    <string name="wifi_off_use_bluetooth">节点的 Wi-Fi 已关闭，已恢复蓝牙。请通过蓝牙连接。</string>
 </resources>

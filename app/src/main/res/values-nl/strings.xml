@@ -490,4 +490,11 @@
     <string name="connect">Verbind</string>
     <string name="more_options">Meer opties</string>
     <string name="remove_device_wifi_body">Hij verdwijnt uit ‘Je apparaten’. De node zelf verandert niet; verbind opnieuw via wifi om hem te gebruiken.</string>
+    <string name="bad_address">Geen geldig node-adres</string>
+    <string name="wifi_cut_off">Je bent via wifi met deze node verbonden. Na deze wijziging verlaat hij mogelijk dit netwerk, en de app kan hem pas weer bereiken als je verbindt via Bluetooth of een USB-kabel.</string>
+    <string name="reset_wifi_note">Je bent via wifi verbonden, en dit wist ook de wifi-instellingen van de node: verbind daarna via Bluetooth of een USB-kabel.</string>
+    <string name="update_not_over_wifi">Updates gaan via Bluetooth of een USB-kabel, niet via wifi: verbind eerst op een van die manieren met de node.</string>
+    <string name="wifi_switching">Node zoeken op wifi…</string>
+    <string name="wifi_not_found">De node is niet op wifi verschenen. Staat er een adres op zijn scherm, verbind dan via wifi met dat adres. Komt hij niet op het netwerk, dan blijft zijn bluetooth uit: sluit hem aan met een USB-kabel en zet wifi uit.</string>
+    <string name="wifi_off_use_bluetooth">De wifi van de node staat nu uit, dus hij is weer via bluetooth bereikbaar. Verbind via bluetooth.</string>
 </resources>

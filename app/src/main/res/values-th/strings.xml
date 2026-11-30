@@ -484,4 +484,11 @@
     <string name="connect">เชื่อมต่อ</string>
     <string name="more_options">ตัวเลือกเพิ่มเติม</string>
     <string name="remove_device_wifi_body">โหนดจะหายไปจากอุปกรณ์ของคุณ ตัวโหนดเองไม่มีการเปลี่ยนแปลง เชื่อมต่อผ่าน Wi-Fi อีกครั้งเพื่อใช้งาน</string>
+    <string name="bad_address">ไม่ใช่ที่อยู่ของโหนด</string>
+    <string name="wifi_cut_off">คุณเชื่อมต่อกับโหนดนี้ผ่าน Wi-Fi หลังการเปลี่ยนแปลงนี้ โหนดอาจออกจากเครือข่ายนี้ และแอปจะเข้าถึงไม่ได้จนกว่าคุณจะเชื่อมต่อผ่าน Bluetooth หรือสาย USB</string>
+    <string name="reset_wifi_note">คุณเชื่อมต่อผ่าน Wi-Fi และการนี้จะลบการตั้งค่า Wi-Fi ของโหนดด้วย หลังจากนั้นให้เชื่อมต่อผ่าน Bluetooth หรือสาย USB</string>
+    <string name="update_not_over_wifi">การอัปเดตทำผ่าน Bluetooth หรือสาย USB ไม่ใช่ Wi-Fi ให้เชื่อมต่อกับโหนดด้วยวิธีใดวิธีหนึ่งก่อน</string>
+    <string name="wifi_switching">กำลังค้นหาโหนดบน Wi-Fi…</string>
+    <string name="wifi_not_found">ไม่พบโหนดบน Wi-Fi ถ้าหน้าจอของโหนดแสดงที่อยู่ ให้เชื่อมต่อผ่าน Wi-Fi ด้วยที่อยู่นั้น ถ้าโหนดเข้าร่วมเครือข่ายไม่ได้ Bluetooth ของโหนดจะยังปิดอยู่ ให้เสียบสาย USB แล้วปิด Wi-Fi</string>
+    <string name="wifi_off_use_bluetooth">ตอนนี้ Wi-Fi ของโหนดปิดแล้ว จึงกลับมาใช้ Bluetooth ได้ เชื่อมต่อด้วย Bluetooth</string>
 </resources>

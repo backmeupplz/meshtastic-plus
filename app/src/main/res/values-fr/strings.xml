@@ -496,4 +496,11 @@
     <string name="connect">Connecter</string>
     <string name="more_options">Plus d\'options</string>
     <string name="remove_device_wifi_body">Il disparaît de Vos appareils. Le nœud lui-même n\'est pas modifié ; reconnectez-le via Wi-Fi pour l\'utiliser.</string>
+    <string name="bad_address">Ce n\'est pas une adresse de nœud</string>
+    <string name="wifi_cut_off">Vous êtes connecté à ce nœud en Wi-Fi. Après ce changement, il peut quitter ce réseau, et l\'app ne pourra plus le joindre tant que vous ne vous connectez pas en Bluetooth ou par câble USB.</string>
+    <string name="reset_wifi_note">Vous êtes connecté en Wi-Fi, et cela efface aussi les réglages Wi-Fi du nœud : connectez-vous-y ensuite en Bluetooth ou par câble USB.</string>
+    <string name="update_not_over_wifi">Les mises à jour passent par Bluetooth ou un câble USB, pas par le Wi-Fi : connectez-vous d\'abord au nœud de l\'une de ces façons.</string>
+    <string name="wifi_switching">Recherche du nœud sur le Wi-Fi…</string>
+    <string name="wifi_not_found">Le nœud n\'est pas apparu sur le Wi-Fi. Si son écran affiche une adresse, connectez-vous via Wi-Fi avec celle-ci. S\'il ne peut pas rejoindre le réseau, son Bluetooth reste éteint : branchez-le avec un câble USB et désactivez le Wi-Fi.</string>
+    <string name="wifi_off_use_bluetooth">Le Wi-Fi du nœud est maintenant désactivé, il est de nouveau joignable en Bluetooth. Connectez-vous en Bluetooth.</string>
 </resources>

@@ -484,4 +484,11 @@
     <string name="connect">Hubungkan</string>
     <string name="more_options">Opsi lainnya</string>
     <string name="remove_device_wifi_body">Node akan hilang dari Perangkat Anda. Node-nya sendiri tidak berubah; hubungkan lagi lewat Wi-Fi untuk menggunakannya.</string>
+    <string name="bad_address">Bukan alamat node</string>
+    <string name="wifi_cut_off">Anda terhubung ke node ini lewat Wi-Fi. Setelah perubahan ini node bisa keluar dari jaringan ini, dan aplikasi tidak bisa menjangkaunya sampai Anda menghubungkannya lewat Bluetooth atau kabel USB.</string>
+    <string name="reset_wifi_note">Anda terhubung lewat Wi-Fi, dan ini juga menghapus pengaturan Wi-Fi node: setelahnya hubungkan lewat Bluetooth atau kabel USB.</string>
+    <string name="update_not_over_wifi">Pembaruan dilakukan lewat Bluetooth atau kabel USB, bukan Wi-Fi: hubungkan dulu node dengan salah satu cara itu.</string>
+    <string name="wifi_switching">Mencari node di Wi-Fi…</string>
+    <string name="wifi_not_found">Node tidak muncul di Wi-Fi. Jika layarnya menampilkan alamat, hubungkan lewat Wi-Fi dengan alamat itu. Jika node tidak bisa masuk ke jaringan, Bluetooth-nya tetap mati: colokkan dengan kabel USB lalu matikan Wi-Fi.</string>
+    <string name="wifi_off_use_bluetooth">Wi-Fi node kini mati, jadi node kembali lewat Bluetooth. Hubungkan dengan Bluetooth.</string>
 </resources>

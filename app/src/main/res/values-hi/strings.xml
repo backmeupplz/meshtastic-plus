@@ -490,4 +490,11 @@
     <string name="connect">कनेक्ट करें</string>
     <string name="more_options">और विकल्प</string>
     <string name="remove_device_wifi_body">यह \"आपके डिवाइस\" से हट जाएगा। नोड में कोई बदलाव नहीं होगा; इसे फिर से इस्तेमाल करने के लिए Wi-Fi से दोबारा कनेक्ट करें।</string>
+    <string name="bad_address">यह नोड का पता नहीं है</string>
+    <string name="wifi_cut_off">आप इस नोड से Wi-Fi पर जुड़े हैं। इस बदलाव के बाद यह इस नेटवर्क से हट सकता है, और जब तक आप Bluetooth या USB केबल से कनेक्ट नहीं करते, ऐप उस तक नहीं पहुँच पाएगा।</string>
+    <string name="reset_wifi_note">आप Wi-Fi पर जुड़े हैं, और इससे नोड की Wi-Fi सेटिंग्स भी मिट जाएँगी: इसके बाद उसे Bluetooth या USB केबल से कनेक्ट करें।</string>
+    <string name="update_not_over_wifi">अपडेट Bluetooth या USB केबल से होते हैं, Wi-Fi से नहीं: पहले इनमें से किसी एक तरीके से नोड से कनेक्ट करें।</string>
+    <string name="wifi_switching">Wi-Fi पर नोड खोजा जा रहा है…</string>
+    <string name="wifi_not_found">नोड Wi-Fi पर नहीं दिखा। अगर उसकी स्क्रीन पर कोई पता दिखता है, तो उससे Wi-Fi पर कनेक्ट करें। अगर वह नेटवर्क से नहीं जुड़ पाता, तो उसका Bluetooth बंद रहता है: उसे USB केबल से जोड़ें और Wi-Fi बंद करें।</string>
+    <string name="wifi_off_use_bluetooth">नोड का Wi-Fi अब बंद है, इसलिए वह फिर से Bluetooth पर है। Bluetooth से कनेक्ट करें।</string>
 </resources>

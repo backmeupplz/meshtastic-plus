@@ -492,4 +492,11 @@
     <string name="connect">Connect</string>
     <string name="more_options">More options</string>
     <string name="remove_device_wifi_body">It disappears from Your devices. The node itself isn\'t changed; connect over Wi-Fi again to use it.</string>
+    <string name="bad_address">Not a node address</string>
+    <string name="wifi_cut_off">You\'re connected to this node over Wi-Fi. After this change it may leave this network, and the app can\'t reach it until you connect over Bluetooth or a USB cable.</string>
+    <string name="reset_wifi_note">You\'re connected over Wi-Fi, and this also erases the node\'s Wi-Fi settings: connect to it over Bluetooth or a USB cable afterwards.</string>
+    <string name="update_not_over_wifi">Updates go over Bluetooth or a USB cable, not Wi-Fi: connect to the node one of those ways first.</string>
+    <string name="wifi_switching">Looking for the node on Wi-Fi…</string>
+    <string name="wifi_not_found">The node didn\'t show up on Wi-Fi. If its screen shows an address, connect over Wi-Fi with it. If it can\'t join the network, its Bluetooth stays off: plug it in with a USB cable and turn Wi-Fi off.</string>
+    <string name="wifi_off_use_bluetooth">The node\'s Wi-Fi is off now, so it\'s back on Bluetooth. Connect with Bluetooth.</string>
 </resources>

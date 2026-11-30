@@ -490,4 +490,11 @@
     <string name="connect">Bağlan</string>
     <string name="more_options">Diğer seçenekler</string>
     <string name="remove_device_wifi_body">Cihazların listesinden kaldırılır. Düğümün kendisi değişmez; yeniden kullanmak için Wi-Fi ile tekrar bağlan.</string>
+    <string name="bad_address">Bu bir düğüm adresi değil</string>
+    <string name="wifi_cut_off">Bu düğüme Wi-Fi ile bağlısın. Bu değişiklikten sonra bu ağdan ayrılabilir ve Bluetooth ya da USB kablosuyla bağlanana kadar uygulama ona ulaşamaz.</string>
+    <string name="reset_wifi_note">Wi-Fi ile bağlısın ve bu işlem düğümün Wi-Fi ayarlarını da siler: ardından ona Bluetooth ya da USB kablosuyla bağlan.</string>
+    <string name="update_not_over_wifi">Güncellemeler Wi-Fi ile değil, Bluetooth ya da USB kablosuyla yapılır: önce düğüme bu yollardan biriyle bağlan.</string>
+    <string name="wifi_switching">Düğüm Wi-Fi\'da aranıyor…</string>
+    <string name="wifi_not_found">Düğüm Wi-Fi\'da görünmedi. Ekranında bir adres varsa onunla Wi-Fi üzerinden bağlan. Ağa katılamıyorsa Bluetooth\'u kapalı kalır: USB kabloyla bağla ve Wi-Fi\'ı kapat.</string>
+    <string name="wifi_off_use_bluetooth">Düğümün Wi-Fi\'ı artık kapalı, yani yeniden Bluetooth\'ta. Bluetooth ile bağlan.</string>
 </resources>

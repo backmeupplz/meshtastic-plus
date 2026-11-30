@@ -502,4 +502,11 @@
     <string name="connect">Подключить</string>
     <string name="more_options">Ещё</string>
     <string name="remove_device_wifi_body">Устройство пропадёт из раздела «Ваши устройства». Сам узел не изменится; чтобы снова им пользоваться, подключите его по Wi-Fi.</string>
+    <string name="bad_address">Это не адрес узла</string>
+    <string name="wifi_cut_off">Вы подключены к этому узлу по Wi-Fi. После этого изменения он может покинуть эту сеть, и приложение не достучится до него, пока вы не подключитесь по Bluetooth или USB-кабелю.</string>
+    <string name="reset_wifi_note">Вы подключены по Wi-Fi, а это также сотрёт настройки Wi-Fi узла: после этого подключитесь к нему по Bluetooth или USB-кабелю.</string>
+    <string name="update_not_over_wifi">Обновления идут по Bluetooth или USB-кабелю, а не по Wi-Fi: сначала подключитесь к узлу одним из этих способов.</string>
+    <string name="wifi_switching">Ищем узел в Wi-Fi…</string>
+    <string name="wifi_not_found">Узел не появился в Wi-Fi. Если на его экране есть адрес, подключитесь по Wi-Fi с этим адресом. Если узел не может подключиться к сети, его Bluetooth остаётся выключенным: подключите его USB-кабелем и выключите Wi-Fi.</string>
+    <string name="wifi_off_use_bluetooth">Wi-Fi узла теперь выключен, и он снова доступен по Bluetooth. Подключитесь по Bluetooth.</string>
 </resources>

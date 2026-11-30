@@ -490,4 +490,11 @@
     <string name="connect">Verbinden</string>
     <string name="more_options">Weitere Optionen</string>
     <string name="remove_device_wifi_body">Er verschwindet aus „Deine Geräte“. Der Knoten selbst wird nicht verändert; verbinde ihn wieder über WLAN, um ihn zu nutzen.</string>
+    <string name="bad_address">Keine gültige Knotenadresse</string>
+    <string name="wifi_cut_off">Du bist per WLAN mit diesem Knoten verbunden. Nach dieser Änderung verlässt er womöglich dieses Netz, und die App erreicht ihn erst wieder, wenn du dich per Bluetooth oder USB-Kabel verbindest.</string>
+    <string name="reset_wifi_note">Du bist per WLAN verbunden, und das löscht auch die WLAN-Einstellungen des Knotens: Verbinde dich danach per Bluetooth oder USB-Kabel mit ihm.</string>
+    <string name="update_not_over_wifi">Updates laufen über Bluetooth oder ein USB-Kabel, nicht über WLAN: Verbinde dich zuerst auf einem dieser Wege mit dem Knoten.</string>
+    <string name="wifi_switching">Suche den Knoten im WLAN…</string>
+    <string name="wifi_not_found">Der Knoten ist nicht im WLAN aufgetaucht. Zeigt sein Display eine Adresse, verbinde dich damit über WLAN. Kommt er nicht ins Netz, bleibt sein Bluetooth aus: schließ ihn per USB-Kabel an und schalte WLAN aus.</string>
+    <string name="wifi_off_use_bluetooth">Das WLAN des Knotens ist jetzt aus, er ist wieder über Bluetooth erreichbar. Verbinde dich per Bluetooth.</string>
 </resources>
