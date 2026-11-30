@@ -490,4 +490,10 @@
     <string name="room_internet_on">Conectar la sala a internet</string>
     <string name="room_internet_off">Desconectar la sala de internet</string>
     <string name="mqtt_closed">el servidor cerró la conexión</string>
+    <string name="connect_wifi">Conectar por Wi-Fi</string>
+    <string name="wifi_hint">Los nodos de esta red Wi-Fi aparecen aquí. También puedes escribir la dirección del nodo, que se ve en su pantalla.</string>
+    <string name="node_address">Dirección del nodo</string>
+    <string name="connect">Conectar</string>
+    <string name="more_options">Más opciones</string>
+    <string name="remove_device_wifi_body">Desaparecerá de Tus dispositivos. El nodo no cambia; vuelve a conectarlo por Wi-Fi para usarlo.</string>
 </resources>

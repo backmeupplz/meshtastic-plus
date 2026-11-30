@@ -496,4 +496,10 @@
     <string name="room_internet_on">Подключить комнату к интернету</string>
     <string name="room_internet_off">Отключить комнату от интернета</string>
     <string name="mqtt_closed">сервер закрыл соединение</string>
+    <string name="connect_wifi">Подключить по Wi-Fi</string>
+    <string name="wifi_hint">Узлы в этой сети Wi-Fi появятся здесь. Можно и ввести адрес узла — он показан на его экране.</string>
+    <string name="node_address">Адрес узла</string>
+    <string name="connect">Подключить</string>
+    <string name="more_options">Ещё</string>
+    <string name="remove_device_wifi_body">Устройство пропадёт из раздела «Ваши устройства». Сам узел не изменится; чтобы снова им пользоваться, подключите его по Wi-Fi.</string>
 </resources>

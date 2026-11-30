@@ -478,4 +478,10 @@
     <string name="room_internet_on">Kết nối phòng với internet</string>
     <string name="room_internet_off">Ngắt kết nối phòng khỏi internet</string>
     <string name="mqtt_closed">máy chủ đã đóng kết nối</string>
+    <string name="connect_wifi">Kết nối qua Wi-Fi</string>
+    <string name="wifi_hint">Các node trong mạng Wi-Fi này sẽ hiện ở đây. Bạn cũng có thể nhập địa chỉ của node, hiển thị trên màn hình của nó.</string>
+    <string name="node_address">Địa chỉ node</string>
+    <string name="connect">Kết nối</string>
+    <string name="more_options">Tùy chọn khác</string>
+    <string name="remove_device_wifi_body">Node sẽ biến mất khỏi Thiết bị của bạn. Bản thân node không thay đổi; hãy kết nối lại qua Wi-Fi để dùng.</string>
 </resources>

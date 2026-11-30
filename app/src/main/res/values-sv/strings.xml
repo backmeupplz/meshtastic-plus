@@ -484,4 +484,10 @@
     <string name="room_internet_on">Anslut rummet till internet</string>
     <string name="room_internet_off">Koppla bort rummet från internet</string>
     <string name="mqtt_closed">servern stängde anslutningen</string>
+    <string name="connect_wifi">Anslut via Wi-Fi</string>
+    <string name="wifi_hint">Noder i det här Wi-Fi-nätverket visas här. Du kan också skriva in nodens adress, som syns på dess skärm.</string>
+    <string name="node_address">Nodens adress</string>
+    <string name="connect">Anslut</string>
+    <string name="more_options">Fler alternativ</string>
+    <string name="remove_device_wifi_body">Den försvinner från Dina enheter. Själva noden ändras inte; anslut den via Wi-Fi igen för att använda den.</string>
 </resources>

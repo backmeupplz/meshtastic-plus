@@ -496,4 +496,10 @@
     <string name="room_internet_on">Połącz pokój z internetem</string>
     <string name="room_internet_off">Odłącz pokój od internetu</string>
     <string name="mqtt_closed">serwer zamknął połączenie</string>
+    <string name="connect_wifi">Połącz przez Wi-Fi</string>
+    <string name="wifi_hint">Węzły w tej sieci Wi-Fi pojawią się tutaj. Możesz też wpisać adres węzła widoczny na jego ekranie.</string>
+    <string name="node_address">Adres węzła</string>
+    <string name="connect">Połącz</string>
+    <string name="more_options">Więcej opcji</string>
+    <string name="remove_device_wifi_body">Zniknie z Twoich urządzeń. Sam węzeł się nie zmieni; aby znów go używać, połącz się z nim ponownie przez Wi-Fi.</string>
 </resources>

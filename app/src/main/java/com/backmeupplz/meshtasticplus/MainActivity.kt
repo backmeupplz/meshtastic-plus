@@ -16,6 +16,8 @@ import android.content.ClipboardManager
 import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
+import android.net.nsd.NsdManager
+import android.net.nsd.NsdServiceInfo
 import android.hardware.usb.UsbManager
 import android.os.Build
 import android.os.Bundle
@@ -97,7 +99,9 @@ import androidx.compose.material.icons.rounded.PersonAdd
 import androidx.compose.material.icons.rounded.QrCode2
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Usb
+import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -110,6 +114,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
@@ -325,20 +330,24 @@ fun DeviceRows(onPick: (String) -> Unit) {
             title = { Text(stringResource(R.string.remove_device_title, name.ifEmpty { stringResource(R.string.this_device) })) },
             text = {
                 Text(
-                    if (key == USB) stringResource(R.string.remove_device_usb_body)
-                    else stringResource(R.string.remove_device_ble_body),
+                    stringResource(when {
+                        key == USB -> R.string.remove_device_usb_body
+                        key.startsWith(TCP) -> R.string.remove_device_wifi_body
+                        else -> R.string.remove_device_ble_body
+                    }),
                 )
             },
         )
     }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Mesh.saved.toList().forEach { (key, name) ->
-            if (key != USB && !Mesh.canUseBluetooth()) return@forEach
+            val tcp = key.startsWith(TCP)
+            if (key != USB && !tcp && !Mesh.canUseBluetooth()) return@forEach
             val current = key == Mesh.current
             DeviceRow(
-                if (key == USB) Icons.Rounded.Usb else Icons.Rounded.Bluetooth,
-                name.ifEmpty { key },
-                if (current) Mesh.status else stringResource(if (key == USB) R.string.usb_cable else R.string.bluetooth),
+                if (key == USB) Icons.Rounded.Usb else if (tcp) Icons.Rounded.Wifi else Icons.Rounded.Bluetooth,
+                name.ifEmpty { key.removePrefix(TCP) },
+                if (current) Mesh.status else if (tcp) key.removePrefix(TCP) else stringResource(if (key == USB) R.string.usb_cable else R.string.bluetooth),
                 highlighted = current,
                 onClick = { if (!current) onPick(key) },
             ) {
@@ -377,6 +386,8 @@ fun DeviceRow(
 @Composable
 fun SetupScreen(onRescue: () -> Unit) {
     var scanning by remember { mutableStateOf(false) }
+    var wifi by remember { mutableStateOf(false) }
+    if (wifi) WifiDialog({ wifi = false }) { wifi = false; scanning = false; Mesh.connectTcp(it) }
     val askBluetooth = rememberBluetooth { scanning = true }
     val scroll = rememberScrollState()
     // The scan list sits below the buttons, off screen on most phones: bring it into view.
@@ -441,6 +452,12 @@ fun SetupScreen(onRescue: () -> Unit) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )
+            Spacer(Modifier.height(12.dp))
+            OutlinedButton({ wifi = true }, Modifier.fillMaxWidth().height(56.dp)) {
+                Icon(Icons.Rounded.Wifi, null)
+                Spacer(Modifier.width(10.dp))
+                Text(stringResource(R.string.connect_wifi))
+            }
             if (scanning) NearbyNodes { scanning = false; Mesh.connectBle(it) }
             Spacer(Modifier.height(24.dp))
             TextButton({ scanning = false; Mesh.connectDemo() }) { Text(stringResource(R.string.try_demo)) }
@@ -1062,7 +1079,7 @@ fun SettingsSheet(onDismiss: () -> Unit, onEditName: () -> Unit, onEditRegion: (
                 modifier = Modifier.clickable { onDismiss(); relayScreen.value = true },
             )
             ListItem(
-                leadingContent = { Icon(if (Mesh.transport == "Bluetooth") Icons.Rounded.Bluetooth else Icons.Rounded.Usb, null) },
+                leadingContent = { Icon(when (Mesh.transport) { "Bluetooth" -> Icons.Rounded.Bluetooth; "Wi-Fi" -> Icons.Rounded.Wifi; else -> Icons.Rounded.Usb }, null) },
                 headlineContent = { Text(stringResource(R.string.your_devices)) },
                 supportingContent = { Text(stringResource(R.string.connected_over, transportName())) },
                 modifier = Modifier.clickable { onDismiss(); onDevices() },
@@ -1104,8 +1121,10 @@ fun SettingsSheet(onDismiss: () -> Unit, onEditName: () -> Unit, onEditRegion: (
 @Composable
 fun DevicesSheet(onDismiss: () -> Unit) {
     var adding by remember { mutableStateOf(false) }
+    var wifi by remember { mutableStateOf(false) }
     val askBluetooth = rememberBluetooth { adding = true }
     val switch = { key: String -> onDismiss(); Mesh.connect(key) }
+    if (wifi) WifiDialog({ wifi = false }) { wifi = false; switch(TCP + it) }
     ModalBottomSheet(onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.padding(horizontal = 24.dp).padding(bottom = 24.dp).verticalScroll(rememberScrollState())) {
             Text(if (adding) stringResource(R.string.add_a_device) else stringResource(R.string.your_devices), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
@@ -1133,6 +1152,11 @@ fun DevicesSheet(onDismiss: () -> Unit) {
                             ButtonLabel(stringResource(R.string.usb_cable))
                         }
                     }
+                }
+                OutlinedButton({ wifi = true }, Modifier.fillMaxWidth().padding(top = 12.dp).height(52.dp)) {
+                    Icon(Icons.Rounded.Wifi, null)
+                    Spacer(Modifier.width(8.dp))
+                    ButtonLabel(stringResource(R.string.connect_wifi))
                 }
             }
         }
@@ -1324,23 +1348,35 @@ fun ConversationScreen(convo: String, onBack: () -> Unit, onProfile: (Long) -> U
                 },
                 actions = {
                     val muted = Mesh.isMuted(convo)
-                    IconButton({ Mesh.toggleMute(convo) }) {
-                        Icon(if (muted) Icons.Outlined.NotificationsOff else Icons.Outlined.Notifications, if (muted) stringResource(R.string.unmute) else stringResource(R.string.mute))
-                    }
                     if (peer != 0L && node != null) {
                         IconButton({ Mesh.setFavorite(peer, !node.favorite) }, enabled = Mesh.connected) {
                             Icon(if (node.favorite) Icons.Rounded.Star else Icons.Outlined.StarBorder, stringResource(R.string.favorite))
                         }
                     }
-                    if (room != null && Mesh.mqttOn) {
-                        val online = Mesh.online(room)
-                        IconButton({ Mesh.setOnline(room, !online) }, enabled = Mesh.connected) {
-                            Icon(if (online) Icons.Outlined.Public else Icons.Outlined.PublicOff, stringResource(if (online) R.string.room_internet_off else R.string.room_internet_on))
-                        }
-                    }
                     if (room != null) IconButton({ invite = true }) { Icon(Icons.Rounded.QrCode2, stringResource(R.string.invite)) }
-                    if (room != null && !room.primary) {
-                        IconButton({ leave = true }) { Icon(Icons.AutoMirrored.Outlined.Logout, stringResource(R.string.leave_room)) }
+                    // The rest in a menu, like iOS: more icons squeeze the room's title and grow the bar.
+                    var menu by remember { mutableStateOf(false) }
+                    IconButton({ menu = true }) { Icon(Icons.Rounded.MoreVert, stringResource(R.string.more_options)) }
+                    DropdownMenu(menu, { menu = false }) {
+                        DropdownMenuItem(
+                            { Text(stringResource(if (muted) R.string.unmute else R.string.mute)) },
+                            { menu = false; Mesh.toggleMute(convo) },
+                            leadingIcon = { Icon(if (muted) Icons.Outlined.Notifications else Icons.Outlined.NotificationsOff, null) },
+                        )
+                        if (room != null && Mesh.mqttOn) {
+                            val online = Mesh.online(room)
+                            DropdownMenuItem(
+                                { Text(stringResource(if (online) R.string.room_internet_off else R.string.room_internet_on)) },
+                                { menu = false; Mesh.setOnline(room, !online) },
+                                leadingIcon = { Icon(if (online) Icons.Outlined.PublicOff else Icons.Outlined.Public, null) },
+                                enabled = Mesh.connected,
+                            )
+                        }
+                        if (room != null && !room.primary) DropdownMenuItem(
+                            { Text(stringResource(R.string.leave_room)) },
+                            { menu = false; leave = true },
+                            leadingIcon = { Icon(Icons.AutoMirrored.Outlined.Logout, null) },
+                        )
                     }
                 },
             )
@@ -1662,4 +1698,75 @@ fun Composer(
         }
       }
     }
+}
+
+/** A node on the same Wi-Fi network: the ones that announce themselves, or any address typed in. */
+@Composable
+fun WifiDialog(onDismiss: () -> Unit, onConnect: (String) -> Unit) {
+    var address by rememberSaveable { mutableStateOf("") }
+    val found = rememberWifiNodes()
+    AlertDialog(
+        onDismiss,
+        { TextButton({ onConnect(address.trim()) }, enabled = address.isNotBlank()) { Text(stringResource(R.string.connect)) } },
+        dismissButton = { TextButton(onDismiss) { Text(stringResource(R.string.cancel)) } },
+        icon = { Icon(Icons.Rounded.Wifi, null) },
+        title = { Text(stringResource(R.string.connect_wifi)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Text(stringResource(R.string.wifi_hint))
+                found.forEach { (name, host) ->
+                    ListItem(
+                        headlineContent = { Text(name) }, supportingContent = { Text(host) },
+                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                        modifier = Modifier.clickable { onConnect(host) },
+                    )
+                }
+                Spacer(Modifier.height(12.dp))
+                OutlinedTextField(
+                    address, { address = it }, Modifier.fillMaxWidth(), singleLine = true,
+                    label = { Text(stringResource(R.string.node_address)) }, placeholder = { Text("192.168.1.20") },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go),
+                    keyboardActions = KeyboardActions(onGo = { if (address.isNotBlank()) onConnect(address.trim()) }),
+                )
+            }
+        },
+    )
+}
+
+/** Nodes with Wi-Fi announce their API over mDNS as _meshtastic._tcp: name to address, while on screen. */
+@Suppress("DEPRECATION") // resolveService/host: the API 34 replacements don't exist on 31-33
+@Composable
+fun rememberWifiNodes(): List<Pair<String, String>> {
+    val ctx = LocalContext.current
+    val found = remember { mutableStateListOf<Pair<String, String>>() }
+    DisposableEffect(Unit) {
+        val nsd = ctx.getSystemService(NsdManager::class.java)
+        val main = android.os.Handler(android.os.Looper.getMainLooper())
+        val pending = ArrayDeque<NsdServiceInfo>()
+        var resolving = false
+        fun next() { // resolves one at a time: older Android refuses a second resolve while one is running
+            if (resolving) return
+            val s = pending.removeFirstOrNull() ?: return
+            resolving = true
+            nsd.resolveService(s, object : NsdManager.ResolveListener {
+                override fun onServiceResolved(i: NsdServiceInfo) = main.post {
+                    val host = i.host?.hostAddress
+                    if (host != null && found.none { it.second == host }) found += i.serviceName to host
+                    resolving = false; next()
+                }.let {}
+                override fun onResolveFailed(i: NsdServiceInfo, error: Int) = main.post { resolving = false; next() }.let {}
+            })
+        }
+        val listener = object : NsdManager.DiscoveryListener {
+            override fun onServiceFound(s: NsdServiceInfo) = main.post { pending += s; next() }.let {}
+            override fun onServiceLost(s: NsdServiceInfo) {}
+            override fun onDiscoveryStarted(type: String) {}
+            override fun onDiscoveryStopped(type: String) {}
+            override fun onStartDiscoveryFailed(type: String, error: Int) {}
+            override fun onStopDiscoveryFailed(type: String, error: Int) {}
+        }
+        runCatching { nsd.discoverServices("_meshtastic._tcp", NsdManager.PROTOCOL_DNS_SD, listener) }
+        onDispose { runCatching { nsd.stopServiceDiscovery(listener) }; main.removeCallbacksAndMessages(null) }
+    }
+    return found
 }

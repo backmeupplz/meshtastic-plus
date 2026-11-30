@@ -490,4 +490,10 @@
     <string name="room_internet_on">Collega la stanza a internet</string>
     <string name="room_internet_off">Scollega la stanza da internet</string>
     <string name="mqtt_closed">il server ha chiuso la connessione</string>
+    <string name="connect_wifi">Connetti via Wi-Fi</string>
+    <string name="wifi_hint">I nodi su questa rete Wi-Fi compaiono qui. Puoi anche digitare l\'indirizzo del nodo, mostrato sul suo schermo.</string>
+    <string name="node_address">Indirizzo del nodo</string>
+    <string name="connect">Connetti</string>
+    <string name="more_options">Altre opzioni</string>
+    <string name="remove_device_wifi_body">Sparisce da I tuoi dispositivi. Il nodo in sé non viene modificato; ricollegalo via Wi-Fi per usarlo.</string>
 </resources>

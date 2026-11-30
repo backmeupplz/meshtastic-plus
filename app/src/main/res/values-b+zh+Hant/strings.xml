@@ -478,4 +478,10 @@
     <string name="room_internet_on">將聊天室連上網際網路</string>
     <string name="room_internet_off">中斷聊天室與網際網路的連線</string>
     <string name="mqtt_closed">伺服器關閉了連線</string>
+    <string name="connect_wifi">透過 Wi-Fi 連線</string>
+    <string name="wifi_hint">此 Wi-Fi 網路中的節點會顯示在這裡。也可以輸入節點螢幕上顯示的位址。</string>
+    <string name="node_address">節點位址</string>
+    <string name="connect">連線</string>
+    <string name="more_options">更多選項</string>
+    <string name="remove_device_wifi_body">它會從「我的裝置」中消失。節點本身不會變更；重新透過 Wi-Fi 連線即可再次使用。</string>
 </resources>

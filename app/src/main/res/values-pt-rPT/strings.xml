@@ -490,4 +490,10 @@
     <string name="room_internet_on">Ligar sala à internet</string>
     <string name="room_internet_off">Desligar sala da internet</string>
     <string name="mqtt_closed">o servidor terminou a ligação</string>
+    <string name="connect_wifi">Ligar por Wi-Fi</string>
+    <string name="wifi_hint">Os nós desta rede Wi-Fi aparecem aqui. Também pode escrever o endereço do nó, que aparece no ecrã dele.</string>
+    <string name="node_address">Endereço do nó</string>
+    <string name="connect">Ligar</string>
+    <string name="more_options">Mais opções</string>
+    <string name="remove_device_wifi_body">Desaparece de Os seus dispositivos. O nó em si não é alterado; volte a ligá-lo por Wi-Fi para o usar.</string>
 </resources>

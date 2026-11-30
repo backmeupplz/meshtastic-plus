@@ -478,4 +478,10 @@
     <string name="room_internet_on">将房间连接到互联网</string>
     <string name="room_internet_off">断开房间与互联网的连接</string>
     <string name="mqtt_closed">服务器关闭了连接</string>
+    <string name="connect_wifi">通过 Wi-Fi 连接</string>
+    <string name="wifi_hint">此 Wi-Fi 网络中的节点会显示在这里。也可以输入节点屏幕上显示的地址。</string>
+    <string name="node_address">节点地址</string>
+    <string name="connect">连接</string>
+    <string name="more_options">更多选项</string>
+    <string name="remove_device_wifi_body">它会从“我的设备”中消失。节点本身不会改变；重新通过 Wi-Fi 连接即可再次使用。</string>
 </resources>

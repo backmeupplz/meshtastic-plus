@@ -484,4 +484,10 @@
     <string name="room_internet_on">Ruimte met internet verbinden</string>
     <string name="room_internet_off">Ruimte loskoppelen van internet</string>
     <string name="mqtt_closed">de server verbrak de verbinding</string>
+    <string name="connect_wifi">Verbind via wifi</string>
+    <string name="wifi_hint">Nodes op dit wifinetwerk verschijnen hier. Je kunt ook het adres van de node typen; dat staat op zijn scherm.</string>
+    <string name="node_address">Adres van de node</string>
+    <string name="connect">Verbind</string>
+    <string name="more_options">Meer opties</string>
+    <string name="remove_device_wifi_body">Hij verdwijnt uit ‘Je apparaten’. De node zelf verandert niet; verbind opnieuw via wifi om hem te gebruiken.</string>
 </resources>

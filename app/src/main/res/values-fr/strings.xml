@@ -490,4 +490,10 @@
     <string name="room_internet_on">Connecter le salon à internet</string>
     <string name="room_internet_off">Déconnecter le salon d\'internet</string>
     <string name="mqtt_closed">le serveur a fermé la connexion</string>
+    <string name="connect_wifi">Connecter via Wi-Fi</string>
+    <string name="wifi_hint">Les nœuds de ce réseau Wi-Fi apparaissent ici. Vous pouvez aussi saisir l\'adresse du nœud, affichée sur son écran.</string>
+    <string name="node_address">Adresse du nœud</string>
+    <string name="connect">Connecter</string>
+    <string name="more_options">Plus d\'options</string>
+    <string name="remove_device_wifi_body">Il disparaît de Vos appareils. Le nœud lui-même n\'est pas modifié ; reconnectez-le via Wi-Fi pour l\'utiliser.</string>
 </resources>
