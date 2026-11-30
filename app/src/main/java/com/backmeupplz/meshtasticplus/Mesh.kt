@@ -118,6 +118,19 @@ private const val ROUTING_APP = 5L
 private const val POSITION_APP = 3L
 private const val ADMIN_APP = 6L
 private const val TELEMETRY_APP = 67L
+private const val STORE_FORWARD_APP = 65L
+private const val MESH_GAP = 15 * 60_000L // heard nobody this long: the node was out of the mesh (or off, or away from the phone)
+/** A stored message in a server's StoreAndForward reply: its text, and whether it was a DM to us (rr 8) or a room's (rr 9). */
+fun storedText(payload: ByteArray): Pair<ByteArray, Boolean>? =
+    runCatching { Msg(payload) }.getOrNull()?.let { sf -> sf.bytes(5)?.takeIf { sf.long(1) in 8L..9L }?.let { it to (sf.long(1) == 8L) } }
+
+/** Where to ask S&F servers for history: the first room that isn't a preset's default one (they refuse those). */
+fun historyRoom(rooms: Collection<Room>) = rooms.sortedBy { it.index }
+    .firstOrNull { !(it.psk.contentEquals(byteArrayOf(1)) && (it.name.isEmpty() || it.name in PRESET_NAMES)) }
+
+/** Channel names the firmware gives a preset's default room; with the default key, S&F servers refuse requests there. */
+private val PRESET_NAMES = setOf("LongFast", "LongSlow", "LongMod", "LongTurbo", "VLongSlow", "MediumSlow", "MediumFast",
+    "ShortSlow", "ShortFast", "ShortTurbo", "Custom")
 private const val USB_PERMISSION = "com.backmeupplz.meshtasticplus.USB_PERMISSION"
 private const val INVITE = "https://meshtastic.org/e/#"
 const val USB = "usb" // [Mesh.saved] key for whatever node is on the cable
@@ -239,6 +252,7 @@ object Mesh {
     private val heartbeatMs get() = if (link is TcpLink) TcpLink.HEARTBEAT_MS else 60_000L
 
     private var lastRx = 0L // uptime of the last FromRadio frame
+    private var lastMeshRx = 0L // phone clock: when we last heard another node, live or from the node's queue
     /** Asks a node that just restarted for its state until it answers: it drops frames that arrive before its config has loaded. */
     private val resync = object : Runnable {
         override fun run() {
@@ -601,7 +615,12 @@ object Mesh {
 
     private fun packet(p: Msg) {
         val from = p.long(1)
-        if (from != myNum && from != 0L) {
+        val d = p.msg(4)
+        val sfText = d?.long(1) == STORE_FORWARD_APP && storedText(d.bytes(2) ?: ByteArray(0)) != null // history: from = original sender
+        if (from != myNum && from != 0L && !sfText) {
+            val now = System.currentTimeMillis()
+            if (now - lastMeshRx > MESH_GAP) askHistory()
+            lastMeshRx = now
             val hopStart = p.long(15)
             val old = nodes[from] ?: Node(from)
             nodes[from] = old.copy(
@@ -610,21 +629,17 @@ object Mesh {
                 hops = if (hopStart > 0) (hopStart - p.long(9)).toInt() else old.hops,
             )
         }
-        val d = p.msg(4) ?: return // still encrypted = not on one of our channels
+        if (d == null) return // still encrypted = not on one of our channels
         val payload = d.bytes(2) ?: ByteArray(0)
         when (d.long(1)) {
             TEXT_APP -> {
-                if (from in blocked) return // no history, notification or relay command from a blocked node
-                val id = p.long(6)
-                if (id != 0L && messages.any { it.id == id && !it.mine }) return // node replays its queue on reconnect
-                val rx = p.long(7) * 1000
-                val time = if (rx > 1_600_000_000_000) rx else System.currentTimeMillis()
                 val dm = p.long(2) == myNum && from != myNum
-                val m = Message(id, nodes[from]?.name ?: "!%08x".format(from), payload.decodeToString(), time,
-                    mine = from == myNum, from = from, channel = if (dm) 0 else p.long(3).toInt(), peer = if (dm) from else 0, me = myNum)
-                add(m)
-                if (!m.mine) { Notify.message(m); Relay.command(m) }
+                // A server's answer to askHistory() when it's busy or the room is public: not for people.
+                if (dm && payload.decodeToString().let { it.startsWith("S&F - Busy") || it.startsWith("S&F not permitted") }) return
+                text(p, payload, dm)
             }
+            // StoreAndForward from a server: a stored DM to us or room message, with its original id (dedupes it) and sender.
+            STORE_FORWARD_APP -> storedText(payload)?.let { (t, dm) -> text(p, t, dm) }
             NODEINFO_APP -> user(from, Msg(payload))
             POSITION_APP -> position(from, Msg(payload))
             TELEMETRY_APP -> Msg(payload).msg(2)?.let { m -> // DeviceMetrics
@@ -641,6 +656,31 @@ object Mesh {
                 }
             }
         }
+    }
+
+    private fun text(p: Msg, payload: ByteArray, dm: Boolean) {
+        val from = p.long(1)
+        if (from in blocked) return // no history, notification or relay command from a blocked node
+        val id = p.long(6)
+        if (id != 0L && messages.any { it.id == id && !it.mine }) return // node replays its queue, servers their history
+        val rx = p.long(7) * 1000
+        val time = if (rx > 1_600_000_000_000) rx else System.currentTimeMillis()
+        val m = Message(id, nodes[from]?.name ?: "!%08x".format(from), payload.decodeToString(), time,
+            mine = from == myNum, from = from, channel = if (dm) 0 else p.long(3).toInt(), peer = if (dm) from else 0, me = myNum)
+        add(m)
+        if (!m.mine) { Notify.message(m); Relay.command(m) }
+    }
+
+    /**
+     * Back after a gap: ask Store & Forward servers for what the node missed (CLIENT_HISTORY, their own window). Broadcast,
+     * so every server that shares the room answers; they refuse a preset's default room, so the first room that isn't one.
+     */
+    // ponytail: one room; a server that only shares a later room stays silent. Ask per room, spaced out, if that bites.
+    private fun askHistory() {
+        if (!connected || demo) return
+        val room = historyRoom(rooms.values) ?: return
+        val data = Pb().uint(1, STORE_FORWARD_APP).bytes(2, Pb().uint(1, 65).build()) // rr = CLIENT_HISTORY
+        link?.send(Pb().msg(1, Pb().fixed32(2, BROADCAST).uint(3, room.index.toLong()).msg(4, data).fixed32(6, Random.nextLong(1, 0xFFFFFFFF))).build())
     }
 
     /** Channel message when [peer] is 0, else a DM (the firmware picks the channel and end-to-end encrypts it). */

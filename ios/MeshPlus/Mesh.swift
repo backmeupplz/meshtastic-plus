@@ -67,6 +67,17 @@ protocol RadioLink: AnyObject {
 
 let BROADCAST: Int64 = 0xFFFF_FFFF
 private let TEXT_APP: Int64 = 1, POSITION_APP: Int64 = 3, NODEINFO_APP: Int64 = 4, ROUTING_APP: Int64 = 5, ADMIN_APP: Int64 = 6, TELEMETRY_APP: Int64 = 67
+private let STORE_FORWARD_APP: Int64 = 65
+private let MESH_GAP = 15 * 60_000.0 // heard nobody this long: the node was out of the mesh (or off, or away from the phone)
+/// A stored message in a server's StoreAndForward reply: its text, and whether it was a DM to us (rr 8) or a room's (rr 9).
+func storedText(_ payload: [UInt8]) -> ([UInt8], Bool)? {
+    guard let sf = Msg(payload), let t = sf.bytes(5), (8...9).contains(sf.long(1)) else { return nil }
+    return (t, sf.long(1) == 8)
+}
+
+/// Channel names the firmware gives a preset's default room; with the default key, S&F servers refuse requests there.
+private let PRESET_NAMES: Set<String> = ["LongFast", "LongSlow", "LongMod", "LongTurbo", "VLongSlow", "MediumSlow", "MediumFast",
+                                          "ShortSlow", "ShortFast", "ShortTurbo", "Custom"]
 private let INVITE = "https://meshtastic.org/e/#"
 let DEMO = "demo" // `Mesh.current` while the simulated node is in use
 let MODULE = 100 // `Mesh.configs` key offset for ModuleConfig sections
@@ -95,6 +106,7 @@ func randomId() -> Int64 { Int64.random(in: 1...0xFFFF_FFFF) }
     var active = false // a link exists: pairing, connecting or connected
     var ready = false // synced with the node at least once on this link
     var connected = false // link is up right now
+    @ObservationIgnored private var lastMeshRx = 0.0 // when we last heard another node, live or from the node's queue
     var askName = false // node still has its factory name: offer to pick one
     var region = -1 // LoRa region code, 0 = unset (radio won't transmit), -1 = not known yet
     var myNum: Int64 = 0
@@ -376,7 +388,10 @@ func randomId() -> Int64 { Int64.random(in: 1...0xFFFF_FFFF) }
 
     private func packet(_ p: Msg) {
         let from = p.long(1)
-        if from != myNum && from != 0 {
+        let sfText = p.msg(4).map { $0.long(1) == STORE_FORWARD_APP && storedText($0.bytes(2) ?? []) != nil } ?? false // history: from = original sender
+        if from != myNum && from != 0 && !sfText {
+            if nowMs() - lastMeshRx > MESH_GAP { askHistory() }
+            lastMeshRx = nowMs()
             var n = nodes[from] ?? Node(num: from)
             n.lastHeard = nowMs()
             if let snr = p.float(8) { n.snr = snr }
@@ -388,15 +403,14 @@ func randomId() -> Int64 { Int64.random(in: 1...0xFFFF_FFFF) }
         let payload = d.bytes(2) ?? []
         switch d.long(1) {
         case TEXT_APP:
-            let id = p.long(6)
-            if id != 0 && all.contains(where: { $0.me == myNum && $0.id == id && !$0.mine }) { return } // node replays its queue on reconnect
-            let rx = Double(p.long(7)) * 1000
             let dm = p.long(2) == myNum && from != myNum
-            let m = Message(id: id, name: nodes[from]?.name ?? hexId(from), text: String(decoding: payload, as: UTF8.self),
-                            time: rx > 1_600_000_000_000 ? rx : nowMs(), mine: from == myNum, from: from,
-                            channel: dm ? 0 : Int(p.long(3)), peer: dm ? from : 0, me: myNum)
-            add(m)
-            if !m.mine { Notify.message(m) }
+            // A server's answer to askHistory() when it's busy or the room is public: not for people.
+            let t = String(decoding: payload, as: UTF8.self)
+            if dm && (t.hasPrefix("S&F - Busy") || t.hasPrefix("S&F not permitted")) { return }
+            text(p, payload, dm: dm)
+        case STORE_FORWARD_APP:
+            // StoreAndForward from a server: a stored DM to us or room message, with its original id (dedupes it) and sender.
+            if let (t, dm) = storedText(payload) { text(p, t, dm: dm) }
         case NODEINFO_APP:
             if let u = Msg(payload) { user(from, u) }
         case POSITION_APP:
@@ -415,6 +429,29 @@ func randomId() -> Int64 { Int64.random(in: 1...0xFFFF_FFFF) }
             }
         default: break
         }
+    }
+
+    private func text(_ p: Msg, _ payload: [UInt8], dm: Bool) {
+        let from = p.long(1)
+        let id = p.long(6)
+        if id != 0 && all.contains(where: { $0.me == myNum && $0.id == id && !$0.mine }) { return } // node replays its queue, servers their history
+        let rx = Double(p.long(7)) * 1000
+        let m = Message(id: id, name: nodes[from]?.name ?? hexId(from), text: String(decoding: payload, as: UTF8.self),
+                        time: rx > 1_600_000_000_000 ? rx : nowMs(), mine: from == myNum, from: from,
+                        channel: dm ? 0 : Int(p.long(3)), peer: dm ? from : 0, me: myNum)
+        add(m)
+        if !m.mine { Notify.message(m) }
+    }
+
+    /// Back after a gap: ask Store & Forward servers for what the node missed (CLIENT_HISTORY, their own window). Broadcast,
+    /// so every server that shares the room answers; they refuse a preset's default room, so the first room that isn't one.
+    // ponytail: one room; a server that only shares a later room stays silent. Ask per room, spaced out, if that bites.
+    private func askHistory() {
+        guard connected, !demo,
+              let room = rooms.values.sorted(by: { $0.index < $1.index })
+                  .first(where: { !($0.psk == [1] && ($0.name.isEmpty || PRESET_NAMES.contains($0.name))) }) else { return }
+        let data = Pb().uint(1, STORE_FORWARD_APP).bytes(2, Pb().uint(1, 65).build) // rr = CLIENT_HISTORY
+        link?.send(Pb().msg(1, Pb().fixed32(2, BROADCAST).uint(3, Int64(room.index)).msg(4, data).fixed32(6, randomId())).build)
     }
 
     // MARK: Messages

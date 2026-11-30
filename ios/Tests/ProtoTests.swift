@@ -3,6 +3,15 @@ import XCTest
 
 /// Same checks as the Android app's ProtoTest, plus the edge cases a Swift parser must not crash on.
 final class ProtoTests: XCTestCase {
+    func testStoredText() {
+        func reply(_ rr: Int64) -> [UInt8] { Pb().uint(1, rr).str(5, "hi").build } // StoreAndForward { rr, text }
+        XCTAssertEqual(storedText(reply(8)).map { String(decoding: $0.0, as: UTF8.self) }, "hi")
+        XCTAssertEqual(storedText(reply(8))?.1, true) // a DM to us
+        XCTAssertEqual(storedText(reply(9))?.1, false) // a room's
+        XCTAssertNil(storedText(Pb().uint(1, 6).msg(3, Pb().uint(1, 4)).build)) // ROUTER_HISTORY: just a count
+        XCTAssertNil(storedText([0x2A, 0x7F])) // garbage
+    }
+
     func testPosition() throws {
         // Position { latitude_i = 499357000, longitude_i = -1230345000 } as sfixed32: west/south must stay negative.
         let (lat, lon) = try XCTUnwrap(latLon(XCTUnwrap(Msg(Pb().fixed32(1, 499_357_000).fixed32(2, -1_230_345_000).build))))
