@@ -496,4 +496,8 @@
     <string name="connect">Conectar</string>
     <string name="more_options">Más opciones</string>
     <string name="remove_device_wifi_body">Desaparecerá de Tus dispositivos. El nodo no cambia; vuelve a conectarlo por Wi-Fi para usarlo.</string>
+    <string name="bad_address">No es una dirección de nodo</string>
+    <string name="wifi_cut_off">Estás conectado a este nodo por Wi-Fi. Después de este cambio puede salir de esta red, y la app no podrá llegar a él hasta que lo conectes por Bluetooth o con un cable USB.</string>
+    <string name="reset_wifi_note">Estás conectado por Wi-Fi, y esto también borra la configuración Wi-Fi del nodo: después conéctalo por Bluetooth o con un cable USB.</string>
+    <string name="update_not_over_wifi">Las actualizaciones van por Bluetooth o por cable USB, no por Wi-Fi: primero conecta el nodo de una de esas formas.</string>
 </resources>

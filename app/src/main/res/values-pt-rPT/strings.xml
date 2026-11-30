@@ -496,4 +496,8 @@
     <string name="connect">Ligar</string>
     <string name="more_options">Mais opções</string>
     <string name="remove_device_wifi_body">Desaparece de Os seus dispositivos. O nó em si não é alterado; volte a ligá-lo por Wi-Fi para o usar.</string>
+    <string name="bad_address">Não é um endereço de nó</string>
+    <string name="wifi_cut_off">Está ligado a este nó por Wi-Fi. Depois desta alteração pode sair desta rede, e a app não o alcança até se ligar por Bluetooth ou cabo USB.</string>
+    <string name="reset_wifi_note">Está ligado por Wi-Fi, e isto também apaga as definições de Wi-Fi do nó: depois ligue-se a ele por Bluetooth ou cabo USB.</string>
+    <string name="update_not_over_wifi">As atualizações são feitas por Bluetooth ou cabo USB, não por Wi-Fi: ligue-se primeiro ao nó de uma dessas formas.</string>
 </resources>

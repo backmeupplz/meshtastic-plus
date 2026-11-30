@@ -484,4 +484,8 @@
     <string name="connect">連線</string>
     <string name="more_options">更多選項</string>
     <string name="remove_device_wifi_body">它會從「我的裝置」中消失。節點本身不會變更；重新透過 Wi-Fi 連線即可再次使用。</string>
+    <string name="bad_address">不是有效的節點位址</string>
+    <string name="wifi_cut_off">你正透過 Wi-Fi 連線這個節點。變更後它可能會離開這個網路，在你透過藍牙或 USB 傳輸線連線之前，應用程式將無法找到它。</string>
+    <string name="reset_wifi_note">你正透過 Wi-Fi 連線，這也會清除節點的 Wi-Fi 設定：之後請透過藍牙或 USB 傳輸線連線它。</string>
+    <string name="update_not_over_wifi">更新需要透過藍牙或 USB 傳輸線進行，不能透過 Wi-Fi：請先用其中一種方式連線節點。</string>
 </resources>

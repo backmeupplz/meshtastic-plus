@@ -490,4 +490,8 @@
     <string name="connect">Anslut</string>
     <string name="more_options">Fler alternativ</string>
     <string name="remove_device_wifi_body">Den försvinner från Dina enheter. Själva noden ändras inte; anslut den via Wi-Fi igen för att använda den.</string>
+    <string name="bad_address">Inte en nodadress</string>
+    <string name="wifi_cut_off">Du är ansluten till den här noden via Wi-Fi. Efter ändringen kan den lämna nätverket, och appen når den inte förrän du ansluter via Bluetooth eller USB-kabel.</string>
+    <string name="reset_wifi_note">Du är ansluten via Wi-Fi, och det här raderar även nodens Wi-Fi-inställningar: anslut sedan via Bluetooth eller USB-kabel.</string>
+    <string name="update_not_over_wifi">Uppdateringar går via Bluetooth eller USB-kabel, inte Wi-Fi: anslut först till noden på något av de sätten.</string>
 </resources>

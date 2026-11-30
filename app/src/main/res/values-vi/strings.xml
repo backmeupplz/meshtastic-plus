@@ -484,4 +484,8 @@
     <string name="connect">Kết nối</string>
     <string name="more_options">Tùy chọn khác</string>
     <string name="remove_device_wifi_body">Node sẽ biến mất khỏi Thiết bị của bạn. Bản thân node không thay đổi; hãy kết nối lại qua Wi-Fi để dùng.</string>
+    <string name="bad_address">Không phải địa chỉ node</string>
+    <string name="wifi_cut_off">Bạn đang kết nối với node này qua Wi-Fi. Sau thay đổi này node có thể rời khỏi mạng này, và ứng dụng sẽ không tới được nó cho đến khi bạn kết nối qua Bluetooth hoặc cáp USB.</string>
+    <string name="reset_wifi_note">Bạn đang kết nối qua Wi-Fi, và thao tác này cũng xoá cài đặt Wi-Fi của node: sau đó hãy kết nối qua Bluetooth hoặc cáp USB.</string>
+    <string name="update_not_over_wifi">Cập nhật được thực hiện qua Bluetooth hoặc cáp USB, không qua Wi-Fi: hãy kết nối với node bằng một trong hai cách đó trước.</string>
 </resources>

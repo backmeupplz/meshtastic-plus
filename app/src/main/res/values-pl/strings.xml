@@ -502,4 +502,8 @@
     <string name="connect">Połącz</string>
     <string name="more_options">Więcej opcji</string>
     <string name="remove_device_wifi_body">Zniknie z Twoich urządzeń. Sam węzeł się nie zmieni; aby znów go używać, połącz się z nim ponownie przez Wi-Fi.</string>
+    <string name="bad_address">To nie jest adres węzła</string>
+    <string name="wifi_cut_off">Łączysz się z tym węzłem przez Wi-Fi. Po tej zmianie może on opuścić tę sieć, a aplikacja nie dotrze do niego, dopóki nie połączysz się przez Bluetooth lub kabel USB.</string>
+    <string name="reset_wifi_note">Łączysz się przez Wi-Fi, a to wymaże też ustawienia Wi-Fi węzła: potem połącz się z nim przez Bluetooth lub kabel USB.</string>
+    <string name="update_not_over_wifi">Aktualizacje idą przez Bluetooth lub kabel USB, nie przez Wi-Fi: najpierw połącz się z węzłem jednym z tych sposobów.</string>
 </resources>

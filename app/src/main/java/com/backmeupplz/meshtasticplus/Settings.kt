@@ -24,6 +24,7 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.SystemUpdate
+import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -168,7 +169,7 @@ val SETTINGS get() = listOf(
         // Without Wi-Fi on, MQTT can only go through the phone: NodeSettingsScreen's save turns the proxy on then.
         Setting(MQTT, 1, string(R.string.s_internet_mqtt), string(R.string.s_mqtt_info), toggle = true),
         Setting(MQTT, 9, string(R.string.s_through_this_phone), string(R.string.s_through_this_phone_info),
-            toggle = true, visible = { get -> Mesh.hasWifi && get(4, 1) == 1L && get(MQTT, 1) == 1L }),
+            toggle = true, visible = { get -> (Mesh.hasWifi && get(4, 1) == 1L || get(4, 6) == 1L) && get(MQTT, 1) == 1L }),
         Setting(MQTT, 2, string(R.string.s_server), string(R.string.s_server_info), text = true, max = 63, visible = { get -> get(MQTT, 1) == 1L }),
         Setting(MQTT, 3, string(R.string.s_username), string(R.string.s_username_info), text = true, max = 63, visible = { get -> get(MQTT, 1) == 1L }),
         Setting(MQTT, 4, string(R.string.s_password), string(R.string.s_username_info), text = true, secret = true, max = 31, visible = { get -> get(MQTT, 1) == 1L }),
@@ -207,6 +208,7 @@ fun NodeSettingsScreen(onBack: () -> Unit, onUpdate: () -> Unit) {
     var info by remember { mutableStateOf<Setting?>(null) }
     var editing by remember { mutableStateOf<Setting?>(null) }
     var resetting by remember { mutableStateOf<Reset?>(null) }
+    var cutOff by remember { mutableStateOf(false) }
     val sections = Mesh.configs.mapValues { Msg(it.value) }
     fun value(s: Setting): Any = edits[s.key] ?: sections[s.section]?.let { if (s.text) it.str(s.field) else it.long(s.field) } ?: if (s.text) "" else 0L
     val get = { section: Int, field: Int -> (edits["$section/$field"] ?: sections[section]?.long(field) ?: 0L) as Long }
@@ -214,7 +216,7 @@ fun NodeSettingsScreen(onBack: () -> Unit, onUpdate: () -> Unit) {
         val original = sections[s.section]?.let { if (s.text) it.str(s.field) else it.long(s.field) } ?: if (s.text) "" else 0L
         if (v == original) edits.remove(s.key) else edits[s.key] = v
     }
-    val save = {
+    val doSave = {
         val changes = HashMap<Int, Pb>()
         SETTINGS.flatMap { it.settings }.filter { it.key in edits }.forEach { s ->
             val pb = changes.getOrPut(s.section) { Pb() }
@@ -225,6 +227,11 @@ fun NodeSettingsScreen(onBack: () -> Unit, onUpdate: () -> Unit) {
         if (get(MQTT, 1) == 1L && !(Mesh.hasWifi && get(4, 1) == 1L) && get(4, 6) != 1L && get(MQTT, 9) != 1L) changes.getOrPut(MQTT) { Pb() }.set(9, 1)
         Mesh.saveSettings(changes)
         onBack()
+    }
+    // Over Wi-Fi, turning the node's Wi-Fi off or pointing it at another network loses it: say so first.
+    val save = {
+        val leaves = edits["4/1"] == 0L || "4/3" in edits || "4/4" in edits
+        if (Mesh.transport == "Wi-Fi" && leaves && get(4, 6) != 1L) cutOff = true else doSave()
     }
     Scaffold(
         topBar = {
@@ -313,9 +320,21 @@ fun NodeSettingsScreen(onBack: () -> Unit, onUpdate: () -> Unit) {
             dismissButton = { TextButton({ resetting = null }) { Text(stringResource(R.string.cancel)) } },
             icon = { Icon(Icons.Rounded.RestartAlt, null) },
             title = { Text(stringResource(R.string.confirm_title, r.title)) },
-            text = { Text(r.details + if (r.kind != 100 && resetFreezes()) RESET_FREEZE_NOTE else "") },
+            text = {
+                Text(
+                    r.details + (if (r.kind != 100 && resetFreezes()) RESET_FREEZE_NOTE else "") +
+                        if (r.kind != 100 && Mesh.transport == "Wi-Fi") "\n\n" + stringResource(R.string.reset_wifi_note) else "",
+                )
+            },
         )
     }
+    if (cutOff) AlertDialog(
+        { cutOff = false },
+        confirmButton = { TextButton({ cutOff = false; doSave() }) { Text(stringResource(R.string.save)) } },
+        dismissButton = { TextButton({ cutOff = false }) { Text(stringResource(R.string.cancel)) } },
+        icon = { Icon(Icons.Rounded.Wifi, null) },
+        text = { Text(stringResource(R.string.wifi_cut_off)) },
+    )
     editing?.let { s -> EditDialog(s, value(s), { editing = null }) { set(s, it); editing = null } }
 }
 
@@ -463,7 +482,10 @@ fun FirmwareScreen(rescue: Boolean, onClose: () -> Unit) {
                         Text(stringResource(R.string.demo_no_firmware), color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(Modifier.height(16.dp))
                     } else if (!rescue && !onUsb && !onBle && !Updater.inBootloader) {
-                        Text(stringResource(R.string.connect_first), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(
+                            stringResource(if (Mesh.transport == "Wi-Fi" && Mesh.connected) R.string.update_not_over_wifi else R.string.connect_first),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                         Spacer(Modifier.height(16.dp))
                     }
                     if (onBle || (Updater.inBootloader && Mesh.transport == "Bluetooth")) {
