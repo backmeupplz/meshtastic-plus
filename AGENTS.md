@@ -4,6 +4,7 @@ Publishing a release `vX.Y.Z` on git.borodutch.com is the whole release, for eve
 
 - sends the play-flavor bundle to Google Play production;
 - sends the iPhone app (`ios/`) to App Review, released automatically once approved. Its build number is the Android `versionCode`;
+- then uploads the Mac app (the same `ios/` target built for Mac Catalyst, in its own step so it never holds up the iPhone app) and, once `appstore/screenshots/en-US/mac/` has screenshots (2880×1800), sends it to App Review as the Mac version of the same App Store app;
 - attaches the fdroid-flavor APK as `meshplus.apk` to the release and to the same release on the GitHub mirror, which it creates with the same title and notes (releases don't mirror). meshplus.app downloads it from GitHub through `releases/latest/download/meshplus.apk`;
 - builds the Windows and Linux app (`desktop/build.sh`) and attaches `meshplus-windows-x86_64.exe` and `meshplus-linux-x86_64.tar.gz` to both releases. The app shows the release's version (`MESHPLUS_VERSION`), so `desktop/Cargo.toml` needs no bump;
 - brings the F-Droid merge request (!51979) up to the release while it's open. Once it's merged, F-Droid builds each new `v*` tag itself and ships `meshplus.apk` only if its own build matches it.

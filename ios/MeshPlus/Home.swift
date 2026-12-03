@@ -456,7 +456,7 @@ struct SettingsSheet: View {
                     Link("Privacy policy", destination: URL(string: "https://meshplus.app/privacy.html")!)
                     Button("Send feedback") {
                         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
-                        openURL(mailURL(subject: "Mesh+ feedback", body: "\n\nMesh+ \(version) on iOS \(UIDevice.current.systemVersion)"))
+                        openURL(mailURL(subject: "Mesh+ feedback", body: "\n\nMesh+ \(version) on \(osName)"))
                     }
                 }
                 Section {
@@ -658,9 +658,13 @@ final class ScannerController: UIViewController, AVCaptureMetadataOutputObjectsD
         let output = AVCaptureMetadataOutput()
         guard session.canAddOutput(output) else { return }
         session.addOutput(output)
+        // a Mac camera can lack QR detection, and setting it then throws
+        guard output.availableMetadataObjectTypes.contains(.qr) else { return say(String(localized: "This device has no camera. Paste the invite link instead.")) }
         output.setMetadataObjectsDelegate(self, queue: .main)
         output.metadataObjectTypes = [.qr]
+        #if !targetEnvironment(macCatalyst)
         if #available(iOS 16, *), session.isMultitaskingCameraAccessSupported { session.isMultitaskingCameraAccessEnabled = true } // iPad Split View
+        #endif
         preview.session = session
         preview.videoGravity = .resizeAspectFill
         view.layer.addSublayer(preview)

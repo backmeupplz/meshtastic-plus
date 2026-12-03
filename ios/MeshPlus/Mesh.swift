@@ -154,7 +154,7 @@ final class Mesh: ObservableObject {
         let r: [String: Any] = [
             "kind": kind, "node": hexId(num), "name": nameOf(num), "place": place ?? "", "demo": demo,
             "messages": messages.map { ["time": Date(timeIntervalSince1970: $0.time / 1000).ISO8601Format(), "text": $0.text] },
-            "app": Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "", "os": "iOS " + UIDevice.current.systemVersion,
+            "app": Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "", "os": osName,
         ]
         guard let data = try? JSONSerialization.data(withJSONObject: r) else { return }
         defaults.set((defaults.array(forKey: "reports") as? [Data] ?? []) + [data], forKey: "reports")

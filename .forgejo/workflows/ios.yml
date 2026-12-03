@@ -1,5 +1,5 @@
 name: iOS
-# Compile check of the iPhone app on PRs and main. No simulator tests: they cost minutes per run and kept an iOS
+# Compile check of the iPhone app (and its Mac Catalyst build) on PRs and main. No simulator tests: they cost minutes per run and kept an iOS
 # Simulator busy on the shared Mac (the user dropped them; the test targets stay for local runs). Android keeps its
 # Robolectric tests (android.yml); store builds happen in release.yml.
 on:
@@ -39,3 +39,7 @@ jobs:
           env -i HOME="$HOME" PATH="$PATH" TMPDIR="${TMPDIR:-/tmp}" \
             xcodebuild -quiet -project ios/MeshPlus.xcodeproj -scheme MeshPlus -derivedDataPath "$stage/DerivedData" \
             -destination 'generic/platform=iOS Simulator' ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO build-for-testing
+          # The Mac app is the same target built for Mac Catalyst
+          env -i HOME="$HOME" PATH="$PATH" TMPDIR="${TMPDIR:-/tmp}" \
+            xcodebuild -quiet -project ios/MeshPlus.xcodeproj -scheme MeshPlus -derivedDataPath "$stage/DerivedData" \
+            -destination 'generic/platform=macOS,variant=Mac Catalyst' ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO build

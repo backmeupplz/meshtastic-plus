@@ -84,3 +84,9 @@ func share(_ text: String) {
     sheet.popoverPresentationController?.permittedArrowDirections = []
     top.present(sheet, animated: true)
 }
+
+#if targetEnvironment(macCatalyst)
+let osName = "macOS " + { let v = ProcessInfo.processInfo.operatingSystemVersion; return "\(v.majorVersion).\(v.minorVersion)" }()
+#else
+let osName = "iOS " + UIDevice.current.systemVersion
+#endif
