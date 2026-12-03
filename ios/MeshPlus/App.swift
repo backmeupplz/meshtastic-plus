@@ -9,7 +9,7 @@ struct MeshPlusApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
-                .onChange(of: phase) { _, p in Mesh.shared.visible = p == .active; if p == .active { RatingPrompt.used() } }
+                .onChanged(phase) { _, p in Mesh.shared.visible = p == .active; if p == .active { RatingPrompt.used() } }
         }
     }
 }
@@ -45,6 +45,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
 
 struct RootView: View {
     @AppStorage("theme") private var theme = 0 // Settings → Theme: 0 follows the system, 1 light, 2 dark
+    @ObservedObject private var mesh = Mesh.shared
 
     var body: some View {
         Group {
@@ -55,7 +56,7 @@ struct RootView: View {
             #endif
         }
         // On the windows, not .preferredColorScheme: an open sheet (Settings) doesn't leave dark for nil with that.
-        .onChange(of: theme, initial: true) { _, t in
+        .onChanged(theme, initial: true) { _, t in
             for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
                 scene.windows.forEach { $0.overrideUserInterfaceStyle = UIUserInterfaceStyle(rawValue: t) ?? .unspecified } // same 0/1/2
             }
@@ -68,7 +69,6 @@ struct RootView: View {
     // lays out around the reserved regions, so the app doesn't read `reservedRegions(kind:)` itself.
     // TODO(#212): confirm on the unfolded inner display; the simulator can't be scripted into it.
     @ViewBuilder private var screen: some View {
-        let mesh = Mesh.shared
         if !mesh.agreedTerms { TermsView() }
         else if !mesh.ready { SetupView() }
         else if mesh.region == 0 { RegionView(editing: false) }

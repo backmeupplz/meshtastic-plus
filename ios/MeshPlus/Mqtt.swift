@@ -43,18 +43,18 @@ enum MqttWire {
 
 /// The phone's half of MQTT client proxy: connects to the node's MQTT server on the node's behalf, publishes what the
 /// node hands over (FromRadio.mqttClientProxyMessage) and passes what the server sends back to the node.
-@Observable final class Mqtt {
+final class Mqtt: ObservableObject {
     static let shared = Mqtt()
-    var state = "" // for Node settings; empty when the phone isn't connecting for the node
+    @Published var state = "" // for Node settings; empty when the phone isn't connecting for the node
 
-    @ObservationIgnored private var target: MqttTarget?
-    @ObservationIgnored private var conn: NWConnection?
-    @ObservationIgnored private var session = 0 // bumps on every change, so an old connection's callbacks know to quit
-    @ObservationIgnored private var buffer: [UInt8] = []
-    @ObservationIgnored private var ping: Timer?
-    @ObservationIgnored private var up = false
-    @ObservationIgnored private var backoff = 5.0
-    @ObservationIgnored private var lastDown = Date.distantPast
+    private var target: MqttTarget?
+    private var conn: NWConnection?
+    private var session = 0 // bumps on every change, so an old connection's callbacks know to quit
+    private var buffer: [UInt8] = []
+    private var ping: Timer?
+    private var up = false
+    private var backoff = 5.0
+    private var lastDown = Date.distantPast
 
     /// Starts, restarts or stops the connection so it matches `t` (nil = none).
     func sync(_ t: MqttTarget?) {

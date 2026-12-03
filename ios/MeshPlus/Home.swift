@@ -68,20 +68,21 @@ enum HomeSheet: Identifiable {
 /// Everything Home shows, kept above the compact/regular layout switch: folding or unfolding an iPhone Duo changes
 /// the width size class while the app runs, and the layout that comes in must pick up the same open conversation,
 /// sheet, prompt, drafts and keyboard.
-@Observable final class HomeModel {
-    var tab = 0
+final class HomeModel: ObservableObject {
+    @Published var tab = 0
     // Portrait regular widths (Duo's inner display) would otherwise hide the list behind a button.
-    var columns = NavigationSplitViewVisibility.all
-    var path: [String] = [] // open conversations, newest last; the wide layout shows the last one next to the list
-    var sheet: HomeSheet?
-    var drafts: [String: String] = [:] // unsent text by conversation
-    var focused: String? // conversation whose composer has the keyboard
-    @ObservationIgnored var composer: UUID? // the composer that came on screen or took the keyboard last
-    var leaving: Int? // room waiting for "Leave"
-    var reporting: Message?
-    var acting: Message? // tapped message whose actions are showing
-    var reported = false // "Report sent" is showing
-    var blocked = false // "Blocked" is showing
+    @Published var listHidden = false
+    @Published var path: [String] = [] // open conversations, newest last; the wide layout shows the last one next to the list
+    @Published var sheet: HomeSheet?
+    @Published var drafts: [String: String] = [:] // unsent text by conversation
+    @Published var focused: String? // conversation whose composer has the keyboard
+    var composer: UUID? // the composer that came on screen or took the keyboard last
+    var afterSheet: String? // iOS 15: conversation to open once the sheet is gone (it can't push while one closes)
+    @Published var leaving: Int? // room waiting for "Leave"
+    @Published var reporting: Message?
+    @Published var acting: Message? // tapped message whose actions are showing
+    @Published var reported = false // "Report sent" is showing
+    @Published var blocked = false // "Blocked" is showing
 
     /// Opens a conversation over the current one, or goes back to it if it's already open further down: the wide
     /// layout shows only the last one, so a second copy would pile up unseen.
@@ -94,33 +95,31 @@ enum HomeSheet: Identifiable {
 }
 
 struct HomeView: View {
-    @State private var model = HomeModel()
+    @StateObject private var model = HomeModel()
+    @ObservedObject private var mesh = Mesh.shared
     @Environment(\.horizontalSizeClass) private var width
-    @Environment(\.requestReview) private var requestReview
 
     private var unread: Int {
-        let mesh = Mesh.shared
         return Set(mesh.messages.filter { !$0.mine }.map(\.convo)).map(mesh.unread).reduce(0, +)
     }
 
     var body: some View {
-        let mesh = Mesh.shared
         Group {
             if width == .regular { split } else { stack }
         }
-        .environment(model)
+        .environmentObject(model)
         .modifier(ConversationPrompts(model: model))
-        .sheet(item: $model.sheet) { s in
+        .sheet(item: $model.sheet, onDismiss: { if let convo = model.afterSheet { model.afterSheet = nil; model.open(convo) } }) { s in
             switch s {
             case .settings: SettingsSheet()
-            case .devices: NavigationStack { DevicesView() }
-            case .newRoom: NewRoomSheet { model.open($0) }
-            case .profile(let num): ProfileSheet(num: num) { model.open(convoKey(0, num)) }
+            case .devices: NavStack { DevicesView() }
+            case .newRoom: NewRoomSheet { openFromSheet($0) }
+            case .profile(let num): ProfileSheet(num: num) { openFromSheet(convoKey(0, num)) }
             case .invite(let index): if let room = mesh.rooms[index] { InviteSheet(room: room) }
             }
         }
-        .onChange(of: model.path) { old, new in if new.isEmpty && !old.isEmpty && RatingPrompt.ask() { requestReview() } }
-        .onChange(of: mesh.pendingConvo, initial: true) { _, convo in
+        .onChanged(model.path) { old, new in if new.isEmpty && !old.isEmpty && RatingPrompt.ask() { requestReview() } }
+        .onChanged(mesh.pendingConvo, initial: true) { _, convo in
             guard let convo else { return }
             model.sheet = nil
             model.leaving = nil
@@ -130,32 +129,45 @@ struct HomeView: View {
         }
         // Set here rather than in the conversation's onAppear/onDisappear: while the layouts swap, the outgoing
         // conversation can disappear after the incoming one appeared.
-        .onChange(of: model.path.last, initial: true) { _, convo in
+        .onChanged(model.path.last, initial: true) { _, convo in
             mesh.openConvo = convo
             if model.focused != convo { model.focused = nil } // left it with the keyboard up: don't bring it back next time
         }
         .onDisappear { mesh.openConvo = nil }
     }
 
+    private func openFromSheet(_ convo: String) {
+        if #available(iOS 16, *) { model.open(convo) } else { model.afterSheet = convo }
+    }
+
     /// Cover display and every other compact width: tabs, with conversations pushed over them.
-    private var stack: some View {
-        NavigationStack(path: $model.path) {
-            TabView(selection: $model.tab) {
-                ChatsTab().tabItem { Label("Chats", systemImage: "bubble.left.and.bubble.right") }.tag(0).badge(unread)
-                NodesTab { model.sheet = .profile($0) }.tabItem { Label("Nodes", systemImage: "point.3.connected.trianglepath.dotted") }.tag(1)
-                MapTab { model.sheet = .profile($0) }.tabItem { Label("Map", systemImage: "map") }.tag(2)
+    @ViewBuilder private var stack: some View {
+        let tabs = TabView(selection: $model.tab) {
+            ChatsTab().tabItem { Label("Chats", systemImage: "bubble.left.and.bubble.right") }.tag(0).badge(unread)
+            NodesTab { model.sheet = .profile($0) }.tabItem { Label("Nodes", systemImage: "point.3.connected.trianglepath.dotted") }.tag(1)
+            MapTab { model.sheet = .profile($0) }.tabItem { Label("Map", systemImage: "map") }.tag(2)
+        }
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar { toolbar }
+        if #available(iOS 16, *) {
+            NavigationStack(path: $model.path) {
+                tabs.navigationDestination(for: String.self) { ConversationView(convo: $0) }
             }
-            .navigationBarTitleDisplayMode(.inline)
-            .navigationDestination(for: String.self) { ConversationView(convo: $0) }
-            .toolbar { toolbar }
+        } else {
+            // ponytail: iOS 15 has no navigation path, so it pushes only the newest conversation and Back goes to the list.
+            NavigationView {
+                tabs.background(NavigationLink(isActive: Binding(get: { !model.path.isEmpty }, set: { if !$0 { model.path = [] } })) {
+                    if let convo = model.path.last { ConversationView(convo: convo).id(convo).environmentObject(model) }
+                } label: { EmptyView() })
+            }
+            .navigationViewStyle(.stack)
         }
     }
 
     /// Inner display and other regular widths: chats or nodes on the side, the conversation next to them.
-    private var split: some View {
+    @ViewBuilder private var split: some View {
         let selection = Binding<String?>(get: { model.path.last }, set: { model.path = $0.map { [$0] } ?? [] })
-        return NavigationSplitView(columnVisibility: $model.columns) {
-            VStack(spacing: 0) {
+        let list = VStack(spacing: 0) {
                 Picker("", selection: $model.tab) {
                     (unread > 0 ? Text("Chats \(unread)") : Text("Chats")).tag(0) // the tab bar's unread badge
                     Text("Nodes").tag(1)
@@ -170,32 +182,49 @@ struct HomeView: View {
             }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }
-            .navigationSplitViewColumnWidth(min: 280, ideal: 340, max: 420)
-        } detail: {
-            // Nothing opens by itself: a conversation shown here is marked read and stays open through a fold.
-            if let convo = model.path.last {
-                ConversationView(convo: convo).id(convo)
-            } else {
-                Image(systemName: "bubble.left.and.bubble.right").font(.system(size: 56)).foregroundStyle(.tertiary)
-                    .accessibilityHidden(true)
-            }
+        if #available(iOS 16, *) {
+            NavigationSplitView(columnVisibility: Binding(get: { model.listHidden ? .detailOnly : .all }, set: { model.listHidden = $0 == .detailOnly })) {
+                list.navigationSplitViewColumnWidth(min: 280, ideal: 340, max: 420)
+            } detail: { detail }
+            .navigationSplitViewStyle(.balanced)
+        } else {
+            NavigationView { list; detail.background(SidebarShown()) }.navigationViewStyle(.columns)
         }
-        .navigationSplitViewStyle(.balanced)
+    }
+
+    // Nothing opens by itself: a conversation shown here is marked read and stays open through a fold.
+    @ViewBuilder private var detail: some View {
+        if let convo = model.path.last {
+            ConversationView(convo: convo).id(convo)
+        } else {
+            Image(systemName: "bubble.left.and.bubble.right").font(.system(size: 56)).foregroundStyle(.tertiary)
+                .accessibilityHidden(true)
+        }
     }
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
-        let mesh = Mesh.shared
-        ToolbarItem(placement: .topBarLeading) {
+        ToolbarItem(placement: .navigationBarLeading) {
             Button { model.sheet = .settings } label: { Image(systemName: "gearshape") }.accessibilityLabel("Settings")
         }
         ToolbarItem(placement: .principal) {
             Button { model.sheet = .devices } label: { StatusTitle(title: mesh.myLong, subtitle: mesh.status, ok: mesh.connected) }
                 .foregroundStyle(.primary).accessibilityHint("Switch device")
         }
-        if model.tab == 0 {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button { model.sheet = .newRoom } label: { Image(systemName: "plus") }.accessibilityLabel("New room")
-            }
+        ToolbarItem(placement: .navigationBarTrailing) { // `if` around a toolbar item needs iOS 16
+            if model.tab == 0 { Button { model.sheet = .newRoom } label: { Image(systemName: "plus") }.accessibilityLabel("New room") }
+        }
+    }
+}
+
+/// iOS 15: keeps the list next to the conversation in portrait too, as `columnVisibility: .all` does from iOS 16.
+private struct SidebarShown: UIViewControllerRepresentable {
+    func makeUIViewController(context: Context) -> UIViewController { Finder() }
+    func updateUIViewController(_ c: UIViewController, context: Context) {}
+
+    final class Finder: UIViewController {
+        override func viewWillAppear(_ animated: Bool) {
+            super.viewWillAppear(animated)
+            splitViewController?.preferredDisplayMode = .oneBesideSecondary
         }
     }
 }
@@ -208,9 +237,9 @@ extension View {
 struct ConversationRow: View {
     let icon: String, title: String, convo: String
     @Environment(\.dynamicTypeSize) private var type
+    @ObservedObject private var mesh = Mesh.shared
 
     var body: some View {
-        let mesh = Mesh.shared
         let last = mesh.messages.last { $0.convo == convo }
         let unread = mesh.unread(convo)
         // Accessibility text sizes leave no room for the icon and a trailing column: the name would shrink to a letter.
@@ -249,9 +278,10 @@ struct ConversationRow: View {
 
 struct ChatsTab: View {
     var selection: Binding<String?>? // the wide layout's open conversation; the compact one pushes instead
+    @ObservedObject private var mesh = Mesh.shared
+    @EnvironmentObject private var model: HomeModel
 
     var body: some View {
-        let mesh = Mesh.shared
         let rooms = mesh.rooms.values.sorted { $0.index < $1.index }
         // DMs: everyone we've talked to, plus favorites so they're one tap away.
         var peers: [Int64] = []
@@ -262,7 +292,7 @@ struct ChatsTab: View {
         return list {
             Section("Rooms") {
                 ForEach(rooms, id: \.index) { r in
-                    NavigationLink(value: convoKey(r.index, 0)) {
+                    link(convoKey(r.index, 0)) {
                         ConversationRow(icon: r.isPublic ? "globe" : "lock", title: r.title, convo: convoKey(r.index, 0))
                     }
                 }
@@ -271,12 +301,17 @@ struct ChatsTab: View {
                 if peers.isEmpty { Text("Open someone in Nodes to message them privately.").foregroundStyle(.secondary) }
                 ForEach(peers, id: \.self) { num in
                     let n = mesh.nodes[num]
-                    NavigationLink(value: convoKey(0, num)) {
+                    link(convoKey(0, num)) {
                         ConversationRow(icon: n?.favorite == true ? "star.fill" : "person", title: n?.name ?? hexId(num), convo: convoKey(0, num))
                     }
                 }
             }
         }
+    }
+
+    @ViewBuilder private func link<Label: View>(_ convo: String, @ViewBuilder _ label: () -> Label) -> some View {
+        if #available(iOS 16, *) { NavigationLink(value: convo, label: label) }
+        else { Button { if let selection { selection.wrappedValue = convo } else { model.open(convo) } } label: { label() }.foregroundStyle(.primary) }
     }
 
     @ViewBuilder private func list(@ViewBuilder _ rows: () -> some View) -> some View {
@@ -286,16 +321,16 @@ struct ChatsTab: View {
 
 struct NodesTab: View {
     let onProfile: (Int64) -> Void
+    @ObservedObject private var mesh = Mesh.shared
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 30)) { ctx in
-            let mesh = Mesh.shared
             let now = ctx.date.timeIntervalSince1970 * 1000
             let nodes = mesh.nodes.values.filter { $0.num != mesh.myNum }
                 .sorted { a, b in a.online(now) != b.online(now) ? a.online(now) : a.lastHeard > b.lastHeard }
             if nodes.isEmpty {
-                ContentUnavailableView("No nodes yet", systemImage: "point.3.connected.trianglepath.dotted",
-                                       description: Text("Nodes show up here as your radio hears them."))
+                EmptyState(title: "No nodes yet", systemImage: "point.3.connected.trianglepath.dotted",
+                           description: Text("Nodes show up here as your radio hears them."))
             } else {
                 let favorites = nodes.filter(\.favorite), others = nodes.filter { !$0.favorite }
                 List {
@@ -313,7 +348,7 @@ struct NodesTab: View {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(n.name).lineLimit(1)
-                    Text(([heard(n, now), hops(n)].compactMap { $0 } + (Mesh.shared.blocked.contains(n.num) ? [String(localized: "Blocked")] : [])).joined(separator: " · "))
+                    Text(([heard(n, now), hops(n)].compactMap { $0 } + (mesh.blocked.contains(n.num) ? [String(localized: "Blocked")] : [])).joined(separator: " · "))
                         .font(.subheadline).foregroundStyle(.secondary)
                 }
                 Spacer()
@@ -330,9 +365,9 @@ struct ProfileSheet: View {
     let num: Int64
     let onMessage: () -> Void
     @Environment(\.dismiss) private var dismiss
+    @ObservedObject private var mesh = Mesh.shared
 
     var body: some View {
-        let mesh = Mesh.shared
         let n = mesh.nodes[num] ?? Node(num: num)
         let blocked = mesh.blocked.contains(num)
         let now = nowMs()
@@ -375,7 +410,7 @@ struct ProfileSheet: View {
                 .font(.footnote).foregroundStyle(.secondary)
         }
         .padding(24)
-        .presentationDetents([.medium, .large])
+        .halfSheet()
     }
 }
 
@@ -383,16 +418,16 @@ struct SettingsSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @AppStorage("theme") private var theme = 0
+    @ObservedObject private var mesh = Mesh.shared
 
     var body: some View {
-        let mesh = Mesh.shared
-        NavigationStack {
+        NavStack {
             List {
                 Section {
                     NavigationLink { NameView(editing: true) } label: {
-                        LabeledContent("Name", value: "\(mesh.myLong) (\(mesh.myShort))")
+                        Labeled("Name", value: "\(mesh.myLong) (\(mesh.myShort))")
                     }
-                    NavigationLink { RegionView(editing: true) } label: { LabeledContent("Region", value: regionName(mesh.region)) }
+                    NavigationLink { RegionView(editing: true) } label: { Labeled("Region", value: regionName(mesh.region)) }
                     NavigationLink { NodeSettingsView() } label: {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Node settings")
@@ -409,7 +444,7 @@ struct SettingsSheet: View {
                 }
                 Section {
                     NavigationLink { BlockedView() } label: {
-                        LabeledContent("Blocked nodes", value: mesh.blocked.isEmpty ? String(localized: "None") : "\(mesh.blocked.count)")
+                        Labeled("Blocked nodes", value: mesh.blocked.isEmpty ? String(localized: "None") : "\(mesh.blocked.count)")
                     }
                     Toggle("Filter objectionable words", isOn: Binding(get: { mesh.filter }, set: { mesh.setFilter($0) }))
                     Picker("Theme", selection: $theme) {
@@ -438,8 +473,9 @@ struct SettingsSheet: View {
 }
 
 struct BlockedView: View {
+    @ObservedObject private var mesh = Mesh.shared
+
     var body: some View {
-        let mesh = Mesh.shared
         List {
             if mesh.blocked.isEmpty {
                 Text("You haven't blocked anyone. To block someone, press and hold one of their messages, or open them in Nodes.")
@@ -465,9 +501,9 @@ struct BlockedView: View {
 struct DevicesView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var adding = false
+    @ObservedObject private var mesh = Mesh.shared
 
     var body: some View {
-        let mesh = Mesh.shared
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 if adding {
@@ -493,6 +529,7 @@ struct NewRoomSheet: View {
     @State private var name = ""
     @State private var error = ""
     @State private var scanning = false
+    @ObservedObject private var mesh = Mesh.shared
 
     private func join(_ link: String) {
         let (message, index) = Mesh.shared.join(link)
@@ -505,7 +542,6 @@ struct NewRoomSheet: View {
     }
 
     var body: some View {
-        let mesh = Mesh.shared
         VStack(alignment: .leading, spacing: 8) {
             Text("Create a room").font(.title2.weight(.semibold))
             Text("Private and encrypted. Only people you invite can read it.").foregroundStyle(.secondary)
@@ -521,18 +557,23 @@ struct NewRoomSheet: View {
             HStack(spacing: 12) {
                 Button { scanning = true } label: { Label("Scan QR", systemImage: "qrcode.viewfinder").frame(maxWidth: .infinity) }
                     .buttonStyle(.bordered).controlSize(.large)
-                PasteButton(payloadType: String.self) { strings in
-                    DispatchQueue.main.async { join(strings.first ?? "") }
+                if #available(iOS 16, *) {
+                    PasteButton(payloadType: String.self) { strings in
+                        DispatchQueue.main.async { join(strings.first ?? "") }
+                    }
+                    .buttonBorderShape(.roundedRectangle).controlSize(.large)
+                } else {
+                    Button { join(UIPasteboard.general.string ?? "") } label: { Label("Paste", systemImage: "doc.on.clipboard").frame(maxWidth: .infinity) }
+                        .buttonStyle(.bordered).controlSize(.large)
                 }
-                .buttonBorderShape(.roundedRectangle).controlSize(.large)
             }
             .padding(.top, 4)
             if !error.isEmpty { Text(error).foregroundStyle(.red).padding(.top, 8) }
         }
         .padding(24)
-        .presentationDetents([.medium, .large])
+        .halfSheet()
         .sheet(isPresented: $scanning) {
-            NavigationStack {
+            NavStack {
                 QRScanner { code in scanning = false; join(code) }
                     .ignoresSafeArea()
                     .navigationTitle("Scan an invite")
@@ -564,15 +605,20 @@ struct InviteSheet: View {
                     .padding(10).background(.white, in: RoundedRectangle(cornerRadius: 16)).accessibilityLabel("Invite QR code")
             }
             HStack(spacing: 12) {
-                ShareLink(item: link) { Label("Share link", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
-                    .buttonStyle(.borderedProminent)
+                Group {
+                    if #available(iOS 16, *) {
+                        ShareLink(item: link) { Label("Share link", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
+                    } else {
+                        Button { share(link) } label: { Label("Share link", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
+                    }
+                }
+                .buttonStyle(.borderedProminent)
                 Button { UIPasteboard.general.string = link } label: { Label("Copy", systemImage: "doc.on.doc").frame(maxWidth: .infinity) }
                     .buttonStyle(.bordered)
             }
             .controlSize(.large)
         }
         .padding(24)
-        .presentationDetents([.large])
     }
 }
 
@@ -587,7 +633,7 @@ final class ScannerController: UIViewController, AVCaptureMetadataOutputObjectsD
     private var onCode: ((String) -> Void)?
     private let session = AVCaptureSession()
     private let preview = AVCaptureVideoPreviewLayer()
-    private var rotation: AVCaptureDevice.RotationCoordinator? // keeps the picture upright as an iPad turns
+    private var rotation: AnyObject? // AVCaptureDevice.RotationCoordinator (iOS 17): keeps the picture upright as an iPad turns
     private var turning: NSKeyValueObservation?
 
     init(onCode: @escaping (String) -> Void) {
@@ -614,16 +660,18 @@ final class ScannerController: UIViewController, AVCaptureMetadataOutputObjectsD
         session.addOutput(output)
         output.setMetadataObjectsDelegate(self, queue: .main)
         output.metadataObjectTypes = [.qr]
-        if session.isMultitaskingCameraAccessSupported { session.isMultitaskingCameraAccessEnabled = true } // iPad Split View
+        if #available(iOS 16, *), session.isMultitaskingCameraAccessSupported { session.isMultitaskingCameraAccessEnabled = true } // iPad Split View
         preview.session = session
         preview.videoGravity = .resizeAspectFill
         view.layer.addSublayer(preview)
-        let rotation = AVCaptureDevice.RotationCoordinator(device: device, previewLayer: preview)
-        turning = rotation.observe(\.videoRotationAngleForHorizonLevelPreview, options: [.initial, .new]) { [weak self] r, _ in
-            let angle = r.videoRotationAngleForHorizonLevelPreview
-            DispatchQueue.main.async { self?.preview.connection?.videoRotationAngle = angle }
+        if #available(iOS 17, *) {
+            let rotation = AVCaptureDevice.RotationCoordinator(device: device, previewLayer: preview)
+            turning = rotation.observe(\.videoRotationAngleForHorizonLevelPreview, options: [.initial, .new]) { [weak self] r, _ in
+                let angle = r.videoRotationAngleForHorizonLevelPreview
+                DispatchQueue.main.async { self?.preview.connection?.videoRotationAngle = angle }
+            }
+            self.rotation = rotation
         }
-        self.rotation = rotation
         DispatchQueue.global(qos: .userInitiated).async { self.session.startRunning() }
     }
 
@@ -641,6 +689,10 @@ final class ScannerController: UIViewController, AVCaptureMetadataOutputObjectsD
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         preview.frame = view.bounds
+        // Before iOS 17: follow the window's orientation (the two enums share raw values).
+        if #unavailable(iOS 17), let o = view.window?.windowScene?.interfaceOrientation, let v = AVCaptureVideoOrientation(rawValue: o.rawValue) {
+            preview.connection?.videoOrientation = v
+        }
     }
 
     override func viewWillDisappear(_ animated: Bool) {

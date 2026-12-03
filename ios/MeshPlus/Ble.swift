@@ -1,5 +1,4 @@
 import CoreBluetooth
-import Observation
 
 let SERVICE = CBUUID(string: "6ba1b218-15a8-461f-9fa8-5dcae273eafd")
 private let TO_RADIO = CBUUID(string: "f75c76d2-129e-4dad-a1dd-7866124401e7")
@@ -14,12 +13,12 @@ struct Found: Identifiable {
 
 /// The phone's Bluetooth: scanning for nodes, plus the connection events CoreBluetooth reports to the central.
 /// Created on first use, so the permission prompt only shows once the user asks to connect.
-@Observable final class Bluetooth: NSObject, CBCentralManagerDelegate {
+final class Bluetooth: NSObject, ObservableObject, CBCentralManagerDelegate {
     static let shared = Bluetooth()
-    var found: [UUID: Found] = [:]
-    @ObservationIgnored private var central: CBCentralManager?
-    @ObservationIgnored private var pending: [() -> Void] = [] // work waiting for Bluetooth to be ready
-    @ObservationIgnored weak var link: BleLink?
+    @Published var found: [UUID: Found] = [:]
+    private var central: CBCentralManager?
+    private var pending: [() -> Void] = [] // work waiting for Bluetooth to be ready
+    weak var link: BleLink?
 
     /// Runs `f` once Bluetooth is on and allowed.
     func whenOn(_ f: @escaping () -> Void) {

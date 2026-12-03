@@ -17,9 +17,9 @@ struct DayChip: View {
 struct Bubble: View {
     let m: Message, showName: Bool
     var onTap: () -> Void = {} // someone else's message: its actions, for pointers that can't long-press
+    @ObservedObject private var mesh = Mesh.shared
 
     var body: some View {
-        let mesh = Mesh.shared
         let failed = m.mine && m.status == "✗"
         let (icon, label) = m.status == "✓" ? ("checkmark", m.peer != 0 ? String(localized: "Delivered") : String(localized: "Relayed by the mesh"))
             : failed ? ("exclamationmark.circle", m.peer != 0 ? String(localized: "Not delivered") : String(localized: "Not confirmed"))
@@ -55,7 +55,8 @@ struct Bubble: View {
 /// and rebuilds this view, keeps them.
 struct ConversationView: View {
     let convo: String
-    @Environment(HomeModel.self) private var model
+    @EnvironmentObject private var model: HomeModel
+    @ObservedObject private var mesh = Mesh.shared
     @FocusState private var typing: Bool
     @State private var instance = UUID()
     @State private var lastShown = false // the newest message's bubble is on screen
@@ -65,7 +66,6 @@ struct ConversationView: View {
     private var channel: Int { convo.hasPrefix("ch:") ? Int(convo.dropFirst(3)) ?? 0 : 0 }
 
     var body: some View {
-        let mesh = Mesh.shared
         let room = peer == 0 ? mesh.rooms[channel] : nil
         let node = mesh.nodes[peer]
         let messages = mesh.messages.filter { $0.convo == convo }
@@ -99,10 +99,9 @@ struct ConversationView: View {
                 .padding(12)
                 .readableWidth(720)
             }
-            .defaultScrollAnchor(.bottom)
-            .scrollDismissesKeyboard(.immediately)
+            .modifier(StartAtBottom(proxy: proxy, last: messages.count - 1))
             .onTapGesture { tapClosed = typing; typing = false }
-            .onChange(of: messages.count) { _, n in
+            .onChanged(messages.count) { _, n in
                 mesh.markRead(convo)
                 withAnimation { proxy.scrollTo(n - 1, anchor: .bottom) }
             }
@@ -116,17 +115,16 @@ struct ConversationView: View {
         }
         .overlay {
             if messages.isEmpty {
-                ContentUnavailableView("No messages yet", systemImage: "bubble.left.and.bubble.right",
-                                       description: Text(peer != 0 ? String(localized: "Messages here are end-to-end encrypted.")
-                                                       : String(localized: "Say hi! Everyone in this room will see it.")))
+                EmptyState(title: "No messages yet", systemImage: "bubble.left.and.bubble.right",
+                           description: Text(peer != 0 ? String(localized: "Messages here are end-to-end encrypted.")
+                                           : String(localized: "Say hi! Everyone in this room will see it.")))
             }
         }
         .safeAreaInset(edge: .bottom) {
             VStack(alignment: .leading, spacing: 4) {
                 HStack(alignment: .bottom, spacing: 8) {
-                    TextField(mesh.connected ? String(localized: "Message \(peer != 0 ? node?.name ?? "" : room?.title ?? "")") : String(localized: "Waiting for the node…"),
-                              text: Binding(get: { model.drafts[convo] ?? "" }, set: { model.drafts[convo] = $0 }), axis: .vertical)
-                        .lineLimit(1...5)
+                    Composer(prompt: mesh.connected ? String(localized: "Message \(peer != 0 ? node?.name ?? "" : room?.title ?? "")") : String(localized: "Waiting for the node…"),
+                             text: Binding(get: { model.drafts[convo] ?? "" }, set: { model.drafts[convo] = $0 }))
                         .focused($typing)
                         .padding(.horizontal, 14).padding(.vertical, 9)
                         .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 20))
@@ -159,7 +157,7 @@ struct ConversationView: View {
                     }
                 }
             }
-            ToolbarItemGroup(placement: .topBarTrailing) {
+            ToolbarItemGroup(placement: .navigationBarTrailing) {
                 if let room, mesh.mqttOn { // dimmed globe = the room stays off the internet
                     let online = mesh.online(room)
                     Button { mesh.setOnline(room, !online) } label: { Image(systemName: "globe").foregroundStyle(online ? Color.accentColor : .secondary) }
@@ -196,7 +194,7 @@ struct ConversationView: View {
             // The keyboard was up in the layout this one replaced: bring it back once this one is on screen.
             if model.focused == convo { DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { typing = true } }
         }
-        .onChange(of: typing) { _, on in
+        .onChanged(typing) { _, on in
             let model = model, me = instance
             if on { tapClosed = false; model.focused = convo; model.composer = me; return }
             // Folding takes the keyboard from the outgoing composer too, and that isn't the user closing it: forget it
@@ -216,7 +214,8 @@ struct ConversationView: View {
 
 /// The conversation's prompts, presented from above Home's layout switch so folding the phone doesn't dismiss them.
 struct ConversationPrompts: ViewModifier {
-    @Bindable var model: HomeModel
+    @ObservedObject var model: HomeModel
+    @ObservedObject private var mesh = Mesh.shared
     @Environment(\.openURL) private var openURL
 
     /// Sends the message, who sent it and when to the developer.
@@ -226,7 +225,6 @@ struct ConversationPrompts: ViewModifier {
     }
 
     func body(content: Content) -> some View {
-        let mesh = Mesh.shared
         let room = model.leaving.flatMap { mesh.rooms[$0] }
         content
             // `presenting` hands the room to the action: dismissing the alert can clear `leaving` before the action runs.
@@ -265,5 +263,30 @@ struct ConversationPrompts: ViewModifier {
             .alert("Blocked", isPresented: $model.blocked) {
                 Button("OK", role: .cancel) {}
             } message: { Text("You won't see anything from them on this phone. The developer was notified and reviews it within 24 hours.") }
+    }
+}
+
+/// The message field: grows to 5 lines from iOS 16, one scrolling line before.
+private struct Composer: View {
+    let prompt: String
+    @Binding var text: String
+
+    var body: some View {
+        if #available(iOS 16, *) { TextField(prompt, text: $text, axis: .vertical).lineLimit(1...5) } else { TextField(prompt, text: $text) }
+    }
+}
+
+/// Opens at the newest message and lets a drag close the keyboard.
+private struct StartAtBottom: ViewModifier {
+    let proxy: ScrollViewProxy, last: Int
+
+    func body(content: Content) -> some View {
+        if #available(iOS 17, *) {
+            content.defaultScrollAnchor(.bottom).scrollDismissesKeyboard(.immediately)
+        } else if #available(iOS 16, *) {
+            content.scrollDismissesKeyboard(.immediately).onAppear { DispatchQueue.main.async { proxy.scrollTo(last, anchor: .bottom) } }
+        } else {
+            content.onAppear { DispatchQueue.main.async { proxy.scrollTo(last, anchor: .bottom) } }
+        }
     }
 }

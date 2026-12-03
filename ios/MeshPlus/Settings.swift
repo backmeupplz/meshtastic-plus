@@ -248,7 +248,8 @@ struct NodeSettingsView: View {
     @State private var editing: Setting?
     @State private var draft = ""
     @State private var resetting: Reset?
-    private var mesh: Mesh { .shared }
+    @ObservedObject private var mesh = Mesh.shared
+    @ObservedObject private var mqtt = Mqtt.shared // its state shows under Internet
 
     private func original(_ s: Setting) -> SettingValue {
         let m = mesh.configs[s.section].flatMap(Msg.init)
@@ -364,14 +365,14 @@ struct NodeSettingsView: View {
             NavigationLink {
                 OptionsView(title: s.title, options: options, current: v) { set(s, .int($0)) }
             } label: {
-                LabeledContent { Text(display(s, v)).foregroundStyle(changed ? Color.accentColor : .secondary) } label: { title }
+                Labeled { Text(display(s, v)).foregroundStyle(changed ? Color.accentColor : .secondary) } label: { title }
             }
         } else {
             Button {
                 draft = { if case .text(let t) = v { return t }; if case .int(let n) = v, n != 0 { return "\(n)" }; return "" }()
                 editing = s
             } label: {
-                LabeledContent { Text(display(s, v)).foregroundStyle(changed ? Color.accentColor : .secondary) } label: { title }
+                Labeled { Text(display(s, v)).foregroundStyle(changed ? Color.accentColor : .secondary) } label: { title }
             }
             .foregroundStyle(.primary)
         }
@@ -400,8 +401,9 @@ struct OptionsView: View {
 
 /// Which board this is, its chip and firmware, so you can tell your nodes apart.
 struct BoardCard: View {
+    @ObservedObject private var mesh = Mesh.shared
+
     var body: some View {
-        let mesh = Mesh.shared
         let board = currentBoard()
         let chip = [board?.chip, mesh.firmware.isEmpty ? nil : String(localized: "Firmware \(mesh.firmware)")].compactMap { $0 }.joined(separator: " · ")
         let details = [chip, String(localized: "Node ID \(hexId(mesh.myNum))"), mesh.nodes[mesh.myNum]?.power].compactMap { $0 }.joined(separator: "\n")

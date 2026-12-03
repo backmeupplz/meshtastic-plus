@@ -73,9 +73,9 @@ struct DeviceRow<Trailing: View>: View {
 struct DeviceRows: View {
     let onPick: (String) -> Void
     @State private var removing: Saved?
+    @ObservedObject private var mesh = Mesh.shared
 
     var body: some View {
-        let mesh = Mesh.shared
         VStack(spacing: 8) {
             ForEach(mesh.saved, id: \.key) { d in
                 let current = d.key == mesh.current
@@ -102,10 +102,12 @@ struct DeviceRows: View {
 /// Meshtastic nodes advertising nearby, minus the ones already in Your devices.
 struct NearbyNodes: View {
     let onPick: (Found) -> Void
+    @ObservedObject private var mesh = Mesh.shared
+    @ObservedObject private var bluetooth = Bluetooth.shared
 
     var body: some View {
-        let known = Set(Mesh.shared.saved.map(\.key))
-        let fresh = Bluetooth.shared.found.values.filter { !known.contains($0.id.uuidString) }.sorted { $0.name < $1.name }
+        let known = Set(mesh.saved.map(\.key))
+        let fresh = bluetooth.found.values.filter { !known.contains($0.id.uuidString) }.sorted { $0.name < $1.name }
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text("Nearby nodes").font(.headline)
@@ -129,9 +131,9 @@ struct NearbyNodes: View {
 
 struct SetupView: View {
     @State private var scanning = false
+    @ObservedObject private var mesh = Mesh.shared
 
     var body: some View {
-        let mesh = Mesh.shared
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(spacing: 0) {
@@ -174,7 +176,7 @@ struct SetupView: View {
                 .readableWidth()
             }
             // The scan list sits below the buttons, off screen on smaller phones: bring it into view.
-            .onChange(of: scanning) { _, on in if on { withAnimation { proxy.scrollTo("scan", anchor: .top) } } }
+            .onChanged(scanning) { _, on in if on { withAnimation { proxy.scrollTo("scan", anchor: .top) } } }
         }
     }
 }
@@ -185,14 +187,15 @@ struct RegionView: View {
     let editing: Bool
     @Environment(\.dismiss) private var dismiss
     @State private var picked: Int
+    @ObservedObject private var mesh = Mesh.shared
 
     init(editing: Bool) {
         self.editing = editing
-        _picked = State(initialValue: editing ? Mesh.shared.region : suggestedRegion(Locale.current.region?.identifier ?? ""))
+        let country = if #available(iOS 16, *) { Locale.current.region?.identifier } else { Locale.current.regionCode }
+        _picked = State(initialValue: editing ? Mesh.shared.region : suggestedRegion(country ?? ""))
     }
 
     var body: some View {
-        let mesh = Mesh.shared
         List {
             Section {
                 VStack(spacing: 12) {
@@ -254,6 +257,7 @@ struct NameView: View {
     @State private var long: String
     @State private var short: String
     @State private var shortEdited: Bool
+    @ObservedObject private var mesh = Mesh.shared
 
     init(editing: Bool) {
         self.editing = editing
@@ -263,7 +267,6 @@ struct NameView: View {
     }
 
     var body: some View {
-        let mesh = Mesh.shared
         let canSave = !long.trimmingCharacters(in: .whitespaces).isEmpty && !short.trimmingCharacters(in: .whitespaces).isEmpty && mesh.connected
         ScrollView {
             VStack(spacing: 12) {
@@ -272,7 +275,7 @@ struct NameView: View {
                 Text("This is how you show up for everyone on the mesh.").foregroundStyle(.secondary).multilineTextAlignment(.center)
                 TextField("Name", text: $long)
                     .textInputAutocapitalization(.words).textFieldStyle(.roundedBorder).padding(.top, 20)
-                    .onChange(of: long) { _, v in
+                    .onChanged(long) { _, v in
                         let fit = v.fitBytes(39)
                         if fit != v { long = fit }
                         if !shortEdited { short = initials(fit) }

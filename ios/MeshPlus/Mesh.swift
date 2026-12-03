@@ -1,6 +1,5 @@
 import CoreBluetooth
 import Foundation
-import Observation
 import Security
 import UIKit
 import UserNotifications
@@ -87,45 +86,45 @@ private let PRESET_IDS = ["LongFast", "LongSlow", "", "MediumSlow", "MediumFast"
 func randomId() -> Int64 { Int64.random(in: 1...0xFFFF_FFFF) }
 
 /// The whole app state, like the Android app's Mesh object.
-@Observable final class Mesh {
+final class Mesh: ObservableObject {
     static let shared = Mesh()
 
-    private var all: [Message] = []
-    var nodes: [Int64: Node] = [:]
-    var rooms: [Int: Room] = [:] // by channel index, 0 = primary
-    var lastRead: [String: Double] = [:] // "node/conversation" -> time it was last open
-    private var muted: Set<String> = [] // "node/conversation" that don't notify
-    var blocked: Set<Int64> = [] // nodes whose messages are hidden on this phone
-    var banned: Set<Int64> = [] // nodes the developer removed after reports (meshplus.app/blocklist.json), hidden everywhere
-    var filter = true // mask objectionable words (Settings)
-    var saved: [Saved] = [] // devices used before
-    var current: String? // key of the device we're on, as in `saved`
-    var status = ""
-    var transport = "" // "Bluetooth" / "Demo"
-    @ObservationIgnored private var target: String? // name of the node being connected to, for "Connecting to …"
-    var active = false // a link exists: pairing, connecting or connected
-    var ready = false // synced with the node at least once on this link
-    var connected = false // link is up right now
-    @ObservationIgnored private var lastMeshRx = 0.0 // when we last heard another node, live or from the node's queue
-    var askName = false // node still has its factory name: offer to pick one
-    var region = -1 // LoRa region code, 0 = unset (radio won't transmit), -1 = not known yet
-    var myNum: Int64 = 0
-    var myLong = ""
-    var myShort = ""
-    var configs: [Int: [UInt8]] = [:] // the node's Config sections as received, by oneof field (6 = LoRa); ModuleConfig ones at MODULE + field (101 = MQTT)
-    var firmware = "" // DeviceMetadata.firmware_version
-    var hwModel = 0 // HardwareModel enum
-    var pioEnv = "" // exact firmware build target, e.g. heltec-mesh-node-t114 (firmware 2.6+)
-    var hasWifi = false
-    var agreedTerms = false // the community rules were accepted on this phone
-    var pendingConvo: String? // a notification was tapped
-    @ObservationIgnored var visible = false // the app is on screen
-    @ObservationIgnored var openConvo: String? // conversation on screen, so its messages don't notify
+    @Published private var all: [Message] = []
+    @Published var nodes: [Int64: Node] = [:]
+    @Published var rooms: [Int: Room] = [:] // by channel index, 0 = primary
+    @Published var lastRead: [String: Double] = [:] // "node/conversation" -> time it was last open
+    @Published private var muted: Set<String> = [] // "node/conversation" that don't notify
+    @Published var blocked: Set<Int64> = [] // nodes whose messages are hidden on this phone
+    @Published var banned: Set<Int64> = [] // nodes the developer removed after reports (meshplus.app/blocklist.json), hidden everywhere
+    @Published var filter = true // mask objectionable words (Settings)
+    @Published var saved: [Saved] = [] // devices used before
+    @Published var current: String? // key of the device we're on, as in `saved`
+    @Published var status = ""
+    @Published var transport = "" // "Bluetooth" / "Demo"
+    private var target: String? // name of the node being connected to, for "Connecting to …"
+    @Published var active = false // a link exists: pairing, connecting or connected
+    @Published var ready = false // synced with the node at least once on this link
+    @Published var connected = false // link is up right now
+    private var lastMeshRx = 0.0 // when we last heard another node, live or from the node's queue
+    @Published var askName = false // node still has its factory name: offer to pick one
+    @Published var region = -1 // LoRa region code, 0 = unset (radio won't transmit), -1 = not known yet
+    @Published var myNum: Int64 = 0
+    @Published var myLong = ""
+    @Published var myShort = ""
+    @Published var configs: [Int: [UInt8]] = [:] // the node's Config sections as received, by oneof field (6 = LoRa); ModuleConfig ones at MODULE + field (101 = MQTT)
+    @Published var firmware = "" // DeviceMetadata.firmware_version
+    @Published var hwModel = 0 // HardwareModel enum
+    @Published var pioEnv = "" // exact firmware build target, e.g. heltec-mesh-node-t114 (firmware 2.6+)
+    @Published var hasWifi = false
+    @Published var agreedTerms = false // the community rules were accepted on this phone
+    @Published var pendingConvo: String? // a notification was tapped
+    var visible = false // the app is on screen
+    var openConvo: String? // conversation on screen, so its messages don't notify
 
-    @ObservationIgnored private let defaults = UserDefaults.standard
-    @ObservationIgnored private var link: RadioLink?
-    @ObservationIgnored private var heartbeat: Timer?
-    @ObservationIgnored private let file = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+    private let defaults = UserDefaults.standard
+    private var link: RadioLink?
+    private var heartbeat: Timer?
+    private let file = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         .appendingPathComponent("messages.json")
     private var lora: [UInt8]? { configs[6] }
 
