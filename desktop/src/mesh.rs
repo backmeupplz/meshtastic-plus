@@ -1,0 +1,730 @@
+//! The whole app state, like the iPhone app's Mesh class: the node's rooms, nodes and messages, and what we send it.
+use crate::links::{self, Event, Link, Sink};
+use crate::proto::{Msg, Pb, invite_link, invite_rooms, lat_lon};
+use serde::{Deserialize, Serialize};
+use std::collections::{BTreeMap, HashMap};
+use std::path::PathBuf;
+use std::time::{Duration, Instant};
+
+#[derive(Clone, Serialize, Deserialize, PartialEq, Debug)]
+pub struct Message {
+    pub id: i64,
+    pub name: String,
+    pub text: String,
+    pub time: f64, // ms since 1970, like the phone apps
+    pub mine: bool,
+    #[serde(default)]
+    pub status: String,
+    #[serde(default)]
+    pub from: i64,
+    #[serde(default)]
+    pub channel: i32,
+    #[serde(default)]
+    pub peer: i64, // != 0: direct message with that node
+    #[serde(default)]
+    pub me: i64, // the node this message belongs to, so each node keeps its own history
+}
+
+impl Message {
+    pub fn convo(&self) -> String {
+        convo_key(self.channel, self.peer)
+    }
+}
+
+pub fn convo_key(channel: i32, peer: i64) -> String {
+    if peer != 0 { format!("dm:{peer}") } else { format!("ch:{channel}") }
+}
+
+pub fn hex_id(num: i64) -> String {
+    format!("!{:08x}", num as u32)
+}
+
+pub fn now_ms() -> f64 {
+    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis() as f64).unwrap_or(0.0)
+}
+
+fn random_id() -> i64 {
+    let mut b = [0u8; 4];
+    getrandom::fill(&mut b).ok();
+    (u32::from_le_bytes(b).max(1)) as i64
+}
+
+#[derive(Clone, Default, Debug)]
+pub struct Node {
+    pub num: i64,
+    pub long: String,
+    pub short: String,
+    pub last_heard: f64,
+    pub snr: Option<f32>,
+    pub hops: Option<i64>,
+    pub favorite: bool,
+    pub battery: Option<i64>,
+    pub voltage: Option<f32>,
+    pub pos: Option<(f64, f64)>,
+}
+
+impl Node {
+    pub fn name(&self) -> String {
+        if self.long.is_empty() { hex_id(self.num) } else { self.long.clone() }
+    }
+    pub fn online(&self, now: f64) -> bool {
+        now - self.last_heard < 2.0 * 3600_000.0 // same 2 h rule as the official apps
+    }
+    /// "Battery 62% · 3.71 V" / "Plugged in · 4.18 V"
+    pub fn power(&self) -> Option<String> {
+        let parts: Vec<String> = [
+            self.battery.map(|b| if b > 100 { "Plugged in".into() } else { format!("Battery {b}%") }),
+            self.voltage.filter(|v| *v > 0.0).map(|v| format!("{v:.2} V")),
+        ].into_iter().flatten().collect();
+        (!parts.is_empty()).then(|| parts.join(" · "))
+    }
+}
+
+/// A Meshtastic channel ("room"): anyone with its name and key can read and write it.
+#[derive(Clone, Debug)]
+pub struct Room {
+    pub index: i32,
+    pub name: String,
+    pub psk: Vec<u8>,
+    pub settings: Vec<u8>,
+}
+
+impl Room {
+    fn new(index: i32, settings: &[u8]) -> Room {
+        let m = Msg::parse(settings).unwrap_or_default();
+        Room { index, name: m.str(3), psk: m.bytes(2).unwrap_or_default().to_vec(), settings: settings.to_vec() }
+    }
+    pub fn title(&self) -> String {
+        if !self.name.is_empty() { self.name.clone() } else if self.psk == [1] { "Public".into() } else { "Primary".into() }
+    }
+    pub fn is_public(&self) -> bool {
+        self.psk.len() <= 1 // no key, or one of the well-known default keys
+    }
+}
+
+pub const BROADCAST: i64 = 0xFFFF_FFFF;
+const TEXT_APP: i64 = 1;
+const POSITION_APP: i64 = 3;
+const NODEINFO_APP: i64 = 4;
+const ROUTING_APP: i64 = 5;
+const ADMIN_APP: i64 = 6;
+const STORE_FORWARD_APP: i64 = 65;
+const TELEMETRY_APP: i64 = 67;
+
+pub const REGIONS: &[(i64, &str)] = &[
+    (1, "United States, Canada, Mexico"), (3, "Europe & UK 868 MHz"), (2, "Europe & UK 433 MHz"), (6, "Australia / New Zealand"),
+    (11, "New Zealand 865 MHz"), (22, "Australia / New Zealand 433 MHz"), (26, "Brazil"), (4, "China"), (10, "India"), (5, "Japan"),
+    (24, "Kazakhstan 863 MHz"), (23, "Kazakhstan 433 MHz"), (7, "Korea"), (17, "Malaysia 919 MHz"), (16, "Malaysia 433 MHz"),
+    (25, "Nepal"), (21, "Philippines 915 MHz"), (20, "Philippines 868 MHz"), (19, "Philippines 433 MHz"), (9, "Russia"),
+    (18, "Singapore"), (8, "Taiwan"), (12, "Thailand"), (15, "Ukraine 868 MHz"), (14, "Ukraine 433 MHz"), (13, "2.4 GHz (worldwide)"),
+];
+
+pub fn region_name(code: i64) -> &'static str {
+    REGIONS.iter().find(|r| r.0 == code).map_or("Not set", |r| r.1)
+}
+
+/// A stored message in a Store & Forward server's reply: its text, and whether it was a DM to us.
+fn stored_text(payload: &[u8]) -> Option<(Vec<u8>, bool)> {
+    let sf = Msg::parse(payload)?;
+    let rr = sf.long(1);
+    (rr == 8 || rr == 9).then(|| sf.bytes(5).map(|t| (t.to_vec(), rr == 8))).flatten()
+}
+
+/// What's kept on this computer between runs.
+#[derive(Serialize, Deserialize, Default)]
+struct Store {
+    messages: Vec<Message>,
+    #[serde(default)]
+    read: HashMap<String, f64>, // "node/conversation" -> when it was last open
+    #[serde(default)]
+    saved: Vec<(String, String)>, // devices used before: key ("usb:COM3", "tcp:192.168.1.20", "ble:<id>"), node name
+    #[serde(default)]
+    last: Option<String>, // reconnects to it on launch
+    #[serde(default)]
+    named: bool,
+    #[serde(default = "yes")]
+    filter: bool,
+}
+
+fn yes() -> bool {
+    true
+}
+
+pub struct Mesh {
+    store: Store,
+    file: PathBuf,
+    pub nodes: BTreeMap<i64, Node>,
+    pub rooms: BTreeMap<i32, Room>, // by channel index, 0 = primary
+    pub status: String,
+    pub current: Option<String>, // key of the device we're on
+    target: Option<String>,      // its name, for "Connecting to …"
+    pub active: bool,            // a link exists: pairing, connecting or connected
+    pub ready: bool,             // synced with the node at least once on this link
+    pub connected: bool,         // link is up right now
+    pub ask_name: bool,
+    pub region: i64, // 0 = unset (the radio won't transmit), -1 = not known yet
+    pub my_num: i64,
+    pub my_long: String,
+    pub my_short: String,
+    pub firmware: String,
+    configs: HashMap<u32, Vec<u8>>, // the node's Config sections as received, by oneof field (6 = LoRa)
+    link: Option<Link>,
+    next_id: u64,
+    sink: Sink,
+    heartbeat: Instant,
+    last_rx: Instant,
+    up_at: Option<Instant>,
+    restart_at: Option<Instant>, // asked the node to restart
+}
+
+impl Mesh {
+    pub fn new(sink: Sink) -> Mesh {
+        let file = directories::ProjectDirs::from("app", "meshplus", "Mesh+")
+            .map(|d| d.data_dir().join("state.json"))
+            .unwrap_or_else(|| PathBuf::from("meshplus-state.json"));
+        let store = match std::fs::read(&file) {
+            Ok(b) => serde_json::from_slice(&b).unwrap_or_else(|_| {
+                // Keep what we can't read instead of overwriting it with an empty history on the next save
+                let _ = std::fs::rename(&file, file.with_extension("json.bad"));
+                Store { filter: true, ..Default::default() }
+            }),
+            Err(_) => Store { filter: true, ..Default::default() },
+        };
+        let mut m = Mesh {
+            store, file, sink, nodes: BTreeMap::new(), rooms: BTreeMap::new(), status: String::new(), current: None, target: None,
+            active: false, ready: false, connected: false, ask_name: false, region: -1, my_num: 0, my_long: String::new(),
+            my_short: String::new(), firmware: String::new(), configs: HashMap::new(), link: None, next_id: 0,
+            heartbeat: Instant::now(), last_rx: Instant::now(), up_at: None, restart_at: None,
+        };
+        if let Some(last) = m.store.last.clone() { m.connect(&last); }
+        m
+    }
+
+    fn save(&self) {
+        if let Some(dir) = self.file.parent() { let _ = std::fs::create_dir_all(dir); }
+        // ponytail: rewrites the whole file per message; append-only if history gets huge
+        let tmp = self.file.with_extension("tmp");
+        let written = serde_json::to_vec(&self.store).ok().and_then(|b| {
+            let mut f = std::fs::File::create(&tmp).ok()?;
+            std::io::Write::write_all(&mut f, &b).ok()?;
+            f.sync_all().ok() // a power cut must not leave an empty file behind the rename
+        });
+        if written.is_some() {
+            let _ = std::fs::rename(&tmp, &self.file);
+        }
+    }
+
+    // Connections
+
+    pub fn saved(&self) -> &[(String, String)] {
+        &self.store.saved
+    }
+
+    /// Connects to a device: "usb:<port>", "tcp:<address>" or "ble:<id>". `name` shows while it connects.
+    pub fn connect_named(&mut self, key: &str, name: Option<String>) {
+        self.disconnect();
+        self.next_id += 1;
+        let (id, sink) = (self.next_id, self.sink.clone());
+        let link = match key.split_once(':') {
+            Some(("usb", port)) => links::usb(id, port.into(), sink),
+            Some(("tcp", address)) => links::tcp(id, address.into(), sink),
+            Some(("ble", device)) => links::ble(id, device.into(), sink),
+            _ => return,
+        };
+        self.link = Some(link);
+        self.active = true;
+        self.current = Some(key.into());
+        self.target = name.or_else(|| self.saved_name(key));
+        self.status = self.link_status(false);
+        self.store.last = Some(key.into());
+        self.save();
+    }
+
+    pub fn connect(&mut self, key: &str) {
+        self.connect_named(key, None);
+    }
+
+    fn saved_name(&self, key: &str) -> Option<String> {
+        self.store.saved.iter().find(|s| s.0 == key && !s.1.is_empty()).map(|s| s.1.clone())
+    }
+
+    pub fn transport(&self) -> &'static str {
+        match self.current.as_deref().and_then(|k| k.split_once(':')).map(|k| k.0) {
+            Some("usb") => "USB",
+            Some("tcp") => "Wi-Fi",
+            Some("ble") => "Bluetooth",
+            _ => "",
+        }
+    }
+
+    fn link_status(&self, syncing: bool) -> String {
+        let to = self.target.clone().unwrap_or_else(|| "your node".into());
+        if syncing { format!("Syncing with {to}…") } else { format!("Connecting to {to}…") }
+    }
+
+    pub fn disconnect(&mut self) {
+        if let Some(l) = self.link.take() { l.close(); }
+        self.current = None;
+        self.active = false;
+        self.ready = false;
+        self.connected = false;
+        self.status.clear();
+        self.rooms.clear();
+        self.configs.clear();
+        self.nodes.clear(); // each node has its own node list and favorites
+        self.firmware.clear();
+        self.my_num = 0;
+        self.region = -1;
+        self.up_at = None;
+        self.restart_at = None;
+    }
+
+    /// The user disconnected: don't reconnect on the next launch either.
+    pub fn forget(&mut self) {
+        self.store.last = None;
+        self.disconnect();
+        self.save();
+    }
+
+    pub fn forget_saved(&mut self, key: &str) {
+        self.store.saved.retain(|s| s.0 != key);
+        self.save();
+    }
+
+    fn send(&self, to_radio: Vec<u8>) {
+        if let Some(l) = &self.link { l.send(to_radio); }
+    }
+
+    fn want_config(&mut self) {
+        self.last_rx = Instant::now();
+        self.send(Pb::default().uint(3, random_id()).build()); // want_config_id: the node replays its state and queued messages
+    }
+
+    /// Events from the links; called by the UI every frame.
+    pub fn event(&mut self, e: Event) {
+        let ours = |id: u64| self.link.as_ref().is_some_and(|l| l.id == id);
+        match e {
+            Event::Up(id) if ours(id) => {
+                self.status = if self.status == self.link_status(false) { self.link_status(true) } else { "Syncing…".into() };
+                self.up_at = Some(Instant::now());
+                self.want_config();
+            }
+            Event::Down(id, why) if ours(id) => {
+                self.connected = false;
+                self.up_at = None; // no want_config piling up while the link is down; Up asks again
+                self.restart_at = None; // the node did restart, and Up resyncs
+                self.status = why;
+            }
+            Event::Failed(id, why) if ours(id) => {
+                if let Some(l) = self.link.take() { l.close(); }
+                self.active = false;
+                self.connected = false;
+                self.status = why;
+            }
+            Event::Frame(id, b) if ours(id) => {
+                if let Some(fr) = Msg::parse(&b) {
+                    if !fr.has(6) { self.last_rx = Instant::now(); } // debug log lines keep coming from a node that ignores us
+                    self.handle(&fr);
+                }
+            }
+            _ => {}
+        }
+    }
+
+    /// Timers, called by the UI about once a second.
+    pub fn tick(&mut self) {
+        if self.link.is_none() { return; }
+        // A node that just restarted drops what arrives before its config has loaded: ask again until it answers
+        if !self.connected && self.up_at.is_some_and(|t| t.elapsed() > Duration::from_secs(5)) && self.last_rx.elapsed() > Duration::from_secs(4) {
+            self.want_config();
+        }
+        // The node restarts ~7 s after the request, and nothing may tell us: a Wi-Fi node keeps its socket open, and over
+        // USB the rebooted frame can get lost. By 10 s pick it up again ourselves.
+        if self.restart_at.is_some_and(|t| t.elapsed() > Duration::from_secs(10)) {
+            self.restart_at = None;
+            match self.transport() {
+                "Wi-Fi" => if let Some(l) = &self.link { l.reset() },
+                "USB" => self.resync(),
+                _ => {} // Bluetooth drops the connection and reconnects
+            }
+        }
+        let every = if self.transport() == "Wi-Fi" { 30 } else { 60 };
+        if self.connected && self.heartbeat.elapsed() > Duration::from_secs(every) {
+            self.heartbeat = Instant::now();
+            self.send(Pb::default().msg(7, Pb::default()).build()); // keeps the API session alive
+        }
+    }
+
+    /// The node restarted while the link stayed up: sync again.
+    fn resync(&mut self) {
+        if self.connected { self.status = "Reconnecting…".into(); }
+        self.connected = false;
+        self.up_at = Some(Instant::now());
+        self.want_config();
+    }
+
+    fn handle(&mut self, fr: &Msg) {
+        // FromRadio.rebooted, sent by the serial API on every boot. Behind a USB-serial chip the cable stays up while the
+        // node restarts, so nothing else tells us.
+        if fr.has(8) {
+            self.restart_at = None;
+            return self.resync();
+        }
+        if let Some(m) = fr.msg(3) { self.my_num = m.long(1); }
+        if let Some(ni) = fr.msg(4) {
+            let num = ni.long(1);
+            let n = self.nodes.entry(num).or_insert_with(|| Node { num, ..Default::default() });
+            n.last_heard = n.last_heard.max(ni.long(5) as f64 * 1000.0);
+            if let Some(snr) = ni.float(4) { n.snr = Some(snr); }
+            if ni.has(9) { n.hops = Some(ni.long(9)); }
+            n.favorite = ni.long(10) == 1;
+            if let Some(dm) = ni.msg(6) { metrics(n, &dm); }
+            if let Some(p) = ni.msg(3).as_ref().and_then(lat_lon) { n.pos = Some(p); }
+            if let Some(u) = ni.msg(2) { self.user(num, &u); }
+        }
+        if let Some(c) = fr.msg(5) { // Config: one section per frame
+            for (&k, _) in &c.fields { self.configs.insert(k, c.bytes(k).unwrap_or_default().to_vec()); }
+            if let Some(lora) = c.bytes(6) { self.region = Msg::parse(lora).map_or(0, |l| l.long(7)); }
+        }
+        if let Some(md) = fr.msg(13) { self.firmware = md.str(1); } // DeviceMetadata
+        if let Some(c) = fr.msg(10) {
+            let (index, role) = (c.long(1) as i32, c.long(3));
+            if role == 0 { self.rooms.remove(&index); } else { self.rooms.insert(index, Room::new(index, c.bytes(2).unwrap_or_default())); }
+        }
+        if fr.has(7) { // config_complete_id
+            self.connected = true;
+            self.status = "Connected".into();
+            self.heartbeat = Instant::now();
+            // Nodes without GPS have no clock; without this their timestamps are garbage
+            self.admin(Pb::default().fixed32(43, (now_ms() / 1000.0) as i64)); // set_time_only
+            if !self.ready {
+                let factory = self.my_long.strip_prefix("Meshtastic ").is_some_and(|s| s.len() == 4 && s.chars().all(|c| c.is_ascii_hexdigit()));
+                self.ask_name = factory && !self.store.named;
+            }
+            self.ready = true;
+            if let Some(key) = self.current.clone() {
+                self.store.saved.retain(|s| s.0 != key);
+                self.store.saved.insert(0, (key, self.my_long.clone()));
+                self.save();
+            }
+        }
+        if let Some(p) = fr.msg(2) { self.packet(&p); }
+    }
+
+    fn user(&mut self, num: i64, u: &Msg) {
+        let n = self.nodes.entry(num).or_insert_with(|| Node { num, ..Default::default() });
+        n.long = u.str(2);
+        n.short = u.str(3);
+        if num == self.my_num {
+            self.my_long = u.str(2);
+            self.my_short = u.str(3);
+        }
+    }
+
+    fn packet(&mut self, p: &Msg) {
+        let from = p.long(1);
+        let d = p.msg(4);
+        let sf_text = d.as_ref().is_some_and(|d| d.long(1) == STORE_FORWARD_APP && stored_text(d.bytes(2).unwrap_or_default()).is_some());
+        if from != self.my_num && from != 0 && !sf_text {
+            let n = self.nodes.entry(from).or_insert_with(|| Node { num: from, ..Default::default() });
+            n.last_heard = now_ms();
+            if let Some(snr) = p.float(8) { n.snr = Some(snr); }
+            if p.long(15) > 0 { n.hops = Some((p.long(15) - p.long(9)).max(0)); }
+        }
+        let Some(d) = d else { return }; // still encrypted: not on one of our rooms
+        let payload = d.bytes(2).unwrap_or_default();
+        match d.long(1) {
+            TEXT_APP => {
+                let dm = p.long(2) == self.my_num && from != self.my_num;
+                let t = String::from_utf8_lossy(payload);
+                if dm && (t.starts_with("S&F - Busy") || t.starts_with("S&F not permitted")) { return; }
+                self.text(p, payload, dm);
+            }
+            STORE_FORWARD_APP => if let Some((t, dm)) = stored_text(payload) { self.text(p, &t, dm) },
+            NODEINFO_APP => if let Some(u) = Msg::parse(payload) { self.user(from, &u) },
+            POSITION_APP => if let Some(pos) = Msg::parse(payload).as_ref().and_then(lat_lon) {
+                self.nodes.entry(from).or_insert_with(|| Node { num: from, ..Default::default() }).pos = Some(pos);
+            },
+            TELEMETRY_APP => if let (Some(dm), Some(n)) = (Msg::parse(payload).and_then(|t| t.msg(2)), self.nodes.get_mut(&from)) {
+                metrics(n, &dm)
+            },
+            ROUTING_APP => {
+                let (id, me) = (d.long(6), self.my_num);
+                if let Some(m) = self.store.messages.iter_mut().find(|m| m.mine && m.me == me && m.id == id) {
+                    // Room: someone relayed it. DM: the recipient got it. error_reason != 0: gave up.
+                    m.status = if Msg::parse(payload).map_or(0, |r| r.long(3)) == 0 { "✓" } else { "✗" }.into();
+                    self.save();
+                }
+            }
+            _ => {}
+        }
+    }
+
+    fn text(&mut self, p: &Msg, payload: &[u8], dm: bool) {
+        let (from, id) = (p.long(1), p.long(6));
+        let me = self.my_num;
+        if id != 0 && self.store.messages.iter().any(|m| m.me == me && m.id == id && !m.mine) { return; } // replayed queue
+        let rx = p.long(7) as f64 * 1000.0;
+        let name = self.nodes.get(&from).map_or_else(|| hex_id(from), |n| n.name());
+        self.store.messages.push(Message {
+            id, name, text: String::from_utf8_lossy(payload).into_owned(), time: if rx > 1.6e12 { rx } else { now_ms() },
+            mine: from == me, status: String::new(), from, channel: if dm { 0 } else { p.long(3) as i32 }, peer: if dm { from } else { 0 }, me,
+        });
+        self.save();
+    }
+
+    // Messages
+
+    /// History of the connected node.
+    pub fn messages(&self) -> impl Iterator<Item = &Message> {
+        let me = self.my_num;
+        self.store.messages.iter().filter(move |m| m.me == me)
+    }
+
+    /// A room message when `peer` is 0, else a DM (the firmware picks the channel and encrypts it end to end).
+    pub fn send_text(&mut self, text: &str, channel: i32, peer: i64) {
+        let id = random_id();
+        let data = Pb::default().uint(1, TEXT_APP).str(2, text);
+        let packet = Pb::default().fixed32(2, if peer != 0 { peer } else { BROADCAST }).uint(3, channel as i64).msg(4, data).fixed32(6, id).uint(10, 1);
+        self.send(Pb::default().msg(1, packet).build());
+        self.store.messages.push(Message {
+            id, name: self.my_long.clone(), text: text.into(), time: now_ms(), mine: true, status: "…".into(), from: self.my_num, channel, peer, me: self.my_num,
+        });
+        self.mark_read(&convo_key(channel, peer));
+    }
+
+    pub fn retry(&mut self, m: &Message) {
+        self.store.messages.retain(|x| x != m);
+        self.send_text(&m.text, m.channel, m.peer);
+    }
+
+    pub fn unread(&self, convo: &str) -> usize {
+        let since = self.store.read.get(&format!("{}/{convo}", self.my_num)).copied().unwrap_or(0.0);
+        self.messages().filter(|m| !m.mine && m.convo() == convo && m.time > since).count()
+    }
+
+    pub fn mark_read(&mut self, convo: &str) {
+        self.store.read.insert(format!("{}/{convo}", self.my_num), now_ms());
+        self.save();
+    }
+
+    pub fn name_of(&self, num: i64) -> String {
+        self.nodes.get(&num).map(|n| n.name())
+            .or_else(|| self.store.messages.iter().rev().find(|m| m.from == num && !m.mine).map(|m| m.name.clone()))
+            .unwrap_or_else(|| hex_id(num))
+    }
+
+    pub fn filter(&self) -> bool {
+        self.store.filter
+    }
+
+    pub fn set_filter(&mut self, on: bool) {
+        self.store.filter = on;
+        self.save();
+    }
+
+    // Node admin
+
+    /// An AdminMessage to our own node.
+    fn admin(&self, m: Pb) {
+        let packet = Pb::default().fixed32(2, self.my_num).msg(4, Pb::default().uint(1, ADMIN_APP).msg(2, m)).fixed32(6, random_id());
+        self.send(Pb::default().msg(1, packet).build());
+    }
+
+    pub fn set_owner(&mut self, long: &str, short: &str) {
+        let (long, short) = (fit_bytes(long, 39), fit_bytes(short, 4)); // the firmware's field sizes
+        let (long, short) = (long.as_str(), short.as_str());
+        self.name_asked();
+        if long == self.my_long && short == self.my_short { return; } // the node ignores an unchanged name: no restart
+        self.admin(Pb::default().msg(32, Pb::default().str(2, long).str(3, short))); // set_owner
+        self.my_long = long.into();
+        self.my_short = short.into();
+        let me = self.my_num;
+        let n = self.nodes.entry(me).or_insert_with(|| Node { num: me, ..Default::default() });
+        n.long = long.into();
+        n.short = short.into();
+        self.restarting();
+    }
+
+    fn restarting(&mut self) {
+        self.status = "Restarting to apply changes…".into();
+        self.restart_at = Some(Instant::now());
+    }
+
+    pub fn name_asked(&mut self) {
+        self.ask_name = false;
+        self.store.named = true;
+        self.save();
+    }
+
+    /// In an edit transaction, so the node saves and restarts once (firmware 2.8+ would apply a bare LoRa change live).
+    pub fn save_region(&mut self, code: i64) {
+        let Some(lora) = self.configs.get(&6).cloned() else { return };
+        // tx_power 0 = the new region's maximum: the firmware clamped it to the old region's limit and saved that
+        let lora = [lora, Pb::default().uint(7, code).set(10, 0).build()].concat();
+        self.admin(Pb::default().uint(64, 1)); // begin_edit_settings
+        self.admin(Pb::default().msg(34, Pb::default().bytes(6, &lora))); // set_config
+        self.admin(Pb::default().uint(65, 1)); // commit_edit_settings: save and restart
+        self.configs.insert(6, lora);
+        self.region = code;
+        self.restarting();
+    }
+
+    pub fn set_favorite(&mut self, num: i64, favorite: bool) {
+        self.admin(Pb::default().uint(if favorite { 39 } else { 40 }, num)); // set_favorite_node / remove_favorite_node
+        if let Some(n) = self.nodes.get_mut(&num) { n.favorite = favorite; }
+    }
+
+    fn set_room(&mut self, index: i32, settings: &[u8], role: i64) {
+        self.admin(Pb::default().msg(33, Pb::default().uint(1, index as i64).bytes(2, settings).uint(3, role))); // set_channel
+        if role == 0 { self.rooms.remove(&index); } else { self.rooms.insert(index, Room::new(index, settings)); }
+    }
+
+    fn free_slot(&self) -> Option<i32> {
+        (1..=7).find(|i| !self.rooms.contains_key(i))
+    }
+
+    /// A private room with a random 256-bit key. Its index, or None when all 8 slots are taken.
+    pub fn create_room(&mut self, name: &str) -> Option<i32> {
+        let name = &fit_bytes(&name.replace(' ', ""), 11); // channel names: up to 11 bytes, no spaces
+        let index = self.free_slot()?;
+        let mut psk = [0u8; 32];
+        getrandom::fill(&mut psk).ok()?;
+        self.set_room(index, &Pb::default().bytes(2, &psk).str(3, name).build(), 2);
+        Some(index)
+    }
+
+    pub fn leave_room(&mut self, index: i32) {
+        if index != 0 { self.set_room(index, &[], 0); }
+    }
+
+    pub fn invite(&self, room: &Room) -> String {
+        let mut set = Pb::default().bytes(1, &room.settings);
+        if let Some(lora) = self.configs.get(&6) { set = set.bytes(2, lora); }
+        invite_link(&set.build())
+    }
+
+    /// Adds the rooms in an invite link: a message for the user and the first room joined.
+    pub fn join(&mut self, link: &str) -> (String, Option<i32>) {
+        let settings = invite_rooms(link);
+        if settings.is_empty() { return ("That doesn't look like a Meshtastic invite".into(), None); }
+        let mut first = None;
+        for s in settings {
+            let r = Room::new(0, &s);
+            if let Some(existing) = self.rooms.values().find(|x| x.name == r.name && x.psk == r.psk) {
+                first = first.or(Some(existing.index));
+                continue;
+            }
+            let Some(index) = self.free_slot() else { return ("Your node already has 8 rooms. Leave one first.".into(), first) };
+            self.set_room(index, &s, 2);
+            first = first.or(Some(index));
+        }
+        ("Joined".into(), first)
+    }
+}
+
+/// Trims to fit a protobuf string field of `max` UTF-8 bytes (firmware limits).
+pub fn fit_bytes(s: &str, max: usize) -> String {
+    let mut s = s.to_string();
+    while s.len() > max { s.pop(); }
+    s
+}
+
+fn metrics(n: &mut Node, m: &Msg) {
+    if m.has(1) { n.battery = Some(m.long(1)); }
+    if let Some(v) = m.float(2) { n.voltage = Some(v); }
+}
+
+/// Words masked while the filter is on (Settings). Whole words only, so "class" or "Scunthorpe" stay as they are.
+const OBJECTIONABLE: &[&str] = &[
+    "fuck", "fucks", "fucked", "fucker", "fuckers", "fucking", "fuckin", "motherfucker", "motherfuckers", "motherfucking", "shit", "shits",
+    "shitty", "shitting", "bullshit", "bitch", "bitches", "bitchy", "cunt", "cunts", "dick", "dicks", "dickhead", "dickheads", "cock", "cocks",
+    "cocksucker", "pussy", "pussies", "asshole", "assholes", "bastard", "bastards", "whore", "whores", "slut", "sluts", "wank", "wanker",
+    "wankers", "twat", "twats", "prick", "pricks", "piss", "pissed", "retard", "retards", "retarded", "nigga", "niggas", "nigger", "niggers",
+    "fag", "fags", "faggot", "faggots", "kike", "kikes", "spic", "spics", "chink", "chinks", "wetback", "wetbacks", "tranny", "trannies",
+    "dyke", "dykes", "rape", "raped", "rapes", "rapist", "rapists", "porn", "kys", "nazi", "nazis", "heil",
+];
+
+/// The message as shown: objectionable words become bullets.
+pub fn clean(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut word = String::new();
+    let flush = |word: &mut String, out: &mut String| {
+        if OBJECTIONABLE.contains(&word.to_lowercase().as_str()) { out.extend(word.chars().map(|_| '•')) } else { out.push_str(word) }
+        word.clear();
+    };
+    for c in text.chars() {
+        if c.is_alphanumeric() || c == '_' { word.push(c) } else { flush(&mut word, &mut out); out.push(c) }
+    }
+    flush(&mut word, &mut out);
+    out.replace("kill yourself", "•••• ••••••••").replace("Kill yourself", "•••• ••••••••")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn filters_whole_words() {
+        assert_eq!(clean("Shit, Scunthorpe class"), "••••, Scunthorpe class");
+    }
+
+    #[test]
+    fn fits_bytes() {
+        assert_eq!(fit_bytes("ПРИВ", 4), "ПР");
+        assert_eq!(fit_bytes("Bob", 4), "Bob");
+    }
+
+    #[test]
+    fn node_power() {
+        let n = Node { battery: Some(101), voltage: Some(4.18), ..Default::default() };
+        assert_eq!(n.power().unwrap(), "Plugged in · 4.18 V");
+        assert_eq!(hex_id(0xA1B2C3D4), "!a1b2c3d4");
+    }
+}
+
+/// Against a real node or `meshtasticd` (Docker image meshtastic/meshtasticd, its TCP API published on a port):
+///   MESHPLUS_NODE=tcp:127.0.0.1:14403 cargo test -- --ignored live_node
+/// Syncs, sets the region if unset, creates a room and sends a message to it.
+#[test]
+#[ignore]
+fn live_node() {
+    let key = std::env::var("MESHPLUS_NODE").expect("MESHPLUS_NODE=tcp:host:port or usb:/dev/...");
+    let (tx, rx) = std::sync::mpsc::channel();
+    let mut mesh = Mesh::new(std::sync::Arc::new(move |e| { let _ = tx.send(e); }));
+    mesh.file = std::env::temp_dir().join("meshplus-live-test.json");
+    mesh.store = Store { filter: true, ..Default::default() };
+    let wait = |mesh: &mut Mesh, what: &str, done: &dyn Fn(&Mesh) -> bool| {
+        let start = Instant::now();
+        while !done(mesh) {
+            assert!(start.elapsed() < Duration::from_secs(60), "timed out waiting for {what}: {}", mesh.status);
+            if let Ok(e) = rx.recv_timeout(Duration::from_millis(200)) { mesh.event(e); }
+            mesh.tick();
+        }
+    };
+    mesh.connect(&key);
+    wait(&mut mesh, "sync", &|m| m.connected);
+    println!("synced: {} ({}), firmware {}, region {}, rooms {:?}", mesh.my_long, hex_id(mesh.my_num), mesh.firmware, mesh.region,
+        mesh.rooms.values().map(|r| r.title()).collect::<Vec<_>>());
+    assert!(mesh.my_num != 0 && mesh.rooms.contains_key(&0));
+    if mesh.region == 0 {
+        mesh.save_region(3);
+        wait(&mut mesh, "the restart", &|m| !m.connected);
+        wait(&mut mesh, "the resync", &|m| m.connected);
+        assert_eq!(mesh.region, 3);
+    }
+    let index = mesh.rooms.values().find(|r| r.name == "Test").map(|r| r.index).or_else(|| mesh.create_room("Test")).expect("a free slot");
+    let link = mesh.invite(&mesh.rooms[&index].clone());
+    assert!(!mesh.join(&link).0.is_empty() && mesh.rooms.len() < 8);
+    mesh.send_text("hello from the desktop test", index, 0);
+    wait(&mut mesh, "a reply or a while", &|m| m.messages().count() > 0);
+    let start = Instant::now();
+    wait(&mut mesh, "the node to take it", &|_| start.elapsed() > Duration::from_secs(3));
+    // the room survives a fresh sync
+    mesh.disconnect();
+    mesh.connect(&key);
+    wait(&mut mesh, "resync", &|m| m.connected);
+    assert!(mesh.rooms.values().any(|r| r.name == "Test"), "room not saved on the node");
+    println!("ok: region {}, rooms {:?}", region_name(mesh.region), mesh.rooms.values().map(|r| r.title()).collect::<Vec<_>>());
+    mesh.leave_room(index);
+}

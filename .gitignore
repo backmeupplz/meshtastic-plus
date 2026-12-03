@@ -7,3 +7,5 @@ xcuserdata/
 __pycache__/
 ios/build-shots*/
 ios/store-shots/
+desktop/target/
+desktop/dist/

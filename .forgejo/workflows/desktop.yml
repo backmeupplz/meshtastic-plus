@@ -1,0 +1,20 @@
+name: Desktop
+# The Windows and Linux app (desktop/): its tests, and that both builds compile. release.yml builds the ones it ships.
+on:
+  pull_request:
+    paths: ['desktop/**', '.forgejo/workflows/desktop.yml']
+  push:
+    branches: [main]
+    paths: ['desktop/**', '.forgejo/workflows/desktop.yml']
+permissions:
+  contents: read
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  desktop:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - run: desktop/build.sh

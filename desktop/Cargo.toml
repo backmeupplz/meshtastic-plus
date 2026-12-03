@@ -1,0 +1,27 @@
+[package]
+name = "meshplus"
+version = "0.8.2"
+edition = "2024"
+description = "Mesh+ for Windows and Linux: chat over Meshtastic radios"
+license = "MIT"
+publish = false
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "links", "system_fonts", "glow", "wayland", "x11"] }
+btleplug = "0.13"
+serialport = "4.10"
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time", "macros"] }
+futures = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+directories = "6"
+base64 = "0.22"
+getrandom = "0.3"
+uuid = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+codegen-units = 1
