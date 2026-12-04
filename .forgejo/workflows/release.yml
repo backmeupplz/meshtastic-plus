@@ -160,7 +160,8 @@ jobs:
     if: vars.STORE_APPSTORE_PAUSED != 'true'
     runs-on: macos-26
     # The first release with every locale's 120 screenshots waits for the build, then uploads them all
-    timeout-minutes: 240
+    # (the Mac .dmg gets the last 75 minutes, after the Mac deadlines below)
+    timeout-minutes: 320
     env:
       VERSION: ${{ needs.version.outputs.name }}
       CODE: ${{ needs.version.outputs.code }}
@@ -172,7 +173,7 @@ jobs:
         run: |
           # The iPhone listing stops at 150 minutes, which leaves App Review its turn; App Review stops waiting for the build
           # at 165, while it can still give up without having cancelled anything. The Mac app gets the time after that, with
-          # the same two deadlines at 210 and 225 minutes, before the job's 240-minute timeout
+          # the same two deadlines at 210 and 225 minutes, before the Mac .dmg and the job's 320-minute timeout
           start=$(date +%s)
           echo "LISTING_UNTIL=$(( start + 150 * 60 ))" >> "$GITHUB_ENV"
           echo "SUBMIT_UNTIL=$(( start + 165 * 60 ))" >> "$GITHUB_ENV"
@@ -240,6 +241,28 @@ jobs:
         env:
           ASC_PLATFORM: MAC_OS
         run: SUBMIT_UNTIL=$MAC_SUBMIT_UNTIL python3 .github/scripts/appstore.py "$VERSION" "$CODE" "$NOTES_DIR/$CODE.txt" ${{ env.MODE == 'dry-run' && '--dry-run' || '' }}
+      # The Mac download: the same Mac archive signed with the Developer ID certificate, notarized, as meshplus-macos.dmg
+      # on both releases, where meshplus.app links to it. Last, so a slow notarization can't hold up the App Store steps
+      - name: Mac download (.dmg)
+        id: dmg
+        if: ${{ !cancelled() && steps.mac.outcome == 'success' && env.MODE != 'testflight-only' }}
+        timeout-minutes: 75
+        env:
+          DEVID_P12: ${{ secrets.DEVID_P12 }}
+          DEVID_P12_PASSWORD: ${{ secrets.DEVID_P12_PASSWORD }}
+        run: |
+          [ -n "$DEVID_P12" ] || { echo "::warning::No DEVID_P12 secret: skipping the Mac .dmg"; exit 0; }
+          DMG_ONLY=1 ios/release.sh "$VERSION" "$CODE" "$ASC_KEY_ID" "$ASC_ISSUER_ID" "$API_PRIVATE_KEYS_DIR/AuthKey_$ASC_KEY_ID.p8"
+          echo "MAC_DMG=1" >> "$GITHUB_ENV"
+      - name: Attach meshplus-macos.dmg
+        if: ${{ !cancelled() && steps.dmg.outcome == 'success' && env.MODE == 'full' && env.MAC_DMG }}
+        env:
+          FORGEJO_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GH_MIRROR_TOKEN }}
+          RELEASE_TITLE: ${{ github.event.release.name }}
+          RELEASE_NOTES: ${{ github.event.release.body }}
+          RELEASE_PRERELEASE: ${{ github.event.release.prerelease }}
+        run: .github/scripts/attach.sh "$TAG" ios/build/meshplus-macos.dmg
       - name: Remove the key
         if: always() && env.API_PRIVATE_KEYS_DIR
         run: rm -rf "$API_PRIVATE_KEYS_DIR"

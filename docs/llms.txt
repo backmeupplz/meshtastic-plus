@@ -16,6 +16,7 @@ Connect a Meshtastic radio to your phone and messages hop from radio to radio ov
 - [App Store](https://apps.apple.com/app/id6823711977)
 - [F-Droid](https://f-droid.org/packages/com.borodutch.meshplus/)
 - [APK](https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus.apk)
+- [Mac](https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-macos.dmg) (macOS 12 or newer; connects over Bluetooth)
 - [Windows](https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-windows-x86_64.exe) (Windows 10 or newer; connects over USB, Bluetooth or Wi-Fi)
 - Linux: [AppImage](https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.AppImage), [.deb](https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.deb), [.rpm](https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.rpm), [.tar.gz](https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.tar.gz) (Ubuntu 22.04, Debian 12, Fedora 36 or newer)
 

@@ -3,7 +3,7 @@
 # (they then show up in TestFlight).
 #   ios/release.sh <version> <build> [key-id issuer-id key.p8]
 #   ios/release.sh 0.4.4 8 "$ASC_KEY_ID" "$ASC_ISSUER_ID" "$RUNNER_TEMP/AuthKey.p8"
-# NO_UPLOAD=1 stops after the exports (build/export/MeshPlus.ipa, build/export-mac/MeshPlus.pkg). ONLY=ios or ONLY=mac builds one.
+# NO_UPLOAD=1 stops after the exports (build/export/MeshPlus.ipa, build/export-mac/MeshPlus.pkg, build/meshplus-macos.dmg). ONLY=ios or ONLY=mac builds one.
 # The key defaults to ~/.appstoreconnect/private_keys/AuthKey_3FT23S9NSM.p8. No signing identity is needed: the archive
 # is built unsigned, signed ad hoc with the app's identity (adhoc.entitlements; on the Mac also mac.entitlements), and the export is cloud-signed.
 set -eo pipefail
@@ -32,6 +32,39 @@ mac_entitlements() {
   /usr/libexec/PlistBuddy -c 'Add :com.apple.application-identifier string ACWP4F58HZ.com.borodutch.meshplus' \
     -c 'Add :com.apple.developer.team-identifier string ACWP4F58HZ' build/mac-adhoc.entitlements
 }
+# The Mac download (build/meshplus-macos.dmg, attached to the release): the Mac archive signed with the Developer ID
+# certificate (DEVID_P12: base64 .p12 with its chain, DEVID_P12_PASSWORD) in a throwaway keychain, notarized and stapled.
+# DMG_ONLY=1 makes just this, from the build/mac.xcarchive of an earlier (ONLY=mac) run.
+dmg() {
+  local kc=$PWD/build/devid.keychain-db id
+  security delete-keychain "$kc" 2> /dev/null || true
+  security create-keychain -p "" "$kc" && security set-keychain-settings "$kc" && security unlock-keychain -p "" "$kc"
+  trap 'security delete-keychain "$kc" 2> /dev/null || true' EXIT
+  printf '%s' "$DEVID_P12" | base64 --decode > build/devid.p12
+  security import build/devid.p12 -k "$kc" -P "$DEVID_P12_PASSWORD" -T /usr/bin/codesign > /dev/null
+  rm build/devid.p12
+  security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "" "$kc" > /dev/null
+  id=$(security find-identity -v -p codesigning "$kc" | awk -F'"' '/Developer ID Application/ {print $2; exit}')
+  [ -n "$id" ] || { echo "error: no Developer ID Application identity in DEVID_P12"; return 1; }
+  rm -rf build/dmg build/meshplus-macos.dmg && mkdir build/dmg
+  ditto build/mac.xcarchive/Products/Applications/MeshPlus.app "build/dmg/Mesh+.app"
+  codesign -f -s "$id" --keychain "$kc" -o runtime --timestamp --entitlements mac.entitlements "build/dmg/Mesh+.app"
+  ln -s /Applications build/dmg/Applications
+  hdiutil create -quiet -volname "Mesh+" -srcfolder build/dmg -fs HFS+ -format UDZO build/meshplus-macos.dmg
+  codesign -s "$id" --keychain "$kc" --timestamp build/meshplus-macos.dmg
+  # Apple's notary service sometimes drops the connection while we wait: keep waiting on the same submission
+  local sub tries=0
+  xcrun notarytool submit build/meshplus-macos.dmg --key "$P8" --key-id "$KEY" --issuer "$ISSUER" --wait --timeout 1h \
+    > build/notary.log 2>&1 || true
+  sub=$(awk '$1 == "id:" {print $2; exit}' build/notary.log)
+  until grep -q 'status: Accepted' build/notary.log || [ -z "$sub" ] || ((++tries > 3)); do
+    xcrun notarytool wait "$sub" --key "$P8" --key-id "$KEY" --issuer "$ISSUER" --timeout 1h > build/notary.log 2>&1 || true
+  done
+  grep -q 'status: Accepted' build/notary.log || { cat build/notary.log; echo "error: notarization of $sub failed"; return 1; }
+  echo "Notarized ($sub)"
+  xcrun stapler staple -q build/meshplus-macos.dmg
+}
 mkdir -p build
+[ -z "$DMG_ONLY" ] || { dmg; exit; }
 [ "$ONLY" = mac ] || ship ios 'generic/platform=iOS' export ios adhoc.entitlements
 [ "$ONLY" = ios ] || { mac_entitlements; ship mac 'generic/platform=macOS,variant=Mac Catalyst' export-mac macos build/mac-adhoc.entitlements; }
