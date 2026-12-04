@@ -36,10 +36,17 @@ mac_entitlements() {
 # certificate (DEVID_P12: base64 .p12 with its chain, DEVID_P12_PASSWORD) in a throwaway keychain, notarized and stapled.
 # DMG_ONLY=1 makes just this, from the build/mac.xcarchive of an earlier (ONLY=mac) run.
 dmg() {
-  local kc=$PWD/build/devid.keychain-db id
+  local id
+  kc=$PWD/build/devid.keychain-db # global, like keychains: the EXIT trap runs after this returns
   security delete-keychain "$kc" 2> /dev/null || true
   security create-keychain -p "" "$kc" && security set-keychain-settings "$kc" && security unlock-keychain -p "" "$kc"
-  trap 'security delete-keychain "$kc" 2> /dev/null || true' EXIT
+  # On the search list while it's used: trust (find-identity -v, codesign) finds the p12's Developer ID G2 intermediate
+  # only there, and CI's user has no other copy of it. The list is put back afterwards.
+  keychains=$(security list-keychains -d user | tr -d '"')
+  # shellcheck disable=SC2086
+  security list-keychains -d user -s "$kc" $keychains
+  # shellcheck disable=SC2086
+  trap 'security list-keychains -d user -s $keychains; security delete-keychain "$kc" 2> /dev/null || true' EXIT
   printf '%s' "$DEVID_P12" | base64 --decode > build/devid.p12
   security import build/devid.p12 -k "$kc" -P "$DEVID_P12_PASSWORD" -T /usr/bin/codesign > /dev/null
   rm build/devid.p12
