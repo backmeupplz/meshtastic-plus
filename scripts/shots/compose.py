@@ -5,11 +5,12 @@
 # in the page: the caption takes at most two lines, and every box stays 24 px or more from the edges and from the next
 # box. Arabic is laid out right to left. Raw shots are whole device screenshots in <raw dir>/<device>/<app language>/
 # <n>-<name>.png: ios/screenshots.sh takes the App Store ones (ios: an iPhone 18 Pro Max, duo: an iPhone Duo's cover
-# display, ipad: a 13" iPad in portrait) and scripts/shots/android.py the Play ones (phone, tab7, tab10). A device with no
+# display, ipad: a 13" iPad in portrait, mac: the Mac app's window) and scripts/shots/android.py the Play ones (phone, tab7, tab10). A device with no
 # folder is skipped. Writes
 #   appstore/screenshots/<locale>/<n>.jpg                     iPhone 6.9" (1320x2868), uploaded by listings.py
 #   appstore/screenshots/<locale>/ipad-13/<n>.jpg             13" iPad (2064x2752), uploaded by listings.py
 #   appstore/screenshots/<locale>/duo-outer/<n>.jpg           iPhone Duo cover display (1398x2034), kept in the repo (from #249)
+#   appstore/screenshots/<locale>/mac/<n>.jpg                 Mac (2880x1800), uploaded by listings.py
 #   fastlane/metadata/android/<Play code>/images/{phone,sevenInch,tenInch}Screenshots/<n>.jpg and featureGraphic.jpg
 # (replacing what a set's folder held) and prints a JSON report; exits 1 if any check fails. Shared with Quilcast's and
 # ABS+'s scripts/shots/compose.py: the checks and the Chrome runner below the frames are the same.
@@ -25,6 +26,7 @@ TARGETS = {
     'ios': (1320, 2868, 'ios', 'appstore'),  # iPhone 6.9"
     'ipad-13': (2064, 2752, 'ipad', 'appstore'),  # 13" iPad
     'duo-outer': (1398, 2034, 'duo', 'appstore'),  # iPhone Duo cover display
+    'mac': (2880, 1800, 'mac', 'appstore'),  # Mac app window
     'phone': (1080, 2160, 'phone', 'play'),  # Play phone
     'tab7': (1200, 1920, 'tab7', 'play'),  # Play 7" tablet
     'tab10': (1600, 2560, 'tab10', 'play'),  # Play 10" tablet
@@ -94,11 +96,14 @@ def leading(locale, normal):
 
 def shot_frame(target, locale, rtl, caption, img):
     W, H, _, _ = TARGETS[target]
-    m = round(W * 0.06)
-    cap = round(H * (0.15 if H / W > 1.7 else 0.17))  # caption area: from the top edge to here
-    fs = round(W * (0.072 if target in ('ios', 'phone') else 0.06 if target == 'duo-outer' else 0.058))
-    # tablet status bars put the clock 16 px from the corner: a phone-size radius would cut it off
-    radius = round(W * (0.015 if target.startswith(('tab', 'ipad')) else 0.04))
+    if W > H:  # the Mac's landscape window: sized from the height
+        m, cap, fs, radius = round(H * 0.06), round(H * 0.2), round(H * 0.06), round(H * 0.02)  # the window's own round corners
+    else:
+        m = round(W * 0.06)
+        cap = round(H * (0.15 if H / W > 1.7 else 0.17))  # caption area: from the top edge to here
+        fs = round(W * (0.072 if target in ('ios', 'phone') else 0.06 if target == 'duo-outer' else 0.058))
+        # tablet status bars put the clock 16 px from the corner: a phone-size radius would cut it off
+        radius = round(W * (0.015 if target.startswith(('tab', 'ipad')) else 0.04))
     # the whole screenshot, as large as fits under the caption; the image's own box hugs it
     body = f'''<div class="area" style="position:absolute; left:{m}px; right:{m}px; top:{round(m * 1.1)}px; height:{cap - round(m * 1.1)}px; display:flex; align-items:center; justify-content:center;">
 <div class="cap" data-box="caption" style="display:inline-block; font-size:{fs}px; line-height:{leading(locale, 1.2)}; font-weight:750; letter-spacing:-0.01em; text-align:center; text-wrap:balance; word-break:{wrap(locale)}; line-break:strict; max-width:100%;">{html.escape(caption)}</div></div>
@@ -119,7 +124,7 @@ def feature(locale, rtl, tagline):
 def target_dir(target, loc, play):
     if target == 'ios':
         return os.path.join(repo, 'appstore/screenshots', loc)
-    if target.startswith(('duo', 'ipad')):
+    if target.startswith(('duo', 'ipad', 'mac')):
         return os.path.join(repo, 'appstore/screenshots', loc, target)
     sub = {'phone': 'phoneScreenshots', 'tab7': 'sevenInchScreenshots', 'tab10': 'tenInchScreenshots'}[target]
     return os.path.join(repo, 'fastlane/metadata/android', play, 'images', sub)

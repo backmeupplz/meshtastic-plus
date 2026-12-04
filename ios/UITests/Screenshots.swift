@@ -1,7 +1,8 @@
 import XCTest
 
 /// App Store screenshots from the demo node: `TEST_RUNNER_SHOTS=<dir> xcodebuild test -only-testing:UITests/Screenshots` (see ../screenshots.sh).
-/// Works on any simulator, both iPhone Duo displays included (see Navigation.swift). `TEST_RUNNER_STORE_LANG` runs the app
+/// Works on any simulator, both iPhone Duo displays included (see Navigation.swift), and on the Mac (Mac Catalyst), where
+/// it takes the app's window, which the app keeps at one size under UI tests (App.swift). `TEST_RUNNER_STORE_LANG` runs the app
 /// in that language (one in Localizable.xcstrings, e.g. de, pt-BR or zh-Hans; default en), finding its controls by their
 /// translations, so ../screenshots.sh can take every store language. `TEST_RUNNER_SHOTS_ARGS` adds launch arguments.
 final class Screenshots: XCTestCase {
@@ -24,13 +25,13 @@ final class Screenshots: XCTestCase {
 
     func testScreenshots() throws {
         guard let dir = env["SHOTS"] else { throw XCTSkip("set TEST_RUNNER_SHOTS to save screenshots") }
+        let app = XCUIApplication()
         continueAfterFailure = false
         try? FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
         func shot(_ name: String) throws {
             sleep(1) // let animations settle
-            try XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: dir).appendingPathComponent("\(name).png"))
+            try app.screen().pngRepresentation.write(to: URL(fileURLWithPath: dir).appendingPathComponent("\(name).png"))
         }
-        let app = XCUIApplication()
         let extra = env["SHOTS_ARGS"]?.split(separator: " ").map(String.init) ?? []
         let languageArgs = language == "en" ? [] : ["-AppleLanguages", "(\(language))", "-AppleLocale", language.replacingOccurrences(of: "-", with: "_")]
         app.launchArguments = ["-uitest", "-animations"] + languageArgs + extra

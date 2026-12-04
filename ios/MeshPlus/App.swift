@@ -61,6 +61,16 @@ struct RootView: View {
                 scene.windows.forEach { $0.overrideUserInterfaceStyle = UIUserInterfaceStyle(rawValue: t) ?? .unspecified } // same 0/1/2
             }
         }
+        #if targetEnvironment(macCatalyst)
+        // UI tests: one window size for every Mac store screenshot (2560x1600 pixels on a Retina display)
+        .onAppear {
+            guard CommandLine.arguments.contains("-uitest") else { return }
+            for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+                scene.sizeRestrictions?.minimumSize = CGSize(width: 1280, height: 800)
+                scene.sizeRestrictions?.maximumSize = CGSize(width: 1280, height: 800)
+            }
+        }
+        #endif
     }
 
     // Layouts follow the width size class (and view geometry), never the device or orientation: iPhone Duo's cover

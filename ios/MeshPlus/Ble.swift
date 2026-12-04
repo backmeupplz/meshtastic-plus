@@ -22,6 +22,10 @@ final class Bluetooth: NSObject, ObservableObject, CBCentralManagerDelegate {
 
     /// Runs `f` once Bluetooth is on and allowed.
     func whenOn(_ f: @escaping () -> Void) {
+        #if targetEnvironment(macCatalyst)
+        // store screenshots on a real Mac: no Bluetooth prompt over the window and no real nodes nearby in the list
+        if CommandLine.arguments.contains("-uitest") { return }
+        #endif
         if let central, central.state == .poweredOn { return f() }
         pending.append(f)
         if central == nil { central = CBCentralManager(delegate: self, queue: nil) }
