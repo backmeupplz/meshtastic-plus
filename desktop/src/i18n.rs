@@ -4,7 +4,8 @@
 use std::collections::HashMap;
 use std::sync::OnceLock;
 
-/// The languages the phone apps ship, minus Arabic: egui lays text out left to right only (no bidi).
+/// The languages the phone apps ship, minus Arabic: egui 0.38 joins Arabic letters but doesn't reorder right-to-left
+/// text, so wrapped lines and names or numbers in a sentence come out in the wrong order (emilk/egui#8577 fixes it).
 const LANGUAGES: &[(&str, &str)] = &[
     ("de", include_str!("../i18n/de.json")),
     ("en-GB", include_str!("../i18n/en-GB.json")),
@@ -110,7 +111,7 @@ mod tests {
             for call in ["tr(\"", "trf(\""] {
                 for (i, _) in src.match_indices(call).filter(|(i, _)| !src[..*i].ends_with(|c: char| c.is_alphanumeric() || c == '_')) {
                     let text = &src[i + call.len()..];
-                    texts.push(text[..text.find('"').unwrap()].to_string());
+                    texts.push(text[..text.find('"').unwrap()].replace("\\n", "\n"));
                 }
             }
         }

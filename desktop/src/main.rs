@@ -58,6 +58,7 @@ struct App {
     room_dialog: Option<(String, String, String)>, // new room's name, invite link pasted, message
     note: Option<(String, Instant)>,
     tick: Instant,
+    pin: Option<(String, tokio::sync::oneshot::Sender<String>)>, // PIN typed so far, where it goes (Linux pairing)
 }
 
 impl App {
@@ -75,7 +76,7 @@ impl App {
         App {
             mesh: Mesh::new(sink.clone()), events, sink, ports: vec![], ports_at: None, found: vec![], scanning: None,
             scan_note: String::new(), address: String::new(), nodes_tab: false, open: None, draft: String::new(),
-            long: String::new(), short: String::new(), region: 0, room_dialog: None, note: None, tick: Instant::now(),
+            long: String::new(), short: String::new(), region: 0, room_dialog: None, note: None, tick: Instant::now(), pin: None,
         }
     }
 
@@ -103,6 +104,7 @@ impl App {
                     self.scan_note = why;
                     self.scanning = None;
                 }
+                Event::Pin(reply) => self.pin = Some((String::new(), reply)),
                 e => self.mesh.event(e),
             }
         }
@@ -474,6 +476,34 @@ impl App {
         });
     }
 
+    /// Linux pairing's PIN prompt. Shown over every screen: it comes while the connect screen is up.
+    fn pin_dialog(&mut self, ctx: &egui::Context) {
+        // BlueZ gave up, or the user cancelled connecting
+        if self.pin.as_ref().is_some_and(|p| p.1.is_closed() || !self.mesh.active) { self.pin = None; }
+        let Some((typed, _)) = self.pin.as_mut() else { return };
+        let (mut send, mut cancel) = (false, false);
+        egui::Modal::new(egui::Id::unique("pin")).show(ctx, |ui| {
+            ui.set_width(360.0);
+            ui.heading(tr("Pairing"));
+            ui.label(tr("Type the PIN shown on the node's screen.\nNo screen? It's usually 123456."));
+            let edit = ui.text_edit_singleline(typed);
+            typed.retain(|c| c.is_ascii_digit());
+            typed.truncate(6);
+            if typed.is_empty() && !edit.has_focus() { edit.request_focus(); }
+            let enter = edit.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
+            ui.horizontal(|ui| {
+                send = ui.add_enabled(!typed.is_empty(), egui::Button::new(tr("Connect"))).clicked() || (enter && !typed.is_empty());
+                cancel = ui.button(tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape));
+            });
+        }); // not closed by a click beside it: that would cancel pairing
+        if send {
+            let (typed, reply) = self.pin.take().unwrap();
+            let _ = reply.send(typed);
+        } else if cancel {
+            self.pin = None; // dropping the sender tells BlueZ it was cancelled
+        }
+    }
+
     fn dialogs(&mut self, ui: &mut egui::Ui) {
         if self.mesh.ask_name {
             egui::Modal::new(egui::Id::unique("name")).show(ui.ctx(), |ui| {
@@ -537,6 +567,7 @@ impl App {
 impl eframe::App for App {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         self.pump();
+        self.pin_dialog(ui.ctx());
         ui.ctx().request_repaint_after(std::time::Duration::from_secs(1));
         if !self.mesh.ready || !self.mesh.active {
             if self.mesh.region <= 0 { self.region = suggested_region(); }

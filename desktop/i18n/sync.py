@@ -19,7 +19,7 @@ KEEP = {'Direct': ['th', 'vi', 'zh-Hans', 'zh-Hant', 'ja', 'ko']}
 texts = []
 for f in ['main.rs', 'mesh.rs', 'links.rs']:  # the files i18n.rs's test reads
     src = open(f'{ROOT}/desktop/src/{f}').read()
-    texts += [m.replace('\\"', '"') for m in re.findall(r'(?<![\w])trf?\("((?:[^"\\]|\\.)*)"', src)]
+    texts += [m.replace('\\"', '"').replace('\\n', '\n') for m in re.findall(r'(?<![\w])trf?\("((?:[^"\\]|\\.)*)"', src)]
     if f.endswith('mesh.rs'):
         regions = src[src.index('pub const REGIONS'):]
         texts += re.findall(r'\(\d+, "([^"]+)"\)', regions[:regions.index('];')])
@@ -33,7 +33,7 @@ def from_ios(v):
 def android(dir):
     p = f'{ROOT}/app/src/main/res/{dir}/strings.xml'
     if not os.path.exists(p): return {}
-    return {e.get('name'): e.text.replace("\\'", "'").replace('\\"', '"') for e in ET.parse(p).getroot() if e.tag == 'string' and e.text}
+    return {e.get('name'): e.text.replace("\\'", "'").replace('\\"', '"').replace('\\n', '\n') for e in ET.parse(p).getroot() if e.tag == 'string' and e.text}
 android_en = {v: k for k, v in reversed(list(android('values').items()))}
 
 missing = {}

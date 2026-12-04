@@ -20,6 +20,9 @@ pub enum Event {
     /// Bluetooth scan result: peripheral id, advertised name
     Found(String, String),
     Scan(String),
+    /// Linux pairing asks for the node's PIN: send the digits, or drop the sender to cancel
+    #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
+    Pin(tokio::sync::oneshot::Sender<String>),
 }
 
 pub type Sink = Arc<dyn Fn(Event) + Send + Sync>;
@@ -263,7 +266,8 @@ pub fn ble(id: u64, device: String, known: bool, sink: Sink) -> Link {
             let why = match session(&central, &device, id, &sink, &mut rx, &closed, &mut was_up).await {
                 // After it has worked once, a failure is the node restarting or the system's Bluetooth stack hiccuping:
                 // keep trying. Before that, say why, and give up after a few tries unless it worked here before (launch).
-                End::Fatal(e) if !was_up => return sink(Event::Failed(id, e)),
+                // (an empty reason: the user cancelled pairing, which ends it whenever it happens)
+                End::Fatal(e) if !was_up || e.is_empty() => return sink(Event::Failed(id, e)),
                 End::Retry(e) if !was_up => {
                     tries += 1;
                     if tries >= 3 && !known { return sink(Event::Failed(id, e)); }
@@ -303,30 +307,134 @@ fn pairing_failed(p: &Peripheral, error: &str) -> String {
     }
 }
 
-/// BlueZ only pairs on its own when a desktop agent answers, and then within btleplug's 30 s D-Bus timeout. Ask it to
-/// pair first, so the system's Bluetooth agent asks for the PIN, with time to type it. Err if the user cancelled; a
-/// failed authentication is passed on, so a node that turns out to need no PIN still connects.
+/// Our BlueZ pairing agent: it answers the PIN requests of pairings this app starts, by asking in the app, so pairing
+/// also works where the desktop has no agent of its own (bare window managers, Steam Deck game mode).
 #[cfg(target_os = "linux")]
-async fn pair(p: &Peripheral) -> Result<Option<String>, End> {
-    use bluez_async::{BluetoothError, BluetoothSession, DeviceId};
-    let (Ok(device), Ok((io, bluez))) = (p.id().to_string().parse::<DeviceId>(), BluetoothSession::new().await) else { return Ok(None) };
-    tokio::spawn(io);
-    if bluez.get_device_info(&device).await.is_ok_and(|d| d.paired) { return Ok(None); }
-    match bluez.pair_with_timeout(&device, Duration::from_secs(90)).await {
-        Ok(()) => Ok(None),
-        Err(BluetoothError::DbusError(e)) => match e.name().unwrap_or_default() {
-            "org.bluez.Error.AlreadyExists" => Ok(None),
-            // the user cancelled or ignored the PIN prompt; AuthenticationFailed (no agent, wrong PIN) falls through
-            "org.bluez.Error.AuthenticationCanceled" | "org.bluez.Error.AuthenticationRejected" | "org.bluez.Error.AuthenticationTimeout" =>
-                Err(End::Fatal(pairing_failed(p, e.message().unwrap_or_default()))),
-            "org.bluez.Error.AuthenticationFailed" => Ok(Some(e.message().unwrap_or_default().to_string())),
-            "org.freedesktop.DBus.Error.NoReply" => {
-                let _ = bluez.cancel_pairing(&device).await;
-                Err(End::Fatal(pairing_failed(p, tr("no PIN was entered"))))
+struct Agent {
+    sink: Sink,
+    pairing: Arc<Pairing>,
+}
+
+/// What the agent saw of one pairing
+#[cfg(target_os = "linux")]
+#[derive(Default)]
+struct Pairing {
+    /// Woken when BlueZ cancels the request or the pairing ends: the PIN dialog closes
+    stop: tokio::sync::Notify,
+    asked: AtomicBool,
+    answered: AtomicBool,
+    /// Cancelled in the app. BlueZ reports that as a failed authentication, like a wrong PIN
+    cancelled: AtomicBool,
+}
+
+#[cfg(target_os = "linux")]
+#[derive(Debug, zbus::DBusError)]
+#[zbus(prefix = "org.bluez.Error")]
+enum AgentError {
+    #[zbus(error)]
+    ZBus(zbus::Error),
+    Canceled(String),
+    Rejected(String),
+}
+
+#[cfg(target_os = "linux")]
+impl Agent {
+    /// The digits typed into the PIN dialog
+    async fn ask(&self) -> Result<String, AgentError> {
+        let (tx, rx) = tokio::sync::oneshot::channel();
+        let stop = self.pairing.stop.notified();
+        self.pairing.asked.store(true, Ordering::SeqCst);
+        (self.sink)(Event::Pin(tx));
+        tokio::select! {
+            pin = rx => {
+                let flag = if pin.is_ok() { &self.pairing.answered } else { &self.pairing.cancelled };
+                flag.store(true, Ordering::SeqCst);
+                pin.map_err(|_| AgentError::Canceled("cancelled in the app".into()))
             }
-            _ => Ok(None), // e.g. out of reach: connecting says so
-        },
-        Err(_) => Ok(None),
+            _ = stop => Err(AgentError::Canceled("cancelled".into())),
+        }
+    }
+}
+
+#[cfg(target_os = "linux")]
+#[zbus::interface(name = "org.bluez.Agent1")]
+impl Agent {
+    /// LE passkey entry, how Meshtastic nodes pair: the node shows a 6-digit PIN
+    async fn request_passkey(&self, _device: zbus::zvariant::OwnedObjectPath) -> Result<u32, AgentError> {
+        let pin = self.ask().await?;
+        pin.parse().map_err(|_| AgentError::Rejected(format!("not a PIN: {pin}")))
+    }
+    async fn request_pin_code(&self, _device: zbus::zvariant::OwnedObjectPath) -> Result<String, AgentError> {
+        self.ask().await
+    }
+    // The user picked this node in the app, which is what these ask
+    fn request_confirmation(&self, _device: zbus::zvariant::OwnedObjectPath, _passkey: u32) {}
+    fn request_authorization(&self, _device: zbus::zvariant::OwnedObjectPath) {}
+    fn authorize_service(&self, _device: zbus::zvariant::OwnedObjectPath, _uuid: String) {}
+    fn display_passkey(&self, _device: zbus::zvariant::OwnedObjectPath, _passkey: u32, _entered: u16) {}
+    fn display_pin_code(&self, _device: zbus::zvariant::OwnedObjectPath, _pin: String) {}
+    fn cancel(&self) {
+        self.pairing.stop.notify_waiters();
+    }
+    fn release(&self) {}
+}
+
+/// BlueZ only pairs on its own when an agent answers, and then within btleplug's 30 s D-Bus timeout. Ask it to pair
+/// first, from the connection our agent is registered on, so BlueZ asks us for the PIN (the system's agent if ours
+/// can't register), with time to type it. Err if the user cancelled, typed a wrong PIN or closed the link; when our
+/// agent wasn't asked, a failed authentication is passed on, so a node that turns out to need no PIN still connects.
+#[cfg(target_os = "linux")]
+async fn pair(p: &Peripheral, sink: &Sink, closed: &AtomicBool) -> Result<Option<String>, End> {
+    use zbus::{Proxy, zvariant::ObjectPath};
+    const AGENT: ObjectPath<'static> = ObjectPath::from_static_str_unchecked("/app/meshplus/Agent");
+    let path = format!("/org/bluez/{}", p.id()); // btleplug's id is BlueZ's object path, minus /org/bluez/
+    if closed.load(Ordering::SeqCst) { return Err(End::Dropped); } // cancelled while looking for the node
+    let Ok(bus) = zbus::Connection::system().await else { return Ok(None) };
+    let Ok(device) = Proxy::new(&bus, "org.bluez", path.as_str(), "org.bluez.Device1").await else { return Ok(None) };
+    if device.get_property::<bool>("Paired").await.unwrap_or(false) { return Ok(None); }
+    let pairing = Arc::new(Pairing::default());
+    let manager = Proxy::new(&bus, "org.bluez", "/org/bluez", "org.bluez.AgentManager1").await.ok();
+    let mut registered = None;
+    if let Some(m) = manager && bus.object_server().at(&AGENT, Agent { sink: sink.clone(), pairing: pairing.clone() }).await.is_ok()
+        && m.call::<_, _, ()>("RegisterAgent", &(&AGENT, "KeyboardDisplay")).await.is_ok() {
+        registered = Some(m);
+    }
+    let closing = async { while !closed.load(Ordering::SeqCst) { tokio::time::sleep(Duration::from_millis(200)).await; } };
+    let result = tokio::select! {
+        biased;
+        _ = closing => None,
+        r = tokio::time::timeout(Duration::from_secs(90), device.call::<_, _, ()>("Pair", &())) => r.ok(),
+    };
+    if result.is_none() { let _ = device.call::<_, _, ()>("CancelPairing", &()).await; }
+    pairing.stop.notify_waiters();
+    if let Some(m) = registered { let _ = m.call::<_, _, ()>("UnregisterAgent", &(&AGENT,)).await; }
+    let (asked, answered) = (pairing.asked.load(Ordering::SeqCst), pairing.answered.load(Ordering::SeqCst));
+    match result {
+        _ if closed.load(Ordering::SeqCst) => Err(End::Dropped),
+        // the connect screen goes back to how it was
+        _ if pairing.cancelled.load(Ordering::SeqCst) => Err(End::Fatal(String::new())),
+        None if asked && !answered => Err(End::Fatal(pairing_failed(p, tr("no PIN was entered")))),
+        None => Ok(None), // BlueZ never asked us (the system's agent, or stuck connecting): connecting says what's wrong
+        Some(Ok(())) => Ok(None),
+        Some(Err(zbus::Error::MethodError(name, message, _))) => {
+            let message = message.unwrap_or_default();
+            match name.as_str() {
+                "org.bluez.Error.AlreadyExists" => Ok(None),
+                // the last pairing with this node is still being cancelled (connected again right after cancelling)
+                "org.bluez.Error.InProgress" => Err(End::Retry(trf("Can't connect to the node: {}.", &[&message]))),
+                // the PIN dialog was ignored until BlueZ gave up (the kernel waits 30 s)
+                "org.bluez.Error.AuthenticationCanceled" | "org.bluez.Error.AuthenticationTimeout" if asked && !answered =>
+                    Err(End::Fatal(pairing_failed(p, tr("no PIN was entered")))),
+                // the user cancelled or ignored the system's PIN prompt, or typed a wrong PIN into ours
+                "org.bluez.Error.AuthenticationCanceled" | "org.bluez.Error.AuthenticationRejected" | "org.bluez.Error.AuthenticationTimeout" =>
+                    Err(End::Fatal(pairing_failed(p, &message))),
+                "org.bluez.Error.AuthenticationFailed" if asked => Err(End::Fatal(pairing_failed(p, &message))),
+                // no agent answered, or a wrong PIN in the system's prompt: connecting tells which
+                "org.bluez.Error.AuthenticationFailed" => Ok(Some(message)),
+                _ => Ok(None), // e.g. out of reach: connecting says so
+            }
+        }
+        Some(Err(_)) => Ok(None),
     }
 }
 
@@ -337,7 +445,7 @@ async fn session(central: &Adapter, device: &str, id: u64, sink: &Sink, rx: &mut
         return End::Retry(tr("Can't find the node. Make sure it's on, nearby and not connected to another phone.").into());
     };
     #[cfg(target_os = "linux")]
-    let pair_error = match pair(&p).await {
+    let pair_error = match pair(&p, sink, closed).await {
         Ok(e) => e,
         Err(end) => return end,
     };
@@ -396,6 +504,59 @@ async fn session(central: &Adapter, device: &str, id: u64, sink: &Sink, rx: &mut
 #[cfg(test)]
 mod tests {
     use super::{needs_pairing, tcp_endpoint};
+
+    /// BlueZ's calls to our agent, over a socket pair: the PIN typed in the app, cancelled in the app, cancelled by BlueZ.
+    #[cfg(target_os = "linux")]
+    #[tokio::test]
+    async fn pin_agent() {
+        use super::{Agent, Event, Pairing, Sink};
+        use std::sync::atomic::Ordering;
+        use std::sync::{Arc, Mutex};
+        use tokio::sync::oneshot::Sender;
+        let (a, b) = std::os::unix::net::UnixStream::pair().unwrap();
+        let asked: Arc<Mutex<Vec<Sender<String>>>> = Arc::default();
+        let asked2 = asked.clone();
+        let sink: Sink = Arc::new(move |e| if let Event::Pin(reply) = e { asked2.lock().unwrap().push(reply) });
+        let pairing = Arc::new(Pairing::default());
+        let agent = Agent { sink, pairing: pairing.clone() };
+        let (_server, bluez) = futures::try_join!(
+            zbus::connection::Builder::async_io_unix_stream(a).server(zbus::Guid::generate()).unwrap().p2p().serve_at("/agent", agent).unwrap().build(),
+            zbus::connection::Builder::async_io_unix_stream(b).p2p().build(),
+        ).unwrap();
+        let call = |method: &'static str| {
+            let bluez = bluez.clone();
+            tokio::spawn(async move {
+                let path = zbus::zvariant::ObjectPath::from_static_str_unchecked("/org/bluez/hci0/dev_00_11_22_33_44_55");
+                let body = if method == "Cancel" { bluez.call_method(None::<&str>, "/agent", Some("org.bluez.Agent1"), method, &()).await }
+                    else { bluez.call_method(None::<&str>, "/agent", Some("org.bluez.Agent1"), method, &(path,)).await };
+                body.map(|m| m.body().deserialize::<u32>().ok()).map_err(|e| match e {
+                    zbus::Error::MethodError(name, _, _) => name.to_string(),
+                    e => e.to_string(),
+                })
+            })
+        };
+        let next_ask = async || loop {
+            if let Some(reply) = asked.lock().unwrap().pop() { return reply; }
+            tokio::time::sleep(std::time::Duration::from_millis(10)).await;
+        };
+
+        let pending = call("RequestPasskey");
+        next_ask().await.send("123456".into()).unwrap();
+        assert_eq!(pending.await.unwrap(), Ok(Some(123456)));
+        assert!(pairing.asked.load(Ordering::SeqCst) && pairing.answered.swap(false, Ordering::SeqCst) && !pairing.cancelled.load(Ordering::SeqCst));
+
+        let pending = call("RequestPasskey");
+        drop(next_ask().await); // Cancel in the dialog
+        assert_eq!(pending.await.unwrap(), Err("org.bluez.Error.Canceled".into()));
+        assert!(pairing.cancelled.swap(false, Ordering::SeqCst)); // pair() then stops instead of connecting
+
+        let pending = call("RequestPasskey");
+        let reply = next_ask().await;
+        assert_eq!(call("Cancel").await.unwrap(), Ok(None));
+        assert_eq!(pending.await.unwrap(), Err("org.bluez.Error.Canceled".into()));
+        assert!(reply.is_closed()); // the dialog closes
+        assert!(!pairing.cancelled.load(Ordering::SeqCst) && !pairing.answered.load(Ordering::SeqCst)); // BlueZ gave up
+    }
 
     #[test]
     fn pairing_errors() {

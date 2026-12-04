@@ -22,7 +22,11 @@ chrono = { version = "0.4", default-features = false, features = ["clock"] }
 sys-locale = "0.3"
 
 [target.'cfg(target_os = "linux")'.dependencies]
-bluez-async = "0.9" # btleplug's BlueZ layer, for pairing before the first connection
+# D-Bus, for pairing before the first connection with our own PIN agent; accesskit already brings it in
+zbus = { version = "5", default-features = false, features = ["async-io"] }
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+zbus = { version = "5", default-features = false, features = ["async-io", "p2p"] } # a test talks to the PIN agent without a bus
 
 [profile.release]
 opt-level = "s"
