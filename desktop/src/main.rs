@@ -1,11 +1,13 @@
 // No console window next to the app on Windows
 #![windows_subsystem = "windows"]
 
+mod i18n;
 mod links;
 mod mesh;
 mod proto;
 
 use eframe::egui::{self, Align, Color32, Layout, RichText};
+use i18n::{tr, trf};
 use links::Event;
 use mesh::{Mesh, REGIONS, clean, convo_key, fit_bytes, hex_id, now_ms, region_name};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -116,16 +118,22 @@ impl App {
         ui.vertical_centered(|ui| {
             ui.add_space(24.0);
             ui.heading(RichText::new("Mesh+").size(32.0).color(GREEN));
-            ui.label("Chat with people nearby over your Meshtastic radio, no internet needed.");
+            ui.label(tr("Connect your Meshtastic node to start chatting, no internet or cell service needed."));
             ui.add_space(12.0);
-            if !self.mesh.status.is_empty() { ui.label(RichText::new(&self.mesh.status).strong()); }
+            if !self.mesh.status.is_empty() {
+                // errors can carry a command to run: a readable column, selectable to copy it
+                ui.scope(|ui| {
+                    ui.set_max_width(ui.available_width().min(560.0));
+                    ui.add(egui::Label::new(RichText::new(&self.mesh.status).strong()).selectable(true));
+                });
+            }
             if self.mesh.active {
                 ui.add_space(8.0);
                 ui.spinner();
                 if self.mesh.transport() == "Bluetooth" {
-                    ui.label("The first time, your computer asks for the PIN shown on the node's screen.");
+                    ui.label(tr("The first time, your computer asks for the PIN shown on the node's screen."));
                 }
-                if ui.button("Cancel").clicked() { self.mesh.forget(); }
+                if ui.button(tr("Cancel")).clicked() { self.mesh.forget(); }
             }
         });
         if self.mesh.active { return; }
@@ -140,44 +148,44 @@ impl App {
     fn connect_options(&mut self, ui: &mut egui::Ui) {
         let saved = self.mesh.saved().to_vec();
         if !saved.is_empty() {
-            section(ui, "Your nodes");
+            section(ui, tr("Your devices"));
             for (key, name) in saved {
                 ui.horizontal(|ui| {
                     let how = match key.split_once(':').map(|k| k.0) { Some("usb") => "USB", Some("tcp") => "Wi-Fi", _ => "Bluetooth" };
-                    ui.label(format!("{} · {how}", if name.is_empty() { "Node" } else { &name }));
+                    ui.label(format!("{} · {}", if name.is_empty() { tr("Node") } else { &name }, tr(how)));
                     ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                        if ui.small_button("Forget").clicked() { self.mesh.forget_saved(&key); }
-                        if ui.button("Connect").clicked() { self.connect(key.clone(), Some(name.clone())); }
+                        if ui.small_button(tr("Remove")).clicked() { self.mesh.forget_saved(&key); }
+                        if ui.button(tr("Connect")).clicked() { self.connect(key.clone(), Some(name.clone())); }
                     });
                 });
             }
         }
 
-        section(ui, "USB cable");
+        section(ui, tr("USB cable"));
         if self.ports_at.is_none_or(|t| t.elapsed().as_secs() >= 2) {
             self.ports = links::serial_ports();
             self.ports_at = Some(Instant::now());
         }
         if self.ports.is_empty() {
-            ui.label("Plug your node into this computer with a USB cable.");
+            ui.label(tr("Plug your node into this computer with a USB cable."));
         }
         for (path, name) in self.ports.clone() {
             ui.horizontal(|ui| {
                 ui.label(format!("{name} ({path})"));
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                    if ui.button("Connect").clicked() { self.connect(format!("usb:{path}"), None); }
+                    if ui.button(tr("Connect")).clicked() { self.connect(format!("usb:{path}"), None); }
                 });
             });
         }
 
-        section(ui, "Bluetooth");
+        section(ui, tr("Bluetooth"));
         if self.scanning.is_some() {
             ui.horizontal(|ui| {
                 ui.spinner();
-                ui.label("Looking for nodes…");
-                if ui.small_button("Stop").clicked() { self.stop_scan(); }
+                ui.label(tr("Looking… make sure the node is on and not connected to another phone."));
+                if ui.small_button(tr("Stop")).clicked() { self.stop_scan(); }
             });
-        } else if ui.button("Find nodes nearby").clicked() {
+        } else if ui.button(tr("Find nodes nearby")).clicked() {
             let stop = Arc::new(AtomicBool::new(false));
             self.found.clear();
             self.scan_note.clear();
@@ -189,20 +197,20 @@ impl App {
             ui.horizontal(|ui| {
                 ui.label(&name);
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                    if ui.button("Connect").clicked() { self.connect(format!("ble:{id}"), Some(name.clone())); }
+                    if ui.button(tr("Connect")).clicked() { self.connect(format!("ble:{id}"), Some(name.clone())); }
                 });
             });
         }
 
-        section(ui, "Wi-Fi");
-        ui.label("A node with Wi-Fi on the same network: its address, as shown on its screen.");
+        section(ui, tr("Wi-Fi"));
+        ui.label(tr("A node with Wi-Fi on the same network: its address, as shown on its screen."));
         ui.horizontal(|ui| {
             let field = ui.add(egui::TextEdit::singleline(&mut self.address).hint_text("192.168.1.20"));
             let go = field.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
-            if (ui.button("Connect").clicked() || go) && !self.address.trim().is_empty() {
+            if (ui.button(tr("Connect")).clicked() || go) && !self.address.trim().is_empty() {
                 match links::tcp_endpoint(&self.address) {
                     Some(_) => self.connect(format!("tcp:{}", self.address.trim()), None),
-                    None => self.mesh.status = "That doesn't look like a node address".into(),
+                    None => self.mesh.status = tr("That doesn't look like a node address").into(),
                 }
             }
         });
@@ -213,12 +221,12 @@ impl App {
     fn region_screen(&mut self, ui: &mut egui::Ui) {
         ui.vertical_centered(|ui| {
             ui.add_space(32.0);
-            ui.heading("Where are you?");
-            ui.label("Your node stays silent until it knows which radio band is legal in your country.");
+            ui.heading(tr("Where are you?"));
+            ui.label(tr("Your node stays silent until it knows which radio band is legal where you are. Pick the one for your country."));
             ui.add_space(12.0);
             region_picker(ui, &mut self.region);
             ui.add_space(12.0);
-            if ui.add_enabled(self.region != 0, egui::Button::new("Use this region")).clicked() {
+            if ui.add_enabled(self.region != 0, egui::Button::new(tr("Use this region"))).clicked() {
                 self.mesh.save_region(self.region);
             }
         });
@@ -229,13 +237,13 @@ impl App {
     fn top_bar(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
             ui.label(RichText::new("Mesh+").strong().color(GREEN));
-            ui.label(format!("{} · {}", self.mesh.my_long, self.mesh.transport()));
-            if self.mesh.status != "Connected" {
+            ui.label(format!("{} · {}", self.mesh.my_long, tr(self.mesh.transport())));
+            if self.mesh.status != tr("Connected") {
                 if !self.mesh.connected { ui.spinner(); }
                 ui.label(RichText::new(&self.mesh.status).weak());
             }
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                if ui.button("⚙ Settings").clicked() {
+                if ui.button(format!("⚙ {}", tr("Settings"))).clicked() {
                     self.long = self.mesh.my_long.clone();
                     self.short = self.mesh.my_short.clone();
                     self.region = self.mesh.region;
@@ -250,11 +258,11 @@ impl App {
 
     fn sidebar(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
-            ui.selectable_value(&mut self.nodes_tab, false, "Chats");
-            ui.selectable_value(&mut self.nodes_tab, true, format!("Nodes ({})", self.mesh.nodes.len().saturating_sub(1)));
+            ui.selectable_value(&mut self.nodes_tab, false, tr("Chats"));
+            ui.selectable_value(&mut self.nodes_tab, true, format!("{} ({})", tr("Nodes"), self.mesh.nodes.len().saturating_sub(1)));
             if !self.nodes_tab {
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                    if ui.add_enabled(self.mesh.connected, egui::Button::new("+ Room")).clicked() { self.room_dialog = Some(Default::default()); }
+                    if ui.add_enabled(self.mesh.connected, egui::Button::new(format!("+ {}", tr("Room")))).clicked() { self.room_dialog = Some(Default::default()); }
                 });
             }
         });
@@ -281,7 +289,7 @@ impl App {
             let unread = self.mesh.unread(&key);
             let preview = self.mesh.messages().filter(|m| m.convo() == key).last().map(|m| {
                 let text = if self.mesh.filter() { clean(&m.text) } else { m.text.clone() };
-                if m.mine { format!("You: {text}") } else if m.peer == 0 { format!("{}: {text}", m.name) } else { text }
+                if m.mine { format!("{}: {text}", tr("You")) } else if m.peer == 0 { format!("{}: {text}", m.name) } else { text }
             });
             let selected = self.open == Some(Open::Convo(key.clone()));
             let label = if unread > 0 { RichText::new(format!("{title}  ({unread})")).strong() } else { RichText::new(&title) };
@@ -299,7 +307,7 @@ impl App {
         let now = now_ms();
         let mut nodes: Vec<_> = self.mesh.nodes.values().filter(|n| n.num != self.mesh.my_num).cloned().collect();
         nodes.sort_by(|a, b| b.favorite.cmp(&a.favorite).then(b.last_heard.total_cmp(&a.last_heard)));
-        if nodes.is_empty() { ui.label("No other nodes heard yet."); }
+        if nodes.is_empty() { ui.label(tr("Nodes show up here as your radio hears them.")); }
         for n in nodes {
             let dot = if n.online(now) { RichText::new("●").color(GREEN) } else { RichText::new("○").weak() };
             ui.horizontal(|ui| {
@@ -309,7 +317,7 @@ impl App {
                     self.open = Some(Open::Node(n.num));
                 }
             });
-            ui.label(RichText::new(format!("{} · heard {}", n.short, ago(n.last_heard))).weak().small());
+            ui.label(RichText::new(format!("{} · {}", n.short, heard(n.last_heard))).weak().small());
             ui.add_space(4.0);
         }
     }
@@ -322,45 +330,42 @@ impl App {
         };
         let room = (peer == 0).then(|| self.mesh.rooms.get(&channel).cloned()).flatten();
         if peer == 0 && room.is_none() {
-            ui.label("You left this room.");
+            ui.label(tr("You left this room."));
             return;
         }
         if self.mesh.unread(key) > 0 { self.mesh.mark_read(key); }
         egui::Panel::top("convo-head").show(ui, |ui| {
+            // the subtitle on its own line, so long translations don't run under the buttons
+            let subtitle = match &room {
+                Some(r) if r.is_public() => tr("Public room, anyone nearby can read it"),
+                Some(_) => tr("Private room"),
+                None => tr("Messages here are end-to-end encrypted."),
+            };
             ui.horizontal(|ui| {
-                match &room {
-                    Some(r) => {
-                        ui.heading(format!("# {}", r.title()));
-                        if r.is_public() { ui.label(RichText::new("Open to everyone nearby").weak()); }
-                        else { ui.label(RichText::new("Private, encrypted").weak()); }
-                    }
-                    None => {
-                        ui.heading(self.mesh.name_of(peer));
-                        ui.label(RichText::new("Direct message, end-to-end encrypted").weak());
-                    }
-                }
+                ui.heading(match &room { Some(r) => format!("# {}", r.title()), None => self.mesh.name_of(peer) });
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                     if let Some(r) = &room {
-                        if r.index != 0 && ui.button("Leave").clicked() {
+                        if r.index != 0 && ui.button(tr("Leave")).clicked() {
                             self.mesh.leave_room(r.index);
                             self.open = None;
                         }
-                        if ui.button("Copy invite link").clicked() {
+                        if ui.button(tr("Copy invite link")).clicked() {
                             ui.ctx().copy_text(self.mesh.invite(r));
-                            self.say("Invite link copied");
+                            self.say(tr("Invite link copied"));
                         }
-                    } else if ui.button("Profile").clicked() {
+                    } else if ui.button(tr("Profile")).clicked() {
                         self.open = Some(Open::Node(peer));
                     }
                 });
             });
+            ui.label(RichText::new(subtitle).weak());
         });
         egui::Panel::bottom("composer").show(ui, |ui| {
             ui.add_space(6.0);
             ui.horizontal(|ui| {
-                let send = ui.button("Send");
+                let send = ui.button(tr("Send"));
                 let field = ui.add_sized([ui.available_width(), 28.0],
-                    egui::TextEdit::singleline(&mut self.draft).hint_text("Message").char_limit(MAX_TEXT));
+                    egui::TextEdit::singleline(&mut self.draft).hint_text(tr("Message")).char_limit(MAX_TEXT));
                 let enter = field.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
                 while self.draft.len() > MAX_TEXT { self.draft.pop(); }
                 if (send.clicked() || enter) && !self.draft.trim().is_empty() {
@@ -374,7 +379,7 @@ impl App {
         let messages: Vec<_> = self.mesh.messages().filter(|m| m.convo() == key).cloned().collect();
         egui::CentralPanel::default().show(ui, |ui| {
             egui::ScrollArea::vertical().stick_to_bottom(true).auto_shrink(false).show(ui, |ui| {
-                if messages.is_empty() { ui.label(RichText::new("No messages yet. Say hi!").weak()); }
+                if messages.is_empty() { ui.label(RichText::new(tr("No messages yet")).weak()); }
                 for m in messages {
                     let text = if self.mesh.filter() { clean(&m.text) } else { m.text.clone() };
                     let layout = if m.mine { Layout::top_down(Align::Max) } else { Layout::top_down(Align::Min) };
@@ -391,7 +396,7 @@ impl App {
                                     ui.label(RichText::new(time(m.time)).weak().small());
                                     if m.mine {
                                         if m.status == "✗" {
-                                            if ui.small_button("✗ Not sent, retry").clicked() { self.mesh.retry(&m); }
+                                            if ui.small_button(format!("✗ {}", tr("Not sent, retry"))).clicked() { self.mesh.retry(&m); }
                                         } else {
                                             ui.label(RichText::new(&m.status).small().color(GREEN));
                                         }
@@ -407,58 +412,58 @@ impl App {
 
     fn node_view(&mut self, ui: &mut egui::Ui, num: i64) {
         let Some(n) = self.mesh.nodes.get(&num).cloned() else {
-            ui.label("This node isn't in your node's list anymore.");
+            ui.label(tr("This node isn't in your node's list anymore."));
             return;
         };
         ui.heading(n.name());
         ui.label(RichText::new(format!("{} · {}", n.short, hex_id(n.num))).weak());
+        ui.label(heard(n.last_heard));
         ui.add_space(8.0);
-        let mut row = |label: &str, value: String| { ui.horizontal(|ui| { ui.label(RichText::new(label).weak()); ui.label(value); }); };
-        row("Last heard", ago(n.last_heard));
-        if let Some(h) = n.hops { row("Hops away", if h == 0 { "Direct".into() } else { h.to_string() }); }
-        if let Some(s) = n.snr { row("Signal (SNR)", format!("{s:.1} dB")); }
-        if let Some(p) = n.power() { row("Power", p); }
-        if let Some((lat, lon)) = n.pos { row("Position", format!("{lat:.5}, {lon:.5}")); }
+        let row = |ui: &mut egui::Ui, label: &str, value: String| { ui.horizontal(|ui| { ui.label(RichText::new(label).weak()); ui.label(value); }); };
+        if let Some(h) = n.hops { row(ui, tr("Hops away"), if h == 0 { tr("Direct").into() } else { h.to_string() }); }
+        if let Some(s) = n.snr { ui.label(trf("Signal {} dB SNR", &[&format!("{s:.1}")])); }
+        if let Some(p) = n.power() { row(ui, tr("Power"), p); }
+        if let Some((lat, lon)) = n.pos { row(ui, tr("Location"), format!("{lat:.5}, {lon:.5}")); }
         ui.add_space(12.0);
         ui.horizontal(|ui| {
-            if ui.button("Message").clicked() { self.open = Some(Open::Convo(convo_key(0, num))); }
-            let fav = if n.favorite { "Remove from favorites" } else { "Add to favorites" };
+            if ui.button(tr("Message")).clicked() { self.open = Some(Open::Convo(convo_key(0, num))); }
+            let fav = if n.favorite { tr("Remove from favorites") } else { tr("Add to favorites") };
             if ui.button(fav).clicked() { self.mesh.set_favorite(num, !n.favorite); }
             if let Some((lat, lon)) = n.pos {
-                ui.hyperlink_to("Open map", format!("https://www.openstreetmap.org/?mlat={lat}&mlon={lon}#map=15/{lat}/{lon}"));
+                ui.hyperlink_to(tr("Map"), format!("https://www.openstreetmap.org/?mlat={lat}&mlon={lon}#map=15/{lat}/{lon}"));
             }
         });
     }
 
     fn settings(&mut self, ui: &mut egui::Ui) {
-        ui.heading("Settings");
+        ui.heading(tr("Settings"));
         ui.add_space(8.0);
-        section(ui, "Your name on the mesh");
+        section(ui, tr("Your name"));
         ui.horizontal(|ui| {
-            ui.add(egui::TextEdit::singleline(&mut self.long).hint_text("Name"));
-            ui.add(egui::TextEdit::singleline(&mut self.short).hint_text("Short").desired_width(48.0));
+            ui.add(egui::TextEdit::singleline(&mut self.long).hint_text(tr("Name")));
+            ui.add(egui::TextEdit::singleline(&mut self.short).hint_text(tr("Short")).desired_width(48.0));
             self.long = fit_bytes(&self.long, 39);
             self.short = fit_bytes(&self.short, 4);
-            if ui.button("Save").clicked() && !self.long.trim().is_empty() {
+            if ui.button(tr("Save")).clicked() && !self.long.trim().is_empty() {
                 let short = if self.short.trim().is_empty() { initials(&self.long) } else { self.short.trim().to_string() };
                 self.mesh.set_owner(self.long.trim(), &short);
             }
         });
-        section(ui, "Region");
+        section(ui, tr("Region"));
         ui.horizontal(|ui| {
             region_picker(ui, &mut self.region);
-            if ui.add_enabled(self.region != self.mesh.region && self.region != 0, egui::Button::new("Save")).clicked() {
+            if ui.add_enabled(self.region != self.mesh.region && self.region != 0, egui::Button::new(tr("Save"))).clicked() {
                 self.mesh.save_region(self.region);
             }
         });
-        ui.label(RichText::new("The node restarts when its name or region changes; Mesh+ reconnects by itself.").weak().small());
-        section(ui, "Messages");
+        ui.label(RichText::new(tr("The node restarts when its name or region changes; Mesh+ reconnects by itself.")).weak().small());
+        section(ui, tr("Messages"));
         let mut filter = self.mesh.filter();
-        if ui.checkbox(&mut filter, "Filter objectionable words").changed() { self.mesh.set_filter(filter); }
-        section(ui, "Node");
-        ui.label(format!("{} over {}{}", self.mesh.my_long, self.mesh.transport(),
-            if self.mesh.firmware.is_empty() { String::new() } else { format!(", firmware {}", self.mesh.firmware) }));
-        if ui.button("Disconnect").clicked() {
+        if ui.checkbox(&mut filter, tr("Filter objectionable words")).changed() { self.mesh.set_filter(filter); }
+        section(ui, tr("Node"));
+        ui.label(trf("{} over {}", &[&self.mesh.my_long, tr(self.mesh.transport())]));
+        if !self.mesh.firmware.is_empty() { ui.label(trf("Firmware {}", &[&self.mesh.firmware])); }
+        if ui.button(tr("Disconnect")).clicked() {
             self.mesh.forget();
             self.open = None;
         }
@@ -473,16 +478,16 @@ impl App {
         if self.mesh.ask_name {
             egui::Modal::new(egui::Id::unique("name")).show(ui.ctx(), |ui| {
                 ui.set_width(360.0);
-                ui.heading("Pick a name");
-                ui.label("This is how you show up for people on the mesh.");
+                ui.heading(tr("What should people call you?"));
+                ui.label(tr("This is how you show up for everyone on the mesh."));
                 ui.text_edit_singleline(&mut self.long);
                 self.long = fit_bytes(&self.long, 39);
                 ui.horizontal(|ui| {
-                    if ui.add_enabled(!self.long.trim().is_empty(), egui::Button::new("Save")).clicked() {
+                    if ui.add_enabled(!self.long.trim().is_empty(), egui::Button::new(tr("Save"))).clicked() {
                         let long = self.long.trim().to_string();
                         self.mesh.set_owner(&long, &initials(&long));
                     }
-                    if ui.button("Later").clicked() { self.mesh.name_asked(); }
+                    if ui.button(tr("Skip for now")).clicked() { self.mesh.name_asked(); }
                 });
             });
         }
@@ -492,29 +497,29 @@ impl App {
         let mut create: Option<String> = None;
         let modal = egui::Modal::new(egui::Id::unique("room")).show(ui.ctx(), |ui| {
             ui.set_width(400.0);
-            ui.heading("New private room");
-            ui.label("Only people you invite can read it.");
+            ui.heading(tr("Create a room"));
+            ui.label(tr("Private and encrypted. Only people you invite can read it."));
             ui.horizontal(|ui| {
-                ui.add(egui::TextEdit::singleline(name).hint_text("Room name"));
+                ui.add(egui::TextEdit::singleline(name).hint_text(tr("Room name")));
                 *name = fit_bytes(&name.replace(' ', ""), 11);
-                if ui.add_enabled(!name.trim().is_empty(), egui::Button::new("Create")).clicked() { create = Some(name.trim().to_string()); }
+                if ui.add_enabled(!name.trim().is_empty(), egui::Button::new(tr("Create"))).clicked() { create = Some(name.trim().to_string()); }
             });
             ui.add_space(12.0);
-            ui.heading("Join a room");
-            ui.label("Paste an invite link (from Mesh+ or the official Meshtastic apps).");
+            ui.heading(tr("Join a room"));
+            ui.label(tr("Paste an invite link (from Mesh+ or the official Meshtastic apps)."));
             ui.horizontal(|ui| {
                 ui.add(egui::TextEdit::singleline(link).hint_text("https://meshtastic.org/e/#…"));
-                if ui.add_enabled(!link.trim().is_empty(), egui::Button::new("Join")).clicked() { result = Some((String::new(), None)); }
+                if ui.add_enabled(!link.trim().is_empty(), egui::Button::new(tr("Join"))).clicked() { result = Some((String::new(), None)); }
             });
             if !msg.is_empty() { ui.label(RichText::new(msg.as_str()).color(Color32::LIGHT_RED)); }
             ui.add_space(8.0);
-            if ui.button("Cancel").clicked() { close = true; }
+            if ui.button(tr("Cancel")).clicked() { close = true; }
         });
         if modal.should_close() { close = true; }
         if let Some(n) = create {
             match self.mesh.create_room(&n) {
                 Some(i) => { self.open = Some(Open::Convo(convo_key(i, 0))); close = true; }
-                None => self.room_dialog.as_mut().unwrap().2 = "Your node already has 8 rooms. Leave one first.".into(),
+                None => self.room_dialog.as_mut().unwrap().2 = tr("Your node already has 8 rooms. Leave one first.").into(),
             }
         }
         if result.is_some() {
@@ -549,7 +554,7 @@ impl eframe::App for App {
             Some(Open::Node(num)) => self.node_view(ui, num),
             Some(Open::Settings) => { egui::ScrollArea::vertical().show(ui, |ui| self.settings(ui)); }
             None => {
-                ui.centered_and_justified(|ui| ui.label(RichText::new("Pick a chat or a node").weak()));
+                ui.centered_and_justified(|ui| ui.label(RichText::new(tr("Pick a chat or a node")).weak()));
             }
         });
         self.dialogs(ui);
@@ -564,7 +569,7 @@ fn section(ui: &mut egui::Ui, title: &str) {
 
 fn region_picker(ui: &mut egui::Ui, region: &mut i64) {
     egui::ComboBox::from_id_salt("region").selected_text(region_name(*region)).width(280.0).show_ui(ui, |ui| {
-        for (code, name) in REGIONS { ui.selectable_value(region, *code, *name); }
+        for (code, name) in REGIONS { ui.selectable_value(region, *code, tr(name)); }
     });
 }
 
@@ -583,18 +588,21 @@ fn one_line(s: &str, max: usize) -> String {
 fn time(ms: f64) -> String {
     use chrono::{Local, TimeZone};
     let Some(t) = Local.timestamp_millis_opt(ms as i64).single() else { return String::new() };
-    if t.date_naive() == Local::now().date_naive() { t.format("%H:%M").to_string() } else { t.format("%b %-d, %H:%M").to_string() }
+    // a numeric date where chrono's month names (English only) won't do
+    if t.date_naive() == Local::now().date_naive() { t.format("%H:%M").to_string() } else { t.format(tr("%b %-d, %H:%M")).to_string() }
 }
 
-fn ago(ms: f64) -> String {
-    if ms <= 0.0 { return "never".into(); }
+fn heard(ms: f64) -> String {
+    if ms <= 0.0 { return tr("Never heard").into(); }
     let min = ((now_ms() - ms) / 60_000.0).max(0.0) as i64;
-    match min {
-        0 => "just now".into(),
-        1..60 => format!("{min} min ago"),
-        60..1440 => format!("{} h ago", min / 60),
-        _ => format!("{} days ago", min / 1440),
-    }
+    // abbreviated units, so no plural forms are needed
+    let ago = match min {
+        0 => return tr("Heard just now").into(),
+        1..60 => trf("{} min ago", &[&min.to_string()]),
+        60..1440 => trf("{} h ago", &[&(min / 60).to_string()]),
+        _ => trf("{} d ago", &[&(min / 1440).to_string()]),
+    };
+    trf("Heard {}", &[&ago])
 }
 
 /// From the system's locale (LANG on Linux): the user confirms it.

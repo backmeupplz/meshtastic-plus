@@ -17,7 +17,7 @@
     <string name="block_body">Vous ne verrez plus ses messages et ne recevrez plus de notifications de sa part. Vous pourrez le débloquer dans Réglages.</string>
     <string name="block_name">Bloquer %1$s</string>
     <string name="block_title">Bloquer %1$s ?</string>
-    <string name="blocked">Bloqué</string>
+    <string name="blocked">Bloqués</string>
     <string name="blocked_summary">%1$s · touchez pour débloquer</string>
     <string name="bluetooth">Bluetooth</string>
     <string name="bt_warning">Si vous êtes connecté en Bluetooth, modifier ce réglage peut couper la connexion ; un câble USB fonctionne toujours.</string>
@@ -37,7 +37,7 @@
     <string name="connect_first">Connectez-vous d\'abord au nœud, en Bluetooth ou avec un câble USB.</string>
     <string name="connect_usb">Connecter avec un câble USB</string>
     <string name="connected">Connecté</string>
-    <string name="connected_over">Connecté via %1$s · touchez pour changer</string>
+    <string name="connected_over">Connecté : %1$s · touchez pour changer</string>
     <string name="connecting_demo">Connexion au nœud de démo…</string>
     <string name="connecting_to">Connexion à %1$s…</string>
     <string name="connecting_usb">Connexion à %1$s en USB…</string>
@@ -418,7 +418,7 @@
     <string name="update_from_computer">Mettez à jour cette carte depuis un ordinateur sur flasher.meshtastic.org.</string>
     <string name="update_to">Mettre à jour vers %1$s</string>
     <string name="updating_firmware">Mise à jour du firmware…</string>
-    <string name="usb_cable">câble USB</string>
+    <string name="usb_cable">Câble USB</string>
     <string name="usb_error">Erreur USB : %1$s</string>
     <string name="usb_keep_plugged">Laissez le câble branché et l\'app ouverte. Cela prend environ une minute.</string>
     <string name="usb_permission_denied">Autorisation USB refusée</string>

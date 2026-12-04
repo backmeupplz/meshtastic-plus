@@ -17,7 +17,7 @@
     <string name="block_body">No verás sus mensajes ni recibirás sus notificaciones. Puedes desbloquear a esa persona en Ajustes.</string>
     <string name="block_name">Bloquear a %1$s</string>
     <string name="block_title">¿Bloquear a %1$s?</string>
-    <string name="blocked">Bloqueado</string>
+    <string name="blocked">Bloqueados</string>
     <string name="blocked_summary">%1$s · toca para desbloquear</string>
     <string name="bluetooth">Bluetooth</string>
     <string name="bt_warning">Si estás conectado por Bluetooth, cambiar esto puede cortar la conexión; un cable USB siempre funciona.</string>
@@ -44,7 +44,7 @@
     <string name="copy">Copiar</string>
     <string name="could_not_open_node">No se ha podido abrir el nodo</string>
     <string name="create">Crear</string>
-    <string name="create_relay_room">Crear una sala llamada Reenvío</string>
+    <string name="create_relay_room">Crear una sala llamada Relay</string>
     <string name="create_relay_room_first">Primero crea una sala privada para el reenvío.</string>
     <string name="create_room">Crear una sala</string>
     <string name="create_room_body">Privada y cifrada. Solo la gente que invites puede leerla.</string>
@@ -318,7 +318,7 @@
     <string name="s_not_present">No instalado</string>
     <string name="s_nothing">Nada</string>
     <string name="s_off">Desactivado</string>
-    <string name="s_ok_to_share_via_internet">Se puede compartir por internet</string>
+    <string name="s_ok_to_share_via_internet">Compartir por internet</string>
     <string name="s_on">Activado</string>
     <string name="s_pairing">Vinculación</string>
     <string name="s_password">Contraseña</string>

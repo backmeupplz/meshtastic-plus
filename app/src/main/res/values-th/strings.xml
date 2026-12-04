@@ -101,7 +101,7 @@
     <string name="heard_ago">ได้ยิน %1$s</string>
     <string name="heard_never">ไม่เคยได้ยิน</string>
     <string name="heard_now">ได้ยินเมื่อสักครู่</string>
-    <string name="hops_direct">ส่วนตัว</string>
+    <string name="hops_direct">โดยตรง</string>
     <string name="include_prereleases">รวมเวอร์ชันทดสอบ</string>
     <string name="install_version">ติดตั้ง %1$s</string>
     <string name="installed_version">ที่ติดตั้ง: %1$s</string>

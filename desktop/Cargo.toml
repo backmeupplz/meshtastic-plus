@@ -19,6 +19,10 @@ base64 = "0.22"
 getrandom = "0.3"
 uuid = "1"
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
+sys-locale = "0.3"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+bluez-async = "0.9" # btleplug's BlueZ layer, for pairing before the first connection
 
 [profile.release]
 opt-level = "s"

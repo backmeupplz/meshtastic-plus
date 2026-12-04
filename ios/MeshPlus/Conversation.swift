@@ -81,7 +81,7 @@ struct ConversationView: View {
                         let newDay = prev.map { !Calendar.current.isDate(Date(timeIntervalSince1970: $0.time / 1000), inSameDayAs: Date(timeIntervalSince1970: m.time / 1000)) } ?? true
                         if newDay { DayChip(ms: m.time) }
                         Bubble(m: m, showName: peer == 0 && (newDay || prev?.from != m.from || prev?.mine != m.mine)) { model.acting = m }
-                            .contextMenu {
+                            .messageMenu(acting: { model.acting = m }) {
                                 Button { UIPasteboard.general.string = m.text } label: { Label("Copy", systemImage: "doc.on.doc") }
                                 if !m.mine {
                                     Button { model.reporting = m } label: { Label("Report", systemImage: "exclamationmark.bubble") }
@@ -233,14 +233,17 @@ struct ConversationPrompts: ViewModifier {
                 Button("Leave", role: .destructive) { mesh.leaveRoom(index); model.close(convoKey(index, 0)) }
                 Button("Cancel", role: .cancel) {}
             } message: { _ in Text("You'll need a new invite to come back.") }
-            // A tap on someone's message: the long-press menu's actions, which pointers (AssistiveTouch) can't reach
-            .confirmationDialog(model.acting.map { String(localized: "Message from \(mesh.nameOf($0.from))") } ?? "",
+            // A tap on someone's message: the long-press menu's actions, which pointers (AssistiveTouch) can't reach.
+            // On iOS 15 a long press on any message opens it too (messageMenu).
+            .confirmationDialog(model.acting.map { $0.mine ? "" : String(localized: "Message from \(mesh.nameOf($0.from))") } ?? "",
                                 isPresented: Binding(get: { model.acting != nil }, set: { if !$0 { model.acting = nil } }),
-                                titleVisibility: .visible, presenting: model.acting) { m in
-                Button("Report") { DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { model.reporting = m } }
-                Button("Block \(mesh.nameOf(m.from))", role: .destructive) {
-                    blockAndTell(m.from); model.blocked = true
-                    if m.peer != 0 { model.close(m.convo) }
+                                titleVisibility: model.acting?.mine == true ? .hidden : .visible, presenting: model.acting) { m in
+                if !m.mine {
+                    Button("Report") { DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { model.reporting = m } }
+                    Button("Block \(mesh.nameOf(m.from))", role: .destructive) {
+                        blockAndTell(m.from); model.blocked = true
+                        if m.peer != 0 { model.close(m.convo) }
+                    }
                 }
                 Button("Copy") { UIPasteboard.general.string = m.text }
                 Button("Cancel", role: .cancel) {}

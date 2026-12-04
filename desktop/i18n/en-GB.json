@@ -1,0 +1,6 @@
+{
+ "%b %-d, %H:%M": "%-d %b, %H:%M",
+ "Add to favorites": "Add to favourites",
+ "Connect your Meshtastic node to start chatting, no internet or cell service needed.": "Connect your Meshtastic node to start chatting, no internet or mobile signal needed.",
+ "Remove from favorites": "Remove from favourites"
+}

@@ -1,4 +1,5 @@
 //! The whole app state, like the iPhone app's Mesh class: the node's rooms, nodes and messages, and what we send it.
+use crate::i18n::{tr, trf};
 use crate::links::{self, Event, Link, Sink};
 use crate::proto::{Msg, Pb, invite_link, invite_rooms, lat_lon};
 use serde::{Deserialize, Serialize};
@@ -73,7 +74,7 @@ impl Node {
     /// "Battery 62% · 3.71 V" / "Plugged in · 4.18 V"
     pub fn power(&self) -> Option<String> {
         let parts: Vec<String> = [
-            self.battery.map(|b| if b > 100 { "Plugged in".into() } else { format!("Battery {b}%") }),
+            self.battery.map(|b| if b > 100 { tr("Plugged in").into() } else { trf("Battery {}%", &[&b.to_string()]) }),
             self.voltage.filter(|v| *v > 0.0).map(|v| format!("{v:.2} V")),
         ].into_iter().flatten().collect();
         (!parts.is_empty()).then(|| parts.join(" · "))
@@ -95,7 +96,7 @@ impl Room {
         Room { index, name: m.str(3), psk: m.bytes(2).unwrap_or_default().to_vec(), settings: settings.to_vec() }
     }
     pub fn title(&self) -> String {
-        if !self.name.is_empty() { self.name.clone() } else if self.psk == [1] { "Public".into() } else { "Primary".into() }
+        if !self.name.is_empty() { self.name.clone() } else if self.psk == [1] { tr("Public").into() } else { tr("Primary").into() }
     }
     pub fn is_public(&self) -> bool {
         self.psk.len() <= 1 // no key, or one of the well-known default keys
@@ -120,7 +121,7 @@ pub const REGIONS: &[(i64, &str)] = &[
 ];
 
 pub fn region_name(code: i64) -> &'static str {
-    REGIONS.iter().find(|r| r.0 == code).map_or("Not set", |r| r.1)
+    tr(REGIONS.iter().find(|r| r.0 == code).map_or("Not set", |r| r.1))
 }
 
 /// A stored message in a Store & Forward server's reply: its text, and whether it was a DM to us.
@@ -228,7 +229,7 @@ impl Mesh {
         let link = match key.split_once(':') {
             Some(("usb", port)) => links::usb(id, port.into(), sink),
             Some(("tcp", address)) => links::tcp(id, address.into(), sink),
-            Some(("ble", device)) => links::ble(id, device.into(), sink),
+            Some(("ble", device)) => links::ble(id, device.into(), self.store.saved.iter().any(|s| s.0 == key), sink),
             _ => return,
         };
         self.link = Some(link);
@@ -258,8 +259,12 @@ impl Mesh {
     }
 
     fn link_status(&self, syncing: bool) -> String {
-        let to = self.target.clone().unwrap_or_else(|| "your node".into());
-        if syncing { format!("Syncing with {to}…") } else { format!("Connecting to {to}…") }
+        match (&self.target, syncing) {
+            (Some(to), true) => trf("Syncing with {}…", &[to]),
+            (Some(to), false) => trf("Connecting to {}…", &[to]),
+            (None, true) => tr("Syncing with your node…").into(),
+            (None, false) => tr("Connecting to your node…").into(),
+        }
     }
 
     pub fn disconnect(&mut self) {
@@ -305,7 +310,7 @@ impl Mesh {
         let ours = |id: u64| self.link.as_ref().is_some_and(|l| l.id == id);
         match e {
             Event::Up(id) if ours(id) => {
-                self.status = if self.status == self.link_status(false) { self.link_status(true) } else { "Syncing…".into() };
+                self.status = if self.status == self.link_status(false) { self.link_status(true) } else { tr("Syncing…").into() };
                 self.up_at = Some(Instant::now());
                 self.want_config();
             }
@@ -357,7 +362,7 @@ impl Mesh {
 
     /// The node restarted while the link stayed up: sync again.
     fn resync(&mut self) {
-        if self.connected { self.status = "Reconnecting…".into(); }
+        if self.connected { self.status = tr("Reconnecting…").into(); }
         self.connected = false;
         self.up_at = Some(Instant::now());
         self.want_config();
@@ -393,7 +398,7 @@ impl Mesh {
         }
         if fr.has(7) { // config_complete_id
             self.connected = true;
-            self.status = "Connected".into();
+            self.status = tr("Connected").into();
             self.heartbeat = Instant::now();
             // Nodes without GPS have no clock; without this their timestamps are garbage
             self.admin(Pb::default().fixed32(43, (now_ms() / 1000.0) as i64)); // set_time_only
@@ -547,7 +552,7 @@ impl Mesh {
     }
 
     fn restarting(&mut self) {
-        self.status = "Restarting to apply changes…".into();
+        self.status = tr("Restarting to apply changes…").into();
         self.restart_at = Some(Instant::now());
     }
 
@@ -608,7 +613,7 @@ impl Mesh {
     /// Adds the rooms in an invite link: a message for the user and the first room joined.
     pub fn join(&mut self, link: &str) -> (String, Option<i32>) {
         let settings = invite_rooms(link);
-        if settings.is_empty() { return ("That doesn't look like a Meshtastic invite".into(), None); }
+        if settings.is_empty() { return (tr("That doesn't look like a Meshtastic invite").into(), None); }
         let mut first = None;
         for s in settings {
             let r = Room::new(0, &s);
@@ -616,11 +621,11 @@ impl Mesh {
                 first = first.or(Some(existing.index));
                 continue;
             }
-            let Some(index) = self.free_slot() else { return ("Your node already has 8 rooms. Leave one first.".into(), first) };
+            let Some(index) = self.free_slot() else { return (tr("Your node already has 8 rooms. Leave one first.").into(), first) };
             self.set_room(index, &s, 2);
             first = first.or(Some(index));
         }
-        ("Joined".into(), first)
+        (tr("Joined").into(), first)
     }
 }
 

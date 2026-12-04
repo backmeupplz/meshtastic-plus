@@ -2004,6 +2004,7 @@ name = "meshplus"
 version = "0.8.2"
 dependencies = [
  "base64",
+ "bluez-async",
  "btleplug",
  "chrono",
  "directories",
@@ -2013,6 +2014,7 @@ dependencies = [
  "serde",
  "serde_json",
  "serialport",
+ "sys-locale",
  "tokio",
  "uuid",
 ]

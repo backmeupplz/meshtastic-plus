@@ -17,7 +17,7 @@
     <string name="block_body">Non vedrai più i suoi messaggi e non riceverai notifiche da questa persona. Puoi sbloccarla in Impostazioni.</string>
     <string name="block_name">Blocca %1$s</string>
     <string name="block_title">Bloccare %1$s?</string>
-    <string name="blocked">Bloccato</string>
+    <string name="blocked">Bloccati</string>
     <string name="blocked_summary">%1$s · tocca per sbloccare</string>
     <string name="bluetooth">Bluetooth</string>
     <string name="bt_warning">Se sei connesso via Bluetooth, modificare questa impostazione può far cadere la connessione; un cavo USB funziona sempre.</string>
@@ -37,7 +37,7 @@
     <string name="connect_first">Connettiti prima al nodo, via Bluetooth o con un cavo USB.</string>
     <string name="connect_usb">Connetti con cavo USB</string>
     <string name="connected">Connesso</string>
-    <string name="connected_over">Connesso via %1$s · tocca per cambiare</string>
+    <string name="connected_over">Connesso: %1$s · tocca per cambiare</string>
     <string name="connecting_demo">Connessione al nodo demo…</string>
     <string name="connecting_to">Connessione a %1$s…</string>
     <string name="connecting_usb">Connessione a %1$s via USB…</string>
@@ -418,7 +418,7 @@
     <string name="update_from_computer">Aggiorna questa scheda da un computer su flasher.meshtastic.org.</string>
     <string name="update_to">Aggiorna a %1$s</string>
     <string name="updating_firmware">Aggiornamento firmware…</string>
-    <string name="usb_cable">cavo USB</string>
+    <string name="usb_cable">Cavo USB</string>
     <string name="usb_error">Errore USB: %1$s</string>
     <string name="usb_keep_plugged">Lascia il cavo collegato e l\'app aperta. Ci vuole circa un minuto.</string>
     <string name="usb_permission_denied">Autorizzazione USB negata</string>

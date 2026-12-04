@@ -101,7 +101,7 @@
     <string name="heard_ago">마지막 수신 %1$s</string>
     <string name="heard_never">수신 기록 없음</string>
     <string name="heard_now">방금 수신</string>
-    <string name="hops_direct">다이렉트</string>
+    <string name="hops_direct">직접</string>
     <string name="include_prereleases">프리릴리스 포함</string>
     <string name="install_version">%1$s 설치</string>
     <string name="installed_version">설치됨: %1$s</string>

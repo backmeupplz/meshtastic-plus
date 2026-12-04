@@ -911,7 +911,11 @@ fun NodesTab(padding: PaddingValues, now: Long, onProfile: (Long) -> Unit) {
 fun heard(n: Node, now: Long) = when {
     n.lastHeard == 0L -> string(R.string.heard_never)
     now - n.lastHeard < 60_000 -> string(R.string.heard_now)
-    else -> string(R.string.heard_ago, DateUtils.getRelativeTimeSpanString(n.lastHeard, now, DateUtils.MINUTE_IN_MILLIS))
+    // Android capitalizes the span in some languages ("Hace 1 minuto"), but it sits mid-sentence: "Oído hace 1 minuto".
+    // Past a week it's a date ("Nov 20, 2026"), which keeps its case.
+    else -> DateUtils.getRelativeTimeSpanString(n.lastHeard, now, DateUtils.MINUTE_IN_MILLIS).toString()
+        .let { if (now - n.lastHeard < DateUtils.WEEK_IN_MILLIS) it.replaceFirstChar { c -> c.lowercase() } else it }
+        .let { string(R.string.heard_ago, it).replaceFirstChar { it.titlecase() } }
 }
 
 fun hops(n: Node) = n.hops?.let { if (it == 0) string(R.string.hops_direct) else plural(R.plurals.hops_away, it, it) }
@@ -920,7 +924,8 @@ fun hops(n: Node) = n.hops?.let { if (it == 0) string(R.string.hops_direct) else
 fun NodeRow(n: Node, now: Long, onProfile: (Long) -> Unit) {
     ListItem(
         headlineContent = { Text(n.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-        supportingContent = { Text(listOfNotNull(heard(n, now), hops(n)).joinToString(" · ")) },
+        // A narrow phone wraps the line at the " · " only, never inside "2 hops away" (no-break spaces within each part)
+        supportingContent = { Text(listOfNotNull(heard(n, now), hops(n)).joinToString(" · ") { it.replace(' ', '\u00A0') }) },
         trailingContent = { StatusPill(n.online(now)) },
         modifier = Modifier.clickable { onProfile(n.num) },
     )
@@ -930,15 +935,21 @@ private val HalfButtonPadding = PaddingValues(horizontal = 16.dp)
 
 // Wraps to a second line and shrinks before it truncates, so long translations fit half-width buttons on narrow phones
 @Composable
-private fun ButtonLabel(text: String) = Text(
+fun ButtonLabel(text: String) = Text(
     text, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center, lineHeight = 1.2.em,
     autoSize = WholeWords(LocalTextStyle.current.fontSize.takeOrElse { 14.sp }),
 )
 
-// Largest size (down to 10sp) whose layout neither ellipsizes nor breaks a line inside a word
+// One line if it fits down to 2sp smaller (so "Favorited" in Russian isn't "В / избранном"), else the largest size
+// (down to 10sp) whose layout neither ellipsizes nor breaks a line inside a word
 private class WholeWords(val max: TextUnit) : TextAutoSize {
     override fun TextAutoSizeLayoutScope.getFontSize(constraints: Constraints, text: AnnotatedString): TextUnit {
         var size = max.value
+        while (size >= max.value - 2f) {
+            if (performLayout(constraints, text, size.sp).lineCount == 1) return size.sp
+            size -= 0.5f
+        }
+        size = max.value
         while (size > 10f) {
             val r = performLayout(constraints, text, size.sp)
             if (!r.isLineEllipsized(r.lineCount - 1) && (0 until r.lineCount - 1).all { r.getWordBoundary(r.getLineEnd(it)).start == r.getLineEnd(it) }) return size.sp

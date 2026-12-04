@@ -74,7 +74,7 @@
     <string name="demo_reply_5">रास्ते में हूँ।</string>
     <string name="demo_reply_6">बढ़िया, मेश काम कर रहा है!</string>
     <string name="demo_ridge">रिज रिपीटर</string>
-    <string name="demo_room">Hiking</string>
+    <string name="demo_room">सैर</string>
     <string name="direct_messages">डायरेक्ट मैसेज</string>
     <string name="disconnect">डिस्कनेक्ट करें</string>
     <string name="dm_empty">यहाँ के मैसेज एंड-टू-एंड एन्क्रिप्टेड हैं।</string>
@@ -101,7 +101,7 @@
     <string name="heard_ago">आख़िरी बार सुना: %1$s</string>
     <string name="heard_never">कभी नहीं सुना गया</string>
     <string name="heard_now">अभी सुना गया</string>
-    <string name="hops_direct">डायरेक्ट</string>
+    <string name="hops_direct">सीधे</string>
     <string name="include_prereleases">प्री-रिलीज़ शामिल करें</string>
     <string name="install_version">%1$s इंस्टॉल करें</string>
     <string name="installed_version">इंस्टॉल है: %1$s</string>

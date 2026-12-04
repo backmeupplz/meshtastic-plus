@@ -101,7 +101,7 @@
     <string name="heard_ago">上次收到 %1$s</string>
     <string name="heard_never">從未收到</string>
     <string name="heard_now">剛剛收到</string>
-    <string name="hops_direct">私訊</string>
+    <string name="hops_direct">直連</string>
     <string name="include_prereleases">包含預先發行版</string>
     <string name="install_version">安裝 %1$s</string>
     <string name="installed_version">已安裝：%1$s</string>

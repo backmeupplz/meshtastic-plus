@@ -17,7 +17,7 @@
     <string name="block_body">Bu kişinin mesajlarını görmez, ondan bildirim almazsın. Engeli Ayarlar\'dan kaldırabilirsin.</string>
     <string name="block_name">%1$s adlı kişiyi engelle</string>
     <string name="block_title">%1$s engellensin mi?</string>
-    <string name="blocked">Engellendi</string>
+    <string name="blocked">Engellenenler</string>
     <string name="blocked_summary">%1$s · engeli kaldırmak için dokun</string>
     <string name="bluetooth">Bluetooth</string>
     <string name="bt_warning">Bluetooth ile bağlıysan bunu değiştirmek bağlantıyı koparabilir; USB kablo her zaman çalışır.</string>
@@ -318,7 +318,7 @@
     <string name="s_not_present">Mevcut değil</string>
     <string name="s_nothing">Hiçbiri</string>
     <string name="s_off">Kapalı</string>
-    <string name="s_ok_to_share_via_internet">İnternet üzerinden paylaşılabilir</string>
+    <string name="s_ok_to_share_via_internet">İnternete aktarılabilir</string>
     <string name="s_on">Açık</string>
     <string name="s_pairing">Eşleştirme</string>
     <string name="s_password">Parola</string>
@@ -399,7 +399,7 @@
     <string name="terms_title">Ağda nazik ol</string>
     <string name="text_number">SMS gönder: %1$s</string>
     <string name="text_phone_number">Bir telefon numarasına SMS gönder</string>
-    <string name="the_relay_room">aktarma</string>
+    <string name="the_relay_room">Aktarma</string>
     <string name="this_device">Bu cihaz</string>
     <string name="today">Bugün</string>
     <string name="too_long">Tek bir ağ mesajı için çok uzun</string>

@@ -1012,7 +1012,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "О %@"
+            "value" : "Подробнее: %@"
           }
         },
         "sv" : {
@@ -1036,7 +1036,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Про %@"
+            "value" : "Докладніше: %@"
           }
         },
         "vi" : {
@@ -3854,7 +3854,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Заблокировать %@"
+            "value" : "Заблокировать «%@»"
           }
         },
         "sv" : {
@@ -3878,7 +3878,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Заблокувати %@"
+            "value" : "Заблокувати «%@»"
           }
         },
         "vi" : {
@@ -4185,7 +4185,150 @@
         }
       }
     },
+    "Blocking hides everything from that person on this phone, including their notifications, and tells the developer." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يؤدي الحظر إلى إخفاء كل ما يصل من هذا الشخص على هذا الهاتف، بما في ذلك إشعاراته، ويُبلغ المطوّر."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blockieren blendet auf diesem Telefon alles von dieser Person aus, auch ihre Benachrichtigungen, und informiert den Entwickler."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blocking hides everything from that person on this phone, including their notifications, and tells the developer."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al bloquear, se oculta todo lo de esa persona en este móvil, incluidas sus notificaciones, y se avisa al desarrollador."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al bloquear, se oculta todo lo de esa persona en este celular, incluidas sus notificaciones, y se avisa al desarrollador."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le blocage masque tout ce qui vient de cette personne sur ce téléphone, y compris ses notifications, et prévient le développeur."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ब्लॉक करने से इस फ़ोन पर उस व्यक्ति की हर चीज़ छिप जाती है, उनकी सूचनाएँ भी, और डेवलपर को इसकी जानकारी मिल जाती है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memblokir akan menyembunyikan semua hal dari orang tersebut di ponsel ini, termasuk notifikasinya, dan memberi tahu pengembang."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il blocco nasconde tutto ciò che arriva da quella persona su questo telefono, notifiche comprese, e avvisa lo sviluppatore."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ブロックすると、通知も含めてその人からのものがこのスマートフォンではすべて非表示になり、開発者にも通知されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "차단하면 이 휴대폰에서 해당 사용자의 모든 내용이 알림을 포함해 숨겨지고, 개발자에게도 알려집니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blokkeren verbergt alles van die persoon op deze telefoon, ook hun meldingen, en laat het de ontwikkelaar weten."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zablokowanie ukrywa na tym telefonie wszystko od tej osoby, w tym jej powiadomienia, i powiadamia twórcę aplikacji."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloquear oculta tudo dessa pessoa neste celular, incluindo as notificações dela, e avisa o desenvolvedor."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloquear oculta tudo dessa pessoa neste telemóvel, incluindo as notificações dela, e avisa o programador."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Блокировка скрывает на этом телефоне всё от этого человека, включая уведомления, и сообщает об этом разработчику."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Om du blockerar döljs allt från den personen på den här telefonen, även personens notiser, och utvecklaren får veta det."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การบล็อกจะซ่อนทุกอย่างจากคนนั้นบนโทรศัพท์เครื่องนี้ รวมถึงการแจ้งเตือนจากเขาด้วย และแจ้งให้ผู้พัฒนาทราบ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Engellemek, bu telefonda o kişiden gelen her şeyi, bildirimleri de dahil olmak üzere gizler ve geliştiriciye haber verir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Блокування приховує на цьому телефоні все від цієї людини, зокрема сповіщення, і повідомляє про це розробника."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi chặn, mọi thứ từ người đó sẽ bị ẩn trên điện thoại này, kể cả thông báo của họ, và nhà phát triển sẽ được thông báo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屏蔽后，此人的所有内容（包括通知）都会在这部手机上隐藏，开发者也会收到通知。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "封鎖後，這支手機上會隱藏此人的所有內容，包括通知，開發者也會收到通知。"
+          }
+        }
+      }
+    },
     "Blocking hides everything from that person on this phone, including their notifications." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -4328,6 +4471,7 @@
       }
     },
     "Blocking hides their messages and DMs on this phone and stops their notifications." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -4465,6 +4609,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "封鎖後，這支手機上會隱藏此人的訊息和私訊，也不會再收到其通知。"
+          }
+        }
+      }
+    },
+    "Blocking hides their messages and DMs on this phone, stops their notifications and tells the developer so they can review them." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يؤدي الحظر إلى إخفاء رسائله ورسائله الخاصة على هذا الهاتف وإيقاف إشعاراته، ويُبلغ المطوّر ليراجعها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blockieren blendet ihre Nachrichten und Direktnachrichten auf diesem Telefon aus, stoppt ihre Benachrichtigungen und informiert den Entwickler, damit er sie prüfen kann."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blocking hides their messages and DMs on this phone, stops their notifications and tells the developer so they can review them."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al bloquear, se ocultan sus mensajes, también los directos, en este móvil, dejas de recibir sus notificaciones y se avisa al desarrollador para que los revise."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al bloquear, se ocultan sus mensajes, también los directos, en este celular, dejas de recibir sus notificaciones y se avisa al desarrollador para que los revise."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le blocage masque ses messages publics et privés sur ce téléphone, coupe ses notifications et prévient le développeur pour qu'il les examine."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ब्लॉक करने से इस फ़ोन पर उनके मैसेज और डायरेक्ट मैसेज छिप जाते हैं, उनकी सूचनाएँ बंद हो जाती हैं और डेवलपर को समीक्षा के लिए जानकारी मिल जाती है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memblokir akan menyembunyikan pesan dan DM mereka di ponsel ini, menghentikan notifikasinya, dan memberi tahu pengembang agar dapat meninjaunya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il blocco nasconde i suoi messaggi pubblici e diretti su questo telefono, ne disattiva le notifiche e avvisa lo sviluppatore, che può esaminarli."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ブロックすると、この人のメッセージとDMがこのスマートフォンで非表示になり、通知も届かなくなります。開発者にも通知され、内容が確認されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "차단하면 이 휴대폰에서 해당 사용자의 메시지와 DM이 숨겨지고 알림도 오지 않으며, 개발자가 검토할 수 있도록 알려집니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blokkeren verbergt hun berichten en privéberichten op deze telefoon, stopt hun meldingen en laat het de ontwikkelaar weten, zodat die ze kan bekijken."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zablokowanie ukrywa na tym telefonie wiadomości tej osoby, także prywatne, wyłącza powiadomienia od niej i powiadamia twórcę aplikacji, aby mógł je sprawdzić."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloquear oculta todas as mensagens dessa pessoa neste celular, inclusive as diretas, interrompe as notificações dela e avisa o desenvolvedor para que ele as analise."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloquear oculta todas as mensagens dessa pessoa neste telemóvel, incluindo as diretas, desativa as notificações dela e avisa o programador para que as analise."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Блокировка скрывает на этом телефоне его сообщения, в том числе личные, отключает уведомления от него и сообщает разработчику, чтобы тот их проверил."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Om du blockerar döljs personens meddelanden och direktmeddelanden på den här telefonen, du får inga fler notiser från hen och utvecklaren får veta det och kan granska dem."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การบล็อกจะซ่อนข้อความและข้อความส่วนตัวของเขาบนโทรศัพท์เครื่องนี้ หยุดการแจ้งเตือนจากเขา และแจ้งผู้พัฒนาให้ตรวจสอบ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Engellemek, bu telefonda o kişinin mesajlarını ve özel mesajlarını gizler, bildirimlerini durdurur ve incelemesi için geliştiriciye haber verir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Блокування приховує на цьому телефоні її повідомлення, зокрема особисті, вимикає сповіщення від неї і повідомляє розробника, щоб він їх перевірив."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi chặn, tin nhắn trong phòng và tin nhắn riêng của họ sẽ bị ẩn trên điện thoại này, bạn sẽ không nhận thông báo từ họ nữa và nhà phát triển sẽ được báo để xem xét."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屏蔽后，此人的消息和私信会在这部手机上隐藏，也不会再收到其通知；开发者会收到通知并进行审核。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "封鎖後，這支手機上會隱藏此人的訊息和私訊，也不會再收到其通知；開發者會收到通知並進行審查。"
           }
         }
       }
@@ -9110,7 +9396,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Скопировать"
+            "value" : "Копировать"
           }
         },
         "sv" : {
@@ -9134,7 +9420,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Скопіювати"
+            "value" : "Копіювати"
           }
         },
         "vi" : {
@@ -9158,6 +9444,7 @@
       }
     },
     "Copy address" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -10762,7 +11049,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "डायरेक्ट"
+            "value" : "सीधे"
           }
         },
         "id" : {
@@ -10780,13 +11067,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ダイレクト"
+            "value" : "直接"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "다이렉트"
+            "value" : "직접"
           }
         },
         "nl" : {
@@ -10828,7 +11115,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ส่วนตัว"
+            "value" : "โดยตรง"
           }
         },
         "tr" : {
@@ -10846,19 +11133,19 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Riêng tư"
+            "value" : "Trực tiếp"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "私信"
+            "value" : "直连"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "私訊"
+            "value" : "直連"
           }
         }
       }
@@ -12094,7 +12381,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Стереть всё, как на новом"
+            "value" : "Стереть всё, как у нового узла"
           }
         },
         "sv" : {
@@ -12118,7 +12405,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Стерти все, як на новому"
+            "value" : "Стерти все, як у нового вузла"
           }
         },
         "vi" : {
@@ -14125,6 +14412,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "最愛"
+          }
+        }
+      }
+    },
+    "Filter objectionable words" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تصفية الكلمات المسيئة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anstößige Wörter filtern"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filter objectionable words"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrar palabras ofensivas"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrar palabras ofensivas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrer les mots choquants"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपत्तिजनक शब्द फ़िल्टर करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saring kata kasar"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtra parole offensive"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不適切な言葉をフィルタ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "불쾌한 단어 필터링"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grove woorden filteren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtruj obraźliwe słowa"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrar palavras ofensivas"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrar palavras ofensivas"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фильтр грубых слов"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrera stötande ord"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กรองคำที่ไม่เหมาะสม"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygunsuz kelimeleri filtrele"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фільтр грубих слів"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lọc từ ngữ phản cảm"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "过滤不雅词语"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "過濾不雅字詞"
           }
         }
       }
@@ -18486,7 +18915,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Приглашение в %@"
+            "value" : "Приглашение в «%@»"
           }
         },
         "sv" : {
@@ -18510,7 +18939,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Запрошення до %@"
+            "value" : "Запрошення до «%@»"
           }
         },
         "vi" : {
@@ -19906,7 +20335,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выйти из %@?"
+            "value" : "Выйти из «%@»?"
           }
         },
         "sv" : {
@@ -19930,7 +20359,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вийти з %@?"
+            "value" : "Вийти з «%@»?"
           }
         },
         "vi" : {
@@ -22746,7 +23175,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Максимально допустимая"
+            "value" : "Макс. допустимая"
           }
         },
         "sv" : {
@@ -22770,7 +23199,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Максимально дозволена"
+            "value" : "Макс. дозволена"
           }
         },
         "vi" : {
@@ -23647,6 +24076,7 @@
       }
     },
     "Mesh+ opens an email to the developer with this message, who sent it and when. Blocking also hides everything from %@ on this phone." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -23784,6 +24214,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mesh+ 會開啟一封寄給開發者的電子郵件，內含這則訊息、傳送者和傳送時間。封鎖也會在這支手機上隱藏來自 %@ 的所有內容。"
+          }
+        }
+      }
+    },
+    "Mesh+ sends this message, who sent it and when to the developer. Blocking also hides everything from %@ on this phone." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يرسل Mesh+ هذه الرسالة ومُرسلها ووقت إرسالها إلى المطوّر. ويؤدي الحظر أيضًا إلى إخفاء كل ما يصل من %@ على هذا الهاتف."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesh+ sendet diese Nachricht, wer sie gesendet hat und wann an den Entwickler. Blockieren blendet außerdem alles von %@ auf diesem Telefon aus."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesh+ sends this message, who sent it and when to the developer. Blocking also hides everything from %@ on this phone."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesh+ envía al desarrollador este mensaje, quién lo envió y cuándo. Al bloquear también se oculta todo lo de %@ en este móvil."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesh+ envía al desarrollador este mensaje, quién lo envió y cuándo. Al bloquear también se oculta todo lo de %@ en este celular."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesh+ envoie au développeur ce message, son expéditeur et sa date. Le blocage masque aussi tout ce qui vient de %@ sur ce téléphone."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesh+ यह मैसेज और इसे किसने और कब भेजा, यह जानकारी डेवलपर को भेजता है। ब्लॉक करने से इस फ़ोन पर %@ की हर चीज़ भी छिप जाती है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesh+ mengirim pesan ini, pengirimnya, dan waktunya ke pengembang. Memblokir juga menyembunyikan semua hal dari %@ di ponsel ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesh+ invia allo sviluppatore questo messaggio, chi l'ha inviato e quando. Il blocco nasconde anche tutto ciò che arriva da %@ su questo telefono."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesh+がこのメッセージと、送信者および送信日時を開発者に送信します。ブロックすると、%@からのものもこのスマートフォンですべて非表示になります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesh+가 이 메시지의 내용과 보낸 사람, 보낸 시간을 개발자에게 보냅니다. 차단하면 이 휴대폰에서 %@의 모든 내용도 숨겨집니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesh+ stuurt dit bericht, wie het stuurde en wanneer naar de ontwikkelaar. Blokkeren verbergt ook alles van %@ op deze telefoon."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesh+ wyśle twórcy aplikacji tę wiadomość oraz informację, kto i kiedy ją wysłał. Zablokowanie ukryje też na tym telefonie wszystko od: %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Mesh+ envia ao desenvolvedor esta mensagem, quem a enviou e quando. Bloquear também oculta tudo de %@ neste celular."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Mesh+ envia ao programador esta mensagem, quem a enviou e quando. Bloquear também oculta tudo de %@ neste telemóvel."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesh+ отправит разработчику это сообщение, его отправителя и время отправки. Блокировка также скроет на этом телефоне всё от «%@»."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesh+ skickar det här meddelandet, vem som skickade det och när till utvecklaren. Blockering döljer också allt från %@ på den här telefonen."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesh+ จะส่งข้อความนี้ ผู้ส่ง และเวลาที่ส่งไปยังผู้พัฒนา การบล็อกจะซ่อนทุกอย่างจาก %@ บนโทรศัพท์เครื่องนี้ด้วย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesh+ bu mesajı, kimin ve ne zaman gönderdiğiyle birlikte geliştiriciye gönderir. Engellemek ayrıca bu telefonda şu kişiden gelen her şeyi gizler: %@."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesh+ надішле розробнику це повідомлення, його відправника й час надсилання. Блокування також приховає на цьому телефоні все від «%@»."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesh+ sẽ gửi tin nhắn này, người gửi và thời gian gửi cho nhà phát triển. Chặn cũng sẽ ẩn mọi thứ từ %@ trên điện thoại này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesh+ 会将这条消息、发送者和发送时间发送给开发者。屏蔽还会在这部手机上隐藏来自 %@ 的所有内容。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesh+ 會將這則訊息、傳送者和傳送時間傳送給開發者。封鎖也會在這支手機上隱藏來自 %@ 的所有內容。"
           }
         }
       }
@@ -24025,13 +24597,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сообщение"
+            "value" : "Написать"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skicka meddelande"
+            "value" : "Meddelande"
           }
         },
         "th" : {
@@ -24049,7 +24621,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Повідомлення"
+            "value" : "Написати"
           }
         },
         "vi" : {
@@ -24168,7 +24740,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сообщение для %@"
+            "value" : "Сообщение для «%@»"
           }
         },
         "sv" : {
@@ -24192,7 +24764,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Повідомлення для %@"
+            "value" : "Повідомлення для «%@»"
           }
         },
         "vi" : {
@@ -24211,6 +24783,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "傳訊息給 %@"
+          }
+        }
+      }
+    },
+    "Message from %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رسالة من %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nachricht von %@"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Message from %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensaje de %@"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensaje de %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Message de %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ का मैसेज"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesan dari %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Messaggio di %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@からのメッセージ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@의 메시지"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bericht van %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiadomość od: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensagem de %@"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensagem de %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправитель: %@"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meddelande från %@"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ข้อความจาก %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesajı gönderen: %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відправник: %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tin nhắn từ %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "来自 %@ 的消息"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "來自 %@ 的訊息"
           }
         }
       }
@@ -26488,6 +27202,7 @@
       }
     },
     "No email app" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -26724,7 +27439,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пока нет местоположений"
+            "value" : "Местоположений пока нет"
           }
         },
         "sv" : {
@@ -29611,6 +30326,148 @@
         }
       }
     },
+    "Objectionable words are filtered out of messages. You can turn the filter off in Settings." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُحجب الكلمات المسيئة من الرسائل. يمكنك إيقاف التصفية في الإعدادات."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anstößige Wörter werden aus Nachrichten herausgefiltert. Du kannst den Filter in den Einstellungen ausschalten."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objectionable words are filtered out of messages. You can turn the filter off in Settings."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las palabras ofensivas se filtran de los mensajes. Puedes desactivar el filtro en Ajustes."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las palabras ofensivas se filtran de los mensajes. Puedes desactivar el filtro en Configuración."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les mots choquants sont filtrés dans les messages. Vous pouvez désactiver le filtre dans Réglages."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मैसेज से आपत्तिजनक शब्द फ़िल्टर कर दिए जाते हैं। आप सेटिंग्ज़ में फ़िल्टर बंद कर सकते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kata-kata kasar disaring dari pesan. Anda bisa mematikan filter di Pengaturan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le parole offensive vengono filtrate dai messaggi. Puoi disattivare il filtro in Impostazioni."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メッセージ内の不適切な言葉は伏せ字になります。フィルタは「設定」でオフにできます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "메시지의 불쾌한 단어는 필터링됩니다. 설정에서 필터를 끌 수 있습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grove woorden worden uit berichten gefilterd. Je kunt het filter uitzetten in Instellingen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obraźliwe słowa są odfiltrowywane z wiadomości. Filtr możesz wyłączyć w Ustawieniach."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palavras ofensivas são filtradas das mensagens. Você pode desativar o filtro em Configurações."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As palavras ofensivas são filtradas das mensagens. Pode desativar o filtro em Definições."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Грубые слова в сообщениях скрываются. Фильтр можно отключить в настройках."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stötande ord filtreras bort ur meddelanden. Du kan stänga av filtret i Inställningar."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คำที่ไม่เหมาะสมจะถูกกรองออกจากข้อความ คุณปิดตัวกรองได้ในการตั้งค่า"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygunsuz kelimeler mesajlardan filtrelenir. Filtreyi Ayarlar'dan kapatabilirsin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Грубі слова в повідомленнях приховуються. Фільтр можна вимкнути в налаштуваннях."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Từ ngữ phản cảm sẽ bị lọc khỏi tin nhắn. Bạn có thể tắt bộ lọc trong Cài đặt."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "消息中的不雅词语会被过滤。你可以在“设置”中关闭过滤。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "訊息中的不雅字詞會被過濾。你可以在「設定」中關閉過濾。"
+          }
+        }
+      }
+    },
     "Off" : {
       "localizations" : {
         "ar" : {
@@ -31311,6 +32168,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "密碼"
+          }
+        }
+      }
+    },
+    "Paste" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لصق"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einfügen"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paste"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pegar"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pegar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coller"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पेस्ट करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempel"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incolla"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ペースト"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "붙여넣기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plak"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wklej"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вставить"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klistra in"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "วาง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yapıştır"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вставити"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dán"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "粘贴"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "貼上"
           }
         }
       }
@@ -34252,7 +35251,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Удалить %@?"
+            "value" : "Удалить «%@»?"
           }
         },
         "sv" : {
@@ -34276,7 +35275,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Видалити %@?"
+            "value" : "Видалити «%@»?"
           }
         },
         "vi" : {
@@ -34962,7 +35961,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пожаловаться и заблокировать %@"
+            "value" : "Пожаловаться и заблокировать «%@»"
           }
         },
         "sv" : {
@@ -34986,7 +35985,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Поскаржитися й заблокувати %@"
+            "value" : "Поскаржитися й заблокувати «%@»"
           }
         },
         "vi" : {
@@ -35151,6 +36150,148 @@
         }
       }
     },
+    "Report sent" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم إرسال البلاغ"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meldung gesendet"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report sent"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denuncia enviada"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reporte enviado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signalement envoyé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिपोर्ट भेज दी गई"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laporan terkirim"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segnalazione inviata"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "報告を送信しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "신고를 보냈습니다"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melding verstuurd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zgłoszenie wysłane"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denúncia enviada"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denúncia enviada"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жалоба отправлена"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anmälan skickad"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ส่งรายงานแล้ว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildirim gönderildi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скаргу надіслано"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã gửi báo cáo"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "举报已发送"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "檢舉已送出"
+          }
+        }
+      }
+    },
     "Report this message?" : {
       "localizations" : {
         "ar" : {
@@ -35294,6 +36435,7 @@
       }
     },
     "Reports go to the developer, who reviews and acts on them." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -37916,25 +39058,25 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Сохранить %lld изменения"
+                  "value" : "Сохранить (%lld)"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Сохранить %lld изменений"
+                  "value" : "Сохранить (%lld)"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Сохранить %lld изменение"
+                  "value" : "Сохранить (%lld)"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Сохранить %lld изменения"
+                  "value" : "Сохранить (%lld)"
                 }
               }
             }
@@ -38435,7 +39577,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сканировать QR"
+            "value" : "Сканировать"
           }
         },
         "sv" : {
@@ -38459,7 +39601,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сканувати QR"
+            "value" : "Сканувати"
           }
         },
         "vi" : {
@@ -39335,6 +40477,7 @@
       }
     },
     "Send your report to %@." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -40423,7 +41566,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Поделиться ссылкой"
+            "value" : "Поделиться"
           }
         },
         "sv" : {
@@ -40447,7 +41590,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Поділитися посиланням"
+            "value" : "Поділитися"
           }
         },
         "vi" : {
@@ -40505,7 +41648,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Intervalle de partage de position"
+            "value" : "Partage de position"
           }
         },
         "hi" : {
@@ -40565,7 +41708,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Делиться местоположением каждые"
+            "value" : "Делиться позицией каждые"
           }
         },
         "sv" : {
@@ -40589,7 +41732,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ділитися місцезнаходженням кожні"
+            "value" : "Ділитися позицією кожні"
           }
         },
         "vi" : {
@@ -45301,6 +46444,290 @@
         }
       }
     },
+    "The developer reviews every report and block within 24 hours and removes abusive users from Mesh+ for everyone." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يراجع المطوّر كل بلاغ وحظر خلال 24 ساعة ويزيل المستخدمين المسيئين من Mesh+ للجميع."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Entwickler prüft jede Meldung und Blockierung innerhalb von 24 Stunden und entfernt missbräuchliche Nutzer für alle aus Mesh+."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The developer reviews every report and block within 24 hours and removes abusive users from Mesh+ for everyone."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El desarrollador revisa cada denuncia y bloqueo en 24 horas y expulsa de Mesh+ a los usuarios abusivos para todos."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El desarrollador revisa cada reporte y bloqueo en 24 horas y expulsa de Mesh+ a los usuarios abusivos para todos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le développeur examine chaque signalement et blocage sous 24 heures et exclut de Mesh+ les utilisateurs abusifs, pour tout le monde."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डेवलपर हर रिपोर्ट और ब्लॉक की 24 घंटे के भीतर समीक्षा करते हैं और दुर्व्यवहार करने वाले यूज़र्स को सभी के लिए Mesh+ से हटा देते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pengembang meninjau setiap laporan dan blokir dalam 24 jam serta mengeluarkan pengguna yang kasar dari Mesh+ untuk semua orang."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo sviluppatore esamina ogni segnalazione e blocco entro 24 ore e rimuove da Mesh+ gli utenti molesti per tutti."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開発者はすべての報告とブロックを24時間以内に確認し、迷惑行為をするユーザーをMesh+全体から排除します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "개발자는 모든 신고와 차단을 24시간 이내에 검토하고, 악성 사용자를 Mesh+ 전체에서 제거합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De ontwikkelaar bekijkt elke melding en blokkering binnen 24 uur en verwijdert gebruikers die misbruik maken voor iedereen uit Mesh+."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twórca aplikacji sprawdza każde zgłoszenie i blokadę w ciągu 24 godzin i usuwa obraźliwych użytkowników z Mesh+ dla wszystkich."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O desenvolvedor analisa cada denúncia e bloqueio em até 24 horas e remove usuários abusivos do Mesh+ para todos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O programador analisa cada denúncia e bloqueio em 24 horas e remove os utilizadores abusivos do Mesh+ para todos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разработчик рассматривает каждую жалобу и блокировку в течение 24 часов и удаляет нарушителей из Mesh+ для всех."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utvecklaren granskar varje anmälan och blockering inom 24 timmar och tar bort kränkande användare från Mesh+ för alla."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ผู้พัฒนาจะตรวจสอบทุกรายงานและการบล็อกภายใน 24 ชั่วโมง และนำผู้ใช้ที่มีพฤติกรรมไม่ดีออกจาก Mesh+ สำหรับทุกคน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geliştirici her bildirimi ve engellemeyi 24 saat içinde inceler, kötü niyetli kullanıcıları herkes için Mesh+ uygulamasından çıkarır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розробник розглядає кожну скаргу й блокування протягом 24 годин і видаляє порушників із Mesh+ для всіх."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhà phát triển xem xét mọi báo cáo và lượt chặn trong vòng 24 giờ, đồng thời loại người dùng có hành vi lạm dụng khỏi Mesh+ đối với mọi người."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开发者会在 24 小时内审核每一条举报和屏蔽，并将恶意用户从 Mesh+ 中移除，对所有人生效。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開發者會在 24 小時內審查每一則檢舉和封鎖，並將惡意使用者從 Mesh+ 移除，對所有人生效。"
+          }
+        }
+      }
+    },
+    "The developer reviews every report within 24 hours and removes abusive users from Mesh+ for everyone. Offline, Mesh+ sends it once you're back online." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يراجع المطوّر كل بلاغ خلال 24 ساعة ويزيل المستخدمين المسيئين من Mesh+ للجميع. إذا كنت غير متصل، يرسله Mesh+ عند عودتك إلى الإنترنت."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Entwickler prüft jede Meldung innerhalb von 24 Stunden und entfernt missbräuchliche Nutzer für alle aus Mesh+. Bist du offline, sendet Mesh+ sie, sobald du wieder online bist."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The developer reviews every report within 24 hours and removes abusive users from Mesh+ for everyone. Offline, Mesh+ sends it once you're back online."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El desarrollador revisa cada denuncia en 24 horas y expulsa de Mesh+ a los usuarios abusivos para todos. Si no tienes conexión, Mesh+ la envía en cuanto vuelvas a tenerla."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El desarrollador revisa cada reporte en 24 horas y expulsa de Mesh+ a los usuarios abusivos para todos. Si no tienes conexión, Mesh+ lo envía en cuanto vuelvas a tenerla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le développeur examine chaque signalement sous 24 heures et exclut de Mesh+ les utilisateurs abusifs, pour tout le monde. Hors ligne, Mesh+ l'envoie dès que vous êtes de nouveau connecté."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डेवलपर हर रिपोर्ट की 24 घंटे के भीतर समीक्षा करते हैं और दुर्व्यवहार करने वाले यूज़र्स को सभी के लिए Mesh+ से हटा देते हैं। ऑफ़लाइन होने पर Mesh+ इसे आपके ऑनलाइन आते ही भेज देता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pengembang meninjau setiap laporan dalam 24 jam dan mengeluarkan pengguna yang kasar dari Mesh+ untuk semua orang. Jika Anda offline, Mesh+ mengirimkannya begitu Anda online kembali."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo sviluppatore esamina ogni segnalazione entro 24 ore e rimuove da Mesh+ gli utenti molesti per tutti. Se sei offline, Mesh+ la invia appena torni online."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開発者はすべての報告を24時間以内に確認し、迷惑行為をするユーザーをMesh+全体から排除します。オフラインの場合は、オンラインに戻った時点でMesh+が送信します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "개발자는 모든 신고를 24시간 이내에 검토하고, 악성 사용자를 Mesh+ 전체에서 제거합니다. 오프라인이면 다시 온라인이 되는 즉시 Mesh+가 보냅니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De ontwikkelaar bekijkt elke melding binnen 24 uur en verwijdert gebruikers die misbruik maken voor iedereen uit Mesh+. Ben je offline, dan verstuurt Mesh+ hem zodra je weer online bent."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twórca aplikacji sprawdza każde zgłoszenie w ciągu 24 godzin i usuwa obraźliwych użytkowników z Mesh+ dla wszystkich. Jeśli jesteś offline, Mesh+ wyśle je, gdy tylko wrócisz do sieci."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O desenvolvedor analisa cada denúncia em até 24 horas e remove usuários abusivos do Mesh+ para todos. Se você estiver offline, o Mesh+ a envia assim que você voltar a ficar online."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O programador analisa cada denúncia em 24 horas e remove os utilizadores abusivos do Mesh+ para todos. Se estiver offline, o Mesh+ envia-a assim que voltar a estar online."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разработчик рассматривает каждую жалобу в течение 24 часов и удаляет нарушителей из Mesh+ для всех. Если вы не в сети, Mesh+ отправит её, как только вы снова будете в сети."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utvecklaren granskar varje anmälan inom 24 timmar och tar bort kränkande användare från Mesh+ för alla. Är du offline skickar Mesh+ den så snart du är online igen."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ผู้พัฒนาจะตรวจสอบทุกรายงานภายใน 24 ชั่วโมง และนำผู้ใช้ที่มีพฤติกรรมไม่ดีออกจาก Mesh+ สำหรับทุกคน หากคุณออฟไลน์อยู่ Mesh+ จะส่งรายงานทันทีที่คุณกลับมาออนไลน์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geliştirici her bildirimi 24 saat içinde inceler, kötü niyetli kullanıcıları herkes için Mesh+ uygulamasından çıkarır. Çevrimdışıysan Mesh+ bildirimi tekrar çevrimiçi olduğunda gönderir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розробник розглядає кожну скаргу протягом 24 годин і видаляє порушників із Mesh+ для всіх. Якщо ви не в мережі, Mesh+ надішле її, щойно ви знову будете в мережі."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhà phát triển xem xét mọi báo cáo trong vòng 24 giờ, đồng thời loại người dùng có hành vi lạm dụng khỏi Mesh+ đối với mọi người. Nếu bạn đang ngoại tuyến, Mesh+ sẽ gửi ngay khi bạn có mạng trở lại."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开发者会在 24 小时内审核每一条举报，并将恶意用户从 Mesh+ 中移除，对所有人生效。如果你处于离线状态，Mesh+ 会在你重新联网后发送。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開發者會在 24 小時內審查每一則檢舉，並將惡意使用者從 Mesh+ 移除，對所有人生效。如果你目前離線，Mesh+ 會在你重新連上網路後送出。"
+          }
+        }
+      }
+    },
     "The node connects over its own Wi-Fi." : {
       "localizations" : {
         "ar" : {
@@ -45728,6 +47155,7 @@
       }
     },
     "Their messages and DMs are hidden on this phone." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -45865,6 +47293,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此人的訊息和私訊已在這支手機上隱藏。"
+          }
+        }
+      }
+    },
+    "Their messages and DMs are hidden on this phone. The developer was notified and reviews it within 24 hours." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رسائله ورسائله الخاصة مخفية على هذا الهاتف. تم إبلاغ المطوّر وسيراجع الأمر خلال 24 ساعة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ihre Nachrichten und Direktnachrichten sind auf diesem Telefon ausgeblendet. Der Entwickler wurde informiert und prüft das innerhalb von 24 Stunden."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Their messages and DMs are hidden on this phone. The developer was notified and reviews it within 24 hours."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sus mensajes, también los directos, están ocultos en este móvil. Se ha avisado al desarrollador, que lo revisará en 24 horas."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sus mensajes, también los directos, están ocultos en este celular. Se avisó al desarrollador, que lo revisará en 24 horas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ses messages publics et privés sont masqués sur ce téléphone. Le développeur a été prévenu et examinera la situation sous 24 heures."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस फ़ोन पर उनके मैसेज और डायरेक्ट मैसेज छिपे हुए हैं। डेवलपर को सूचित कर दिया गया है और वे 24 घंटे के भीतर इसकी समीक्षा करेंगे।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesan dan DM mereka disembunyikan di ponsel ini. Pengembang sudah diberi tahu dan akan meninjaunya dalam 24 jam."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I suoi messaggi pubblici e diretti sono nascosti su questo telefono. Lo sviluppatore è stato avvisato e verificherà entro 24 ore."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この人のメッセージとDMは、このスマートフォンでは非表示になっています。開発者に通知済みで、24時間以内に確認されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 휴대폰에서 이 사용자의 메시지와 DM이 숨겨집니다. 개발자에게 알렸으며 24시간 이내에 검토합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hun berichten en privéberichten zijn verborgen op deze telefoon. De ontwikkelaar is ingelicht en bekijkt het binnen 24 uur."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiadomości tej osoby, także prywatne, są ukryte na tym telefonie. Twórca aplikacji został powiadomiony i sprawdzi to w ciągu 24 godzin."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As mensagens dessa pessoa, inclusive as diretas, ficam ocultas neste celular. O desenvolvedor foi avisado e vai analisar em até 24 horas."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As mensagens dessa pessoa, incluindo as diretas, ficam ocultas neste telemóvel. O programador foi avisado e vai analisar em 24 horas."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Его сообщения, включая личные, скрыты на этом телефоне. Разработчик уже знает об этом и проверит всё в течение 24 часов."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personens meddelanden och direktmeddelanden döljs på den här telefonen. Utvecklaren har fått veta det och granskar det inom 24 timmar."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ข้อความและข้อความส่วนตัวของเขาถูกซ่อนบนโทรศัพท์เครื่องนี้ ผู้พัฒนาได้รับแจ้งแล้วและจะตรวจสอบภายใน 24 ชั่วโมง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu kişinin mesajları ve özel mesajları bu telefonda gizlenir. Geliştiriciye haber verildi, 24 saat içinde inceleyecek."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Її повідомлення, зокрема особисті, приховано на цьому телефоні. Розробник уже знає про це й перевірить усе протягом 24 годин."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tin nhắn trong phòng và tin nhắn riêng của họ được ẩn trên điện thoại này. Nhà phát triển đã được thông báo và sẽ xem xét trong vòng 24 giờ."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此人的消息和私信已在这部手机上隐藏。开发者已收到通知，会在 24 小时内审核。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此人的訊息和私訊已在這支手機上隱藏。開發者已收到通知，會在 24 小時內審查。"
           }
         }
       }
@@ -48780,7 +50350,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ongedaan maken"
+            "value" : "Herstel"
           }
         },
         "pl" : {
@@ -51833,6 +53403,148 @@
         }
       }
     },
+    "You won't see anything from them on this phone. The developer was notified and reviews it within 24 hours." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لن ترى أي شيء منه على هذا الهاتف. تم إبلاغ المطوّر وسيراجع الأمر خلال 24 ساعة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du siehst auf diesem Telefon nichts mehr von dieser Person. Der Entwickler wurde informiert und prüft das innerhalb von 24 Stunden."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You won't see anything from them on this phone. The developer was notified and reviews it within 24 hours."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No verás nada de esa persona en este móvil. Se ha avisado al desarrollador, que lo revisará en 24 horas."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No verás nada de esa persona en este celular. Se avisó al desarrollador, que lo revisará en 24 horas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous ne verrez plus rien de cette personne sur ce téléphone. Le développeur a été prévenu et examinera la situation sous 24 heures."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपको इस फ़ोन पर उनकी ओर से कुछ भी नहीं दिखेगा। डेवलपर को सूचित कर दिया गया है और वे 24 घंटे के भीतर इसकी समीक्षा करेंगे।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anda tidak akan melihat apa pun dari orang tersebut di ponsel ini. Pengembang sudah diberi tahu dan akan meninjaunya dalam 24 jam."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non vedrai più nulla da questa persona su questo telefono. Lo sviluppatore è stato avvisato e verificherà entro 24 ore."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このスマートフォンでは、この人からのものは何も表示されなくなります。開発者に通知済みで、24時間以内に確認されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 휴대폰에서 이 사용자의 내용은 더 이상 보이지 않습니다. 개발자에게 알렸으며 24시간 이내에 검토합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je ziet niets meer van die persoon op deze telefoon. De ontwikkelaar is ingelicht en bekijkt het binnen 24 uur."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie zobaczysz już na tym telefonie niczego od tej osoby. Twórca aplikacji został powiadomiony i sprawdzi to w ciągu 24 godzin."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você não verá mais nada dessa pessoa neste celular. O desenvolvedor foi avisado e vai analisar em até 24 horas."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não vai ver mais nada dessa pessoa neste telemóvel. O programador foi avisado e vai analisar em 24 horas."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы больше ничего не увидите от этого человека на этом телефоне. Разработчик уже знает об этом и проверит всё в течение 24 часов."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du ser inget mer från personen på den här telefonen. Utvecklaren har fått veta det och granskar det inom 24 timmar."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คุณจะไม่เห็นอะไรจากเขาบนโทรศัพท์เครื่องนี้อีก ผู้พัฒนาได้รับแจ้งแล้วและจะตรวจสอบภายใน 24 ชั่วโมง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu telefonda artık o kişiden hiçbir şey görmeyeceksin. Geliştiriciye haber verildi, 24 saat içinde inceleyecek."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ви більше нічого не побачите від цієї людини на цьому телефоні. Розробник уже знає про це й перевірить усе протягом 24 годин."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn sẽ không thấy gì từ họ trên điện thoại này nữa. Nhà phát triển đã được thông báo và sẽ xem xét trong vòng 24 giờ."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你在这部手机上将不会再看到此人的任何内容。开发者已收到通知，会在 24 小时内审核。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你在這支手機上不會再看到此人的任何內容。開發者已收到通知，會在 24 小時內審查。"
+          }
+        }
+      }
+    },
     "You'll need a new invite to come back." : {
       "localizations" : {
         "ar" : {
@@ -52681,6 +54393,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在得知你所在地點合法的無線電頻段之前，節點不會發射訊號。請選擇適用於你國家的頻段。"
+          }
+        }
+      }
+    },
+    "packet too big" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحزمة كبيرة جدًا"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paket zu groß"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "packet too big"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "paquete demasiado grande"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "paquete demasiado grande"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "paquet trop gros"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पैकेट बहुत बड़ा है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "paket terlalu besar"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pacchetto troppo grande"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パケットが大きすぎます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "패킷이 너무 큼"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pakket te groot"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zbyt duży pakiet"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pacote grande demais"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pacote demasiado grande"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "слишком большой пакет"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "paketet är för stort"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แพ็กเก็ตใหญ่เกินไป"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "paket çok büyük"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "завеликий пакет"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gói tin quá lớn"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "数据包过大"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "封包過大"
           }
         }
       }
