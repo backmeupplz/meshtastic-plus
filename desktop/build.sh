@@ -3,6 +3,8 @@
 # meshplus-windows-x86_64.exe, and for Linux meshplus-linux-x86_64.{AppImage,deb,rpm,tar.gz}. Runs on Ubuntu 22.04 (CI's
 # ubuntu-22.04 runner), so the Linux build needs glibc 2.35 or newer (Ubuntu 22.04, Debian 12, Fedora 36 and later). MESHPLUS_VERSION (e.g. 0.8.3) is the version the app shows; Cargo.toml's otherwise.
 #   desktop/build.sh            installs the build packages and Rust first when missing (needs root or sudo)
+#   desktop/build.sh --check    tests, then only type-checks the Windows build: no release builds (CI on PRs, minutes not
+#                               twenty: the release profile's LTO with one codegen unit is a slow single-threaded link)
 set -euo pipefail
 umask 022 # CI runs with 000, and dpkg-deb refuses world-writable package dirs
 cd "$(dirname "$0")"
@@ -15,6 +17,7 @@ command -v cargo > /dev/null || [ -x "$HOME/.cargo/bin/cargo" ] ||
 export PATH="$HOME/.cargo/bin:$PATH"
 rustup target add x86_64-pc-windows-gnu > /dev/null
 cargo test --locked
+[ "${1:-}" = --check ] && { cargo check --locked --target x86_64-pc-windows-gnu; exit; }
 cargo build --release --locked
 cargo build --release --locked --target x86_64-pc-windows-gnu
 version=${MESHPLUS_VERSION:-$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)}
