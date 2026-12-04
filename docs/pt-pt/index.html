@@ -268,7 +268,7 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
  "inLanguage": "pt-PT",
  "description": "O Mesh+ é uma app gratuita e de código aberto para rádios Meshtastic no Android e iPhone: salas privadas e mensagens encriptadas sem rede móvel, SMS e firmware.",
  "applicationCategory": "CommunicationApplication",
- "operatingSystem": "Android 12 ou posterior, iOS 15 ou posterior",
+ "operatingSystem": "Android 12 ou posterior, iOS 15 ou posterior, Windows 10 ou posterior, Linux",
  "image": "https://meshplus.app/og/pt-pt/home.jpg",
  "offers": {
   "@type": "Offer",
@@ -338,6 +338,7 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
           <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.borodutch.meshplus"><svg aria-hidden="true"><use href="#gplay"/></svg>Obter no Google Play</a>
           <a class="btn primary" href="https://apps.apple.com/app/id6823711977"><svg aria-hidden="true"><use href="#apple"/></svg>Transferir na App Store</a>
           <a class="btn" href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus.apk"><svg aria-hidden="true"><use href="#download"/></svg>Transferir o APK</a>
+          <a class="btn" href="#desktop"><svg aria-hidden="true"><use href="#download"/></svg>Windows e Linux</a>
           <a class="btn" href="#video"><svg aria-hidden="true"><use href="#play"/></svg>Ver o vídeo de 30 segundos</a>
         </div>
         <p class="fine">O Mesh+ é gratuito e de código aberto e precisa do Android 12 ou posterior, ou de um iPhone com iOS 15 ou posterior. É uma transferência pequena: cerca de 2 MB no Google Play, 3 MB na App Store e 4 MB na versão do F-Droid ou no APK. Ainda não tem rádio? A demonstração integrada permite-lhe explorar primeiro. O reencaminhamento de SMS está na versão do F-Droid e no APK; a versão do Google Play não o inclui, porque o Google Play não permite que as apps reencaminhem mensagens de texto. No iPhone, o Mesh+ liga-se por Bluetooth e não tem reencaminhamento de SMS nem atualizações de firmware.</p>
@@ -634,6 +635,10 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
           <summary>Existe uma versão para iPhone?</summary>
           <p>Sim. O Mesh+ está <a href="https://apps.apple.com/app/id6823711977">na App Store</a> para iPhones com iOS 15 ou posterior, com o mesmo canal público, salas privadas e mensagens diretas, por isso os amigos com iPhone e com Android podem conversar nas mesmas salas. No iPhone liga-se ao seu rádio apenas por Bluetooth e não tem reencaminhamento de SMS nem atualizações de firmware; atualize o rádio a partir de um telemóvel Android ou com <a href="https://flasher.meshtastic.org">o instalador web do Meshtastic</a>.</p>
         </details>
+        <details id="desktop">
+          <summary>Existe uma versão para Windows ou Linux?</summary>
+          <p>Sim. O Mesh+ funciona no Windows 10 ou posterior e no Linux com o mesmo canal público, salas privadas e mensagens diretas, e liga-se ao seu rádio por cabo USB, Bluetooth ou Wi-Fi. Transfira-o <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-windows-x86_64.exe">para Windows</a> ou, no Linux, como <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.AppImage">AppImage</a>, que funciona em qualquer distribuição, <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.deb">pacote .deb</a> para Ubuntu e Debian, <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.rpm">pacote .rpm</a> para Fedora e openSUSE ou <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.tar.gz">arquivo .tar.gz</a>. Se o Windows disser que protegeu o PC, clique em «Mais informações» e depois em «Executar mesmo assim». No Linux, precisa do Ubuntu 22.04, Debian 12, Fedora 36 ou posterior, e para o USB o seu utilizador tem de estar no grupo dialout. As definições do rádio e as atualizações de firmware continuam nas aplicações para telemóvel.</p>
+        </details>
         <details>
           <summary>O Mesh+ custa alguma coisa?</summary>
           <p>Não. O Mesh+ é gratuito e de código aberto, e não tem contas, anúncios, análises nem compras na app.</p>
@@ -651,6 +656,7 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
         <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.borodutch.meshplus"><svg aria-hidden="true"><use href="#gplay"/></svg>Obter no Google Play</a>
         <a class="btn primary" href="https://apps.apple.com/app/id6823711977"><svg aria-hidden="true"><use href="#apple"/></svg>Transferir na App Store</a>
           <a class="btn" href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus.apk"><svg aria-hidden="true"><use href="#download"/></svg>Transferir o APK</a>
+        <a class="btn" href="#desktop"><svg aria-hidden="true"><use href="#download"/></svg>Windows e Linux</a>
         <a class="btn" href="https://github.com/backmeupplz/meshtastic-plus">Ver o código-fonte no GitHub</a>
       </div>
       <p class="fine">O reencaminhamento de SMS está na versão do F-Droid e no APK, não na do Google Play. Para instalar o APK, abra o ficheiro no telemóvel e, quando o Android perguntar, permita que o navegador instale apps.</p>
@@ -666,6 +672,9 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
   </div>
 </footer>
 <script>
+  // #desktop (the Windows and Linux buttons) opens that FAQ entry
+  const opened = () => { const d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; };
+  addEventListener('hashchange', opened); opened();
   const player = document.querySelector('.player');
   const video = player.querySelector('video');
   video.controls = false;

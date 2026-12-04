@@ -263,7 +263,7 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
  "inLanguage": "th",
  "description": "Mesh+ แอปฟรีโอเพนซอร์สสำหรับวิทยุ Meshtastic บน Android และ iPhone แชทห้องส่วนตัวและข้อความเข้ารหัสโดยไร้สัญญาณมือถือ ส่งต่อ SMS อัปเดตเฟิร์มแวร์จากโทรศัพท์",
  "applicationCategory": "CommunicationApplication",
- "operatingSystem": "Android 12 ขึ้นไป, iOS 15 ขึ้นไป",
+ "operatingSystem": "Android 12 ขึ้นไป, iOS 15 ขึ้นไป, Windows 10 ขึ้นไป, Linux",
  "image": "https://meshplus.app/og/th/home.jpg",
  "offers": {
   "@type": "Offer",
@@ -333,6 +333,7 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
           <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.borodutch.meshplus"><svg aria-hidden="true"><use href="#gplay"/></svg>ติดตั้งจาก Google Play</a>
           <a class="btn primary" href="https://apps.apple.com/app/id6823711977"><svg aria-hidden="true"><use href="#apple"/></svg>ดาวน์โหลดจาก App Store</a>
           <a class="btn" href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus.apk"><svg aria-hidden="true"><use href="#download"/></svg>ดาวน์โหลด APK</a>
+          <a class="btn" href="#desktop"><svg aria-hidden="true"><use href="#download"/></svg>Windows และ Linux</a>
           <a class="btn" href="#video"><svg aria-hidden="true"><use href="#play"/></svg>ดูวิดีโอ 30 วินาที</a>
         </div>
         <p class="fine">Mesh+ ฟรีและเป็นโอเพนซอร์ส ต้องใช้ Android 12 ขึ้นไป หรือ iPhone ที่ใช้ iOS 15 ขึ้นไป ไฟล์ดาวน์โหลดมีขนาดเล็ก ประมาณ 2 MB จาก Google Play, 3 MB จาก App Store และ 4 MB สำหรับบิลด์ F-Droid หรือ APK ยังไม่มีวิทยุใช่ไหม โหมดสาธิตในแอปให้คุณลองดูก่อนได้ การส่งต่อ SMS มีในเวอร์ชัน F-Droid และใน APK ส่วนเวอร์ชัน Google Play ไม่มีฟีเจอร์นี้ เพราะ Play ไม่อนุญาตให้แอปส่งต่อข้อความ บน iPhone Mesh+ เชื่อมต่อผ่าน Bluetooth และไม่มีการส่งต่อ SMS หรือการอัปเดตเฟิร์มแวร์</p>
@@ -629,6 +630,10 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
           <summary>มีเวอร์ชัน iPhone ไหม</summary>
           <p>ได้ Mesh+ <a href="https://apps.apple.com/app/id6823711977">อยู่บน App Store</a> สำหรับ iPhone ที่ใช้ iOS 15 ขึ้นไป มีช่องสาธารณะ ห้องส่วนตัว และข้อความส่วนตัวเหมือนกัน เพื่อนที่ใช้ iPhone กับ Android จึงแชทในห้องเดียวกันได้ บน iPhone แอปเชื่อมต่อกับวิทยุของคุณผ่าน Bluetooth เท่านั้น และไม่มีการส่งต่อ SMS หรือการอัปเดตเฟิร์มแวร์ ให้อัปเดตวิทยุจากโทรศัพท์ Android หรือด้วย <a href="https://flasher.meshtastic.org">ตัวแฟลช Meshtastic บนเว็บ</a></p>
         </details>
+        <details id="desktop">
+          <summary>มีเวอร์ชันสำหรับ Windows หรือ Linux ไหม</summary>
+          <p>มี Mesh+ ใช้งานได้บน Windows 10 ขึ้นไปและบน Linux โดยมีช่องสาธารณะ ห้องส่วนตัว และข้อความส่วนตัวแบบเดียวกัน และเชื่อมต่อกับวิทยุของคุณผ่านสาย USB, Bluetooth หรือ Wi-Fi ดาวน์โหลด<a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-windows-x86_64.exe">สำหรับ Windows</a> หรือสำหรับ Linux เป็น <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.AppImage">AppImage</a> ที่ใช้ได้กับทุกดิสโทร <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.deb">แพ็กเกจ .deb</a> สำหรับ Ubuntu และ Debian <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.rpm">แพ็กเกจ .rpm</a> สำหรับ Fedora และ openSUSE หรือ<a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.tar.gz">ไฟล์ .tar.gz</a> หาก Windows แจ้งว่าได้ปกป้องพีซีของคุณ ให้คลิก “ข้อมูลเพิ่มเติม” แล้วคลิก “เรียกใช้ต่อไป” บน Linux ต้องใช้ Ubuntu 22.04, Debian 12, Fedora 36 ขึ้นไป และการใช้ USB ต้องเพิ่มผู้ใช้ของคุณในกลุ่ม dialout การตั้งค่าวิทยุและการอัปเดตเฟิร์มแวร์ยังอยู่ในแอปบนโทรศัพท์</p>
+        </details>
         <details>
           <summary>Mesh+ มีค่าใช้จ่ายไหม</summary>
           <p>ไม่มี Mesh+ ฟรีและเป็นโอเพนซอร์ส ไม่มีบัญชี โฆษณา การวิเคราะห์การใช้งาน หรือการซื้อในแอป</p>
@@ -646,6 +651,7 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
         <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.borodutch.meshplus"><svg aria-hidden="true"><use href="#gplay"/></svg>ติดตั้งจาก Google Play</a>
         <a class="btn primary" href="https://apps.apple.com/app/id6823711977"><svg aria-hidden="true"><use href="#apple"/></svg>ดาวน์โหลดจาก App Store</a>
           <a class="btn" href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus.apk"><svg aria-hidden="true"><use href="#download"/></svg>ดาวน์โหลด APK</a>
+        <a class="btn" href="#desktop"><svg aria-hidden="true"><use href="#download"/></svg>Windows และ Linux</a>
         <a class="btn" href="https://github.com/backmeupplz/meshtastic-plus">ดูซอร์สโค้ดบน GitHub</a>
       </div>
       <p class="fine">การส่งต่อ SMS มีในเวอร์ชัน F-Droid และใน APK ไม่มีในเวอร์ชัน Google Play หากต้องการติดตั้ง APK ให้เปิดไฟล์บนโทรศัพท์ แล้วเมื่อ Android ถาม ให้อนุญาตให้เบราว์เซอร์ติดตั้งแอปได้</p>
@@ -661,6 +667,9 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
   </div>
 </footer>
 <script>
+  // #desktop (the Windows and Linux buttons) opens that FAQ entry
+  const opened = () => { const d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; };
+  addEventListener('hashchange', opened); opened();
   const player = document.querySelector('.player');
   const video = player.querySelector('video');
   video.controls = false;

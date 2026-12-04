@@ -263,7 +263,7 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
  "inLanguage": "ko",
  "description": "Mesh+는 Android와 iPhone에서 쓰는 Meshtastic 무전기용 무료 오픈 소스 앱입니다. 인터넷 없이 비공개 채팅방과 암호화된 다이렉트 메시지로 대화하고, SMS 릴레이로 문자를 주고받고, 휴대폰으로 펌웨어도 업데이트하세요.",
  "applicationCategory": "CommunicationApplication",
- "operatingSystem": "Android 12 이상, iOS 15 이상",
+ "operatingSystem": "Android 12 이상, iOS 15 이상, Windows 10 이상, Linux",
  "image": "https://meshplus.app/og/ko/home.jpg",
  "offers": {
   "@type": "Offer",
@@ -333,6 +333,7 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
           <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.borodutch.meshplus"><svg aria-hidden="true"><use href="#gplay"/></svg>Google Play에서 받기</a>
           <a class="btn primary" href="https://apps.apple.com/app/id6823711977"><svg aria-hidden="true"><use href="#apple"/></svg>App Store에서 다운로드</a>
           <a class="btn" href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus.apk"><svg aria-hidden="true"><use href="#download"/></svg>APK 다운로드</a>
+          <a class="btn" href="#desktop"><svg aria-hidden="true"><use href="#download"/></svg>Windows 및 Linux</a>
           <a class="btn" href="#video"><svg aria-hidden="true"><use href="#play"/></svg>30초 영상 보기</a>
         </div>
         <p class="fine">Mesh+는 무료 오픈 소스이며, Android 12 이상 또는 iOS 15 이상의 iPhone이 필요합니다. 다운로드 크기가 작아 Google Play에서는 약 2 MB, App Store에서는 3 MB, F-Droid 빌드나 APK는 4 MB입니다. 아직 무전기가 없나요? 내장 데모로 먼저 둘러볼 수 있습니다. SMS 릴레이는 F-Droid 버전과 APK에 들어 있고, Google Play 버전에는 없습니다. Play가 앱의 문자 전달을 허용하지 않기 때문입니다. iPhone에서는 Mesh+가 Bluetooth로 연결되며 SMS 릴레이와 펌웨어 업데이트는 없습니다.</p>
@@ -629,6 +630,10 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
           <summary>iPhone 버전도 있나요?</summary>
           <p>네. Mesh+는 iOS 15 이상의 iPhone용으로 <a href="https://apps.apple.com/app/id6823711977">App Store</a>에 있으며, 같은 공개 채널, 비공개 채팅방, 다이렉트 메시지를 쓸 수 있어 iPhone과 Android를 쓰는 친구가 같은 채팅방에서 대화할 수 있습니다. iPhone에서는 Bluetooth로만 무전기에 연결되고 SMS 릴레이와 펌웨어 업데이트는 없습니다. 무전기 업데이트는 Android 휴대폰이나 <a href="https://flasher.meshtastic.org">Meshtastic 웹 플래셔</a>로 하세요.</p>
         </details>
+        <details id="desktop">
+          <summary>Windows나 Linux용 버전도 있나요?</summary>
+          <p>네. Mesh+는 Windows 10 이상과 Linux에서도 같은 공개 채널, 비공개 방, 다이렉트 메시지로 작동하며, USB 케이블, 블루투스 또는 Wi-Fi로 무전기에 연결됩니다. <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-windows-x86_64.exe">Windows용</a>으로 내려받거나, Linux에서는 모든 배포판에서 실행되는 <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.AppImage">AppImage</a>, Ubuntu와 Debian용 <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.deb">.deb 패키지</a>, Fedora와 openSUSE용 <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.rpm">.rpm 패키지</a>, 또는 <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.tar.gz">.tar.gz 압축 파일</a>을 받으세요. Windows가 PC를 보호했다고 표시하면 "추가 정보"를 누른 다음 "실행"을 누르세요. Linux에서는 Ubuntu 22.04, Debian 12, Fedora 36 이상이 필요하며, USB를 쓰려면 사용자가 dialout 그룹에 있어야 합니다. 무전기 설정과 펌웨어 업데이트는 휴대폰 앱에서 할 수 있습니다.</p>
+        </details>
         <details>
           <summary>Mesh+는 비용이 드나요?</summary>
           <p>아니요. Mesh+는 무료 오픈 소스이며, 계정, 광고, 분석, 인앱 결제가 없습니다.</p>
@@ -646,6 +651,7 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
         <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.borodutch.meshplus"><svg aria-hidden="true"><use href="#gplay"/></svg>Google Play에서 받기</a>
         <a class="btn primary" href="https://apps.apple.com/app/id6823711977"><svg aria-hidden="true"><use href="#apple"/></svg>App Store에서 다운로드</a>
           <a class="btn" href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus.apk"><svg aria-hidden="true"><use href="#download"/></svg>APK 다운로드</a>
+        <a class="btn" href="#desktop"><svg aria-hidden="true"><use href="#download"/></svg>Windows 및 Linux</a>
         <a class="btn" href="https://github.com/backmeupplz/meshtastic-plus">GitHub에서 소스 보기</a>
       </div>
       <p class="fine">SMS 릴레이는 F-Droid 버전과 APK에 들어 있고, Google Play 버전에는 없습니다. APK를 설치하려면 휴대폰에서 파일을 열고, Android가 물으면 브라우저의 앱 설치를 허용하세요.</p>
@@ -661,6 +667,9 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
   </div>
 </footer>
 <script>
+  // #desktop (the Windows and Linux buttons) opens that FAQ entry
+  const opened = () => { const d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; };
+  addEventListener('hashchange', opened); opened();
   const player = document.querySelector('.player');
   const video = player.querySelector('video');
   video.controls = false;

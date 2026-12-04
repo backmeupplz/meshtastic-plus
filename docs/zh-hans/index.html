@@ -263,7 +263,7 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
  "inLanguage": "zh-Hans",
  "description": "Mesh+ 是一款免费开源的 Android 和 iPhone App，配合 Meshtastic 电台使用：没有手机信号也能在私密房间和加密私信里聊天，通过 SMS 中继收发短信，还能直接在手机上更新电台固件。",
  "applicationCategory": "CommunicationApplication",
- "operatingSystem": "Android 12 或更高版本，iOS 15 或更高版本",
+ "operatingSystem": "Android 12 或更高版本，iOS 15 或更高版本，Windows 10 或更高版本，Linux",
  "image": "https://meshplus.app/og/zh-hans/home.jpg",
  "offers": {
   "@type": "Offer",
@@ -333,6 +333,7 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
           <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.borodutch.meshplus"><svg aria-hidden="true"><use href="#gplay"/></svg>在 Google Play 获取</a>
           <a class="btn primary" href="https://apps.apple.com/app/id6823711977"><svg aria-hidden="true"><use href="#apple"/></svg>从 App Store 下载</a>
           <a class="btn" href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus.apk"><svg aria-hidden="true"><use href="#download"/></svg>下载 APK</a>
+          <a class="btn" href="#desktop"><svg aria-hidden="true"><use href="#download"/></svg>Windows 和 Linux</a>
           <a class="btn" href="#video"><svg aria-hidden="true"><use href="#play"/></svg>观看 30 秒视频</a>
         </div>
         <p class="fine">Mesh+ 免费开源，需要 Android 12 或更高版本，或运行 iOS 15 或更高版本的 iPhone。它的下载体积很小：Google Play 约 2 MB，App Store 约 3 MB，F-Droid 版本或 APK 约 4 MB。还没有电台？内置的演示模式可以让你先看看它是什么样子。SMS 中继包含在 F-Droid 版本和 APK 中；Google Play 版本没有这项功能，因为 Play 不允许应用转发短信。在 iPhone 上，Mesh+ 通过 Bluetooth 连接，没有 SMS 中继和固件更新。</p>
@@ -629,6 +630,10 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
           <summary>有 iPhone 版本吗？</summary>
           <p>可以。Mesh+ 已<a href="https://apps.apple.com/app/id6823711977">在 App Store 上架</a>，支持运行 iOS 15 或更高版本的 iPhone，公共频道、私密房间和私信都和 Android 版相同，所以 iPhone 和 Android 上的朋友可以在同一个房间里聊天。在 iPhone 上，它只能通过 Bluetooth 连接你的电台，没有 SMS 中继和固件更新；电台固件可以用 Android 手机更新，或使用 <a href="https://flasher.meshtastic.org">Meshtastic 网页刷写工具</a>。</p>
         </details>
+        <details id="desktop">
+          <summary>有 Windows 或 Linux 版吗？</summary>
+          <p>有。Mesh+ 可在 Windows 10 或更高版本以及 Linux 上运行，公共频道、私人房间和私信都一样，并可通过 USB 数据线、蓝牙或 Wi-Fi 连接你的电台。下载 <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-windows-x86_64.exe">Windows 版</a>，或 Linux 版：适用于任何发行版的 <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.AppImage">AppImage</a>、适用于 Ubuntu 和 Debian 的 <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.deb">.deb 安装包</a>、适用于 Fedora 和 openSUSE 的 <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.rpm">.rpm 安装包</a>，或 <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.tar.gz">.tar.gz 压缩包</a>。如果 Windows 提示已保护你的电脑，请点击“更多信息”，再点击“仍要运行”。在 Linux 上需要 Ubuntu 22.04、Debian 12、Fedora 36 或更高版本，使用 USB 时你的用户需要在 dialout 组中。电台设置和固件更新仍在手机应用中进行。</p>
+        </details>
         <details>
           <summary>Mesh+ 要花钱吗？</summary>
           <p>不要。Mesh+ 免费开源，没有账号、广告、数据分析，也没有应用内购买。</p>
@@ -646,6 +651,7 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
         <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.borodutch.meshplus"><svg aria-hidden="true"><use href="#gplay"/></svg>在 Google Play 获取</a>
         <a class="btn primary" href="https://apps.apple.com/app/id6823711977"><svg aria-hidden="true"><use href="#apple"/></svg>从 App Store 下载</a>
           <a class="btn" href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus.apk"><svg aria-hidden="true"><use href="#download"/></svg>下载 APK</a>
+        <a class="btn" href="#desktop"><svg aria-hidden="true"><use href="#download"/></svg>Windows 和 Linux</a>
         <a class="btn" href="https://github.com/backmeupplz/meshtastic-plus">在 GitHub 上查看源代码</a>
       </div>
       <p class="fine">SMS 中继包含在 F-Droid 版本和 APK 中，Google Play 版本没有。安装 APK 时，请在手机上打开文件，当 Android 询问时，允许你的浏览器安装应用。</p>
@@ -661,6 +667,9 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
   </div>
 </footer>
 <script>
+  // #desktop (the Windows and Linux buttons) opens that FAQ entry
+  const opened = () => { const d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; };
+  addEventListener('hashchange', opened); opened();
   const player = document.querySelector('.player');
   const video = player.querySelector('video');
   video.controls = false;

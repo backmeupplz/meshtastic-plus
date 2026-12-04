@@ -263,7 +263,7 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
  "inLanguage": "ru",
  "description": "Mesh+ — бесплатное приложение с открытым кодом для раций Meshtastic на Android и iPhone: приватные комнаты без сотовой сети, SMS через ретранслятор, прошивка.",
  "applicationCategory": "CommunicationApplication",
- "operatingSystem": "Android 12 или новее, iOS 15 или новее",
+ "operatingSystem": "Android 12 или новее, iOS 15 или новее, Windows 10 или новее, Linux",
  "image": "https://meshplus.app/og/ru/home.jpg",
  "offers": {
   "@type": "Offer",
@@ -333,6 +333,7 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
           <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.borodutch.meshplus"><svg aria-hidden="true"><use href="#gplay"/></svg>Скачать в Google Play</a>
           <a class="btn primary" href="https://apps.apple.com/app/id6823711977"><svg aria-hidden="true"><use href="#apple"/></svg>Загрузите в App Store</a>
           <a class="btn" href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus.apk"><svg aria-hidden="true"><use href="#download"/></svg>Скачать APK</a>
+          <a class="btn" href="#desktop"><svg aria-hidden="true"><use href="#download"/></svg>Windows и Linux</a>
           <a class="btn" href="#video"><svg aria-hidden="true"><use href="#play"/></svg>Посмотреть видео на 30 секунд</a>
         </div>
         <p class="fine">Mesh+ бесплатное, с открытым кодом и работает на Android 12 и новее или на iPhone с iOS 15 и новее. Загрузка небольшая: около 2 МБ из Google Play, 3 МБ из App Store и 4 МБ для сборки из F-Droid или APK. Рации ещё нет? Во встроенном демо можно сначала всё посмотреть. Ретранслятор SMS есть в версии для F-Droid и в APK; в версии для Google Play его нет, потому что Google Play не разрешает приложениям пересылать SMS. На iPhone Mesh+ подключается по Bluetooth, ретранслятора SMS и обновления прошивки там нет.</p>
@@ -629,6 +630,10 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
           <summary>Есть ли версия для iPhone?</summary>
           <p>Да. Mesh+ <a href="https://apps.apple.com/app/id6823711977">есть в App Store</a> для iPhone с iOS 15 или новее: тот же общий канал, приватные комнаты и личные сообщения, так что друзья с iPhone и с Android могут общаться в одних и тех же комнатах. На iPhone приложение подключается к рации только по Bluetooth, ретранслятора SMS и обновления прошивки там нет; обновить рацию можно с телефона на Android или через <a href="https://flasher.meshtastic.org">веб-прошивальщик Meshtastic</a>.</p>
         </details>
+        <details id="desktop">
+          <summary>Есть ли версия для Windows или Linux?</summary>
+          <p>Да. Mesh+ работает на Windows 10 или новее и на Linux: тот же общий канал, приватные комнаты и личные сообщения. К рации приложение подключается по USB-кабелю, Bluetooth или Wi-Fi. Скачайте его <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-windows-x86_64.exe">для Windows</a> или для Linux: <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.AppImage">AppImage</a>, который работает в любом дистрибутиве, <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.deb">пакет .deb</a> для Ubuntu и Debian, <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.rpm">пакет .rpm</a> для Fedora и openSUSE или <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.tar.gz">архив .tar.gz</a>. Если Windows сообщит, что защитила компьютер, нажмите «Подробнее», а затем «Выполнить в любом случае». На Linux нужна Ubuntu 22.04, Debian 12, Fedora 36 или новее, а для USB ваш пользователь должен быть в группе dialout. Настройки рации и обновление прошивки остаются в приложениях для телефона.</p>
+        </details>
         <details>
           <summary>Сколько стоит Mesh+?</summary>
           <p>Ничего. Mesh+ бесплатное, с открытым кодом, без учётных записей, рекламы, аналитики и встроенных покупок.</p>
@@ -646,6 +651,7 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
         <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.borodutch.meshplus"><svg aria-hidden="true"><use href="#gplay"/></svg>Скачать в Google Play</a>
         <a class="btn primary" href="https://apps.apple.com/app/id6823711977"><svg aria-hidden="true"><use href="#apple"/></svg>Загрузите в App Store</a>
           <a class="btn" href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus.apk"><svg aria-hidden="true"><use href="#download"/></svg>Скачать APK</a>
+        <a class="btn" href="#desktop"><svg aria-hidden="true"><use href="#download"/></svg>Windows и Linux</a>
         <a class="btn" href="https://github.com/backmeupplz/meshtastic-plus">Исходный код на GitHub</a>
       </div>
       <p class="fine">Ретранслятор SMS есть в версии для F-Droid и в APK, а в версии для Google Play его нет. Чтобы установить APK, откройте файл на телефоне и, когда Android спросит, разрешите браузеру устанавливать приложения.</p>
@@ -661,6 +667,9 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
   </div>
 </footer>
 <script>
+  // #desktop (the Windows and Linux buttons) opens that FAQ entry
+  const opened = () => { const d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; };
+  addEventListener('hashchange', opened); opened();
   const player = document.querySelector('.player');
   const video = player.querySelector('video');
   video.controls = false;

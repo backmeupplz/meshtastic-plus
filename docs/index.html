@@ -267,7 +267,7 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
  "url": "https://meshplus.app/",
  "description": "Mesh+ is a free, open-source app for Meshtastic radios on Android and iPhone. Chat in private rooms and encrypted direct messages with no cell service, text through an SMS relay, and update your radio's firmware from your phone.",
  "applicationCategory": "CommunicationApplication",
- "operatingSystem": "Android 12 or newer, iOS 15 or newer",
+ "operatingSystem": "Android 12 or newer, iOS 15 or newer, Windows 10 or newer, Linux",
  "image": "https://meshplus.app/og.jpg",
  "offers": {
   "@type": "Offer",
@@ -337,6 +337,7 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
           <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.borodutch.meshplus"><svg aria-hidden="true"><use href="#gplay"/></svg>Get it on Google Play</a>
           <a class="btn primary" href="https://apps.apple.com/app/id6823711977"><svg aria-hidden="true"><use href="#apple"/></svg>Download on the App Store</a>
           <a class="btn" href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus.apk"><svg aria-hidden="true"><use href="#download"/></svg>Download the APK</a>
+          <a class="btn" href="#desktop"><svg aria-hidden="true"><use href="#download"/></svg>Windows and Linux</a>
           <a class="btn" href="#video"><svg aria-hidden="true"><use href="#play"/></svg>Watch the 30-second video</a>
         </div>
         <p class="fine">Mesh+ is free and open source and needs Android 12 or newer or an iPhone on iOS 15 or newer. It's a small download: about 2 MB from Google Play, 3 MB from the App Store and 4 MB for the F-Droid build or the APK. No radio yet? The built-in demo lets you look around first. The SMS relay is in the F-Droid version and the APK; the Google Play version leaves it out, because Play doesn't allow apps to forward texts. On iPhone, Mesh+ connects over Bluetooth and has no SMS relay or firmware updates.</p>
@@ -633,6 +634,10 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
           <summary>Is there an iPhone version?</summary>
           <p>Yes. Mesh+ is <a href="https://apps.apple.com/app/id6823711977">on the App Store</a> for iPhones on iOS 15 or newer, with the same public channel, private rooms and direct messages, so iPhone and Android friends can chat in the same rooms. On iPhone it connects to your radio over Bluetooth only and has no SMS relay or firmware updates; update the radio from an Android phone or with <a href="https://flasher.meshtastic.org">the Meshtastic web flasher</a>.</p>
         </details>
+        <details id="desktop">
+          <summary>Is there a version for Windows or Linux?</summary>
+          <p>Yes. Mesh+ runs on Windows 10 or newer and on Linux with the same public channel, private rooms and direct messages, and connects to your radio with a USB cable, over Bluetooth or over Wi-Fi. Download it <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-windows-x86_64.exe">for Windows</a>, or for Linux as an <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.AppImage">AppImage</a> that runs on any distribution, a <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.deb">.deb package</a> for Ubuntu and Debian, an <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.rpm">.rpm package</a> for Fedora and openSUSE, or a <a href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus-linux-x86_64.tar.gz">.tar.gz archive</a>. If Windows says it protected your PC, click More info and then Run anyway. On Linux it needs Ubuntu 22.04, Debian 12, Fedora 36 or newer, and USB needs your user in the dialout group. Radio settings and firmware updates stay in the phone apps.</p>
+        </details>
         <details>
           <summary>Does Mesh+ cost anything?</summary>
           <p>No. Mesh+ is free and open source, and it has no accounts, ads, analytics or in-app purchases.</p>
@@ -650,6 +655,7 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
         <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.borodutch.meshplus"><svg aria-hidden="true"><use href="#gplay"/></svg>Get it on Google Play</a>
         <a class="btn primary" href="https://apps.apple.com/app/id6823711977"><svg aria-hidden="true"><use href="#apple"/></svg>Download on the App Store</a>
         <a class="btn" href="https://github.com/backmeupplz/meshtastic-plus/releases/latest/download/meshplus.apk"><svg aria-hidden="true"><use href="#download"/></svg>Download the APK</a>
+        <a class="btn" href="#desktop"><svg aria-hidden="true"><use href="#download"/></svg>Windows and Linux</a>
         <a class="btn" href="https://github.com/backmeupplz/meshtastic-plus">View the source on GitHub</a>
       </div>
       <p class="fine">The SMS relay is in the F-Droid version and the APK, not in the Google Play one. To install the APK, open the file on your phone and, when Android asks, allow your browser to install apps.</p>
@@ -665,6 +671,9 @@ nav.langs{font-size:16px;display:flex;flex-wrap:wrap;gap:4px 8px;margin:24px 0 0
   </div>
 </footer>
 <script>
+  // #desktop (the Windows and Linux buttons) opens that FAQ entry
+  const opened = () => { const d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; };
+  addEventListener('hashchange', opened); opened();
   const player = document.querySelector('.player');
   const video = player.querySelector('video');
   video.controls = false;

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Mesh+
+Comment=Message your friends over Meshtastic radios, with no cell signal or internet
+Exec=meshplus
+Icon=meshplus
+Terminal=false
+Categories=Network;Chat;
+Keywords=Meshtastic;LoRa;mesh;radio;off-grid;
+StartupWMClass=meshplus

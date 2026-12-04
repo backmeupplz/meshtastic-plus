@@ -152,7 +152,7 @@ jobs:
           RELEASE_TITLE: ${{ github.event.release.name }}
           RELEASE_NOTES: ${{ github.event.release.body }}
           RELEASE_PRERELEASE: ${{ github.event.release.prerelease }}
-        run: .github/scripts/attach.sh "$TAG" desktop/dist/meshplus-windows-x86_64.exe desktop/dist/meshplus-linux-x86_64.tar.gz
+        run: .github/scripts/attach.sh "$TAG" desktop/dist/*
 
   ios:
     needs: version
