@@ -1,0 +1,1 @@
+Translations fixed and completed in every language, with less awkward wrapping on small screens. Closing a message's press-and-hold menu no longer makes the message vanish for a moment.

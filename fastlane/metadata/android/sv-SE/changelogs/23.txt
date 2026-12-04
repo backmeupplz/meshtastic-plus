@@ -1,0 +1,1 @@
+Översättningarna är rättade och kompletta på alla språk, med bättre radbrytning på små skärmar. Att stänga ett meddelandes meny får inte längre meddelandet att försvinna en stund.

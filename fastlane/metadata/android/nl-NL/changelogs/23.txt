@@ -1,0 +1,1 @@
+Vertalingen in alle talen verbeterd en aangevuld, met nettere regelafbreking op kleine schermen. Het menu van een bericht sluiten laat het bericht niet meer even verdwijnen.

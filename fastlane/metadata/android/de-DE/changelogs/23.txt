@@ -1,0 +1,1 @@
+Übersetzungen in allen Sprachen korrigiert und vervollständigt, mit besseren Zeilenumbrüchen auf kleinen Bildschirmen. Nach dem Schließen des Menüs einer Nachricht verschwindet sie nicht mehr kurz.

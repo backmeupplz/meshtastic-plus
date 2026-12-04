@@ -1,0 +1,1 @@
+Traduções corrigidas e completadas em todos os idiomas, com quebras de linha melhores em telas pequenas. Fechar o menu de uma mensagem não a faz mais sumir por um instante.

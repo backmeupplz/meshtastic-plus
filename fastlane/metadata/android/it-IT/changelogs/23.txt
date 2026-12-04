@@ -1,0 +1,1 @@
+Traduzioni corrette e completate in tutte le lingue, con a capo migliori sugli schermi piccoli. Chiudere il menu di un messaggio non lo fa più sparire per un attimo.
