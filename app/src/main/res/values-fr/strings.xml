@@ -290,6 +290,9 @@
     <string name="s_how_strongly_the_node_transmits">Puissance d\'émission du nœud. Maximum autorisé utilise la puissance la plus forte permise dans votre région et prise en charge par la carte. Plus bas économise la batterie mais réduit la portée.</string>
     <string name="s_frequency_override">Fréquence personnalisée</string>
     <string name="s_frequency_override_info">Émet sur cette fréquence exacte, en MHz, au lieu de celle que choisissent votre région et votre canal. À utiliser seulement pour rejoindre un réseau qui s\'est mis d\'accord sur sa propre fréquence : chaque nœud doit avoir la même, et elle doit être autorisée là où vous êtes. Laissez vide pour la fréquence habituelle. Changer de région l\'efface.</string>
+    <string name="s_frequency_slot">Créneau de fréquence</string>
+    <string name="s_frequency_slot_info">Laquelle des fréquences de votre région le nœud utilise, en comptant à partir de 1. Normalement, le nom de votre canal principal la choisit. À régler seulement pour rejoindre un réseau qui s\'est mis d\'accord sur son propre créneau : chaque nœud doit avoir le même. Laissez vide pour le créneau habituel. Changer de région l\'efface.</string>
+    <string name="s_default">Par défaut</string>
     <string name="s_ignore_internet_messages">Ignorer les messages d\'internet</string>
     <string name="s_ignores_messages_that_reached_the">Ignore les messages arrivés sur le réseau mesh depuis internet via des passerelles MQTT.</string>
     <string name="s_imperial">Impérial</string>

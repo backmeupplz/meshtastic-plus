@@ -1,0 +1,1 @@
+Réglages du nœud : vous pouvez maintenant choisir un créneau de fréquence pour rejoindre un réseau qui s'est mis d'accord sur son propre créneau.

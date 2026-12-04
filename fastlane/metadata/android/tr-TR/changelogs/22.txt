@@ -1,0 +1,1 @@
+Düğüm ayarları: Artık kendi yuvasında anlaşmış bir ağa katılmak için frekans yuvası ayarlayabilirsin.

@@ -290,6 +290,9 @@
     <string name="s_how_strongly_the_node_transmits">Düğümün ne kadar güçlü yayın yapacağı. Maksimum, bölgende yasal olan ve kartın desteklediği en yüksek gücü kullanır. Daha düşük güç pil tasarrufu sağlar ama menzili kısaltır.</string>
     <string name="s_frequency_override">Özel frekans</string>
     <string name="s_frequency_override_info">Bölgenin ve kanalın seçtiği frekans yerine tam olarak bu frekansta (MHz) yayın yapar. Yalnızca kendi frekansında anlaşmış bir ağa katılmak için kullan: ağdaki her düğümde aynısı olmalı ve bulunduğun yerde yasal olmalı. Normal frekans için boş bırak. Bölgeyi değiştirmek onu siler.</string>
+    <string name="s_frequency_slot">Frekans yuvası</string>
+    <string name="s_frequency_slot_info">Düğümün bölgendeki frekanslardan hangisini kullandığı, 1\'den sayılarak. Normalde bunu ana kanalının adı seçer. Yalnızca kendi yuvasında anlaşmış bir ağa katılmak için ayarla: ağdaki her düğümde aynısı olmalı. Normal yuva için boş bırak. Bölgeyi değiştirmek onu siler.</string>
+    <string name="s_default">Varsayılan</string>
     <string name="s_ignore_internet_messages">İnternet mesajlarını yok say</string>
     <string name="s_ignores_messages_that_reached_the">İnternetten MQTT ağ geçitleri aracılığıyla ağa ulaşan mesajları yok sayar.</string>
     <string name="s_imperial">İngiliz</string>

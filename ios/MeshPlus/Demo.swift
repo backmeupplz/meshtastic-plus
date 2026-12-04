@@ -129,9 +129,10 @@ final class DemoLink: RadioLink {
         if let o = a.msg(32) { myLong = o.str(2); myShort = o.str(3); restart() } // set_owner
         if let c = a.msg(34) { // set_config: merge like protobuf does (later fields win)
             for s in c.fields.keys { sections[s] = (sections[s] ?? []) + (c.bytes(s) ?? []) }
-            // Like the firmware, "maximum" transmit power (0) is saved as the region's limit.
-            if let lora = Msg(sections[6] ?? []), lora.long(10) == 0 {
-                sections[6] = (sections[6] ?? []) + Pb().set(10, POWER_LIMITS[Int(lora.long(7))] ?? 30).build
+            // Like the firmware, "maximum" transmit power (0) or more than the region allows is saved as the region's limit.
+            if let lora = Msg(sections[6] ?? []) {
+                let limit = POWER_LIMITS[Int(lora.long(7))] ?? 30
+                if lora.long(10) == 0 || lora.long(10) > limit { sections[6] = (sections[6] ?? []) + Pb().set(10, limit).build }
             }
             if !inTransaction { restart() }
         }

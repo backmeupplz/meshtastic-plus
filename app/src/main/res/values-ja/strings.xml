@@ -290,6 +290,9 @@
     <string name="s_how_strongly_the_node_transmits">ノードの送信出力です。「許可された最大値」では、お住まいの地域で法的に認められ、かつボードが対応する最も強い出力を使います。出力を下げるとバッテリーを節約できますが、通信距離は短くなります。</string>
     <string name="s_frequency_override">周波数の指定</string>
     <string name="s_frequency_override_info">地域とチャンネルが選ぶ周波数の代わりに、このMHz単位の周波数で送信します。独自の周波数を決めているネットワークに参加するときだけ使ってください。そのネットワークのすべてのノードで同じ周波数にする必要があり、今いる場所で合法でなければなりません。通常の周波数を使うには空のままにします。地域を変えると消去されます。</string>
+    <string name="s_frequency_slot">周波数スロット</string>
+    <string name="s_frequency_slot_info">地域の周波数のうちノードが使うものを、1から数えた番号で指定します。通常はプライマリチャンネルの名前で決まります。独自のスロットを決めているネットワークに参加するときだけ設定してください。そのネットワークのすべてのノードで同じにする必要があります。通常のスロットを使うには空のままにします。地域を変えると消去されます。</string>
+    <string name="s_default">デフォルト</string>
     <string name="s_ignore_internet_messages">インターネット経由のメッセージを無視</string>
     <string name="s_ignores_messages_that_reached_the">MQTTゲートウェイを通じてインターネットからメッシュに届いたメッセージを無視します。</string>
     <string name="s_imperial">ヤード・ポンド法</string>

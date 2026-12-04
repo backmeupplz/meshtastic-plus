@@ -1,0 +1,1 @@
+Nodinställningar: nu kan du ställa in en frekvensplats för att gå med i ett nät som har kommit överens om en egen plats.

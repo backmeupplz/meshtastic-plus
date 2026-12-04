@@ -290,6 +290,9 @@
     <string name="s_how_strongly_the_node_transmits">Seberapa kuat node memancar. Maksimum menggunakan daya terkuat yang legal di wilayah Anda dan didukung board. Daya lebih rendah menghemat baterai tetapi memperpendek jangkauan.</string>
     <string name="s_frequency_override">Frekuensi sendiri</string>
     <string name="s_frequency_override_info">Mengirim di frekuensi persis ini, dalam MHz, bukan yang dipilih wilayah dan saluran Anda. Gunakan hanya untuk bergabung dengan jaringan yang menyepakati frekuensinya sendiri: setiap node di dalamnya perlu frekuensi yang sama, dan harus legal di tempat Anda. Biarkan kosong untuk frekuensi biasa. Mengganti wilayah menghapusnya.</string>
+    <string name="s_frequency_slot">Slot frekuensi</string>
+    <string name="s_frequency_slot_info">Frekuensi mana dari wilayah Anda yang dipakai node, dihitung dari 1. Biasanya nama saluran utama Anda yang memilihnya. Atur hanya untuk bergabung dengan jaringan yang menyepakati slotnya sendiri: setiap node di dalamnya perlu slot yang sama. Biarkan kosong untuk slot biasa. Mengganti wilayah menghapusnya.</string>
+    <string name="s_default">Default</string>
     <string name="s_ignore_internet_messages">Abaikan pesan internet</string>
     <string name="s_ignores_messages_that_reached_the">Mengabaikan pesan yang masuk ke mesh dari internet melalui gateway MQTT.</string>
     <string name="s_imperial">Imperial</string>

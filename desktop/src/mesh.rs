@@ -560,8 +560,9 @@ impl Mesh {
     /// In an edit transaction, so the node saves and restarts once (firmware 2.8+ would apply a bare LoRa change live).
     pub fn save_region(&mut self, code: i64) {
         let Some(lora) = self.configs.get(&6).cloned() else { return };
-        // tx_power 0 = the new region's maximum: the firmware clamped it to the old region's limit and saved that
-        let lora = [lora, Pb::default().uint(7, code).set(10, 0).build()].concat();
+        // tx_power 0 = the new region's maximum: the firmware clamped it to the old region's limit and saved that.
+        // A frequency slot or override belongs to the old band (the firmware refuses a region without that slot).
+        let lora = [lora, Pb::default().uint(7, code).set(10, 0).set(11, 0).fixed32(14, 0).build()].concat();
         self.admin(Pb::default().uint(64, 1)); // begin_edit_settings
         self.admin(Pb::default().msg(34, Pb::default().bytes(6, &lora))); // set_config
         self.admin(Pb::default().uint(65, 1)); // commit_edit_settings: save and restart

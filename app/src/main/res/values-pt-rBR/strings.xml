@@ -290,6 +290,9 @@
     <string name="s_how_strongly_the_node_transmits">Com que potência o nó transmite. Máximo permitido usa a maior potência legal na sua região que a placa suporta. Uma potência menor economiza bateria, mas reduz o alcance.</string>
     <string name="s_frequency_override">Frequência personalizada</string>
     <string name="s_frequency_override_info">Transmite nesta frequência exata, em MHz, em vez da escolhida pela sua região e canal. Use só para entrar numa rede que combinou a própria frequência: todos os nós dela precisam da mesma, e ela precisa ser permitida onde você está. Deixe vazio para a frequência normal. Mudar a região a apaga.</string>
+    <string name="s_frequency_slot">Slot de frequência</string>
+    <string name="s_frequency_slot_info">Qual das frequências da sua região o nó usa, contando a partir de 1. Normalmente o nome do seu canal principal a escolhe. Defina só para entrar numa rede que combinou o próprio slot: todos os nós dela precisam do mesmo. Deixe vazio para o slot normal. Mudar a região o apaga.</string>
+    <string name="s_default">Padrão</string>
     <string name="s_ignore_internet_messages">Ignorar mensagens da internet</string>
     <string name="s_ignores_messages_that_reached_the">Ignora mensagens que chegaram à mesh vindas da internet por gateways MQTT.</string>
     <string name="s_imperial">Imperial</string>

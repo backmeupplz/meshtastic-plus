@@ -290,6 +290,9 @@
     <string name="s_how_strongly_the_node_transmits">Con quanta potenza trasmette il nodo. Massima consentita usa la potenza più alta ammessa nella tua regione e supportata dalla scheda. Una potenza minore fa risparmiare batteria ma riduce la portata.</string>
     <string name="s_frequency_override">Frequenza personalizzata</string>
     <string name="s_frequency_override_info">Trasmette su questa frequenza esatta, in MHz, invece di quella scelta da regione e canale. Usala solo per entrare in una rete che ha concordato una propria frequenza: ogni nodo deve avere la stessa, e deve essere legale dove ti trovi. Lasciala vuota per la frequenza normale. Cambiare regione la azzera.</string>
+    <string name="s_frequency_slot">Slot di frequenza</string>
+    <string name="s_frequency_slot_info">Quale delle frequenze della tua regione usa il nodo, contando da 1. Di solito la sceglie il nome del canale principale. Impostalo solo per entrare in una rete che ha concordato un proprio slot: ogni nodo deve avere lo stesso. Lascialo vuoto per lo slot normale. Cambiare regione lo azzera.</string>
+    <string name="s_default">Predefinito</string>
     <string name="s_ignore_internet_messages">Ignora messaggi da internet</string>
     <string name="s_ignores_messages_that_reached_the">Ignora i messaggi arrivati sulla rete mesh da internet tramite gateway MQTT.</string>
     <string name="s_imperial">Imperiale</string>

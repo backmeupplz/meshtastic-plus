@@ -290,6 +290,9 @@
     <string name="s_how_strongly_the_node_transmits">قوة إرسال العقدة. يستخدم الحد الأقصى أعلى قدرة مسموح بها قانونيًا في منطقتك وتدعمها اللوحة. القدرة الأقل توفر البطارية لكنها تقلل المدى.</string>
     <string name="s_frequency_override">تردد مخصص</string>
     <string name="s_frequency_override_info">يرسل على هذا التردد بالضبط بالميغاهرتز بدلًا من التردد الذي تختاره منطقتك وقناتك. استخدمه فقط للانضمام إلى شبكة اتفقت على تردد خاص بها: يجب أن تستخدم كل عقدة فيها التردد نفسه، وأن يكون مسموحًا به حيث أنت. اتركه فارغًا للتردد المعتاد. تغيير المنطقة يمسحه.</string>
+    <string name="s_frequency_slot">خانة التردد</string>
+    <string name="s_frequency_slot_info">أيّ ترددات منطقتك تستخدمها العقدة، بدءًا من 1. عادةً يختارها اسم قناتك الرئيسية. اضبطها فقط للانضمام إلى شبكة اتفقت على خانة خاصة بها: يجب أن تستخدم كل عقدة فيها الخانة نفسها. اتركها فارغة للخانة المعتادة. تغيير المنطقة يمسحها.</string>
+    <string name="s_default">افتراضي</string>
     <string name="s_ignore_internet_messages">تجاهل رسائل الإنترنت</string>
     <string name="s_ignores_messages_that_reached_the">يتجاهل الرسائل التي وصلت إلى الشبكة من الإنترنت عبر بوابات MQTT.</string>
     <string name="s_imperial">إمبراطوري</string>

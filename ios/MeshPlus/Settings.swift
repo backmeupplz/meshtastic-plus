@@ -2,12 +2,13 @@ import SwiftUI
 
 /// One editable field of the node's Config. `section` is the Config oneof (1 device, 2 position, 3 power, 4 network,
 /// 5 display, 6 LoRa, 7 Bluetooth; MODULE + n for ModuleConfig, 101 = MQTT), `field` the field inside it (config.proto).
-/// Kind: `options` = pick one, `toggle` = switch (`invert` when the field is a "disabled" flag), `pin` = 6 digits, `text` = string.
+/// Kind: `options` = pick one, `toggle` = switch (`invert` when the field is a "disabled" flag), `pin` = 6 digits, `text` = string,
+/// `number` = a whole number typed in (0 = default), `mhz` = a frequency.
 struct Setting: Identifiable {
     let section: Int, field: Int, title: String, info: String
     var options: [(Int64, String)]?
     var toggle = false, invert = false, pin = false, text = false, secret = false
-    var mhz = false // a float field (fixed32 bits) in MHz; 0 = off
+    var number = false, mhz = false // mhz: a float field (fixed32 bits); 0 = off
     var read: (Int64) -> Int64 = { $0 } // maps the node's value to the one shown and edited
     var max = 64 // text: longest the node accepts, in bytes (*.options max_size minus the terminator)
     var also: (Int, Int64)? // another field of the same section to set along with this one
@@ -41,7 +42,8 @@ private func every(_ def: Int64, _ secs: Int64..., key: Int64 = 0) -> [(Int64, S
 /// so a node at its region's limit is shown as "Maximum allowed".
 let POWER_LIMITS: [Int: Int64] = [
     1: 30, 2: 10, 3: 27, 4: 19, 5: 13, 6: 30, 7: 23, 8: 27, 9: 20, 10: 30, 11: 36, 12: 27, 13: 10, 14: 10, 15: 14, 16: 20,
-    17: 27, 18: 20, 19: 10, 20: 14, 21: 24, 22: 14, 23: 10, 24: 30, 25: 30, 26: 30, 29: 27, 32: 27,
+    17: 27, 18: 20, 19: 10, 20: 14, 21: 24, 22: 14, 23: 10, 24: 30, 25: 30, 26: 30, 29: 27, 32: 27, 27: 30, 28: 30, 33: 30,
+    34: 30, 35: 30, 36: 30, 37: 30,
 ]
 
 /// "Maximum allowed (27 dBm)", then the fixed levels below the region's limit, plus the node's own level if it's another.
@@ -50,6 +52,14 @@ private func powerOptions() -> [(Int64, String)] {
     let now = Mesh.shared.configs[6].flatMap(Msg.init)?.long(10) ?? 0
     let levels = Set(([10, 14, 17, 20, 22, 27, 30] as [Int64]).filter { limit == nil || $0 < limit! } + [now]).filter { $0 != 0 && $0 != limit }
     return [(0, String(localized: "Maximum allowed") + (limit.map { " (\($0) dBm)" } ?? ""))] + levels.sorted().map { ($0, "\($0) dBm") }
+}
+
+/// No new region waiting to be saved.
+private func sameRegion(_ get: (Int, Int) -> Int64) -> Bool { get(6, 7) == Int64(Mesh.shared.region) }
+
+/// A typed number with ASCII digits and a "." decimal point, whatever digits and separator the keyboard used ("٨٦٨٫٩").
+private func ascii(_ s: String) -> String {
+    String(s.trimmingCharacters(in: .whitespaces).map { c in c.wholeNumberValue.flatMap { $0 < 10 ? Character("\($0)") : nil } ?? (c == "," || c == "٫" ? "." : c) })
 }
 
 /// Override frequency (LoRaConfig.override_frequency) from its fixed32 bits: "868.919".
@@ -110,9 +120,14 @@ var SETTINGS: [SettingGroup] { [
         Setting(section: 6, field: 7, title: String(localized: "Region"), info:
             String(localized: "The radio band. It has to match your country's rules, and nodes on different regions can't hear each other."),
             options: REGIONS.map { (Int64($0.0), $0.1) }),
+        // Slot, override and power belong to the region: hidden while a new one waits to be saved, which resets them.
+        // The firmware ignores the slot while an override is set.
+        Setting(section: 6, field: 11, title: String(localized: "Frequency slot"), info:
+            String(localized: "Which of your region's frequencies the node uses, counted from 1. Normally your primary channel's name picks it. Set one only to join a network that agreed on its own slot: every node in it needs the same one. Leave it empty for the usual slot. Changing the region clears it."),
+            number: true, visible: { $0(6, 14) == 0 && sameRegion($0) }),
         Setting(section: 6, field: 14, title: String(localized: "Frequency override"), info:
             String(localized: "Sends on this exact frequency, in MHz, instead of the one your region and channel pick. Use it only to join a network that agreed on its own frequency: every node in it needs the same one, and it must be legal where you are. Leave it empty for the usual frequency. Changing the region clears it."),
-            mhz: true),
+            mhz: true, visible: sameRegion),
         Setting(section: 6, field: 2, title: String(localized: "Speed vs. range"), info:
             String(localized: "The radio preset: slower presets reach farther, faster ones carry more messages. Every node has to use the same preset to hear each other, so only change this if your local mesh uses a different one. Almost everyone uses Long range, fast."),
             options: [(0, String(localized: "Long range, fast")), (7, String(localized: "Long range, moderate")), (9, String(localized: "Long range, turbo")), (3, String(localized: "Medium range, slow")),
@@ -123,7 +138,7 @@ var SETTINGS: [SettingGroup] { [
             options: [(0, String(localized: "Default (3)"))] + (1...7).map { (Int64($0), "\($0)") }),
         Setting(section: 6, field: 10, title: String(localized: "Transmit power"), info:
             String(localized: "How strongly the node transmits. Maximum uses the strongest power that's legal in your region and that the board supports. Lower saves battery but shortens range."),
-            options: powerOptions(), read: { $0 == POWER_LIMITS[Mesh.shared.region] ? 0 : $0 }),
+            options: powerOptions(), read: { $0 == POWER_LIMITS[Mesh.shared.region] ? 0 : $0 }, visible: sameRegion),
         Setting(section: 6, field: 9, title: String(localized: "Transmit"), info:
             String(localized: "Lets the radio send. Off makes the node listen only: nothing you send will go out."), toggle: true),
         Setting(section: 6, field: 13, title: String(localized: "Boosted receive"), info:
@@ -282,7 +297,12 @@ struct NodeSettingsView: View {
         if case .int(let v) = edits["\(section)/\(field)"] { return v }
         return mesh.configs[section].flatMap(Msg.init)?.long(field) ?? 0
     }
-    private func set(_ s: Setting, _ v: SettingValue) { edits[s.id] = v == original(s) ? nil : v }
+    private func set(_ s: Setting, _ v: SettingValue) {
+        edits[s.id] = v == original(s) ? nil : v
+        // A new region resets power, slot and override on save (save()), so earlier picks for the old one go.
+        if s.id == "6/7", v != original(s) { for k in ["6/10", "6/11", "6/14"] { edits[k] = nil } }
+        if s.id == "6/14", v != .int(0) { edits["6/11"] = nil } // the firmware ignores the slot under an override
+    }
 
     private func save() {
         var changes: [Int: Pb] = [:]
@@ -293,9 +313,10 @@ struct NodeSettingsView: View {
             if let also = s.also { pb = pb.set(also.0, also.1) }
             changes[s.section] = pb
         }
-        // New region, power or frequency untouched: back to "Maximum allowed" and no override, as in Mesh.saveRegion.
+        // New region, power or frequency untouched: back to "Maximum allowed", the default slot and no override, as in Mesh.saveRegion.
         if edits["6/7"] != nil {
             if edits["6/10"] == nil { changes[6] = (changes[6] ?? Pb()).set(10, 0) }
+            if edits["6/11"] == nil { changes[6] = (changes[6] ?? Pb()).set(11, 0) }
             if edits["6/14"] == nil { changes[6] = (changes[6] ?? Pb()).fixed32(14, 0) }
         }
         mesh.saveSettings(changes)
@@ -305,6 +326,7 @@ struct NodeSettingsView: View {
     private func display(_ s: Setting, _ v: SettingValue) -> String {
         switch v {
         case .int(let n) where s.mhz: return n == 0 ? String(localized: "Off") : "\(mhz(n)) MHz"
+        case .int(let n) where s.number: return n == 0 ? String(localized: "Default") : "\(n)"
         case .int(let n): return s.options?.first { $0.0 == n }?.1 ?? (s.pin ? (n == 0 ? String(localized: "Not set") : "\(n)") : duration(n))
         case .text(let t): return t.isEmpty ? String(localized: "Not set") : s.secret ? "••••••••" : t
         }
@@ -356,14 +378,17 @@ struct NodeSettingsView: View {
         } message: { Text(info?.info ?? "") }
         .alert(editing?.title ?? "", isPresented: Binding(get: { editing != nil }, set: { if !$0 { editing = nil } })) {
             if editing?.secret == true { SecureField(editing?.title ?? "", text: $draft) }
-            else { TextField(editing?.title ?? "", text: $draft).keyboardType(editing?.pin == true ? .numberPad : editing?.mhz == true ? .decimalPad : .default) }
+            else { TextField(editing?.title ?? "", text: $draft).keyboardType(editing?.pin == true || editing?.number == true ? .numberPad : editing?.mhz == true ? .decimalPad : .default) }
             Button("OK") {
                 guard let s = editing else { return }
                 if s.mhz {
-                    // Empty = off, else what LoRa chips tune to (sub-GHz or 2.4 GHz); the firmware takes any number and the radio fails on a typo.
-                    let t = draft.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: ".")
+                    // Empty = off, else what the radio tunes to (2.4 GHz on LORA_24, 13; sub-GHz otherwise): the firmware takes any number and the radio fails on a typo.
+                    let t = ascii(draft)
                     if t.isEmpty { set(s, .int(0)) }
-                    else if let f = Float(t), (137...1020).contains(f) || (2400...2500).contains(f) { set(s, .int(Int64(f.bitPattern))) }
+                    else if let f = Float(t), (mesh.region == 13 ? 2400...2500 : 137...1020).contains(f) { set(s, .int(Int64(f.bitPattern))) }
+                } else if s.number {
+                    let t = ascii(draft)
+                    if t.isEmpty { set(s, .int(0)) } else if let n = Int64(t), (1...9999).contains(n) { set(s, .int(n)) }
                 } else if s.pin {
                     if draft.count == 6, draft.allSatisfy(\.isNumber), draft.first != "0", let n = Int64(draft) { set(s, .int(n)) }
                 } else if draft.utf8.count <= s.max { set(s, .text(draft)) }

@@ -1,0 +1,1 @@
+Pengaturan node: kini Anda bisa mengatur slot frekuensi untuk bergabung dengan jaringan yang menyepakati slotnya sendiri.

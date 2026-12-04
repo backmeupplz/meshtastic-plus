@@ -290,6 +290,9 @@
     <string name="s_how_strongly_the_node_transmits">节点的发射强度。“允许的最大值”会使用你所在地区法律允许且板子支持的最大功率。降低功率可以省电，但会缩短通信距离。</string>
     <string name="s_frequency_override">自定义频率</string>
     <string name="s_frequency_override_info">用这个精确频率（MHz）发送，而不是由地区和频道选出的频率。仅在加入约定了自己频率的网络时使用：网络中的每个节点都要用同一个频率，而且在你所在地必须合法。留空则使用常规频率。更改地区会清除它。</string>
+    <string name="s_frequency_slot">频率槽位</string>
+    <string name="s_frequency_slot_info">节点使用你所在地区的哪个频率，从 1 开始数。通常由主频道的名称决定。仅在加入约定了自己槽位的网络时设置：网络中的每个节点都要用同一个。留空则使用常规槽位。更改地区会清除它。</string>
+    <string name="s_default">默认</string>
     <string name="s_ignore_internet_messages">忽略互联网消息</string>
     <string name="s_ignores_messages_that_reached_the">忽略通过 MQTT 网关从互联网进入 Mesh 网络的消息。</string>
     <string name="s_imperial">英制</string>

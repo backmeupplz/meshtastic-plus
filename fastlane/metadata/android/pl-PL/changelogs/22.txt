@@ -1,0 +1,1 @@
+Ustawienia węzła: możesz teraz ustawić slot częstotliwości, by dołączyć do sieci, która ustaliła własny slot.

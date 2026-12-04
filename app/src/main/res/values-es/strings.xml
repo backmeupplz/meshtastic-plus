@@ -290,6 +290,9 @@
     <string name="s_how_strongly_the_node_transmits">Con qué potencia transmite el nodo. El máximo usa la mayor potencia legal en tu región que admita la placa. Una potencia menor ahorra batería pero reduce el alcance.</string>
     <string name="s_frequency_override">Frecuencia personalizada</string>
     <string name="s_frequency_override_info">Transmite en esta frecuencia exacta, en MHz, en lugar de la que eligen tu región y tu canal. Úsala solo para unirte a una red que acordó su propia frecuencia: todos sus nodos necesitan la misma, y debe ser legal donde estás. Déjala vacía para la frecuencia habitual. Cambiar la región la borra.</string>
+    <string name="s_frequency_slot">Ranura de frecuencia</string>
+    <string name="s_frequency_slot_info">Cuál de las frecuencias de tu región usa el nodo, contando desde 1. Normalmente la elige el nombre de tu canal principal. Ponla solo para unirte a una red que acordó su propia ranura: todos sus nodos necesitan la misma. Déjala vacía para la ranura habitual. Cambiar la región la borra.</string>
+    <string name="s_default">Predeterminado</string>
     <string name="s_ignore_internet_messages">Ignorar mensajes de internet</string>
     <string name="s_ignores_messages_that_reached_the">Ignora los mensajes que llegaron a la red mesh desde internet a través de pasarelas MQTT.</string>
     <string name="s_imperial">Imperial</string>

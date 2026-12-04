@@ -1,0 +1,1 @@
+Definições do nó: agora pode definir um slot de frequência para entrar numa rede que combinou o seu próprio slot.

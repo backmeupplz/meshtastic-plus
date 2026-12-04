@@ -1,0 +1,1 @@
+Node-instellingen: je kunt nu een frequentieslot instellen om mee te doen met een netwerk dat een eigen slot heeft afgesproken.

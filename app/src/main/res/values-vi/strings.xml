@@ -290,6 +290,9 @@
     <string name="s_how_strongly_the_node_transmits">Công suất phát của node. Tối đa sẽ dùng công suất mạnh nhất hợp pháp tại khu vực của bạn mà bo mạch hỗ trợ. Thấp hơn sẽ tiết kiệm pin nhưng giảm tầm phủ sóng.</string>
     <string name="s_frequency_override">Tần số tùy chỉnh</string>
     <string name="s_frequency_override_info">Phát trên đúng tần số này (MHz) thay vì tần số mà vùng và kênh của bạn chọn. Chỉ dùng để tham gia mạng đã thống nhất tần số riêng: mọi nút trong đó cần cùng tần số, và tần số phải hợp pháp ở nơi bạn ở. Để trống để dùng tần số thông thường. Đổi vùng sẽ xóa nó.</string>
+    <string name="s_frequency_slot">Khe tần số</string>
+    <string name="s_frequency_slot_info">Nút dùng tần số nào trong vùng của bạn, đếm từ 1. Thường thì tên kênh chính của bạn chọn nó. Chỉ đặt để tham gia mạng đã thống nhất khe riêng: mọi nút trong đó cần cùng khe. Để trống để dùng khe thông thường. Đổi vùng sẽ xóa nó.</string>
+    <string name="s_default">Mặc định</string>
     <string name="s_ignore_internet_messages">Bỏ qua tin nhắn từ internet</string>
     <string name="s_ignores_messages_that_reached_the">Bỏ qua các tin nhắn đến mạng mesh từ internet qua cổng MQTT.</string>
     <string name="s_imperial">Hệ Anh</string>

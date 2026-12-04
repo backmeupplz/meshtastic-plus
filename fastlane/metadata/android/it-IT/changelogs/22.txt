@@ -1,0 +1,1 @@
+Impostazioni del nodo: ora puoi scegliere uno slot di frequenza per entrare in una rete che ha concordato un proprio slot.
