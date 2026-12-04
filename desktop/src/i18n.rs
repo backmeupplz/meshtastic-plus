@@ -106,12 +106,20 @@ mod tests {
     #[test]
     fn complete() {
         let mut texts = vec![];
-        for file in ["main.rs", "mesh.rs", "links.rs"] {
+        for file in ["main.rs", "mesh.rs", "links.rs", "settings.rs", "map.rs"] {
             let src = std::fs::read_to_string(format!("{}/src/{file}", env!("CARGO_MANIFEST_DIR"))).unwrap();
             for call in ["tr(\"", "trf(\""] {
                 for (i, _) in src.match_indices(call).filter(|(i, _)| !src[..*i].ends_with(|c: char| c.is_alphanumeric() || c == '_')) {
-                    let text = &src[i + call.len()..];
-                    texts.push(text[..text.find('"').unwrap()].replace("\\n", "\n"));
+                    // up to the closing quote, unescaped as the compiler does
+                    let (mut text, mut chars) = (String::new(), src[i + call.len()..].chars());
+                    while let Some(c) = chars.next() {
+                        match c {
+                            '"' => break,
+                            '\\' => text.push(match chars.next() { Some('n') => '\n', Some(c) => c, None => break }),
+                            c => text.push(c),
+                        }
+                    }
+                    texts.push(text);
                 }
             }
         }

@@ -1,6 +1,14 @@
 {
  "%b %-d, %H:%M": "%-d %b, %H:%M",
  "Add to favorites": "Add to favourites",
+ "Also block {}": "Also block {1}",
+ "Block {}?": "Block {1}?",
  "Connect your Meshtastic node to start chatting, no internet or cell service needed.": "Connect your Meshtastic node to start chatting, no internet or mobile signal needed.",
- "Remove from favorites": "Remove from favourites"
+ "Forget every node it has heard; favorites stay": "Forget every node it has heard; favourites stay",
+ "No email app found. Email {} instead.": "No email app found. Email {1} instead.",
+ "Remove from favorites": "Remove from favourites",
+ "What job this node does on the mesh.\n\n• Client: the normal choice for a node you carry and chat from. It relays other people's messages too.\n• Client (mute): doesn't relay. Use it when another node of yours nearby already does.\n• Client (hidden): stays quiet and only talks when needed, for privacy or battery.\n• Client base: a home node that relays eagerly for your favorites.\n• Router / Router (late): for nodes in high, well-placed spots that exist to extend the mesh. Late waits for others to relay first.\n• Tracker / Sensor: sends its position or sensor readings first.\n• Lost and found: keeps announcing its location so you can find it.\n\nRouter roles may turn on power saving, which switches Bluetooth off most of the time.": "What job this node does on the mesh.\n\n• Client: the normal choice for a node you carry and chat from. It relays other people's messages too.\n• Client (mute): doesn't relay. Use it when another node of yours nearby already does.\n• Client (hidden): stays quiet and only talks when needed, for privacy or battery.\n• Client base: a home node that relays eagerly for your favourites.\n• Router / Router (late): for nodes in high, well-placed spots that exist to extend the mesh. Late waits for others to relay first.\n• Tracker / Sensor: sends its position or sensor readings first.\n• Lost and found: keeps announcing its location so you can find it.\n\nRouter roles may turn on power saving, which switches Bluetooth off most of the time.",
+ "Your email app opens with this message, who sent it and when, addressed to {}. The developer reads every report.": "Your email app opens with this message, who sent it and when, addressed to {1}. The developer reads every report.",
+ "Your node forgets every other node it has heard, except favorites. They reappear as they're heard again. Handy when the list is full of nodes from far away.": "Your node forgets every other node it has heard, except favourites. They reappear as they're heard again. Handy when the list is full of nodes from far away.",
+ "{}?": "{1}?"
 }

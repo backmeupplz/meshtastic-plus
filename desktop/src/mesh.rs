@@ -104,6 +104,7 @@ impl Room {
 }
 
 pub const BROADCAST: i64 = 0xFFFF_FFFF;
+pub const MODULE: u32 = 100; // `configs` key offset for ModuleConfig sections
 const TEXT_APP: i64 = 1;
 const POSITION_APP: i64 = 3;
 const NODEINFO_APP: i64 = 4;
@@ -145,6 +146,10 @@ struct Store {
     named: bool,
     #[serde(default = "yes")]
     filter: bool,
+    #[serde(default)]
+    blocked: Vec<i64>, // nodes whose messages are hidden, on every node of yours
+    #[serde(default)]
+    theme: u8, // 0 follows the system, 1 light, 2 dark
 }
 
 fn yes() -> bool {
@@ -168,7 +173,12 @@ pub struct Mesh {
     pub my_long: String,
     pub my_short: String,
     pub firmware: String,
-    configs: HashMap<u32, Vec<u8>>, // the node's Config sections as received, by oneof field (6 = LoRa)
+    pub hw_model: i64,
+    pub pio_env: String, // the firmware's build target, which names the board exactly
+    pub has_wifi: bool,
+    /// The node's Config sections as received, by oneof field (1 device … 6 LoRa, 7 Bluetooth), and its ModuleConfig
+    /// sections at MODULE + field (101 MQTT, 104 Store & Forward)
+    pub configs: HashMap<u32, Vec<u8>>,
     link: Option<Link>,
     next_id: u64,
     sink: Sink,
@@ -176,6 +186,7 @@ pub struct Mesh {
     last_rx: Instant,
     up_at: Option<Instant>,
     restart_at: Option<Instant>, // asked the node to restart
+    leave_at: Option<(Instant, String, bool)>, // let go of the node then, saying why; true: forget it in Your devices too
 }
 
 impl Mesh {
@@ -194,8 +205,8 @@ impl Mesh {
         let mut m = Mesh {
             store, file, sink, nodes: BTreeMap::new(), rooms: BTreeMap::new(), status: String::new(), current: None, target: None,
             active: false, ready: false, connected: false, ask_name: false, region: -1, my_num: 0, my_long: String::new(),
-            my_short: String::new(), firmware: String::new(), configs: HashMap::new(), link: None, next_id: 0,
-            heartbeat: Instant::now(), last_rx: Instant::now(), up_at: None, restart_at: None,
+            my_short: String::new(), firmware: String::new(), hw_model: 0, pio_env: String::new(), has_wifi: false, configs: HashMap::new(),
+            link: None, next_id: 0, heartbeat: Instant::now(), last_rx: Instant::now(), up_at: None, restart_at: None, leave_at: None,
         };
         if let Some(last) = m.store.last.clone() { m.connect(&last); }
         m
@@ -278,10 +289,14 @@ impl Mesh {
         self.configs.clear();
         self.nodes.clear(); // each node has its own node list and favorites
         self.firmware.clear();
+        self.hw_model = 0;
+        self.pio_env.clear();
+        self.has_wifi = false;
         self.my_num = 0;
         self.region = -1;
         self.up_at = None;
         self.restart_at = None;
+        self.leave_at = None;
     }
 
     /// The user disconnected: don't reconnect on the next launch either.
@@ -339,6 +354,12 @@ impl Mesh {
     /// Timers, called by the UI about once a second.
     pub fn tick(&mut self) {
         if self.link.is_none() { return; }
+        if let Some((_, why, forget)) = self.leave_at.take_if(|l| l.0.elapsed() > Duration::from_millis(1500)) {
+            if let (true, Some(key)) = (forget, self.current.clone()) { self.forget_saved(&key); }
+            self.forget(); // and not back to it on the next launch: it's not there anymore
+            self.status = why;
+            return;
+        }
         // A node that just restarted drops what arrives before its config has loaded: ask again until it answers
         if !self.connected && self.up_at.is_some_and(|t| t.elapsed() > Duration::from_secs(5)) && self.last_rx.elapsed() > Duration::from_secs(4) {
             self.want_config();
@@ -375,7 +396,7 @@ impl Mesh {
             self.restart_at = None;
             return self.resync();
         }
-        if let Some(m) = fr.msg(3) { self.my_num = m.long(1); }
+        if let Some(m) = fr.msg(3) { self.my_num = m.long(1); self.pio_env = m.str(13); }
         if let Some(ni) = fr.msg(4) {
             let num = ni.long(1);
             let n = self.nodes.entry(num).or_insert_with(|| Node { num, ..Default::default() });
@@ -388,10 +409,22 @@ impl Mesh {
             if let Some(u) = ni.msg(2) { self.user(num, &u); }
         }
         if let Some(c) = fr.msg(5) { // Config: one section per frame
-            for (&k, _) in &c.fields { self.configs.insert(k, c.bytes(k).unwrap_or_default().to_vec()); }
+            for &k in c.fields.keys() {
+                let b = c.bytes(k).unwrap_or_default().to_vec();
+                // node_info_broadcast_secs 0 means its default, 3 h: say so, so Node settings shows it picked
+                let b = if k == 1 && Msg::parse(&b).is_some_and(|d| d.long(7) == 0) { [b, Pb::default().set(7, 10800).build()].concat() } else { b };
+                self.configs.insert(k, b);
+            }
             if let Some(lora) = c.bytes(6) { self.region = Msg::parse(lora).map_or(0, |l| l.long(7)); }
         }
-        if let Some(md) = fr.msg(13) { self.firmware = md.str(1); } // DeviceMetadata
+        if let Some(c) = fr.msg(9) { // ModuleConfig: one section per frame
+            for &k in c.fields.keys() { self.configs.insert(MODULE + k, c.bytes(k).unwrap_or_default().to_vec()); }
+        }
+        if let Some(md) = fr.msg(13) { // DeviceMetadata
+            self.firmware = md.str(1);
+            self.has_wifi = md.long(4) == 1;
+            self.hw_model = md.long(9);
+        }
         if let Some(c) = fr.msg(10) {
             let (index, role) = (c.long(1) as i32, c.long(3));
             if role == 0 { self.rooms.remove(&index); } else { self.rooms.insert(index, Room::new(index, c.bytes(2).unwrap_or_default())); }
@@ -468,6 +501,7 @@ impl Mesh {
     fn text(&mut self, p: &Msg, payload: &[u8], dm: bool) {
         let (from, id) = (p.long(1), p.long(6));
         let me = self.my_num;
+        if self.store.blocked.contains(&from) { return; } // nothing from a blocked node is kept
         if id != 0 && self.store.messages.iter().any(|m| m.me == me && m.id == id && !m.mine) { return; } // replayed queue
         let rx = p.long(7) as f64 * 1000.0;
         let name = self.nodes.get(&from).map_or_else(|| hex_id(from), |n| n.name());
@@ -480,10 +514,10 @@ impl Mesh {
 
     // Messages
 
-    /// History of the connected node.
+    /// History of the connected node, minus blocked nodes' room messages and DMs.
     pub fn messages(&self) -> impl Iterator<Item = &Message> {
-        let me = self.my_num;
-        self.store.messages.iter().filter(move |m| m.me == me)
+        let (me, blocked) = (self.my_num, &self.store.blocked);
+        self.store.messages.iter().filter(move |m| m.me == me && !blocked.contains(&m.from) && (m.peer == 0 || !blocked.contains(&m.peer)))
     }
 
     /// A room message when `peer` is 0, else a DM (the firmware picks the channel and encrypts it end to end).
@@ -528,6 +562,25 @@ impl Mesh {
         self.save();
     }
 
+    pub fn blocked(&self) -> &[i64] {
+        &self.store.blocked
+    }
+
+    pub fn set_blocked(&mut self, num: i64, block: bool) {
+        self.store.blocked.retain(|&n| n != num);
+        if block && num != 0 && num != self.my_num { self.store.blocked.push(num); }
+        self.save();
+    }
+
+    pub fn theme(&self) -> u8 {
+        self.store.theme
+    }
+
+    pub fn set_theme(&mut self, theme: u8) {
+        self.store.theme = theme;
+        self.save();
+    }
+
     // Node admin
 
     /// An AdminMessage to our own node.
@@ -562,23 +615,85 @@ impl Mesh {
         self.save();
     }
 
-    /// In an edit transaction, so the node saves and restarts once (firmware 2.8+ would apply a bare LoRa change live).
+    /// tx_power 0 = the new region's maximum: the firmware clamped it to the old region's limit and saved that.
+    /// A frequency slot or override belongs to the old band (the firmware refuses a region without that slot).
     pub fn save_region(&mut self, code: i64) {
-        let Some(lora) = self.configs.get(&6).cloned() else { return };
-        // tx_power 0 = the new region's maximum: the firmware clamped it to the old region's limit and saved that.
-        // A frequency slot or override belongs to the old band (the firmware refuses a region without that slot).
-        let lora = [lora, Pb::default().uint(7, code).set(10, 0).set(11, 0).fixed32(14, 0).build()].concat();
+        if !self.configs.contains_key(&6) { return; }
+        self.save_settings(BTreeMap::from([(6, Pb::default().uint(7, code).set(10, 0).set(11, 0).fixed32(14, 0).build())]));
+    }
+
+    /// Changes config fields: section (as in `configs`) -> fields to set, which override the ones the node sent
+    /// (protobuf: the last value wins), keeping the rest. In an edit transaction, so the node saves everything and
+    /// restarts once (firmware 2.8+ would apply a bare LoRa change live and never save it).
+    pub fn save_settings(&mut self, changes: BTreeMap<u32, Vec<u8>>) {
+        let wifi_before = self.wifi_joins();
         self.admin(Pb::default().uint(64, 1)); // begin_edit_settings
-        self.admin(Pb::default().msg(34, Pb::default().bytes(6, &lora))); // set_config
+        for (section, fields) in changes {
+            let config = [self.configs.get(&section).cloned().unwrap_or_default(), fields].concat();
+            // set_module_config / set_config
+            self.admin(Pb::default().msg(if section > MODULE { 35 } else { 34 }, Pb::default().bytes(section % MODULE, &config)));
+            self.configs.insert(section, config);
+        }
         self.admin(Pb::default().uint(65, 1)); // commit_edit_settings: save and restart
-        self.configs.insert(6, lora);
-        self.region = code;
+        if let Some(lora) = self.configs.get(&6).and_then(|l| Msg::parse(l)) { self.region = lora.long(7); }
         self.restarting();
+        // ESP32 firmware turns Bluetooth off while it's on Wi-Fi, and Wi-Fi off brings it back on Bluetooth only
+        match (self.transport(), wifi_before, self.wifi_joins()) {
+            ("Bluetooth", false, true) => self.leave(tr("The node is joining Wi-Fi, which turns its Bluetooth off. Connect to it over Wi-Fi, with the address on its screen."), false),
+            ("Wi-Fi", true, false) => self.leave(tr("The node's Wi-Fi is off now, so it's back on Bluetooth. Connect with Bluetooth."), false),
+            _ => {}
+        }
+    }
+
+    /// The node will join a Wi-Fi network (as saved).
+    fn wifi_joins(&self) -> bool {
+        self.has_wifi && self.configs.get(&4).and_then(|c| Msg::parse(c)).is_some_and(|w| w.long(1) == 1 && !w.str(3).is_empty())
+    }
+
+    /// Lets go of the node in a moment (once the request has reached it), saying why.
+    fn leave(&mut self, why: &str, forget: bool) {
+        self.leave_at = Some((Instant::now(), why.into(), forget));
+    }
+
+    /// 100 = clear the node list (favorites stay), 99 = settings back to defaults, 94 = erase everything, keys and
+    /// Bluetooth pairings too. Every one restarts the node.
+    pub fn reset(&mut self, kind: u32) {
+        self.admin(Pb::default().uint(kind, 1)); // nodedb_reset / factory_reset_config / factory_reset_device
+        self.restarting();
+        self.status = if kind == 100 { tr("Clearing the node list…") } else { tr("Resetting the node…") }.into();
+        if kind == 100 {
+            let me = self.my_num;
+            self.nodes.retain(|&n, node| node.favorite || n == me);
+        } else {
+            self.store.named = false; // its name is back to the default: offer to pick one again
+            self.save();
+        }
+        match (kind, self.transport()) {
+            (99 | 94, "Wi-Fi") => self.leave(tr("The node's Wi-Fi is off now, so it's back on Bluetooth. Connect with Bluetooth."), false),
+            // the node erased its half of the pairing, so this device entry is dead
+            (94, "Bluetooth") => self.leave(tr("Factory reset sent. Remove the node in your computer's Bluetooth settings, then find it again and pair it with the new PIN."), true),
+            _ => {}
+        }
     }
 
     pub fn set_favorite(&mut self, num: i64, favorite: bool) {
         self.admin(Pb::default().uint(if favorite { 39 } else { 40 }, num)); // set_favorite_node / remove_favorite_node
         if let Some(n) = self.nodes.get_mut(&num) { n.favorite = favorite; }
+    }
+
+    /// The room goes to and comes from the internet over the node's MQTT (ChannelSettings uplink and downlink).
+    pub fn online(room: &Room) -> bool {
+        Msg::parse(&room.settings).is_some_and(|s| s.long(5) == 1 || s.long(6) == 1)
+    }
+
+    pub fn set_online(&mut self, room: &Room, on: bool) {
+        let settings = [room.settings.clone(), Pb::default().set(5, on as i64).set(6, on as i64).build()].concat();
+        self.set_room(room.index, &settings, if room.index == 0 { 1 } else { 2 });
+    }
+
+    /// The node's MQTT module is on (as saved on it) and goes online by itself, not through a phone's proxy.
+    pub fn mqtt_on(&self) -> bool {
+        self.configs.get(&(MODULE + 1)).and_then(|m| Msg::parse(m)).is_some_and(|m| m.long(1) == 1 && m.long(9) != 1)
     }
 
     fn set_room(&mut self, index: i32, settings: &[u8], role: i64) {
@@ -681,6 +796,13 @@ mod tests {
         assert_eq!(fit_bytes("Bob", 4), "Bob");
     }
 
+    /// A state file from before blocking and themes still loads, instead of being set aside as unreadable.
+    #[test]
+    fn old_state_loads() {
+        let s: Store = serde_json::from_str(r#"{"messages":[],"read":{},"saved":[["tcp:10.0.0.2","Base"]],"last":null,"named":true,"filter":false}"#).unwrap();
+        assert!(s.blocked.is_empty() && s.theme == 0 && !s.filter && s.saved.len() == 1);
+    }
+
     #[test]
     fn node_power() {
         let n = Node { battery: Some(101), voltage: Some(4.18), ..Default::default() };
@@ -719,6 +841,15 @@ fn live_node() {
         wait(&mut mesh, "the resync", &|m| m.connected);
         assert_eq!(mesh.region, 3);
     }
+    // a Config field and a ModuleConfig field, saved together, are on the node after its restart
+    let field = |m: &Mesh, section: u32| m.configs.get(&section).and_then(|c| Msg::parse(c)).unwrap_or_default();
+    let flip = 1 - field(&mesh, 5).long(5);
+    let topic = if field(&mesh, MODULE + 1).str(8) == "msh/desktop" { "msh/desktop2" } else { "msh/desktop" };
+    mesh.save_settings(crate::settings::changes_for(&mesh, &[((5, 5), Ok(flip)), ((MODULE + 1, 8), Err(topic))])); // as Save does
+    wait(&mut mesh, "the restart", &|m| !m.connected);
+    wait(&mut mesh, "the resync", &|m| m.connected);
+    assert_eq!(field(&mesh, 5).long(5), flip, "display.flip_screen not saved");
+    assert_eq!(field(&mesh, MODULE + 1).str(8), topic, "mqtt.root not saved");
     let index = mesh.rooms.values().find(|r| r.name == "Test").map(|r| r.index).or_else(|| mesh.create_room("Test")).expect("a free slot");
     let link = mesh.invite(&mesh.rooms[&index].clone());
     assert!(!mesh.join(&link).0.is_empty() && mesh.rooms.len() < 8);

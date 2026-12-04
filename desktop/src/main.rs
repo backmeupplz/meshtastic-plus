@@ -3,21 +3,27 @@
 
 mod i18n;
 mod links;
+mod map;
 mod mesh;
 mod proto;
+mod settings;
 
 use eframe::egui::{self, Align, Color32, Layout, RichText};
 use i18n::{tr, trf};
 use links::Event;
-use mesh::{Mesh, REGIONS, clean, convo_key, fit_bytes, hex_id, now_ms, region_name};
+use mesh::{Mesh, Message, REGIONS, clean, convo_key, fit_bytes, hex_id, now_ms, region_name};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, mpsc};
 use std::time::Instant;
 
 const GREEN: Color32 = Color32::from_rgb(0x2E, 0x9E, 0x4F);
 const MAX_TEXT: usize = 200; // bytes a Meshtastic text message can carry
+const SUPPORT: &str = "support@borodutch.com";
 
 fn main() -> eframe::Result {
+    // for the map's tiles over HTTPS. ring, not aws-lc-rs: that one needs cmake and nasm for the Windows cross-build
+    #[allow(deprecated)] // rustls marks ring as lacking post-quantum key exchange, which map tiles don't need
+    let _ = rustls::crypto::ring::default_provider().install_default();
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title("Mesh+")
@@ -35,6 +41,8 @@ enum Open {
     Convo(String),
     Node(i64),
     Settings,
+    NodeSettings,
+    Map,
 }
 
 struct App {
@@ -58,6 +66,11 @@ struct App {
     room_dialog: Option<(String, String, String)>, // new room's name, invite link pasted, message
     note: Option<(String, Instant)>,
     tick: Instant,
+    node_settings: settings::NodeSettings,
+    block: Option<i64>,              // asking whether to block this node
+    report: Option<(Message, bool)>, // asking whether to report this message; true: block its sender too
+    invite: Option<i32>,             // the room whose invite shows
+    map: map::MapView,
     pin: Option<(String, tokio::sync::oneshot::Sender<String>)>, // PIN typed so far, where it goes (Linux pairing)
 }
 
@@ -73,10 +86,13 @@ impl App {
             let _ = tx.send(e);
             repaint.request_repaint();
         });
+        let mesh = Mesh::new(sink.clone());
+        ctx.set_theme(theme(mesh.theme()));
         App {
-            mesh: Mesh::new(sink.clone()), events, sink, ports: vec![], ports_at: None, found: vec![], scanning: None,
+            mesh, events, sink, ports: vec![], ports_at: None, found: vec![], scanning: None,
             scan_note: String::new(), address: String::new(), nodes_tab: false, open: None, draft: String::new(),
-            long: String::new(), short: String::new(), region: 0, room_dialog: None, note: None, tick: Instant::now(), pin: None,
+            long: String::new(), short: String::new(), region: 0, room_dialog: None, note: None, tick: Instant::now(),
+            node_settings: Default::default(), block: None, report: None, invite: None, map: Default::default(), pin: None,
         }
     }
 
@@ -91,6 +107,9 @@ impl App {
     fn connect(&mut self, key: String, name: Option<String>) {
         self.stop_scan();
         self.open = None;
+        // unsaved setting edits and the map's view belong to the node they were made on
+        self.node_settings = Default::default();
+        self.map = Default::default();
         self.mesh.connect_named(&key, name);
     }
 
@@ -251,6 +270,7 @@ impl App {
                     self.region = self.mesh.region;
                     self.open = Some(Open::Settings);
                 }
+                if ui.selectable_label(self.open == Some(Open::Map), tr("Map")).clicked() { self.open = Some(Open::Map); }
                 if let Some((text, at)) = &self.note {
                     if at.elapsed().as_secs() < 4 { ui.label(RichText::new(text).color(GREEN)); }
                 }
@@ -351,16 +371,19 @@ impl App {
                             self.mesh.leave_room(r.index);
                             self.open = None;
                         }
-                        if ui.button(tr("Copy invite link")).clicked() {
-                            ui.ctx().copy_text(self.mesh.invite(r));
-                            self.say(tr("Invite link copied"));
-                        }
+                        if ui.button(tr("Invite")).clicked() { self.invite = Some(r.index); }
                     } else if ui.button(tr("Profile")).clicked() {
                         self.open = Some(Open::Node(peer));
                     }
                 });
             });
             ui.label(RichText::new(subtitle).weak());
+            // over the node's MQTT, once it's on in Node settings
+            if let Some(r) = room.as_ref().filter(|_| self.mesh.mqtt_on()) {
+                let on = Mesh::online(r);
+                let label = if on { tr("Disconnect room from the internet") } else { tr("Connect room to the internet") };
+                if ui.add_enabled(self.mesh.connected, egui::Button::new(label)).clicked() { self.mesh.set_online(r, !on); }
+            }
         });
         egui::Panel::bottom("composer").show(ui, |ui| {
             ui.add_space(6.0);
@@ -393,7 +416,12 @@ impl App {
                             .show(ui, |ui| {
                                 ui.set_max_width(ui.available_width() * 0.7);
                                 if !m.mine && m.peer == 0 { ui.label(RichText::new(&m.name).strong().small()); }
-                                ui.add(egui::Label::new(text).selectable(true).wrap());
+                                let r = ui.add(egui::Label::new(text).selectable(true).wrap());
+                                if !m.mine {
+                                    r.context_menu(|ui| {
+                                        if ui.button(tr("Report")).clicked() { self.report = Some((m.clone(), true)); }
+                                    });
+                                }
                                 ui.horizontal(|ui| {
                                     ui.label(RichText::new(time(m.time)).weak().small());
                                     if m.mine {
@@ -427,14 +455,23 @@ impl App {
         if let Some(p) = n.power() { row(ui, tr("Power"), p); }
         if let Some((lat, lon)) = n.pos { row(ui, tr("Location"), format!("{lat:.5}, {lon:.5}")); }
         ui.add_space(12.0);
+        let blocked = self.mesh.blocked().contains(&num);
         ui.horizontal(|ui| {
-            if ui.button(tr("Message")).clicked() { self.open = Some(Open::Convo(convo_key(0, num))); }
+            if ui.add_enabled(!blocked, egui::Button::new(tr("Message"))).clicked() { self.open = Some(Open::Convo(convo_key(0, num))); }
             let fav = if n.favorite { tr("Remove from favorites") } else { tr("Add to favorites") };
             if ui.button(fav).clicked() { self.mesh.set_favorite(num, !n.favorite); }
             if let Some((lat, lon)) = n.pos {
                 ui.hyperlink_to(tr("Map"), format!("https://www.openstreetmap.org/?mlat={lat}&mlon={lon}#map=15/{lat}/{lon}"));
             }
         });
+        ui.add_space(8.0);
+        if num != self.mesh.my_num { // you can't block yourself
+            if blocked {
+                if ui.button(tr("Unblock")).clicked() { self.mesh.set_blocked(num, false); }
+            } else if ui.button(RichText::new(tr("Block")).color(ui.visuals().error_fg_color)).clicked() {
+                self.block = Some(num);
+            }
+        }
     }
 
     fn settings(&mut self, ui: &mut egui::Ui) {
@@ -462,12 +499,32 @@ impl App {
         section(ui, tr("Messages"));
         let mut filter = self.mesh.filter();
         if ui.checkbox(&mut filter, tr("Filter objectionable words")).changed() { self.mesh.set_filter(filter); }
+        section(ui, tr("Blocked"));
+        if self.mesh.blocked().is_empty() { ui.label(RichText::new(tr("No one is blocked.")).weak()); }
+        for num in self.mesh.blocked().to_vec() {
+            ui.horizontal(|ui| {
+                ui.label(self.mesh.name_of(num));
+                if ui.small_button(tr("Unblock")).clicked() { self.mesh.set_blocked(num, false); }
+            });
+        }
+        section(ui, tr("Theme"));
+        ui.horizontal(|ui| {
+            let mut t = self.mesh.theme();
+            for (i, name) in [tr("System"), tr("Light"), tr("Dark")].into_iter().enumerate() { ui.selectable_value(&mut t, i as u8, name); }
+            if t != self.mesh.theme() {
+                self.mesh.set_theme(t);
+                ui.ctx().set_theme(theme(t));
+            }
+        });
         section(ui, tr("Node"));
         ui.label(trf("{} over {}", &[&self.mesh.my_long, tr(self.mesh.transport())]));
-        if !self.mesh.firmware.is_empty() { ui.label(trf("Firmware {}", &[&self.mesh.firmware])); }
+        settings::board_card(ui, &self.mesh);
+        ui.add_space(4.0);
+        if ui.button(tr("Node settings")).clicked() { self.open = Some(Open::NodeSettings); }
         if ui.button(tr("Disconnect")).clicked() {
             self.mesh.forget();
             self.open = None;
+            self.node_settings = Default::default();
         }
         ui.add_space(16.0);
         ui.horizontal(|ui| {
@@ -521,6 +578,7 @@ impl App {
                 });
             });
         }
+        self.block_report_invite(ui.ctx());
         let Some((name, link, msg)) = self.room_dialog.as_mut() else { return };
         let mut close = false;
         let mut result: Option<(String, Option<i32>)> = None;
@@ -564,6 +622,81 @@ impl App {
     }
 }
 
+impl App {
+    fn block_report_invite(&mut self, ctx: &egui::Context) {
+        if let Some(num) = self.block {
+            let mut done = None;
+            let m = egui::Modal::new(egui::Id::unique("block")).show(ctx, |ui| {
+                ui.set_width(380.0);
+                ui.heading(trf("Block {}?", &[&self.mesh.name_of(num)]));
+                ui.label(tr("You won't see their messages or get notifications from them. You can unblock them in Settings."));
+                ui.add_space(8.0);
+                ui.horizontal(|ui| {
+                    if ui.button(tr("Block")).clicked() { done = Some(true); }
+                    if ui.button(tr("Cancel")).clicked() { done = Some(false); }
+                });
+            });
+            if done == Some(true) {
+                self.mesh.set_blocked(num, true);
+                if self.open == Some(Open::Convo(convo_key(0, num))) { self.open = None; }
+            }
+            if done.is_some() || m.should_close() { self.block = None; }
+        }
+        if let Some((msg, also_block)) = self.report.as_mut() {
+            let sender = self.mesh.name_of(msg.from);
+            let mut done = None;
+            let m = egui::Modal::new(egui::Id::unique("report")).show(ctx, |ui| {
+                ui.set_width(400.0);
+                ui.heading(tr("Report this message?"));
+                ui.label(trf("Your email app opens with this message, who sent it and when, addressed to {}. The developer reads every report.", &[SUPPORT]));
+                ui.add_space(6.0);
+                ui.checkbox(also_block, trf("Also block {}", &[&sender]));
+                ui.add_space(8.0);
+                ui.horizontal(|ui| {
+                    if ui.button(tr("Report")).clicked() { done = Some(true); }
+                    if ui.button(tr("Cancel")).clicked() { done = Some(false); }
+                });
+            });
+            if done == Some(true) {
+                let (msg, block) = (msg.clone(), *also_block);
+                let place = if msg.peer != 0 { "Direct message".into() } else { self.mesh.rooms.get(&msg.channel).map_or(format!("Room {}", msg.channel), |r| r.title()) };
+                let url = report_url(&msg, &format!("{sender} ({})", hex_id(msg.from)), &place);
+                if !open_url(&url) { self.say(trf("No email app found. Email {} instead.", &[SUPPORT])); }
+                if block {
+                    self.mesh.set_blocked(msg.from, true);
+                    if self.open == Some(Open::Convo(convo_key(0, msg.from))) { self.open = None; }
+                }
+            }
+            if done.is_some() || m.should_close() { self.report = None; }
+        }
+        if let Some(room) = self.invite.and_then(|i| self.mesh.rooms.get(&i).cloned()) {
+            let link = self.mesh.invite(&room);
+            let (mut close, mut copied) = (false, false);
+            let m = egui::Modal::new(egui::Id::unique("invite")).show(ctx, |ui| {
+                ui.set_width(380.0);
+                ui.vertical_centered(|ui| {
+                    ui.heading(trf("Invite to {}", &[&room.title()]));
+                    ui.label(tr("Anyone who scans this can read and write in the room."));
+                    ui.add_space(8.0);
+                    qr(ui, &link, 260.0);
+                    ui.add_space(8.0);
+                    ui.add(egui::Label::new(RichText::new(&link).small().weak()).selectable(true).wrap());
+                    ui.add_space(8.0);
+                    ui.horizontal(|ui| {
+                        if ui.button(tr("Copy invite link")).clicked() {
+                            ui.ctx().copy_text(link.clone());
+                            (close, copied) = (true, true);
+                        }
+                        if ui.button(tr("Done")).clicked() { close = true; }
+                    });
+                });
+            });
+            if copied { self.say(tr("Invite link copied")); }
+            if close || m.should_close() { self.invite = None; }
+        }
+    }
+}
+
 impl eframe::App for App {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         self.pump();
@@ -584,12 +717,61 @@ impl eframe::App for App {
             Some(Open::Convo(key)) => self.conversation(ui, &key),
             Some(Open::Node(num)) => self.node_view(ui, num),
             Some(Open::Settings) => { egui::ScrollArea::vertical().show(ui, |ui| self.settings(ui)); }
+            Some(Open::NodeSettings) => self.node_settings.show(ui, &mut self.mesh),
+            Some(Open::Map) => if let Some(num) = self.map.show(ui, &self.mesh) { self.open = Some(Open::Node(num)) },
             None => {
                 ui.centered_and_justified(|ui| ui.label(RichText::new(tr("Pick a chat or a node")).weak()));
             }
         });
         self.dialogs(ui);
     }
+}
+
+fn theme(t: u8) -> egui::ThemePreference {
+    match t { 1 => egui::ThemePreference::Light, 2 => egui::ThemePreference::Dark, _ => egui::ThemePreference::System }
+}
+
+/// A QR code, dark on white whatever the theme, so phones can scan it.
+fn qr(ui: &mut egui::Ui, text: &str, size: f32) {
+    let Ok(code) = qrcode::QrCode::new(text) else { return };
+    let (w, colors) = (code.width(), code.to_colors());
+    let (rect, _) = ui.allocate_exact_size(egui::vec2(size, size), egui::Sense::hover());
+    let p = ui.painter();
+    p.rect_filled(rect, 12.0, Color32::WHITE);
+    let cell = size / (w + 8) as f32; // the 4-module quiet zone scanners expect
+    for (i, c) in colors.iter().enumerate() {
+        if *c == qrcode::Color::Dark {
+            let at = rect.min + egui::vec2(4.0 + (i % w) as f32, 4.0 + (i / w) as f32) * cell;
+            p.rect_filled(egui::Rect::from_min_size(at, egui::vec2(cell + 0.5, cell + 0.5)), 0.0, Color32::BLACK);
+        }
+    }
+}
+
+/// An email to us with the message, who sent it and when.
+fn report_url(m: &Message, sender: &str, place: &str) -> String {
+    let sent = chrono::DateTime::from_timestamp_millis(m.time as i64).map(|t| t.to_rfc3339()).unwrap_or_default();
+    let body = format!("Reported message:\n{}\n\nFrom: {sender}\nSent: {sent}\nIn: {place}\n", m.text);
+    format!("mailto:{SUPPORT}?subject={}&body={}", encode(&format!("Mesh+ report: {sender}")), encode(&body))
+}
+
+/// Percent-encodes everything but unreserved characters (RFC 3986).
+fn encode(s: &str) -> String {
+    s.bytes().map(|b| if b.is_ascii_alphanumeric() || b"-_.~".contains(&b) { (b as char).to_string() } else { format!("%{b:02X}") }).collect()
+}
+
+/// Opens a link with the system's handler (mailto: too, which the browser opener doesn't promise). False if none ran.
+fn open_url(url: &str) -> bool {
+    let mut c = if cfg!(windows) {
+        let mut c = std::process::Command::new("rundll32");
+        c.args(["url.dll,FileProtocolHandler", url]);
+        c
+    } else {
+        let mut c = std::process::Command::new(if cfg!(target_os = "macos") { "open" } else { "xdg-open" });
+        c.arg(url);
+        c
+    };
+    // reaped in the background, so no zombie is left behind
+    c.spawn().map(|mut child| { std::thread::spawn(move || child.wait()); }).is_ok()
 }
 
 fn section(ui: &mut egui::Ui, title: &str) {
@@ -651,6 +833,13 @@ fn suggested_region() -> i64 {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn report_link() {
+        assert_eq!(super::encode("a b&c=ü"), "a%20b%26c%3D%C3%BC");
+        let m = super::Message { text: "hi".into(), time: 0.0, ..serde_json::from_str(r#"{"id":1,"name":"","text":"","time":0,"mine":false}"#).unwrap() };
+        assert!(super::report_url(&m, "Bob (!00000001)", "Room 1").starts_with("mailto:support@borodutch.com?subject=Mesh%2B%20report%3A%20Bob"));
+    }
+
     #[test]
     fn initials() {
         assert_eq!(super::initials("Maya Lin"), "ML");

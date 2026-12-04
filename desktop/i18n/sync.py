@@ -17,7 +17,7 @@ ANDROID = {'de': 'de', 'en-GB': 'en-rGB', 'es': 'es', 'es-419': 'b+es+419', 'fr'
 KEEP = {'Direct': ['th', 'vi', 'zh-Hans', 'zh-Hant', 'ja', 'ko']}
 
 texts = []
-for f in ['main.rs', 'mesh.rs', 'links.rs']:  # the files i18n.rs's test reads
+for f in ['main.rs', 'mesh.rs', 'links.rs', 'settings.rs', 'map.rs']:  # the files i18n.rs's test reads
     src = open(f'{ROOT}/desktop/src/{f}').read()
     texts += [m.replace('\\"', '"').replace('\\n', '\n') for m in re.findall(r'(?<![\w])trf?\("((?:[^"\\]|\\.)*)"', src)]
     if f.endswith('mesh.rs'):
@@ -33,8 +33,10 @@ def from_ios(v):
 def android(dir):
     p = f'{ROOT}/app/src/main/res/{dir}/strings.xml'
     if not os.path.exists(p): return {}
-    return {e.get('name'): e.text.replace("\\'", "'").replace('\\"', '"').replace('\\n', '\n') for e in ET.parse(p).getroot() if e.tag == 'string' and e.text}
-android_en = {v: k for k, v in reversed(list(android('values').items()))}
+    # %1$s -> {1}, %s -> {}
+    fix = lambda v: re.sub(r'%(\d)\$[sd]', r'{\1}', v.replace("\\'", "'").replace('\\"', '"').replace('\\n', '\n')).replace('%s', '{}').replace('%d', '{}')
+    return {e.get('name'): fix(e.text) for e in ET.parse(p).getroot() if e.tag == 'string' and e.text}
+android_en = {re.sub(r'\{\d\}', '{}', v): k for k, v in reversed(list(android('values').items()))}
 
 missing = {}
 for lang, dir in ANDROID.items():
