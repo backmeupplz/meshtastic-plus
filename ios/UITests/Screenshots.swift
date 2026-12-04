@@ -36,6 +36,9 @@ final class Screenshots: XCTestCase {
         let languageArgs = language == "en" ? [] : ["-AppleLanguages", "(\(language))", "-AppleLocale", language.replacingOccurrences(of: "-", with: "_")]
         app.launchArguments = ["-uitest", "-animations"] + languageArgs + extra
         app.launch()
+        #if targetEnvironment(macCatalyst)
+        app.activate() // macOS can open it behind the frontmost app, whose window would then take the clicks
+        #endif
         // the demo room's name as the demo node has it (Demo.swift): no spaces, at most 11 bytes
         var room = t("Hiking").replacingOccurrences(of: " ", with: "")
         while room.utf8.count > 11 { room.removeLast() }
