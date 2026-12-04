@@ -288,6 +288,8 @@
     <string name="s_how_often_the_node_tells">Ogni quanto il nodo comunica a tutti il suo nome e la sua chiave di crittografia. Agli altri serve per mostrare il tuo nome e inviarti messaggi diretti. Più spesso aumenta il traffico radio per tutti; il valore predefinito va bene per quasi tutti.</string>
     <string name="s_how_often_the_node_wakes">Ogni quanto il nodo attiva il GPS per rilevare la posizione. Meno spesso fa risparmiare batteria.</string>
     <string name="s_how_strongly_the_node_transmits">Con quanta potenza trasmette il nodo. Massima consentita usa la potenza più alta ammessa nella tua regione e supportata dalla scheda. Una potenza minore fa risparmiare batteria ma riduce la portata.</string>
+    <string name="s_frequency_override">Frequenza personalizzata</string>
+    <string name="s_frequency_override_info">Trasmette su questa frequenza esatta, in MHz, invece di quella scelta da regione e canale. Usala solo per entrare in una rete che ha concordato una propria frequenza: ogni nodo deve avere la stessa, e deve essere legale dove ti trovi. Lasciala vuota per la frequenza normale. Cambiare regione la azzera.</string>
     <string name="s_ignore_internet_messages">Ignora messaggi da internet</string>
     <string name="s_ignores_messages_that_reached_the">Ignora i messaggi arrivati sulla rete mesh da internet tramite gateway MQTT.</string>
     <string name="s_imperial">Imperiale</string>

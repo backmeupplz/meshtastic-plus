@@ -1,0 +1,1 @@
+Definições do nó: a potência de transmissão mostra agora “Máximo permitido (27 dBm)” quando o nó usa o máximo da sua região, e uma frequência personalizada permite entrar numa rede que combinou a sua própria frequência.

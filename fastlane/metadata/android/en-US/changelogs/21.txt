@@ -1,0 +1,1 @@
+Node settings: Transmit power now says “Maximum allowed (27 dBm)” when your node uses its region's maximum, and you can set a frequency override to join a network that agreed on its own frequency.

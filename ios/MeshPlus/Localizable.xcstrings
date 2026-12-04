@@ -14839,6 +14839,148 @@
         }
       }
     },
+    "Frequency override" : {
+      "localizations" : {
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frequency override"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Своя частота"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Власна частота"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigene Frequenz"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fréquence personnalisée"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frecuencia personalizada"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frecuencia personalizada"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frequenza personalizzata"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frequência personalizada"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frequência personalizada"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigen frequentie"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Własna częstotliwość"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Egen frekvens"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Özel frekans"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تردد مخصص"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपनी फ़्रीक्वेंसी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frekuensi sendiri"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "周波数の指定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "주파수 직접 지정"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กำหนดความถี่เอง"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tần số tùy chỉnh"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自定义频率"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自訂頻率"
+          }
+        }
+      }
+    },
     "GPS" : {
       "localizations" : {
         "ar" : {
@@ -39330,6 +39472,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "傳送到伺服器的訊息仍以聊天室的金鑰加密，只有聊天室裡的人才能讀取。關閉則會以伺服器上任何人都能讀取的形式傳送。"
+          }
+        }
+      }
+    },
+    "Sends on this exact frequency, in MHz, instead of the one your region and channel pick. Use it only to join a network that agreed on its own frequency: every node in it needs the same one, and it must be legal where you are. Leave it empty for the usual frequency. Changing the region clears it." : {
+      "localizations" : {
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sends on this exact frequency, in MHz, instead of the one your region and channel pick. Use it only to join a network that agreed on its own frequency: every node in it needs the same one, and it must be legal where you are. Leave it empty for the usual frequency. Changing the region clears it."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Передаёт на этой точной частоте в МГц вместо той, что выбирают регион и канал. Нужна только чтобы войти в сеть, которая договорилась о своей частоте: у всех узлов в ней должна быть одна и та же, и она должна быть разрешена там, где вы находитесь. Оставьте пустым для обычной частоты. Смена региона её сбрасывает."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Передає на цій точній частоті в МГц замість тієї, яку обирають регіон і канал. Потрібна лише щоб приєднатися до мережі, яка домовилася про свою частоту: у всіх вузлів у ній має бути однакова, і вона має бути дозволена там, де ви є. Залиште порожнім для звичайної частоти. Зміна регіону її скидає."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sendet auf genau dieser Frequenz in MHz statt auf der, die Region und Kanal wählen. Nur nutzen, um einem Netz beizutreten, das sich auf eine eigene Frequenz geeinigt hat: Jeder Knoten darin braucht dieselbe, und sie muss dort erlaubt sein, wo du bist. Leer lassen für die übliche Frequenz. Ein Regionswechsel setzt sie zurück."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Émet sur cette fréquence exacte, en MHz, au lieu de celle que choisissent votre région et votre canal. À utiliser seulement pour rejoindre un réseau qui s'est mis d'accord sur sa propre fréquence : chaque nœud doit avoir la même, et elle doit être autorisée là où vous êtes. Laissez vide pour la fréquence habituelle. Changer de région l'efface."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transmite en esta frecuencia exacta, en MHz, en lugar de la que eligen tu región y tu canal. Úsala solo para unirte a una red que acordó su propia frecuencia: todos sus nodos necesitan la misma, y debe ser legal donde estás. Déjala vacía para la frecuencia habitual. Cambiar la región la borra."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transmite en esta frecuencia exacta, en MHz, en lugar de la que eligen tu región y tu canal. Úsala solo para unirte a una red que acordó su propia frecuencia: todos sus nodos necesitan la misma, y debe ser legal donde estás. Déjala vacía para la frecuencia habitual. Cambiar la región la borra."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trasmette su questa frequenza esatta, in MHz, invece di quella scelta da regione e canale. Usala solo per entrare in una rete che ha concordato una propria frequenza: ogni nodo deve avere la stessa, e deve essere legale dove ti trovi. Lasciala vuota per la frequenza normale. Cambiare regione la azzera."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transmite nesta frequência exata, em MHz, em vez da escolhida pela sua região e canal. Use só para entrar numa rede que combinou a própria frequência: todos os nós dela precisam da mesma, e ela precisa ser permitida onde você está. Deixe vazio para a frequência normal. Mudar a região a apaga."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transmite nesta frequência exata, em MHz, em vez da escolhida pela sua região e canal. Use-a só para entrar numa rede que combinou a sua própria frequência: todos os nós dessa rede precisam da mesma, e tem de ser permitida onde está. Deixe vazio para a frequência habitual. Mudar a região apaga-a."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zendt op precies deze frequentie in MHz in plaats van die van je regio en kanaal. Gebruik dit alleen om mee te doen met een netwerk dat een eigen frequentie heeft afgesproken: elke node erin heeft dezelfde nodig, en die moet toegestaan zijn waar je bent. Laat leeg voor de gewone frequentie. Een andere regio kiezen wist hem."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nadaje na tej dokładnej częstotliwości w MHz zamiast tej, którą wybierają region i kanał. Używaj tylko, by dołączyć do sieci, która ustaliła własną częstotliwość: każdy węzeł w niej musi mieć tę samą, i musi być ona legalna tam, gdzie jesteś. Zostaw puste dla zwykłej częstotliwości. Zmiana regionu ją czyści."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sänder på exakt den här frekvensen i MHz i stället för den som din region och kanal väljer. Använd den bara för att gå med i ett nät som har kommit överens om en egen frekvens: alla noder i det behöver samma, och den måste vara tillåten där du är. Lämna tomt för den vanliga frekvensen. Byter du region rensas den."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bölgenin ve kanalın seçtiği frekans yerine tam olarak bu frekansta (MHz) yayın yapar. Yalnızca kendi frekansında anlaşmış bir ağa katılmak için kullan: ağdaki her düğümde aynısı olmalı ve bulunduğun yerde yasal olmalı. Normal frekans için boş bırak. Bölgeyi değiştirmek onu siler."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يرسل على هذا التردد بالضبط بالميغاهرتز بدلًا من التردد الذي تختاره منطقتك وقناتك. استخدمه فقط للانضمام إلى شبكة اتفقت على تردد خاص بها: يجب أن تستخدم كل عقدة فيها التردد نفسه، وأن يكون مسموحًا به حيث أنت. اتركه فارغًا للتردد المعتاد. تغيير المنطقة يمسحه."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके क्षेत्र और चैनल की चुनी फ़्रीक्वेंसी की जगह ठीक इसी फ़्रीक्वेंसी (MHz) पर भेजता है। इसे सिर्फ़ ऐसे नेटवर्क से जुड़ने के लिए इस्तेमाल करें जिसने अपनी फ़्रीक्वेंसी तय की है: उसके हर नोड पर वही होनी चाहिए, और वह आपकी जगह पर कानूनी होनी चाहिए। सामान्य फ़्रीक्वेंसी के लिए खाली छोड़ें। क्षेत्र बदलने पर यह हट जाती है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengirim di frekuensi persis ini, dalam MHz, bukan yang dipilih wilayah dan saluran Anda. Gunakan hanya untuk bergabung dengan jaringan yang menyepakati frekuensinya sendiri: setiap node di dalamnya perlu frekuensi yang sama, dan harus legal di tempat Anda. Biarkan kosong untuk frekuensi biasa. Mengganti wilayah menghapusnya."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地域とチャンネルが選ぶ周波数の代わりに、このMHz単位の周波数で送信します。独自の周波数を決めているネットワークに参加するときだけ使ってください。そのネットワークのすべてのノードで同じ周波数にする必要があり、今いる場所で合法でなければなりません。通常の周波数を使うには空のままにします。地域を変えると消去されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지역과 채널이 고르는 주파수 대신 정확히 이 주파수(MHz)로 송신합니다. 자체 주파수를 정한 네트워크에 참여할 때만 쓰세요. 그 네트워크의 모든 노드가 같은 주파수를 써야 하고, 지금 있는 곳에서 합법이어야 합니다. 기본 주파수를 쓰려면 비워 두세요. 지역을 바꾸면 지워집니다."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ส่งที่ความถี่นี้ตรงตัว (MHz) แทนความถี่ที่ภูมิภาคและช่องเลือกให้ ใช้เฉพาะเมื่อจะเข้าร่วมเครือข่ายที่ตกลงความถี่ของตัวเองไว้ ทุกโหนดในเครือข่ายต้องใช้ความถี่เดียวกัน และต้องถูกกฎหมายในที่ที่คุณอยู่ เว้นว่างไว้เพื่อใช้ความถี่ปกติ การเปลี่ยนภูมิภาคจะล้างค่านี้"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phát trên đúng tần số này (MHz) thay vì tần số mà vùng và kênh của bạn chọn. Chỉ dùng để tham gia mạng đã thống nhất tần số riêng: mọi nút trong đó cần cùng tần số, và tần số phải hợp pháp ở nơi bạn ở. Để trống để dùng tần số thông thường. Đổi vùng sẽ xóa nó."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用这个精确频率（MHz）发送，而不是由地区和频道选出的频率。仅在加入约定了自己频率的网络时使用：网络中的每个节点都要用同一个频率，而且在你所在地必须合法。留空则使用常规频率。更改地区会清除它。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用這個精確頻率（MHz）傳送，而不是由地區和頻道選出的頻率。僅在加入約定了自己頻率的網路時使用：網路中的每個節點都要用同一個頻率，而且在你所在地必須合法。留空則使用一般頻率。變更地區會清除它。"
           }
         }
       }

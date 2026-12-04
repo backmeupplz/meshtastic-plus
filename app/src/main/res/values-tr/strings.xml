@@ -288,6 +288,8 @@
     <string name="s_how_often_the_node_tells">Düğümün adını ve şifreleme anahtarını herkese ne sıklıkla bildireceği. Diğerlerinin adını görebilmesi ve sana özel mesaj gönderebilmesi için bu gerekir. Daha sık duyuru herkes için telsiz trafiğini artırır; varsayılan değer çoğu kişiye uygundur.</string>
     <string name="s_how_often_the_node_wakes">Düğümün konum belirlemek için GPS\'i ne sıklıkla uyandıracağı. Daha seyrek olması pil tasarrufu sağlar.</string>
     <string name="s_how_strongly_the_node_transmits">Düğümün ne kadar güçlü yayın yapacağı. Maksimum, bölgende yasal olan ve kartın desteklediği en yüksek gücü kullanır. Daha düşük güç pil tasarrufu sağlar ama menzili kısaltır.</string>
+    <string name="s_frequency_override">Özel frekans</string>
+    <string name="s_frequency_override_info">Bölgenin ve kanalın seçtiği frekans yerine tam olarak bu frekansta (MHz) yayın yapar. Yalnızca kendi frekansında anlaşmış bir ağa katılmak için kullan: ağdaki her düğümde aynısı olmalı ve bulunduğun yerde yasal olmalı. Normal frekans için boş bırak. Bölgeyi değiştirmek onu siler.</string>
     <string name="s_ignore_internet_messages">İnternet mesajlarını yok say</string>
     <string name="s_ignores_messages_that_reached_the">İnternetten MQTT ağ geçitleri aracılığıyla ağa ulaşan mesajları yok sayar.</string>
     <string name="s_imperial">İngiliz</string>

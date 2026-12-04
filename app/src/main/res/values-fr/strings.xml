@@ -288,6 +288,8 @@
     <string name="s_how_often_the_node_tells">Fréquence à laquelle le nœud communique à tous son nom et sa clé de chiffrement. Les autres en ont besoin pour afficher votre nom et vous envoyer des messages privés. Plus souvent ajoute du trafic radio pour tout le monde ; la valeur par défaut convient à la plupart des gens.</string>
     <string name="s_how_often_the_node_wakes">Fréquence à laquelle le nœud réveille le GPS pour obtenir une position. Moins souvent économise la batterie.</string>
     <string name="s_how_strongly_the_node_transmits">Puissance d\'émission du nœud. Maximum autorisé utilise la puissance la plus forte permise dans votre région et prise en charge par la carte. Plus bas économise la batterie mais réduit la portée.</string>
+    <string name="s_frequency_override">Fréquence personnalisée</string>
+    <string name="s_frequency_override_info">Émet sur cette fréquence exacte, en MHz, au lieu de celle que choisissent votre région et votre canal. À utiliser seulement pour rejoindre un réseau qui s\'est mis d\'accord sur sa propre fréquence : chaque nœud doit avoir la même, et elle doit être autorisée là où vous êtes. Laissez vide pour la fréquence habituelle. Changer de région l\'efface.</string>
     <string name="s_ignore_internet_messages">Ignorer les messages d\'internet</string>
     <string name="s_ignores_messages_that_reached_the">Ignore les messages arrivés sur le réseau mesh depuis internet via des passerelles MQTT.</string>
     <string name="s_imperial">Impérial</string>

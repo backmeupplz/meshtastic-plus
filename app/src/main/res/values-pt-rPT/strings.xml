@@ -288,6 +288,8 @@
     <string name="s_how_often_the_node_tells">Com que frequência o nó comunica a todos o seu nome e a chave de encriptação. Os outros precisam disto para mostrar o seu nome e enviar-lhe mensagens diretas. Mais vezes aumenta o tráfego de rádio para todos; a predefinição serve à maioria das pessoas.</string>
     <string name="s_how_often_the_node_wakes">Com que frequência o nó ativa o GPS para obter a posição. Menos vezes poupa bateria.</string>
     <string name="s_how_strongly_the_node_transmits">A potência com que o nó transmite. Máximo permitido usa a maior potência legal na sua região que a placa suporta. Menos potência poupa bateria, mas reduz o alcance.</string>
+    <string name="s_frequency_override">Frequência personalizada</string>
+    <string name="s_frequency_override_info">Transmite nesta frequência exata, em MHz, em vez da escolhida pela sua região e canal. Use-a só para entrar numa rede que combinou a sua própria frequência: todos os nós dessa rede precisam da mesma, e tem de ser permitida onde está. Deixe vazio para a frequência habitual. Mudar a região apaga-a.</string>
     <string name="s_ignore_internet_messages">Ignorar mensagens da internet</string>
     <string name="s_ignores_messages_that_reached_the">Ignora mensagens que chegaram à mesh a partir da internet através de gateways MQTT.</string>
     <string name="s_imperial">Imperial</string>

@@ -288,6 +288,8 @@
     <string name="s_how_often_the_node_tells">Hoe vaak de node iedereen zijn naam en encryptiesleutel laat weten. Anderen hebben dit nodig om je naam te tonen en je privéberichten te sturen. Vaker geeft meer radioverkeer voor iedereen; de standaard past bij de meeste mensen.</string>
     <string name="s_how_often_the_node_wakes">Hoe vaak de node de GPS wekt om de positie te bepalen. Minder vaak spaart batterij.</string>
     <string name="s_how_strongly_the_node_transmits">Hoe sterk de node zendt. ‘Maximaal toegestaan’ gebruikt het hoogste vermogen dat in je regio is toegestaan en dat het bord ondersteunt. Lager spaart batterij, maar verkleint het bereik.</string>
+    <string name="s_frequency_override">Eigen frequentie</string>
+    <string name="s_frequency_override_info">Zendt op precies deze frequentie in MHz in plaats van die van je regio en kanaal. Gebruik dit alleen om mee te doen met een netwerk dat een eigen frequentie heeft afgesproken: elke node erin heeft dezelfde nodig, en die moet toegestaan zijn waar je bent. Laat leeg voor de gewone frequentie. Een andere regio kiezen wist hem.</string>
     <string name="s_ignore_internet_messages">Negeer internetberichten</string>
     <string name="s_ignores_messages_that_reached_the">Negeert berichten die via MQTT-gateways vanaf het internet de mesh hebben bereikt.</string>
     <string name="s_imperial">Imperiaal</string>

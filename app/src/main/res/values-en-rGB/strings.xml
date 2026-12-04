@@ -288,6 +288,8 @@
     <string name="s_how_often_the_node_tells">How often the node tells everyone its name and encryption key. Others need this to show your name and to send you direct messages. More often adds radio traffic for everyone; the default suits most people.</string>
     <string name="s_how_often_the_node_wakes">How often the node wakes the GPS for a fix. Less often saves battery.</string>
     <string name="s_how_strongly_the_node_transmits">How strongly the node transmits. Maximum uses the strongest power that\'s legal in your region and that the board supports. Lower saves battery but shortens range.</string>
+    <string name="s_frequency_override">Frequency override</string>
+    <string name="s_frequency_override_info">Sends on this exact frequency, in MHz, instead of the one your region and channel pick. Use it only to join a network that agreed on its own frequency: every node in it needs the same one, and it must be legal where you are. Leave it empty for the usual frequency. Changing the region clears it.</string>
     <string name="s_ignore_internet_messages">Ignore internet messages</string>
     <string name="s_ignores_messages_that_reached_the">Ignores messages that reached the mesh from the internet through MQTT gateways.</string>
     <string name="s_imperial">Imperial</string>

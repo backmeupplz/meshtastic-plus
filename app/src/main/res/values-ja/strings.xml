@@ -288,6 +288,8 @@
     <string name="s_how_often_the_node_tells">ノードが自分の名前と暗号鍵を全員に知らせる間隔です。ほかの人があなたの名前を表示したり、あなたにダイレクトメッセージを送ったりするために必要です。頻度を上げると全員の無線通信量が増えます。ほとんどの人はデフォルトのままで問題ありません。</string>
     <string name="s_how_often_the_node_wakes">ノードが位置を測定するためにGPSを起動する間隔です。間隔を長くするとバッテリーを節約できます。</string>
     <string name="s_how_strongly_the_node_transmits">ノードの送信出力です。「許可された最大値」では、お住まいの地域で法的に認められ、かつボードが対応する最も強い出力を使います。出力を下げるとバッテリーを節約できますが、通信距離は短くなります。</string>
+    <string name="s_frequency_override">周波数の指定</string>
+    <string name="s_frequency_override_info">地域とチャンネルが選ぶ周波数の代わりに、このMHz単位の周波数で送信します。独自の周波数を決めているネットワークに参加するときだけ使ってください。そのネットワークのすべてのノードで同じ周波数にする必要があり、今いる場所で合法でなければなりません。通常の周波数を使うには空のままにします。地域を変えると消去されます。</string>
     <string name="s_ignore_internet_messages">インターネット経由のメッセージを無視</string>
     <string name="s_ignores_messages_that_reached_the">MQTTゲートウェイを通じてインターネットからメッシュに届いたメッセージを無視します。</string>
     <string name="s_imperial">ヤード・ポンド法</string>

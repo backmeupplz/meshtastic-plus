@@ -1,0 +1,1 @@
+Réglages du nœud : la puissance d'émission affiche maintenant « Maximum autorisé (27 dBm) » quand votre nœud utilise le maximum de sa région, et une fréquence personnalisée permet de rejoindre un réseau qui a choisi sa propre fréquence.

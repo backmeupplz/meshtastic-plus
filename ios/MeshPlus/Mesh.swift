@@ -520,8 +520,11 @@ final class Mesh: ObservableObject {
     }
 
     /// In a transaction like any other setting: firmware 2.8+ applies a bare LoRa set_config live and never restarts.
+    /// Transmit power goes back to the region's maximum: the firmware clamps it to the old region's limit and saves that
+    /// number, so moving to a region with a higher limit would otherwise keep the lower one. A frequency override is
+    /// dropped too: it belongs to the old region's band.
     func saveRegion(_ code: Int) {
-        if lora != nil { saveSettings([6: Pb().uint(7, Int64(code))]) }
+        if lora != nil { saveSettings([6: Pb().uint(7, Int64(code)).set(10, 0).fixed32(14, 0)]) }
     }
 
     /// Changes several config fields at once: `changes` maps Config section (1 = device … 7 = bluetooth) to the fields

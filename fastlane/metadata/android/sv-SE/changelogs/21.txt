@@ -1,0 +1,1 @@
+Nodinställningar: sändeffekten visar nu ”Högsta tillåtna (27 dBm)” när noden använder sin regions maximum, och med en egen frekvens kan du gå med i ett nät som har kommit överens om en egen frekvens.

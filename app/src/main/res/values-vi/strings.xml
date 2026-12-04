@@ -288,6 +288,8 @@
     <string name="s_how_often_the_node_tells">Tần suất node thông báo tên và khóa mã hóa của nó cho mọi người. Người khác cần thông tin này để hiển thị tên bạn và gửi tin nhắn riêng cho bạn. Thông báo thường xuyên hơn sẽ tăng lưu lượng vô tuyến cho mọi người; mức mặc định phù hợp với hầu hết người dùng.</string>
     <string name="s_how_often_the_node_wakes">Tần suất node bật GPS để xác định vị trí. Thưa hơn sẽ tiết kiệm pin.</string>
     <string name="s_how_strongly_the_node_transmits">Công suất phát của node. Tối đa sẽ dùng công suất mạnh nhất hợp pháp tại khu vực của bạn mà bo mạch hỗ trợ. Thấp hơn sẽ tiết kiệm pin nhưng giảm tầm phủ sóng.</string>
+    <string name="s_frequency_override">Tần số tùy chỉnh</string>
+    <string name="s_frequency_override_info">Phát trên đúng tần số này (MHz) thay vì tần số mà vùng và kênh của bạn chọn. Chỉ dùng để tham gia mạng đã thống nhất tần số riêng: mọi nút trong đó cần cùng tần số, và tần số phải hợp pháp ở nơi bạn ở. Để trống để dùng tần số thông thường. Đổi vùng sẽ xóa nó.</string>
     <string name="s_ignore_internet_messages">Bỏ qua tin nhắn từ internet</string>
     <string name="s_ignores_messages_that_reached_the">Bỏ qua các tin nhắn đến mạng mesh từ internet qua cổng MQTT.</string>
     <string name="s_imperial">Hệ Anh</string>

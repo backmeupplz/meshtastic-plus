@@ -288,6 +288,8 @@
     <string name="s_how_often_the_node_tells">노드가 모두에게 자신의 이름과 암호화 키를 알리는 간격입니다. 다른 사람이 내 이름을 표시하고 나에게 다이렉트 메시지를 보내려면 이 정보가 필요합니다. 더 자주 알리면 모두의 무선 트래픽이 늘어나며, 대부분의 사용자에게는 기본값이 적당합니다.</string>
     <string name="s_how_often_the_node_wakes">노드가 위치를 측정하기 위해 GPS를 켜는 간격입니다. 간격이 길수록 배터리가 절약됩니다.</string>
     <string name="s_how_strongly_the_node_transmits">노드의 송신 세기입니다. \'허용 최대치\'는 내 지역에서 법적으로 허용되고 보드가 지원하는 가장 강한 출력을 사용합니다. 출력을 낮추면 배터리가 절약되지만 통신 거리가 짧아집니다.</string>
+    <string name="s_frequency_override">주파수 직접 지정</string>
+    <string name="s_frequency_override_info">지역과 채널이 고르는 주파수 대신 정확히 이 주파수(MHz)로 송신합니다. 자체 주파수를 정한 네트워크에 참여할 때만 쓰세요. 그 네트워크의 모든 노드가 같은 주파수를 써야 하고, 지금 있는 곳에서 합법이어야 합니다. 기본 주파수를 쓰려면 비워 두세요. 지역을 바꾸면 지워집니다.</string>
     <string name="s_ignore_internet_messages">인터넷 메시지 무시</string>
     <string name="s_ignores_messages_that_reached_the">MQTT 게이트웨이를 통해 인터넷에서 메시로 들어온 메시지를 무시합니다.</string>
     <string name="s_imperial">야드파운드법</string>

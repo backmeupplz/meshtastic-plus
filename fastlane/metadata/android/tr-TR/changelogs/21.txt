@@ -1,0 +1,1 @@
+Düğüm ayarları: Düğümün bölgesinin en yüksek gücünü kullandığında iletim gücü artık “İzin verilen en yüksek (27 dBm)” gösteriyor; özel frekansla da kendi frekansında anlaşmış bir ağa katılabilirsin.

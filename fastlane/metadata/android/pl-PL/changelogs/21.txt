@@ -1,0 +1,1 @@
+Ustawienia węzła: moc nadawania pokazuje teraz „Maksymalna dozwolona (27 dBm)”, gdy węzeł używa maksimum swojego regionu, a własna częstotliwość pozwala dołączyć do sieci, która ustaliła swoją częstotliwość.

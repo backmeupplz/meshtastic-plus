@@ -1,0 +1,1 @@
+Pengaturan node: daya pancar kini menampilkan “Maksimum yang diizinkan (27 dBm)” saat node memakai batas maksimum wilayahnya, dan frekuensi sendiri memungkinkan Anda bergabung dengan jaringan yang menyepakati frekuensinya sendiri.

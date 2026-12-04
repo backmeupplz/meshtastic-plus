@@ -1,0 +1,1 @@
+Knoteneinstellungen: Die Sendeleistung zeigt jetzt „Maximal zulässig (27 dBm)“, wenn dein Knoten das Maximum seiner Region nutzt, und mit einer eigenen Frequenz trittst du einem Netz bei, das sich auf seine eigene Frequenz geeinigt hat.

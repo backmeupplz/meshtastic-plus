@@ -288,6 +288,8 @@
     <string name="s_how_often_the_node_tells">節點向所有人廣播名稱和加密金鑰的頻率。其他人需要這些資訊，才能顯示你的名稱並傳私訊給你。頻率越高，所有人的無線電流量就越大；預設值適合大多數人。</string>
     <string name="s_how_often_the_node_wakes">節點喚醒 GPS 定位的頻率。頻率越低越省電。</string>
     <string name="s_how_strongly_the_node_transmits">節點的發射功率。「最大允許值」會使用你所在地區法規允許、且板子支援的最大功率。調低可以省電，但會縮短通訊距離。</string>
+    <string name="s_frequency_override">自訂頻率</string>
+    <string name="s_frequency_override_info">用這個精確頻率（MHz）傳送，而不是由地區和頻道選出的頻率。僅在加入約定了自己頻率的網路時使用：網路中的每個節點都要用同一個頻率，而且在你所在地必須合法。留空則使用一般頻率。變更地區會清除它。</string>
     <string name="s_ignore_internet_messages">忽略來自網路的訊息</string>
     <string name="s_ignores_messages_that_reached_the">忽略經由 MQTT 閘道器從網際網路進入 Mesh 網路的訊息。</string>
     <string name="s_imperial">英制</string>

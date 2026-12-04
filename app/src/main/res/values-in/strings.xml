@@ -288,6 +288,8 @@
     <string name="s_how_often_the_node_tells">Seberapa sering node memberi tahu semua orang nama dan kunci enkripsinya. Orang lain memerlukan ini untuk menampilkan nama Anda dan mengirimi Anda pesan langsung. Lebih sering berarti lebih banyak lalu lintas radio bagi semua orang; default sudah cocok untuk kebanyakan orang.</string>
     <string name="s_how_often_the_node_wakes">Seberapa sering node mengaktifkan GPS untuk menentukan posisi. Lebih jarang berarti lebih hemat baterai.</string>
     <string name="s_how_strongly_the_node_transmits">Seberapa kuat node memancar. Maksimum menggunakan daya terkuat yang legal di wilayah Anda dan didukung board. Daya lebih rendah menghemat baterai tetapi memperpendek jangkauan.</string>
+    <string name="s_frequency_override">Frekuensi sendiri</string>
+    <string name="s_frequency_override_info">Mengirim di frekuensi persis ini, dalam MHz, bukan yang dipilih wilayah dan saluran Anda. Gunakan hanya untuk bergabung dengan jaringan yang menyepakati frekuensinya sendiri: setiap node di dalamnya perlu frekuensi yang sama, dan harus legal di tempat Anda. Biarkan kosong untuk frekuensi biasa. Mengganti wilayah menghapusnya.</string>
     <string name="s_ignore_internet_messages">Abaikan pesan internet</string>
     <string name="s_ignores_messages_that_reached_the">Mengabaikan pesan yang masuk ke mesh dari internet melalui gateway MQTT.</string>
     <string name="s_imperial">Imperial</string>

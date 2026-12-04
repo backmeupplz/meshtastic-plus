@@ -1,0 +1,1 @@
+Cài đặt nút: công suất phát giờ hiển thị “Tối đa cho phép (27 dBm)” khi nút dùng mức tối đa của vùng, và tần số tùy chỉnh giúp bạn tham gia mạng đã thống nhất tần số riêng.

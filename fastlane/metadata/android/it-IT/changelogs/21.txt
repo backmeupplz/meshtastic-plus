@@ -1,0 +1,1 @@
+Impostazioni del nodo: la potenza di trasmissione ora mostra «Massima consentita (27 dBm)» quando il nodo usa il massimo della sua regione, e con una frequenza personalizzata puoi entrare in una rete che ha concordato la propria frequenza.

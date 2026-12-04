@@ -46,6 +46,8 @@ class Setting(
     val section: Int, val field: Int, val title: String, val info: String,
     val options: List<Pair<Long, String>>? = null, val toggle: Boolean = false, val invert: Boolean = false,
     val pin: Boolean = false, val text: Boolean = false, val secret: Boolean = false,
+    val mhz: Boolean = false, // a float field (fixed32 bits) in MHz; 0 = off
+    val read: (Long) -> Long = { it }, // maps the node's value to the one shown and edited
     val max: Int = 64, // text: longest the node accepts, in bytes (*.options max_size minus the terminator)
     val also: Pair<Int, Long>? = null, // another field of the same section to set along with this one
     val visible: (get: (Int, Int) -> Long) -> Boolean = { true },
@@ -66,6 +68,27 @@ private fun duration(s: Long): String = when {
 
 /** Interval choices; [key] (0 = "firmware default") is labeled with what that default is. */
 private fun every(default: Long, vararg secs: Long, key: Long = 0) = listOf(key to string(R.string.default_value, duration(default))) + secs.map { it to duration(it) }
+
+/**
+ * LoRa power limit in dBm by region code (the firmware's regions table). The firmware saves "maximum" (0) as this number,
+ * so a node at its region's limit is shown as "Maximum allowed".
+ */
+val POWER_LIMITS = mapOf(
+    1 to 30L, 2 to 10L, 3 to 27L, 4 to 19L, 5 to 13L, 6 to 30L, 7 to 23L, 8 to 27L, 9 to 20L, 10 to 30L, 11 to 36L, 12 to 27L,
+    13 to 10L, 14 to 10L, 15 to 14L, 16 to 20L, 17 to 27L, 18 to 20L, 19 to 10L, 20 to 14L, 21 to 24L, 22 to 14L, 23 to 10L,
+    24 to 30L, 25 to 30L, 26 to 30L, 29 to 27L, 32 to 27L,
+)
+
+/** "Maximum allowed (27 dBm)", then the fixed levels below the region's limit, plus the node's own level if it's another. */
+private fun powerOptions(): List<Pair<Long, String>> {
+    val limit = POWER_LIMITS[Mesh.region]
+    val now = Mesh.configs[6]?.let { Msg(it).long(10) } ?: 0L
+    val levels = (listOf(10L, 14L, 17L, 20L, 22L, 27L, 30L).filter { limit == null || it < limit } + now).filter { it != 0L && it != limit }
+    return listOf(0L to string(R.string.s_maximum_allowed) + (limit?.let { " ($it dBm)" } ?: "")) + levels.distinct().sorted().map { it to "$it dBm" }
+}
+
+/** Override frequency (LoRaConfig.override_frequency) from its fixed32 bits: "868.919 MHz". */
+private fun mhz(bits: Long) = "${Float.fromBits(bits.toInt())} MHz"
 
 private val BT_WARNING get() = "\n\n" + string(R.string.bt_warning)
 
@@ -92,6 +115,8 @@ val SETTINGS get() = listOf(
         Setting(6, 7, string(R.string.s_region),
             string(R.string.s_the_radio_band_it_has),
             options = REGIONS.map { it.first.toLong() to it.second }),
+        Setting(6, 14, string(R.string.s_frequency_override),
+            string(R.string.s_frequency_override_info), mhz = true),
         Setting(6, 2, string(R.string.s_speed_vs_range),
             string(R.string.s_the_radio_preset_slower_presets),
             options = listOf(0L to string(R.string.s_long_range_fast), 7L to string(R.string.s_long_range_moderate), 9L to string(R.string.s_long_range_turbo),
@@ -103,8 +128,7 @@ val SETTINGS get() = listOf(
             options = listOf(0L to string(R.string.default_hops, 3)) + (1L..7L).map { it to "$it" }),
         Setting(6, 10, string(R.string.s_transmit_power),
             string(R.string.s_how_strongly_the_node_transmits),
-            options = listOf(0L to string(R.string.s_maximum_allowed), 10L to "10 dBm", 14L to "14 dBm", 17L to "17 dBm", 20L to "20 dBm",
-                22L to "22 dBm", 27L to "27 dBm", 30L to "30 dBm")),
+            options = powerOptions(), read = { if (it == POWER_LIMITS[Mesh.region]) 0L else it }),
         Setting(6, 9, string(R.string.s_transmit),
             string(R.string.s_lets_the_radio_send_off), toggle = true),
         Setting(6, 13, string(R.string.s_boosted_receive),
@@ -224,22 +248,23 @@ fun NodeSettingsScreen(onBack: () -> Unit, onUpdate: () -> Unit) {
     val editing = editingKey?.let { k -> SETTINGS.flatMap { it.settings }.find { it.key == k } }
     val resetting = resettingKind?.let { k -> RESETS.find { it.kind == k } }
     val sections = Mesh.configs.mapValues { Msg(it.value) }
-    fun value(s: Setting): Any = edits[s.key] ?: sections[s.section]?.let { if (s.text) it.str(s.field) else it.long(s.field) } ?: if (s.text) "" else 0L
+    fun original(s: Setting): Any = sections[s.section]?.let { if (s.text) it.str(s.field) else s.read(it.long(s.field)) } ?: if (s.text) "" else 0L
+    fun value(s: Setting): Any = edits[s.key] ?: original(s)
     val get = { section: Int, field: Int -> (edits["$section/$field"] ?: sections[section]?.long(field) ?: 0L) as Long }
     fun set(s: Setting, v: Any) {
-        val original = sections[s.section]?.let { if (s.text) it.str(s.field) else it.long(s.field) } ?: if (s.text) "" else 0L
-        if (v == original) edits.remove(s.key) else edits[s.key] = v
+        if (v == original(s)) edits.remove(s.key) else edits[s.key] = v
     }
     val doSave = {
         val changes = HashMap<Int, Pb>()
         SETTINGS.flatMap { it.settings }.filter { it.key in edits }.forEach { s ->
             val pb = changes.getOrPut(s.section) { Pb() }
-            when (val v = edits[s.key]) { is String -> pb.str(s.field, v); is Long -> pb.set(s.field, v) }
+            when (val v = edits[s.key]) { is String -> pb.str(s.field, v); is Long -> if (s.mhz) pb.fixed32(s.field, v) else pb.set(s.field, v) }
             s.also?.let { (f, v) -> pb.set(f, v) }
         }
         // MQTT on and no Wi-Fi or Ethernet to reach it (none, or switched off): only the phone can, whichever switch was flipped.
-        // New region, power untouched: back to "Maximum allowed", as in Mesh.saveRegion.
+        // New region, power or frequency untouched: back to "Maximum allowed" and no override, as in Mesh.saveRegion.
         if ("6/7" in edits && "6/10" !in edits) changes.getOrPut(6) { Pb() }.set(10, 0)
+        if ("6/7" in edits && "6/14" !in edits) changes.getOrPut(6) { Pb() }.fixed32(14, 0)
         if (get(MQTT, 1) == 1L && !(Mesh.hasWifi && get(4, 1) == 1L) && get(4, 6) != 1L && get(MQTT, 9) != 1L) changes.getOrPut(MQTT) { Pb() }.set(9, 1)
         Mesh.saveSettings(changes)
         onBack()
@@ -297,6 +322,7 @@ fun NodeSettingsScreen(onBack: () -> Unit, onUpdate: () -> Unit) {
                             Text(
                                 when {
                                     s.options != null -> s.options.firstOrNull { it.first == v }?.second ?: duration(v as Long)
+                                    s.mhz -> if (v == 0L) stringResource(R.string.s_off) else mhz(v as Long)
                                     s.secret -> if ((v as String).isEmpty()) stringResource(R.string.not_set) else "••••••••"
                                     else -> v.toString().ifEmpty { stringResource(R.string.not_set) }
                                 },
@@ -369,19 +395,26 @@ fun EditDialog(s: Setting, current: Any, onDismiss: () -> Unit, onPick: (Any) ->
         })
         return
     }
-    var text by rememberSaveable { mutableStateOf(if (current == 0L) "" else current.toString()) }
+    var text by rememberSaveable { mutableStateOf(if (current == 0L) "" else if (s.mhz) Float.fromBits((current as Long).toInt()).toString() else current.toString()) }
     val number = s.pin
-    val ok = if (number) text.length == 6 && text.all { it.isDigit() } && text[0] != '0' else text.toByteArray().size <= s.max
+    // MHz: empty = off, else what LoRa chips tune to (sub-GHz or 2.4 GHz); the firmware takes any number and the radio fails on a typo.
+    val freq = text.trim().replace(',', '.').toFloatOrNull()
+    val ok = when {
+        s.mhz -> text.isBlank() || freq != null && (freq in 137f..1020f || freq in 2400f..2500f)
+        number -> text.length == 6 && text.all { it.isDigit() } && text[0] != '0'
+        else -> text.toByteArray().size <= s.max
+    }
     AlertDialog(
         onDismiss,
-        { TextButton({ onPick(if (number) text.toLong() else text) }, enabled = ok) { Text(stringResource(R.string.ok)) } },
+        { TextButton({ onPick(if (s.mhz) (freq ?: 0f).toRawBits().toLong() and 0xFFFFFFFFL else if (number) text.toLong() else text) }, enabled = ok) { Text(stringResource(R.string.ok)) } },
         dismissButton = { TextButton(onDismiss) { Text(stringResource(R.string.cancel)) } },
         title = { Text(s.title) },
         text = {
             OutlinedTextField(
                 text, { text = it }, singleLine = true,
                 visualTransformation = if (s.secret) PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None,
-                keyboardOptions = KeyboardOptions(keyboardType = if (number) KeyboardType.NumberPassword else if (s.secret) KeyboardType.Password else KeyboardType.Text),
+                suffix = if (s.mhz) ({ Text("MHz") }) else null,
+                keyboardOptions = KeyboardOptions(keyboardType = if (s.mhz) KeyboardType.Decimal else if (number) KeyboardType.NumberPassword else if (s.secret) KeyboardType.Password else KeyboardType.Text),
             )
         },
     )

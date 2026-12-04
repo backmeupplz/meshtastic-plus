@@ -1,0 +1,1 @@
+Node-instellingen: zendvermogen toont nu „Maximaal toegestaan (27 dBm)” als je node het maximum van zijn regio gebruikt, en met een eigen frequentie doe je mee met een netwerk dat een eigen frequentie heeft afgesproken.

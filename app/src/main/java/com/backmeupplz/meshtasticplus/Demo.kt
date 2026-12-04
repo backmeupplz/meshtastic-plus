@@ -154,6 +154,9 @@ class DemoLink : Link {
         a.msg(32)?.let { myLong = it.str(2); myShort = it.str(3); restart() } // set_owner
         a.msg(34)?.let { c -> // set_config: merge like protobuf does (later fields win)
             c.fields.keys.forEach { s -> sections[s] = (sections[s] ?: ByteArray(0)) + (c.bytes(s) ?: ByteArray(0)) }
+            // Like the firmware, "maximum" transmit power (0) is saved as the region's limit.
+            val lora = Msg(sections[6]!!)
+            if (lora.long(10) == 0L) sections[6] = sections[6]!! + Pb().set(10, POWER_LIMITS[lora.long(7).toInt()] ?: 30).build()
             if (!inTransaction) restart()
         }
         a.msg(35)?.let { c -> // set_module_config, same merge

@@ -1,0 +1,1 @@
+Ajustes del nodo: la potencia de transmisión ahora muestra «Máximo permitido (27 dBm)» cuando tu nodo usa el máximo de su región, y con una frecuencia personalizada puedes unirte a una red que acordó su propia frecuencia.

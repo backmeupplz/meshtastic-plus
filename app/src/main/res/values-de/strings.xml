@@ -288,6 +288,8 @@
     <string name="s_how_often_the_node_tells">Wie oft der Knoten allen seinen Namen und Schlüssel mitteilt. Andere brauchen das, um deinen Namen anzuzeigen und dir Direktnachrichten zu senden. Häufiger erzeugt mehr Funkverkehr für alle; der Standard passt für die meisten.</string>
     <string name="s_how_often_the_node_wakes">Wie oft der Knoten das GPS zur Positionsbestimmung aufweckt. Seltener spart Akku.</string>
     <string name="s_how_strongly_the_node_transmits">Wie stark der Knoten sendet. „Maximal zulässig“ nutzt die höchste Leistung, die in deiner Region erlaubt ist und die das Board unterstützt. Weniger spart Akku, verringert aber die Reichweite.</string>
+    <string name="s_frequency_override">Eigene Frequenz</string>
+    <string name="s_frequency_override_info">Sendet auf genau dieser Frequenz in MHz statt auf der, die Region und Kanal wählen. Nur nutzen, um einem Netz beizutreten, das sich auf eine eigene Frequenz geeinigt hat: Jeder Knoten darin braucht dieselbe, und sie muss dort erlaubt sein, wo du bist. Leer lassen für die übliche Frequenz. Ein Regionswechsel setzt sie zurück.</string>
     <string name="s_ignore_internet_messages">Internet-Nachrichten ignorieren</string>
     <string name="s_ignores_messages_that_reached_the">Ignoriert Nachrichten, die über MQTT-Gateways aus dem Internet ins Mesh gelangt sind.</string>
     <string name="s_imperial">Imperial</string>

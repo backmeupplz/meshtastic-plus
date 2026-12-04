@@ -288,6 +288,8 @@
     <string name="s_how_often_the_node_tells">Hur ofta noden talar om sitt namn och sin krypteringsnyckel för alla. Andra behöver det för att visa ditt namn och skicka direktmeddelanden till dig. Tätare ger mer radiotrafik för alla; standardvärdet passar de flesta.</string>
     <string name="s_how_often_the_node_wakes">Hur ofta noden väcker GPS:en för att bestämma positionen. Mer sällan sparar batteri.</string>
     <string name="s_how_strongly_the_node_transmits">Hur starkt noden sänder. Högsta tillåtna använder den starkaste effekt som är laglig i din region och som kortet klarar. Lägre sparar batteri men ger kortare räckvidd.</string>
+    <string name="s_frequency_override">Egen frekvens</string>
+    <string name="s_frequency_override_info">Sänder på exakt den här frekvensen i MHz i stället för den som din region och kanal väljer. Använd den bara för att gå med i ett nät som har kommit överens om en egen frekvens: alla noder i det behöver samma, och den måste vara tillåten där du är. Lämna tomt för den vanliga frekvensen. Byter du region rensas den.</string>
     <string name="s_ignore_internet_messages">Ignorera internetmeddelanden</string>
     <string name="s_ignores_messages_that_reached_the">Ignorerar meddelanden som har nått meshen från internet via MQTT-gateways.</string>
     <string name="s_imperial">Imperiskt</string>
