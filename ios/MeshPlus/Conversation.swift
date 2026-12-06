@@ -73,6 +73,9 @@ struct ConversationView: View {
         let text = model.drafts[convo] ?? ""
         let tooLong = text.trimmingCharacters(in: .whitespacesAndNewlines).utf8.count > 200 // firmware text payload limit
         let canSend = mesh.connected && !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !tooLong
+        let title = peer != 0 ? node?.name ?? hexId(peer) : room?.title ?? String(localized: "Room")
+        let subtitle = peer != 0 ? node.map { heard($0, nowMs()) } ?? ""
+            : room?.isPublic != false ? String(localized: "Public room, anyone nearby can read it") : String(localized: "Private room")
         ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(spacing: 4) {
@@ -144,20 +147,27 @@ struct ConversationView: View {
             .background(.bar)
         }
         .navigationBarTitleDisplayMode(.inline)
+        #if targetEnvironment(macCatalyst)
+        // The Mac's window toolbar leaves `.principal` items out and shows the window's title instead.
+        .navigationTitle(title)
+        .background(MacSubtitle(text: subtitle).frame(width: 0, height: 0))
+        #endif
         .toolbar {
+            #if !targetEnvironment(macCatalyst)
             ToolbarItem(placement: .principal) {
                 if peer != 0 {
                     Button { model.sheet = .profile(peer) } label: {
-                        StatusTitle(title: node?.name ?? hexId(peer), subtitle: node.map { heard($0, nowMs()) } ?? "", ok: node?.online(nowMs()) == true)
+                        StatusTitle(title: title, subtitle: subtitle, ok: node?.online(nowMs()) == true)
                     }
                     .foregroundStyle(.primary)
                 } else {
                     VStack(spacing: 1) {
-                        Text(room?.title ?? String(localized: "Room")).font(.headline)
-                        Text(room?.isPublic != false ? String(localized: "Public room, anyone nearby can read it") : String(localized: "Private room")).font(.caption).foregroundStyle(.secondary)
+                        Text(title).font(.headline)
+                        Text(subtitle).font(.caption).foregroundStyle(.secondary)
                     }
                 }
             }
+            #endif
             ToolbarItemGroup(placement: .navigationBarTrailing) {
                 if let room, mesh.mqttOn { // dimmed globe = the room stays off the internet
                     let online = mesh.online(room)
@@ -205,6 +215,9 @@ struct ConversationView: View {
         Button { mesh.toggleMute(convo) } label: {
             mesh.isMuted(convo) ? Label("Unmute", systemImage: "bell") : Label("Mute", systemImage: "bell.slash")
         }
+        #if targetEnvironment(macCatalyst)
+        if peer != 0 { Button { prompt { model.sheet = .profile(peer) } } label: { Label("Node details", systemImage: "info.circle") } } // iOS: tap the title
+        #endif
         if let node {
             Button { mesh.setFavorite(peer, !node.favorite) } label: {
                 Label(node.favorite ? String(localized: "Remove from favorites") : String(localized: "Favorite"), systemImage: node.favorite ? "star.slash" : "star")
@@ -311,3 +324,39 @@ private struct StartAtBottom: ViewModifier {
         }
     }
 }
+
+#if targetEnvironment(macCatalyst)
+/// The window toolbar's subtitle under the title (macOS 26): `navigationSubtitle` doesn't reach it.
+private struct MacSubtitle: UIViewControllerRepresentable {
+    let text: String
+    final class Controller: UIViewController {
+        static weak var last: Controller? // the conversation that set a subtitle last
+        var text = ""
+        private var closed = false
+        private weak var shown: UIViewController?
+        // The first update comes before this controller is in the hierarchy, so it's applied again once it shows.
+        override func viewDidAppear(_ animated: Bool) { super.viewDidAppear(animated); apply() }
+        func apply() {
+            guard #available(macCatalyst 26, *), !closed else { return } // a queued update must not set it after `clear`
+            var screen: UIViewController = self // the screen the navigation controller shows, whose item the toolbar reads
+            while let up = screen.parent, !(up is UINavigationController) { screen = up }
+            guard screen.parent != nil else { return } // not under the navigation controller yet
+            screen.navigationItem.subtitle = text
+            shown = screen
+            Self.last = self
+        }
+        // The empty detail that replaces a closed conversation shares its screen, so it would keep the subtitle.
+        func clear() {
+            closed = true
+            // unless another conversation shows on this screen now (another window has its own)
+            if #available(macCatalyst 26, *), Self.last === self || Self.last?.shown !== shown { shown?.navigationItem.subtitle = nil }
+        }
+    }
+    func makeUIViewController(context: Context) -> Controller { Controller() }
+    func updateUIViewController(_ c: Controller, context: Context) {
+        c.text = text
+        DispatchQueue.main.async { c.apply() }
+    }
+    static func dismantleUIViewController(_ c: Controller, coordinator: ()) { c.clear() }
+}
+#endif

@@ -19,6 +19,15 @@ extension View {
         if #available(iOS 16, *) { contextMenu(menuItems: items) } else { onLongPressGesture(perform: acting) }
     }
 
+    /// Mac: taller sheets than the default form sheet, which cuts long settings off after a few rows. They still shrink to fit a smaller window (macOS 15).
+    @ViewBuilder func macSheetSize() -> some View {
+        #if targetEnvironment(macCatalyst)
+        if #available(macCatalyst 18, *) { frame(idealWidth: 560, idealHeight: 700).presentationSizing(.fitted) } else { self }
+        #else
+        self
+        #endif
+    }
+
     /// Sheets that open half-height and pull up to full height (iOS 16); full height before.
     @ViewBuilder func halfSheet() -> some View {
         if #available(iOS 16, *) { presentationDetents([.medium, .large]) } else { self }

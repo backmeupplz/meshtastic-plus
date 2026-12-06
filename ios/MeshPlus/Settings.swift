@@ -470,7 +470,12 @@ struct BoardCard: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(board?.name ?? String(localized: "Unknown board")).font(.headline)
                 Text(details).font(.subheadline).foregroundStyle(.secondary)
-                Text("To update its firmware, use the web flasher at flasher.meshtastic.org on a computer.")
+                #if targetEnvironment(macCatalyst)
+                let firmware = Text("To update its firmware, use the web flasher at flasher.meshtastic.org.")
+                #else
+                let firmware = Text("To update its firmware, use the web flasher at flasher.meshtastic.org on a computer.")
+                #endif
+                firmware
                     .font(.footnote).foregroundStyle(.secondary).padding(.top, 4)
             }
         }

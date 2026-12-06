@@ -105,14 +105,18 @@ struct HomeView: View {
 
     var body: some View {
         Group {
+            #if targetEnvironment(macCatalyst)
+            split // the node's status sits above its tabs on the Mac; a narrow window collapses it by itself
+            #else
             if width == .regular { split } else { stack }
+            #endif
         }
         .environmentObject(model)
         .modifier(ConversationPrompts(model: model))
         .sheet(item: $model.sheet, onDismiss: { if let convo = model.afterSheet { model.afterSheet = nil; model.open(convo) } }) { s in
             switch s {
-            case .settings: SettingsSheet()
-            case .devices: NavStack { DevicesView() }
+            case .settings: SettingsSheet().macSheetSize()
+            case .devices: NavStack { DevicesView() }.macSheetSize()
             case .newRoom: NewRoomSheet { openFromSheet($0) }
             case .profile(let num): ProfileSheet(num: num) { openFromSheet(convoKey(0, num)) }
             case .invite(let index): if let room = mesh.rooms[index] { InviteSheet(room: room) }
@@ -168,6 +172,10 @@ struct HomeView: View {
     @ViewBuilder private var split: some View {
         let selection = Binding<String?>(get: { model.path.last }, set: { model.path = $0.map { [$0] } ?? [] })
         let list = VStack(spacing: 0) {
+                #if targetEnvironment(macCatalyst)
+                // The Mac's window toolbar leaves `.principal` items out, so the node's status sits above the tabs there.
+                status.buttonStyle(.plain).padding(.bottom, 10)
+                #endif
                 Picker("", selection: $model.tab) {
                     (unread > 0 ? Text("Chats \(unread)") : Text("Chats")).tag(0) // the tab bar's unread badge
                     Text("Nodes").tag(1)
@@ -202,14 +210,18 @@ struct HomeView: View {
         }
     }
 
+    private var status: some View {
+        Button { model.sheet = .devices } label: { StatusTitle(title: mesh.myLong, subtitle: mesh.status, ok: mesh.connected) }
+            .foregroundStyle(.primary).accessibilityHint("Switch device")
+    }
+
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
         ToolbarItem(placement: .navigationBarLeading) {
             Button { model.sheet = .settings } label: { Label("Settings", systemImage: "gearshape").labelStyle(.iconOnly) }
         }
-        ToolbarItem(placement: .principal) {
-            Button { model.sheet = .devices } label: { StatusTitle(title: mesh.myLong, subtitle: mesh.status, ok: mesh.connected) }
-                .foregroundStyle(.primary).accessibilityHint("Switch device")
-        }
+        #if !targetEnvironment(macCatalyst) // the Mac's window toolbar leaves it out: `split` shows it above the tabs
+        ToolbarItem(placement: .principal) { status }
+        #endif
         ToolbarItem(placement: .navigationBarTrailing) { // `if` around a toolbar item needs iOS 16
             if model.tab == 0 { Button { model.sheet = .newRoom } label: { Label("New room", systemImage: "plus").labelStyle(.iconOnly) } }
         }
