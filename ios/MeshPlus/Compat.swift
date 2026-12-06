@@ -13,6 +13,12 @@ extension View {
         }
     }
 
+    /// A message's press-and-hold menu. iOS 15's context menu hides the message for a moment after it closes (seen on an
+    /// iPhone SE), so there a long press opens the same actions as a dialog (`acting`) instead.
+    @ViewBuilder func messageMenu<Items: View>(acting: @escaping () -> Void, @ViewBuilder _ items: () -> Items) -> some View {
+        if #available(iOS 16, *) { contextMenu(menuItems: items) } else { onLongPressGesture(perform: acting) }
+    }
+
     /// Sheets that open half-height and pull up to full height (iOS 16); full height before.
     @ViewBuilder func halfSheet() -> some View {
         if #available(iOS 16, *) { presentationDetents([.medium, .large]) } else { self }

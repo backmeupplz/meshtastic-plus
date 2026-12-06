@@ -17,7 +17,7 @@
     <string name="block_body">Deixará de ver as mensagens desta pessoa e de receber notificações dela. Pode desbloqueá-la nas Definições.</string>
     <string name="block_name">Bloquear %1$s</string>
     <string name="block_title">Bloquear %1$s?</string>
-    <string name="blocked">Bloqueado</string>
+    <string name="blocked">Bloqueados</string>
     <string name="blocked_summary">%1$s · toque para desbloquear</string>
     <string name="bluetooth">Bluetooth</string>
     <string name="bt_warning">Se estiver ligado por Bluetooth, alterar isto pode cortar a ligação; um cabo USB funciona sempre.</string>
@@ -318,7 +318,7 @@
     <string name="s_not_present">Ausente</string>
     <string name="s_nothing">Nada</string>
     <string name="s_off">Desativado</string>
-    <string name="s_ok_to_share_via_internet">Pode partilhar pela internet</string>
+    <string name="s_ok_to_share_via_internet">Partilhar pela internet</string>
     <string name="s_on">Ativado</string>
     <string name="s_pairing">Emparelhamento</string>
     <string name="s_password">Palavra-passe</string>

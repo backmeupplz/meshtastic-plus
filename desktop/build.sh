@@ -30,6 +30,7 @@ install -m 755 target/release/meshplus dist/root/usr/bin/
 install -m 644 meshplus.desktop dist/root/usr/share/applications/
 install -m 644 icon.png dist/root/usr/share/icons/hicolor/256x256/apps/meshplus.png
 summary="Message your friends over Meshtastic radios"
+# Bluetooth needs BlueZ (bluetoothd), only recommended since USB and Wi-Fi work without it.
 # the window and OpenGL libraries the app loads at runtime (X11 or Wayland), which the packages' automatic deps can't see
 gui_debs="libgl1 libegl1 libx11-6 libx11-xcb1 libxcursor1 libxrandr2 libxi6 libxkbcommon0 libxkbcommon-x11-0 libwayland-client0 libwayland-cursor0 libwayland-egl1"
 gui_rpms="libGL.so.1()(64bit) libEGL.so.1()(64bit) libX11.so.6()(64bit) libX11-xcb.so.1()(64bit) libXcursor.so.1()(64bit) libXrandr.so.2()(64bit) libXi.so.6()(64bit) libxkbcommon.so.0()(64bit) libxkbcommon-x11.so.0()(64bit) libwayland-client.so.0()(64bit) libwayland-cursor.so.0()(64bit) libwayland-egl.so.1()(64bit)"
@@ -43,6 +44,7 @@ Version: $version
 Architecture: amd64
 Maintainer: Mesh+ <support@borodutch.com>
 Depends: libc6 (>= 2.35), libgcc-s1, libdbus-1-3, libudev1, $(echo $gui_debs | sed "s/ /, /g")
+Recommends: bluez
 Section: net
 Priority: optional
 Homepage: https://meshplus.app
@@ -63,6 +65,7 @@ Summary: $summary
 License: MIT
 URL: https://meshplus.app
 Requires: $gui_rpms
+Recommends: bluez
 %description
 $about
 %install

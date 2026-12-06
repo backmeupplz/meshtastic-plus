@@ -370,7 +370,7 @@ struct NodeSettingsView: View {
                     }
                     .buttonStyle(.borderedProminent).controlSize(.large).disabled(!mesh.connected)
                 }
-                .padding().background(.bar)
+                .lineLimit(1).minimumScaleFactor(0.7).padding().background(.bar)
             }
         }
         .alert(info?.title ?? "", isPresented: Binding(get: { info != nil }, set: { if !$0 { info = nil } })) {
@@ -466,7 +466,7 @@ struct BoardCard: View {
         let chip = [board?.chip, mesh.firmware.isEmpty ? nil : String(localized: "Firmware \(mesh.firmware)")].compactMap { $0 }.joined(separator: " · ")
         let details = [chip, String(localized: "Node ID \(hexId(mesh.myNum))"), mesh.nodes[mesh.myNum]?.power].compactMap { $0 }.joined(separator: "\n")
         HStack(alignment: .top, spacing: 14) {
-            Image(systemName: "cpu").font(.title2).foregroundStyle(.secondary)
+            Image(systemName: "cpu").font(.title2).foregroundStyle(.secondary).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
                 Text(board?.name ?? String(localized: "Unknown board")).font(.headline)
                 Text(details).font(.subheadline).foregroundStyle(.secondary)

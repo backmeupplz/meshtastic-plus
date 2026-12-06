@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_setting">Про %1$s</string>
+    <string name="about_setting">Докладніше: %1$s</string>
     <string name="add_a_device">Додати пристрій</string>
     <string name="add_device">Додати пристрій</string>
     <string name="add_device_hint">Увімкніть вузол і тримайте його поруч. Уже додані пристрої тут не показано.</string>
@@ -41,7 +41,7 @@
     <string name="connecting_demo">Під’єднання до демовузла…</string>
     <string name="connecting_to">Під’єднання до %1$s…</string>
     <string name="connecting_usb">Підключення через USB: %1$s…</string>
-    <string name="copy">Скопіювати</string>
+    <string name="copy">Копіювати</string>
     <string name="could_not_open_node">Не вдалося відкрити вузол</string>
     <string name="create">Створити</string>
     <string name="create_relay_room">Створити кімнату «Relay»</string>
@@ -58,7 +58,7 @@
     <string name="demo_history_3">Дійшли до другого озера. Мобільного зв’язку тут нуль, а Meshtastic працює 🙂</string>
     <string name="demo_history_4">Прийнято. Вечеря о 7 у таборі.</string>
     <string name="demo_history_5">Ти візьмеш пальник?</string>
-    <string name="demo_sms_room">СМС</string>
+    <string name="demo_sms_room">SMS</string>
     <string name="demo_sms_1">Привіт! У вас там усе гаразд? Уночі обіцяють грозу.</string>
     <string name="demo_sms_2">Усе добре, мамо! Повернемося в табір до дощу 🙂</string>
     <string name="demo_sms_3">Піца в хатинці в суботу? Напишіть, хто йде!</string>
@@ -85,7 +85,7 @@
     <string name="everyone">Усі</string>
     <string name="factory_reset_freeze">Коли зображення на екрані вузла перестане змінюватися, один раз натисніть на ньому кнопку скидання (помилка прошивки, виправлена у 2.8.1).</string>
     <string name="factory_reset_pair_again">Потім знайдіть його нижче й створіть пару з новим PIN-кодом.</string>
-    <string name="factory_reset_sent">Скидання надіслано.</string>
+    <string name="factory_reset_sent">Команду скидання надіслано.</string>
     <string name="factory_reset_sent_unpair">Скидання надіслано. Також видаліть вузол у налаштуваннях Bluetooth телефона.</string>
     <string name="favorite">В обране</string>
     <string name="favorited">В обраному</string>
@@ -102,7 +102,7 @@
     <string name="heard_never">Ще не чутно</string>
     <string name="heard_now">Чутно щойно</string>
     <string name="hops_direct">Напряму</string>
-    <string name="include_prereleases">Показувати попередні версії</string>
+    <string name="include_prereleases">Попередні версії</string>
     <string name="install_version">Встановити %1$s</string>
     <string name="installed_version">Встановлено: %1$s</string>
     <string name="installing_percent">Встановлення… %1$d%%</string>
@@ -111,21 +111,21 @@
     <string name="invite">Запросити</string>
     <string name="invite_body">Будь-хто, хто відсканує цей код, зможе читати кімнату й писати в неї.</string>
     <string name="invite_qr">QR-код запрошення</string>
-    <string name="invite_title">Запрошення до %1$s</string>
+    <string name="invite_title">Запрошення до «%1$s»</string>
     <string name="join">Увійти</string>
     <string name="join_body">Ви зможете читати й писати в цій кімнаті.</string>
     <string name="join_room">Увійти в кімнату</string>
     <string name="join_room_body">Кімнати зашифровано, тому їх не можна переглядати. Відскануйте чийсь QR-код запрошення або вставте посилання.</string>
-    <string name="join_rooms_title">Увійти: %1$s?</string>
+    <string name="join_rooms_title">Увійти в «%1$s»?</string>
     <string name="joined">Ви в кімнаті</string>
     <string name="leave">Вийти</string>
     <string name="leave_room">Вийти з кімнати</string>
     <string name="leave_room_body">Щоб повернутися, знадобиться нове запрошення.</string>
-    <string name="leave_room_title">Вийти з %1$s?</string>
+    <string name="leave_room_title">Вийти з «%1$s»?</string>
     <string name="message">Повідомлення</string>
     <string name="message_options">Дії з повідомленням</string>
-    <string name="message_to">Повідомлення для %1$s</string>
-    <string name="mute">Без звуку</string>
+    <string name="message_to">Повідомлення: %1$s</string>
+    <string name="mute">Вимкнути звук</string>
     <string name="muted">Звук вимкнено</string>
     <string name="name">Ім’я</string>
     <string name="name_body">Так вас бачитимуть усі в мережі.</string>
@@ -182,32 +182,32 @@
     <string name="reconnecting">Повторне підключення…</string>
     <string name="region">Регіон</string>
     <string name="region_anz">Австралія / Нова Зеландія</string>
-    <string name="region_anz_433">Австралія / Нова Зеландія 433 MHz</string>
+    <string name="region_anz_433">Австралія / Нова Зеландія 433 МГц</string>
     <string name="region_body">Ваш вузол мовчить, доки не дізнається, який радіодіапазон дозволено там, де ви перебуваєте. Виберіть діапазон для своєї країни.</string>
     <string name="region_br">Бразилія</string>
     <string name="region_cn">Китай</string>
-    <string name="region_eu_433">Європа та Велика Британія 433 MHz</string>
-    <string name="region_eu_868">Європа та Велика Британія 868 MHz</string>
+    <string name="region_eu_433">Європа та Велика Британія 433 МГц</string>
+    <string name="region_eu_868">Європа та Велика Британія 868 МГц</string>
     <string name="region_in">Індія</string>
     <string name="region_jp">Японія</string>
     <string name="region_kr">Корея</string>
-    <string name="region_kz_433">Казахстан 433 MHz</string>
-    <string name="region_kz_863">Казахстан 863 MHz</string>
-    <string name="region_lora_24">2.4 GHz (увесь світ)</string>
-    <string name="region_my_433">Малайзія 433 MHz</string>
-    <string name="region_my_919">Малайзія 919 MHz</string>
+    <string name="region_kz_433">Казахстан 433 МГц</string>
+    <string name="region_kz_863">Казахстан 863 МГц</string>
+    <string name="region_lora_24">2,4 ГГц (увесь світ)</string>
+    <string name="region_my_433">Малайзія 433 МГц</string>
+    <string name="region_my_919">Малайзія 919 МГц</string>
     <string name="region_np">Непал</string>
-    <string name="region_nz_865">Нова Зеландія 865 MHz</string>
-    <string name="region_ph_433">Філіппіни 433 MHz</string>
-    <string name="region_ph_868">Філіппіни 868 MHz</string>
-    <string name="region_ph_915">Філіппіни 915 MHz</string>
+    <string name="region_nz_865">Нова Зеландія 865 МГц</string>
+    <string name="region_ph_433">Філіппіни 433 МГц</string>
+    <string name="region_ph_868">Філіппіни 868 МГц</string>
+    <string name="region_ph_915">Філіппіни 915 МГц</string>
     <string name="region_ru">Росія</string>
     <string name="region_sg">Сінгапур</string>
     <string name="region_th">Таїланд</string>
     <string name="region_title">Де ви перебуваєте?</string>
     <string name="region_tw">Тайвань</string>
-    <string name="region_ua_433">Україна 433 MHz</string>
-    <string name="region_ua_868">Україна 868 MHz</string>
+    <string name="region_ua_433">Україна 433 МГц</string>
+    <string name="region_ua_868">Україна 868 МГц</string>
     <string name="region_us">США, Канада, Мексика</string>
     <string name="reinstall_version">Перевстановити %1$s</string>
     <string name="relay_consent_body">Поки ретрансляцію ввімкнено, Mesh+:\n\n• читає SMS, що надходять на цей телефон, і публікує їх у «%1$s»;\n• публікує в «%1$s» номер кожного вхідного дзвінка (в Android це називається доступом до журналу викликів);\n• надсилає SMS з номера цього телефона на запит учасників «%1$s».\n\nУсі учасники «%1$s» можуть їх читати. Вони передаються лише через мережу вашого радіо, зашифровані ключем кімнати, і ніколи не потрапляють до нас чи на будь-який сервер. Ретрансляцію можна вимкнути тут будь-коли.</string>
@@ -226,7 +226,7 @@
     <string name="relay_turned_off">Ретрансляцію SMS вимкнено</string>
     <string name="relay_turned_on">Ретрансляцію SMS увімкнено</string>
     <string name="relay_waiting">Очікування телефона-ретранслятора</string>
-    <string name="relay_warning">Будь-який учасник %1$s може читати SMS і дзвінки, що надходять на цей телефон, і надсилати SMS з його номера. Запрошуйте лише тих, кому довіряєте. SMS оплачуються за звичайними тарифами вашого оператора.</string>
+    <string name="relay_warning">Будь-який учасник кімнати %1$s може читати SMS і дзвінки, що надходять на цей телефон, і надсилати SMS з його номера. Запрошуйте лише тих, кому довіряєте. SMS оплачуються за звичайними тарифами вашого оператора.</string>
     <string name="relayed">Передано через мережу</string>
     <string name="remove">Видалити</string>
     <string name="remove_device_ble_body">Він зникне з розділу «Ваші пристрої». Сам вузол не зміниться й залишиться в парі з цим телефоном, а ваші повідомлення збережуться. Щоб знову ним користуватися, знайдіть його через «Додати пристрій».</string>
@@ -244,10 +244,10 @@
     <string name="reset_erase_everything_as_if_it">Стерти все, як на новому</string>
     <string name="reset_erases_everything_on_the_node">Стирає на вузлі все: налаштування, кімнати, список вузлів, ключі шифрування та пари Bluetooth. Для інших він стане новим вузлом. Вузол перезавантажиться й зникне з розділу «Ваші пристрої»: створіть із ним пару знову, як із новим вузлом, за PIN-кодом на його екрані, а потім виберіть регіон та ім’я. Повідомлення на цьому телефоні збережуться.</string>
     <string name="reset_every_setting_goes_back_to">Усі налаштування повернуться до заводських: роль, радіо, регіон, ім’я та приватні кімнати (знадобляться нові запрошення). Вузол збереже ідентифікатор і пару Bluetooth, а повідомлення на цьому телефоні залишаться. Він перезавантажиться, і потрібно буде знову вибрати регіон.</string>
-    <string name="reset_factory_reset">Скидання до заводських</string>
+    <string name="reset_factory_reset">Скидання до заводських налаштувань</string>
     <string name="reset_forget_every_node_it_has">Забути всі почуті вузли; обрані залишаться</string>
     <string name="reset_freeze_note">Прошивка цього вузла зависає під час скидання (виправлено у 2.8.1). Коли зображення на екрані перестане змінюватися, один раз натисніть кнопку скидання, і скидання завершиться. Щоб цього уникнути, спершу оновіть прошивку.</string>
-    <string name="reset_header">Скинути</string>
+    <string name="reset_header">Скидання</string>
     <string name="reset_reset">Скинути</string>
     <string name="reset_reset_settings">Скинути налаштування</string>
     <string name="reset_your_node_forgets_every_other">Ваш вузол забуде всі інші почуті вузли, крім обраних. Вони з’являться знову, щойно їх знову буде чутно. Корисно, коли список заповнений далекими вузлами.</string>
@@ -293,7 +293,7 @@
     <string name="s_frequency_slot">Частотний слот</string>
     <string name="s_frequency_slot_info">Яку з частот вашого регіону використовує вузол, рахуючи з 1. Зазвичай її обирає назва основного каналу. Задавайте лише щоб приєднатися до мережі, яка домовилася про свій слот: у всіх вузлів у ній має бути однаковий. Залиште порожнім для звичайного слота. Зміна регіону його скидає.</string>
     <string name="s_default">Стандартно</string>
-    <string name="s_ignore_internet_messages">Ігнорувати повідомлення з інтернету</string>
+    <string name="s_ignore_internet_messages">Не приймати з інтернету</string>
     <string name="s_ignores_messages_that_reached_the">Ігнорує повідомлення, що потрапили в мережу з інтернету через шлюзи MQTT.</string>
     <string name="s_imperial">Імперська</string>
     <string name="s_known_nodes_only">Лише відомі вузли</string>
@@ -318,7 +318,7 @@
     <string name="s_not_present">Відсутній</string>
     <string name="s_nothing">Нічого</string>
     <string name="s_off">Вимк.</string>
-    <string name="s_ok_to_share_via_internet">Можна передавати через інтернет</string>
+    <string name="s_ok_to_share_via_internet">Пересилання в інтернет</string>
     <string name="s_on">Увімк.</string>
     <string name="s_pairing">Створення пари</string>
     <string name="s_password">Пароль</string>
@@ -335,7 +335,7 @@
     <string name="s_screen">Екран</string>
     <string name="s_screen_timeout">Тайм-аут екрана</string>
     <string name="s_sensor">Датчик</string>
-    <string name="s_share_location_every">Ділитися місцезнаходженням кожні</string>
+    <string name="s_share_location_every">Надсилати позицію кожні</string>
     <string name="s_short_range_fast">Близький, швидкий</string>
     <string name="s_short_range_slow">Близький, повільний</string>
     <string name="s_short_range_turbo">Близький, турбо</string>
@@ -357,7 +357,7 @@
     <string name="s_troubleshooting">Усунення несправностей</string>
     <string name="s_turn_off_on_battery_after">Вимикати на батареї через</string>
     <string name="s_turns_the_screen_upside_down">Перевертає зображення на екрані — для корпусів, у яких плату встановлено навпаки.</string>
-    <string name="s_units">Одиниці виміру</string>
+    <string name="s_units">Система мір</string>
     <string name="s_what_job_this_node_does">Яке завдання вузол виконує в мережі.\n\n• Клієнт: звичайний вибір для вузла, який ви носите з собою й через який спілкуєтеся. Він також ретранслює чужі повідомлення.\n• Клієнт (тихий): не ретранслює. Підходить, якщо поруч уже є інший ваш вузол, який це робить.\n• Клієнт (прихований): поводиться тихо й виходить в ефір лише за потреби — заради приватності або економії батареї.\n• Клієнт-база: домашній вузол, який активно ретранслює для ваших обраних.\n• Роутер / Роутер (пізній): для вузлів на високих, вдало розташованих точках, завдання яких — розширювати мережу. Пізній спершу чекає, поки ретранслюють інші.\n• Трекер / Датчик: насамперед надсилає своє місцезнаходження або показники датчиків.\n• Бюро знахідок: постійно повідомляє своє місцезнаходження, щоб вузол можна було знайти.\n\nРолі роутера можуть вмикати енергозбереження, через яке Bluetooth більшість часу вимкнено.</string>
     <string name="s_whether_the_node_uses_its">Чи використовує вузол свій GPS-модуль. Якщо вимкнути, батарея прослужить значно довше. Виберіть «Відсутній», якщо на платі немає GPS.</string>
     <string name="s_which_messages_this_node_passes">Які повідомлення вузол передає далі для інших.\n\n• Усе: ретранслює все, що чує. Найкращий варіант для мережі й стандартне значення.\n• Усе, без розшифрування: те саме, але без спроб розшифрувати. Для виділених ретрансляторів.\n• Лише локальні кімнати: ігнорує трафік інших мереж, який не може прочитати.\n• Лише відомі вузли: ігнорує вузли, яких немає в його списку вузлів.\n• Лише стандартні повідомлення: пропускає нестандартний трафік програм.\n• Нічого: ніколи не ретранслює. Доступно лише для ролей «Трекер» і «Датчик».</string>
@@ -399,7 +399,7 @@
     <string name="terms_title">Будьте ввічливі в мережі</string>
     <string name="text_number">Написати SMS на %1$s</string>
     <string name="text_phone_number">SMS на номер телефону</string>
-    <string name="the_relay_room">кімнати ретрансляції</string>
+    <string name="the_relay_room">для ретрансляції</string>
     <string name="this_device">цей пристрій</string>
     <string name="today">Сьогодні</string>
     <string name="too_long">Задовге для одного повідомлення</string>
@@ -412,7 +412,7 @@
     <string name="unknown">невідомо</string>
     <string name="unknown_board">Невідома плата</string>
     <string name="unmute">Увімкнути звук</string>
-    <string name="up_to_date">Остання версія · варіанти прошивки</string>
+    <string name="up_to_date">Прошивка актуальна · версії</string>
     <string name="update_cancelled">Оновлення скасовано</string>
     <string name="update_done">Готово! Вузол перезавантажується з версією %1$s.</string>
     <string name="update_from_computer">Оновіть цю плату з комп\'ютера на flasher.meshtastic.org.</string>
@@ -445,10 +445,10 @@
         <item quantity="other">%1$d дня</item>
     </plurals>
     <plurals name="hops_away">
-        <item quantity="one">%1$d перехід від вас</item>
-        <item quantity="few">%1$d переходи від вас</item>
-        <item quantity="many">%1$d переходів від вас</item>
-        <item quantity="other">%1$d переходу від вас</item>
+        <item quantity="one">за %1$d перехід</item>
+        <item quantity="few">за %1$d переходи</item>
+        <item quantity="many">за %1$d переходів</item>
+        <item quantity="other">за %1$d переходу</item>
     </plurals>
     <plurals name="hours">
         <item quantity="one">%1$d година</item>
@@ -483,7 +483,7 @@
     <string name="s_through_this_phone">Через цей телефон</string>
     <string name="s_through_this_phone_info">Використовує інтернет цього телефона замість Wi-Fi вузла. Працює, лише поки Mesh+ під’єднано до вузла.</string>
     <string name="s_server">Сервер</string>
-    <string name="s_server_info">Адреса MQTT-сервера, з :port, якщо порт нестандартний. Залиште порожнім для публічного сервера Meshtastic (mqtt.meshtastic.org). Багато місцевих спільнот мають власний — запитайте у своїй.</string>
+    <string name="s_server_info">Адреса MQTT-сервера, з :порт, якщо порт нестандартний. Залиште порожнім для публічного сервера Meshtastic (mqtt.meshtastic.org). Багато місцевих спільнот мають власний — запитайте у своїй.</string>
     <string name="s_username">Ім’я користувача</string>
     <string name="s_username_info">Лише для власного сервера. Публічному тут нічого не потрібно.</string>
     <string name="s_topic">Топік</string>

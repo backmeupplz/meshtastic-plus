@@ -300,7 +300,7 @@ fun NodeSettingsScreen(onBack: () -> Unit, onUpdate: () -> Unit) {
                     Button(save, Modifier.weight(1f).height(56.dp), enabled = Mesh.connected) {
                         Icon(Icons.Rounded.Check, null)
                         Spacer(Modifier.width(10.dp))
-                        Text(pluralStringResource(R.plurals.save_changes, edits.size, edits.size))
+                        ButtonLabel(pluralStringResource(R.plurals.save_changes, edits.size, edits.size))
                     }
                 }
             }

@@ -128,7 +128,7 @@ final class Mqtt: ObservableObject {
                 i += 1
                 if buffer[i - 1] & 128 == 0 { break }
             }
-            if len > 1 << 20 { return retry(t, session, "packet too big") } // our packets are under 1 KB; don't let a bad server exhaust memory
+            if len > 1 << 20 { return retry(t, session, String(localized: "packet too big")) } // our packets are under 1 KB; don't let a bad server exhaust memory
             guard buffer.count >= i + len else { return }
             let type = buffer[0], body = Array(buffer[i..<i + len])
             buffer.removeFirst(i + len)

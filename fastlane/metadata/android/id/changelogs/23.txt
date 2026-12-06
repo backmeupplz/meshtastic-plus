@@ -1,0 +1,1 @@
+Terjemahan diperbaiki dan dilengkapi di semua bahasa, dengan pemenggalan baris yang lebih rapi di layar kecil. Menutup menu pesan tidak lagi membuat pesan hilang sesaat.

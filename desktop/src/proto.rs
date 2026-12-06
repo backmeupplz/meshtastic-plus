@@ -123,10 +123,11 @@ impl Msg {
     }
 }
 
-/// Position.latitude_i/longitude_i: sfixed32 in 1e-7 degrees. Nodes without a fix send none, or 0,0.
+/// Position.latitude_i/longitude_i: sfixed32 in 1e-7 degrees. Nodes without a fix send none, or 0,0; a broken GPS can send
+/// anything up to ±214°, which would throw the map off the world.
 pub fn lat_lon(p: &Msg) -> Option<(f64, f64)> {
     let (lat, lon) = (p.long(1) as i32 as f64 * 1e-7, p.long(2) as i32 as f64 * 1e-7);
-    (lat != 0.0 || lon != 0.0).then_some((lat, lon))
+    ((lat != 0.0 || lon != 0.0) && lat.abs() <= 90.0 && lon.abs() <= 180.0).then_some((lat, lon))
 }
 
 /// Serial API frame (USB and TCP): 0x94 0xC3, big-endian length, protobuf.
@@ -196,6 +197,16 @@ mod tests {
         assert_eq!(m.long(9), -1);
         assert_eq!(m.msg(4).unwrap().long(1), 1);
         assert!(Msg::parse(&[0x0A, 0x05, 1]).is_none()); // truncated
+    }
+
+    #[test]
+    fn positions() {
+        let pos = |lat: i64, lon: i64| lat_lon(&Msg::parse(&Pb::default().fixed32(1, lat).fixed32(2, lon).build()).unwrap());
+        let (lat, lon) = pos(525_000_000, -1_000_000).unwrap();
+        assert!((lat - 52.5).abs() < 1e-9 && (lon + 0.1).abs() < 1e-9);
+        assert_eq!(pos(0, 0), None); // no fix
+        assert_eq!(pos(1_200_000_000, 0), None); // 120°: broken GPS
+        assert_eq!(pos(0, 2_000_000_000), None);
     }
 
     #[test]

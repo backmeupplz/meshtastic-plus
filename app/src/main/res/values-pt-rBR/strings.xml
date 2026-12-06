@@ -17,7 +17,7 @@
     <string name="block_body">Você não verá as mensagens dessa pessoa nem receberá notificações dela. É possível desbloquear em Configurações.</string>
     <string name="block_name">Bloquear %1$s</string>
     <string name="block_title">Bloquear %1$s?</string>
-    <string name="blocked">Bloqueado</string>
+    <string name="blocked">Bloqueados</string>
     <string name="blocked_summary">%1$s · toque para desbloquear</string>
     <string name="bluetooth">Bluetooth</string>
     <string name="bt_warning">Se você estiver conectado via Bluetooth, alterar isto pode derrubar a conexão; um cabo USB sempre funciona.</string>
@@ -37,7 +37,7 @@
     <string name="connect_first">Conecte-se ao nó primeiro, via Bluetooth ou cabo USB.</string>
     <string name="connect_usb">Conectar com cabo USB</string>
     <string name="connected">Conectado</string>
-    <string name="connected_over">Conectado via %1$s · toque para trocar</string>
+    <string name="connected_over">Conectado: %1$s · toque para trocar</string>
     <string name="connecting_demo">Conectando ao nó de demonstração…</string>
     <string name="connecting_to">Conectando a %1$s…</string>
     <string name="connecting_usb">Conectando a %1$s via USB…</string>
@@ -318,7 +318,7 @@
     <string name="s_not_present">Ausente</string>
     <string name="s_nothing">Nada</string>
     <string name="s_off">Desativado</string>
-    <string name="s_ok_to_share_via_internet">Pode compartilhar pela internet</string>
+    <string name="s_ok_to_share_via_internet">Compartilhar pela internet</string>
     <string name="s_on">Ativado</string>
     <string name="s_pairing">Pareamento</string>
     <string name="s_password">Senha</string>
@@ -418,7 +418,7 @@
     <string name="update_from_computer">Atualize esta placa em um computador pelo flasher.meshtastic.org.</string>
     <string name="update_to">Atualizar para %1$s</string>
     <string name="updating_firmware">Atualizando firmware…</string>
-    <string name="usb_cable">cabo USB</string>
+    <string name="usb_cable">Cabo USB</string>
     <string name="usb_error">Erro de USB: %1$s</string>
     <string name="usb_keep_plugged">Mantenha o cabo conectado e o app aberto. Isso leva cerca de um minuto.</string>
     <string name="usb_permission_denied">Permissão de USB negada</string>

@@ -17,7 +17,7 @@
     <string name="block_body">لن ترى رسائله ولن تصلك إشعارات منه. يمكنك إلغاء حظره من الإعدادات.</string>
     <string name="block_name">حظر %1$s</string>
     <string name="block_title">حظر %1$s؟</string>
-    <string name="blocked">محظور</string>
+    <string name="blocked">المحظورون</string>
     <string name="blocked_summary">%1$s · اضغط لإلغاء الحظر</string>
     <string name="bluetooth">Bluetooth</string>
     <string name="bt_warning">إذا كنت متصلًا عبر Bluetooth، فقد يؤدي تغيير هذا الإعداد إلى قطع الاتصال، أما كابل USB فيعمل دائمًا.</string>

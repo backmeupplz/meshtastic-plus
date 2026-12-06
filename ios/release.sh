@@ -36,7 +36,8 @@ mac_entitlements() {
 # certificate (DEVID_P12: base64 .p12 with its chain, DEVID_P12_PASSWORD) in a throwaway keychain, notarized and stapled.
 # DMG_ONLY=1 makes just this, from the build/mac.xcarchive of an earlier (ONLY=mac) run.
 dmg() {
-  local kc=$PWD/build/devid.keychain-db id
+  local id
+  kc=$PWD/build/devid.keychain-db # global: the EXIT trap runs after this returns
   security delete-keychain "$kc" 2> /dev/null || true
   security create-keychain -p "" "$kc" && security set-keychain-settings "$kc" && security unlock-keychain -p "" "$kc"
   trap 'security delete-keychain "$kc" 2> /dev/null || true' EXIT
@@ -44,8 +45,20 @@ dmg() {
   security import build/devid.p12 -k "$kc" -P "$DEVID_P12_PASSWORD" -T /usr/bin/codesign > /dev/null
   rm build/devid.p12
   security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "" "$kc" > /dev/null
+  security find-identity -p codesigning "$kc" | grep 'Developer ID Application' > /dev/null ||
+    { echo "error: no Developer ID Application identity in DEVID_P12"; return 1; }
+  # codesign looks for the certificate's issuer, Apple's Developer ID G2 intermediate, only in the keychain search list,
+  # which for the CI runner (a launchd daemon, so the system session) is just System.keychain: the copy in the p12
+  # doesn't count. The intermediate has to be installed there once per Mac (a developer's login keychain usually has it).
   id=$(security find-identity -v -p codesigning "$kc" | awk -F'"' '/Developer ID Application/ {print $2; exit}')
-  [ -n "$id" ] || { echo "error: no Developer ID Application identity in DEVID_P12"; return 1; }
+  [ -n "$id" ] || {
+    security find-identity -p codesigning "$kc" | grep 'Developer ID Application' || true # the reason, e.g. CSSMERR_TP_NOT_TRUSTED
+    echo "error: the Developer ID certificate isn't valid here: expired, or Apple's Developer ID G2 intermediate isn't on"
+    echo "the keychain search list (on the CI runner, System.keychain). To install the intermediate once (as an admin):"
+    echo "  curl -fsSO https://www.apple.com/certificateauthority/DeveloperIDG2CA.cer"
+    echo "  sudo security add-certificates -k /Library/Keychains/System.keychain DeveloperIDG2CA.cer"
+    return 1
+  }
   rm -rf build/dmg build/meshplus-macos.dmg && mkdir build/dmg
   ditto build/mac.xcarchive/Products/Applications/MeshPlus.app "build/dmg/Mesh+.app"
   codesign -f -s "$id" --keychain "$kc" -o runtime --timestamp --entitlements mac.entitlements "build/dmg/Mesh+.app"

@@ -371,7 +371,8 @@ struct ProfileSheet: View {
         let n = mesh.nodes[num] ?? Node(num: num)
         let blocked = mesh.blocked.contains(num)
         let now = nowMs()
-        VStack(alignment: .leading, spacing: 10) {
+        // Scrolls rather than squeezing its text in the half-height sheet (long translations, big text, small phones).
+        ScrollView { VStack(alignment: .leading, spacing: 10) {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(n.name).font(.title2.weight(.semibold))
@@ -400,7 +401,7 @@ struct ProfileSheet: View {
                 }
                 .buttonStyle(.bordered).disabled(!mesh.connected)
             }
-            .controlSize(.large).padding(.top, 14)
+            .controlSize(.large).lineLimit(1).minimumScaleFactor(0.7).padding(.top, 14)
             Button(role: blocked ? nil : .destructive) { if blocked { mesh.setBlocked(num, false) } else { blockAndTell(num) } } label: {
                 Label(blocked ? String(localized: "Unblock") : String(localized: "Block"), systemImage: "hand.raised").frame(maxWidth: .infinity)
             }
@@ -409,7 +410,7 @@ struct ProfileSheet: View {
                  : String(localized: "Blocking hides their messages and DMs on this phone, stops their notifications and tells the developer so they can review them."))
                 .font(.footnote).foregroundStyle(.secondary)
         }
-        .padding(24)
+        .padding(24) }
         .halfSheet()
     }
 }
@@ -542,7 +543,7 @@ struct NewRoomSheet: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        ScrollView { VStack(alignment: .leading, spacing: 8) {
             Text("Create a room").font(.title2.weight(.semibold))
             Text("Private and encrypted. Only people you invite can read it.").foregroundStyle(.secondary)
             HStack {
@@ -567,10 +568,10 @@ struct NewRoomSheet: View {
                         .buttonStyle(.bordered).controlSize(.large)
                 }
             }
-            .padding(.top, 4)
+            .lineLimit(1).minimumScaleFactor(0.7).padding(.top, 4)
             if !error.isEmpty { Text(error).foregroundStyle(.red).padding(.top, 8) }
         }
-        .padding(24)
+        .padding(24) }
         .halfSheet()
         .sheet(isPresented: $scanning) {
             NavStack {
@@ -616,7 +617,7 @@ struct InviteSheet: View {
                 Button { UIPasteboard.general.string = link } label: { Label("Copy", systemImage: "doc.on.doc").frame(maxWidth: .infinity) }
                     .buttonStyle(.bordered)
             }
-            .controlSize(.large)
+            .controlSize(.large).lineLimit(1).minimumScaleFactor(0.7)
         }
         .padding(24)
     }

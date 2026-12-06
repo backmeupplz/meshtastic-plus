@@ -37,7 +37,7 @@
     <string name="connect_first">Hãy kết nối với node trước, qua Bluetooth hoặc cáp USB.</string>
     <string name="connect_usb">Kết nối bằng cáp USB</string>
     <string name="connected">Đã kết nối</string>
-    <string name="connected_over">Đã kết nối qua %1$s · chạm để chuyển</string>
+    <string name="connected_over">Đã kết nối: %1$s · chạm để chuyển</string>
     <string name="connecting_demo">Đang kết nối với node demo…</string>
     <string name="connecting_to">Đang kết nối với %1$s…</string>
     <string name="connecting_usb">Đang kết nối với %1$s qua USB…</string>
@@ -101,7 +101,7 @@
     <string name="heard_ago">Nghe thấy %1$s</string>
     <string name="heard_never">Chưa từng nghe thấy</string>
     <string name="heard_now">Vừa nghe thấy</string>
-    <string name="hops_direct">Riêng tư</string>
+    <string name="hops_direct">Trực tiếp</string>
     <string name="include_prereleases">Bao gồm bản phát hành trước</string>
     <string name="install_version">Cài %1$s</string>
     <string name="installed_version">Đã cài: %1$s</string>
@@ -418,7 +418,7 @@
     <string name="update_from_computer">Cập nhật bo mạch này từ máy tính tại flasher.meshtastic.org.</string>
     <string name="update_to">Cập nhật lên %1$s</string>
     <string name="updating_firmware">Đang cập nhật firmware…</string>
-    <string name="usb_cable">cáp USB</string>
+    <string name="usb_cable">Cáp USB</string>
     <string name="usb_error">Lỗi USB: %1$s</string>
     <string name="usb_keep_plugged">Giữ cáp cắm và ứng dụng mở. Quá trình này mất khoảng một phút.</string>
     <string name="usb_permission_denied">Quyền USB bị từ chối</string>

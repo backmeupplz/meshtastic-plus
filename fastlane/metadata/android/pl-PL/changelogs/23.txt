@@ -1,0 +1,1 @@
+Poprawione i uzupełnione tłumaczenia we wszystkich językach oraz lepsze łamanie tekstu na małych ekranach. Zamknięcie menu wiadomości nie sprawia już, że wiadomość na chwilę znika.

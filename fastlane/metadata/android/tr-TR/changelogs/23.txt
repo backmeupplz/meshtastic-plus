@@ -1,0 +1,1 @@
+Tüm dillerde çeviriler düzeltildi ve tamamlandı, küçük ekranlarda satır kaydırma iyileşti. Bir mesajın menüsünü kapatmak artık mesajı bir anlığına kaybettirmiyor.

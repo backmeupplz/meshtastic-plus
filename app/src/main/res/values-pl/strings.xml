@@ -17,7 +17,7 @@
     <string name="block_body">Nie zobaczysz wiadomości tej osoby ani nie dostaniesz od niej powiadomień. Możesz ją odblokować w Ustawieniach.</string>
     <string name="block_name">Zablokuj: %1$s</string>
     <string name="block_title">Zablokować: %1$s?</string>
-    <string name="blocked">Zablokowany</string>
+    <string name="blocked">Zablokowani</string>
     <string name="blocked_summary">%1$s · stuknij, aby odblokować</string>
     <string name="bluetooth">Bluetooth</string>
     <string name="bt_warning">Jeśli łączysz się przez Bluetooth, ta zmiana może zerwać połączenie; kabel USB działa zawsze.</string>

@@ -17,7 +17,7 @@
     <string name="block_body">Du ser inte personens meddelanden och får inga notiser från hen. Du kan avblockera personen i Inställningar.</string>
     <string name="block_name">Blockera %1$s</string>
     <string name="block_title">Blockera %1$s?</string>
-    <string name="blocked">Blockerad</string>
+    <string name="blocked">Blockerade</string>
     <string name="blocked_summary">%1$s · tryck för att avblockera</string>
     <string name="bluetooth">Bluetooth</string>
     <string name="bt_warning">Om du är ansluten via Bluetooth kan anslutningen brytas när du ändrar detta; en USB-kabel fungerar alltid.</string>

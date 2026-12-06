@@ -1,0 +1,1 @@
+Đã sửa và bổ sung bản dịch cho mọi ngôn ngữ, xuống dòng gọn hơn trên màn hình nhỏ. Đóng menu của tin nhắn không còn làm tin nhắn biến mất trong giây lát.

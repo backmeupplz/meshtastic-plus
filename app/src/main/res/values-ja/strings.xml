@@ -101,7 +101,7 @@
     <string name="heard_ago">最終受信 %1$s</string>
     <string name="heard_never">未受信</string>
     <string name="heard_now">たった今受信</string>
-    <string name="hops_direct">ダイレクト</string>
+    <string name="hops_direct">直接</string>
     <string name="include_prereleases">プレリリースを含める</string>
     <string name="install_version">%1$sをインストール</string>
     <string name="installed_version">インストール済み: %1$s</string>
