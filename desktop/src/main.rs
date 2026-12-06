@@ -17,6 +17,8 @@ use std::sync::{Arc, mpsc};
 use std::time::Instant;
 
 const GREEN: Color32 = Color32::from_rgb(0x2E, 0x9E, 0x4F);
+// your messages, under white text: the phone app's bubble colors
+const FILL: [Color32; 2] = [Color32::from_rgb(0x1F, 0x8A, 0x43), Color32::from_rgb(0x1E, 0x6E, 0x3A)]; // light, dark
 const MAX_TEXT: usize = 200; // bytes a Meshtastic text message can carry
 const SUPPORT: &str = "support@borodutch.com";
 
@@ -76,10 +78,20 @@ struct App {
 
 impl App {
     fn new(ctx: &egui::Context) -> App {
-        ctx.all_styles_mut(|s| {
-            s.visuals.selection.bg_fill = GREEN;
-            s.visuals.hyperlink_color = GREEN;
-        });
+        // The selected chat or tab, selected text, and (the stroke) a focused field's outline: white on a field would vanish,
+        // so the light theme's is dark green on pale green. egui's text is gray on both themes: near black and near white
+        // read better
+        let light = (Color32::from_rgb(0xD5, 0xEC, 0xDC), Color32::from_rgb(0x15, 0x5E, 0x2E));
+        for (t, (fill, on), text) in [(egui::Theme::Light, light, 30), (egui::Theme::Dark, (FILL[1], Color32::WHITE), 230)] {
+            ctx.style_mut_of(t, |s| {
+                s.visuals.selection.bg_fill = fill;
+                s.visuals.selection.stroke.color = on;
+                s.visuals.hyperlink_color = GREEN;
+                s.visuals.widgets.noninteractive.fg_stroke.color = Color32::from_gray(text);
+                s.visuals.widgets.inactive.fg_stroke.color = Color32::from_gray(text);
+                s.text_styles.insert(egui::TextStyle::Small, egui::FontId::proportional(10.5)); // 9 is hard to read
+            });
+        }
         let (tx, events) = mpsc::channel();
         let repaint = ctx.clone();
         let sink: links::Sink = Arc::new(move |e| {
@@ -88,6 +100,7 @@ impl App {
         });
         let mesh = Mesh::new(sink.clone());
         ctx.set_theme(theme(mesh.theme()));
+        ctx.set_zoom_factor(mesh.zoom()); // Ctrl + and Ctrl - change it
         App {
             mesh, events, sink, ports: vec![], ports_at: None, found: vec![], scanning: None,
             scan_note: String::new(), address: String::new(), nodes_tab: false, open: None, draft: String::new(),
@@ -409,8 +422,13 @@ impl App {
                     let text = if self.mesh.filter() { clean(&m.text) } else { m.text.clone() };
                     let layout = if m.mine { Layout::top_down(Align::Max) } else { Layout::top_down(Align::Min) };
                     ui.with_layout(layout, |ui| {
+                        if m.mine { // white on green, selected text a darker green
+                            ui.visuals_mut().override_text_color = Some(Color32::WHITE);
+                            ui.visuals_mut().selection.bg_fill = Color32::from_black_alpha(90);
+                            ui.visuals_mut().selection.stroke.color = Color32::WHITE;
+                        }
                         egui::Frame::new()
-                            .fill(if m.mine { GREEN.gamma_multiply(0.35) } else { ui.visuals().faint_bg_color })
+                            .fill(if m.mine { FILL[ui.visuals().dark_mode as usize] } else { ui.visuals().faint_bg_color })
                             .corner_radius(10.0)
                             .inner_margin(egui::Margin::symmetric(10, 6))
                             .show(ui, |ui| {
@@ -426,9 +444,9 @@ impl App {
                                     ui.label(RichText::new(time(m.time)).weak().small());
                                     if m.mine {
                                         if m.status == "✗" {
-                                            if ui.small_button(format!("✗ {}", tr("Not sent, retry"))).clicked() { self.mesh.retry(&m); }
+                                            if ui.add(egui::Button::new(format!("✗ {}", tr("Not sent, retry"))).small().fill(Color32::from_black_alpha(60))).clicked() { self.mesh.retry(&m); }
                                         } else {
-                                            ui.label(RichText::new(&m.status).small().color(GREEN));
+                                            ui.label(RichText::new(&m.status).small());
                                         }
                                     }
                                 });
@@ -702,6 +720,8 @@ impl eframe::App for App {
         self.pump();
         self.pin_dialog(ui.ctx());
         ui.ctx().request_repaint_after(std::time::Duration::from_secs(1));
+        let zoom = ui.ctx().zoom_factor();
+        if zoom != self.mesh.zoom() { self.mesh.set_zoom(zoom); }
         if !self.mesh.ready || !self.mesh.active {
             if self.mesh.region <= 0 { self.region = suggested_region(); }
             egui::CentralPanel::default().show(ui, |ui| egui::ScrollArea::vertical().show(ui, |ui| self.connect_screen(ui)));

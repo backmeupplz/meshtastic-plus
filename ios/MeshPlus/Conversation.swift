@@ -61,6 +61,7 @@ struct ConversationView: View {
     @State private var instance = UUID()
     @State private var lastShown = false // the newest message's bubble is on screen
     @State private var tapClosed = false // a tap on the messages is closing the keyboard
+    @State private var more = false // iOS 15: the ⋯ actions are showing
 
     private var peer: Int64 { convo.hasPrefix("dm:") ? Int64(convo.dropFirst(3)) ?? 0 : 0 }
     private var channel: Int { convo.hasPrefix("ch:") ? Int(convo.dropFirst(3)) ?? 0 : 0 }
@@ -167,27 +168,17 @@ struct ConversationView: View {
                     .disabled(!mesh.connected)
                 }
                 if room != nil { Button { model.sheet = .invite(channel) } label: { Label("Invite", systemImage: "qrcode").labelStyle(.iconOnly) } }
-                Menu {
-                    Button { mesh.toggleMute(convo) } label: {
-                        mesh.isMuted(convo) ? Label("Unmute", systemImage: "bell") : Label("Mute", systemImage: "bell.slash")
-                    }
-                    if let node {
-                        Button { mesh.setFavorite(peer, !node.favorite) } label: {
-                            Label(node.favorite ? String(localized: "Remove from favorites") : String(localized: "Favorite"), systemImage: node.favorite ? "star.slash" : "star")
-                        }
-                        .disabled(!mesh.connected)
-                    }
-                    if peer != 0 {
-                        Button(role: .destructive) { blockAndTell(peer); model.blocked = true; model.close(convo) } label: {
-                            Label("Block \(mesh.nameOf(peer))", systemImage: "hand.raised")
-                        }
-                    }
-                    if let room, !room.primary {
-                        Button(role: .destructive) { model.leaving = room.index } label: { Label("Leave room", systemImage: "rectangle.portrait.and.arrow.right") }
-                    }
-                } label: { Image(systemName: "ellipsis.circle") }
-                    .accessibilityLabel("More")
+                // iOS 15 opens a toolbar menu with a lag (seen on an iPhone SE): there it's a dialog with the same actions
+                if #available(iOS 16, *) {
+                    Menu { moreActions(room, node) } label: { Image(systemName: "ellipsis.circle") }.accessibilityLabel("More")
+                } else {
+                    Button { more = true } label: { Image(systemName: "ellipsis.circle") }.accessibilityLabel("More")
+                }
             }
+        }
+        .confirmationDialog("", isPresented: $more, titleVisibility: .hidden) {
+            moreActions(room, node)
+            Button("Cancel", role: .cancel) {}
         }
         .onAppear {
             mesh.markRead(convo)
@@ -202,6 +193,31 @@ struct ConversationView: View {
             // Folding takes the keyboard from the outgoing composer too, and that isn't the user closing it: forget it
             // only if no other composer came in meanwhile.
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { if model.composer == me && model.focused == convo { model.focused = nil } }
+        }
+    }
+
+    /// The ⋯ button's actions.
+    @ViewBuilder private func moreActions(_ room: Room?, _ node: Node?) -> some View {
+        // iOS 15's dialog is still closing when they run: their prompts wait for it, or they wouldn't show
+        let prompt = { (show: @escaping () -> Void) in
+            if #available(iOS 16, *) { show() } else { DispatchQueue.main.asyncAfter(deadline: .now() + 0.4, execute: show) }
+        }
+        Button { mesh.toggleMute(convo) } label: {
+            mesh.isMuted(convo) ? Label("Unmute", systemImage: "bell") : Label("Mute", systemImage: "bell.slash")
+        }
+        if let node {
+            Button { mesh.setFavorite(peer, !node.favorite) } label: {
+                Label(node.favorite ? String(localized: "Remove from favorites") : String(localized: "Favorite"), systemImage: node.favorite ? "star.slash" : "star")
+            }
+            .disabled(!mesh.connected)
+        }
+        if peer != 0 {
+            Button(role: .destructive) { blockAndTell(peer); model.close(convo); prompt { model.blocked = true } } label: {
+                Label("Block \(mesh.nameOf(peer))", systemImage: "hand.raised")
+            }
+        }
+        if let room, !room.primary {
+            Button(role: .destructive) { prompt { model.leaving = room.index } } label: { Label("Leave room", systemImage: "rectangle.portrait.and.arrow.right") }
         }
     }
 }

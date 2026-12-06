@@ -150,7 +150,12 @@ struct Store {
     blocked: Vec<i64>, // nodes whose messages are hidden, on every node of yours
     #[serde(default)]
     theme: u8, // 0 follows the system, 1 light, 2 dark
+    #[serde(default)]
+    zoom: f32, // 0: ZOOM
 }
+
+/// egui's own text is smaller than other apps' (tester feedback), so everything starts bigger.
+const ZOOM: f32 = 1.25;
 
 fn yes() -> bool {
     true
@@ -578,6 +583,15 @@ impl Mesh {
 
     pub fn set_theme(&mut self, theme: u8) {
         self.store.theme = theme;
+        self.save();
+    }
+
+    pub fn zoom(&self) -> f32 {
+        if self.store.zoom > 0.0 { self.store.zoom } else { ZOOM }
+    }
+
+    pub fn set_zoom(&mut self, zoom: f32) {
+        self.store.zoom = zoom;
         self.save();
     }
 

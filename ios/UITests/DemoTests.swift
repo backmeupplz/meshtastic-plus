@@ -58,6 +58,13 @@ final class DemoTests: XCTestCase {
         XCTAssert(shows(app.staticTexts["On my way"]))
         XCTAssert(shows(app.staticTexts["Got it 👍"], 10)) // the demo node answers
 
+        // The ⋯ button mutes the room (a menu; a dialog on iOS 15)
+        app.buttons["More"].tap()
+        app.buttons["Mute"].tap()
+        app.buttons["More"].tap()
+        XCTAssert(shows(app.buttons["Unmute"]))
+        app.buttons["Unmute"].tap()
+
         app.hideKeyboard(above: "Got it 👍") // on short screens (iPhone Duo's cover display) it covers Maya's message
         maya.press(forDuration: 1.2)
         XCTAssert(shows(app.buttons["Report"]))

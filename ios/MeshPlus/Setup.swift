@@ -89,11 +89,12 @@ struct DeviceRows: View {
                 }
             }
         }
+        // `presenting` hands the device to Remove: dismissing the alert can clear `removing` before the action runs (iOS 15)
         .alert(removing.map { $0.name.isEmpty ? String(localized: "Remove this device?") : String(localized: "Remove \($0.name)?") } ?? "",
-               isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } })) {
-            Button("Remove", role: .destructive) { if let r = removing { mesh.forgetSaved(r.key) }; removing = nil }
-            Button("Cancel", role: .cancel) { removing = nil }
-        } message: {
+               isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }), presenting: removing) { d in
+            Button("Remove", role: .destructive) { mesh.forgetSaved(d.key) }
+            Button("Cancel", role: .cancel) {}
+        } message: { _ in
             Text("It disappears from Your devices. The node itself isn't changed, it stays paired with this phone, and your messages stay. To use it again, find it with Add device.")
         }
     }
