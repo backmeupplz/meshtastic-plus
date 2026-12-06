@@ -204,14 +204,14 @@ struct HomeView: View {
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
         ToolbarItem(placement: .navigationBarLeading) {
-            Button { model.sheet = .settings } label: { Image(systemName: "gearshape") }.accessibilityLabel("Settings")
+            Button { model.sheet = .settings } label: { Label("Settings", systemImage: "gearshape").labelStyle(.iconOnly) }
         }
         ToolbarItem(placement: .principal) {
             Button { model.sheet = .devices } label: { StatusTitle(title: mesh.myLong, subtitle: mesh.status, ok: mesh.connected) }
                 .foregroundStyle(.primary).accessibilityHint("Switch device")
         }
         ToolbarItem(placement: .navigationBarTrailing) { // `if` around a toolbar item needs iOS 16
-            if model.tab == 0 { Button { model.sheet = .newRoom } label: { Image(systemName: "plus") }.accessibilityLabel("New room") }
+            if model.tab == 0 { Button { model.sheet = .newRoom } label: { Label("New room", systemImage: "plus").labelStyle(.iconOnly) } }
         }
     }
 }

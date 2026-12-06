@@ -7,14 +7,17 @@ extension XCUIApplication {
     /// An exact label wins: in Indonesian and Vietnamese, Nodes is "Node", which the "Node Demo" device row also starts with.
     func tab(_ name: String) {
         let exact = buttons.matching(NSPredicate(format: "label == %@", name)).firstMatch
-        (exact.exists ? exact : buttons.matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch).tap()
+        (exact.exists ? exact : buttons.matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch).hit()
     }
 
     /// Hides the keyboard in a conversation: tapping its date tag (`today`, in the app's language) does, or, when big text
     /// or a short screen pushed that off screen, dragging the messages (the one containing `text`) down.
     func hideKeyboard(above text: String, today label: String = "Today") {
         let today = staticTexts[label]
-        if today.exists && today.isHittable { today.tap() } else { scrollViews.containing(.staticText, identifier: text).firstMatch.swipeDown() }
+        if today.exists && today.isHittable { return today.hit() }
+        #if !targetEnvironment(macCatalyst) // no keyboard pushes it off screen on the Mac, and swipes there are touches (see hit())
+        scrollViews.containing(.staticText, identifier: text).firstMatch.swipeDown()
+        #endif
     }
 
     /// Whether the screen shows the bubble of the incoming message `text` where its accessibility frame says, ending above
@@ -63,6 +66,18 @@ extension XCUIApplication {
     func backToList() {
         guard !segmentedControls.firstMatch.exists else { return }
         let back = buttons["BackButton"].firstMatch // the navigation bar's, or the floating one on Duo's cover display
-        (back.exists ? back : navigationBars.buttons.element(boundBy: 0)).tap()
+        (back.exists ? back : navigationBars.buttons.element(boundBy: 0)).hit()
+    }
+}
+
+extension XCUIElement {
+    /// A tap, or on the Mac a click: Mac Catalyst taps are touches from a virtual HID device, which a Mac without a
+    /// touch-capable display (this one's VNC screen) can't create, so they never arrive
+    func hit() {
+        #if targetEnvironment(macCatalyst)
+        click()
+        #else
+        tap()
+        #endif
     }
 }

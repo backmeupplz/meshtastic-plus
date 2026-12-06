@@ -62,7 +62,7 @@ struct RootView: View {
             }
         }
         #if targetEnvironment(macCatalyst)
-        // UI tests: one window size for every Mac store screenshot (2560x1600 pixels on a Retina display)
+        // UI tests: one window size for every Mac store screenshot (2560x1600 pixels on a Retina display, 1280x800 on a 1x one, which compose.py scales up)
         .onAppear {
             guard CommandLine.arguments.contains("-uitest") else { return }
             for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {

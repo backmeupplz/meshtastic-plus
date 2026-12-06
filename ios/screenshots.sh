@@ -16,7 +16,9 @@ OUT="$(mkdir -p "${OUT:-store-shots}" && cd "${OUT:-store-shots}" && pwd)"
 DATA="${DERIVED_DATA:-build-shots}"
 if [ "$DEVICE" = mac ]; then
   DEST="platform=macOS,variant=Mac Catalyst"
-  set -- CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER=
+  automationmodetool | grep -q "DOES NOT REQUIRE" ||
+    { echo "UI tests on the Mac need Automation Mode: sudo automationmodetool enable-automationmode-without-authentication" >&2; exit 1; }
+  set -- CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= ENABLE_HARDENED_RUNTIME=NO # library validation refuses ad hoc test bundles
   export TEST_RUNNER_SHOTS_ARGS="-theme <integer>2</integer> $TEST_RUNNER_SHOTS_ARGS" # the app's own dark theme, leaving the Mac's alone
   BOX="$HOME/Library/Containers/com.borodutch.meshplus.uitests.xctrunner/Data/shots" # the sandboxed test runner can only write here
 else

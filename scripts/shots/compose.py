@@ -96,8 +96,10 @@ def leading(locale, normal):
 
 def shot_frame(target, locale, rtl, caption, img):
     W, H, _, _ = TARGETS[target]
+    fill = ''
     if W > H:  # the Mac's landscape window: sized from the height
         m, cap, fs, radius = round(H * 0.06), round(H * 0.2), round(H * 0.06), round(H * 0.02)  # the window's own round corners
+        fill = 'height:100%; '  # scaled up to the space under the caption: a 1x Mac display gives 1280x800 px
     else:
         m = round(W * 0.06)
         cap = round(H * (0.15 if H / W > 1.7 else 0.17))  # caption area: from the top edge to here
@@ -108,7 +110,7 @@ def shot_frame(target, locale, rtl, caption, img):
     body = f'''<div class="area" style="position:absolute; left:{m}px; right:{m}px; top:{round(m * 1.1)}px; height:{cap - round(m * 1.1)}px; display:flex; align-items:center; justify-content:center;">
 <div class="cap" data-box="caption" style="display:inline-block; font-size:{fs}px; line-height:{leading(locale, 1.2)}; font-weight:750; letter-spacing:-0.01em; text-align:center; text-wrap:balance; word-break:{wrap(locale)}; line-break:strict; max-width:100%;">{html.escape(caption)}</div></div>
 <div style="position:absolute; left:{m}px; right:{m}px; top:{cap + GAP}px; bottom:{m}px; display:flex; align-items:flex-start; justify-content:center;">
-<img data-box="screenshot" src="file://{img}" style="display:block; max-width:100%; max-height:100%; border-radius:{radius}px; outline:{max(2, round(W * 0.002))}px solid rgb(103 234 148 / 0.28); box-shadow:0 {round(m * 0.3)}px {round(m * 0.9)}px rgb(0 0 0 / 0.55);"></div>'''
+<img data-box="screenshot" src="file://{img}" style="display:block; {fill}max-width:100%; max-height:100%; border-radius:{radius}px; outline:{max(2, round(W * 0.002))}px solid rgb(103 234 148 / 0.28); box-shadow:0 {round(m * 0.3)}px {round(m * 0.9)}px rgb(0 0 0 / 0.55);"></div>'''
     return page(locale, rtl, body, W, H)
 
 
