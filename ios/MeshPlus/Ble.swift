@@ -18,6 +18,7 @@ final class Bluetooth: NSObject, ObservableObject, CBCentralManagerDelegate {
     @Published var found: [UUID: Found] = [:]
     private var central: CBCentralManager?
     private var pending: [() -> Void] = [] // work waiting for Bluetooth to be ready
+    private var scanning = false
     weak var link: BleLink?
 
     /// Runs `f` once Bluetooth is on and allowed.
@@ -28,13 +29,17 @@ final class Bluetooth: NSObject, ObservableObject, CBCentralManagerDelegate {
         #endif
         if let central, central.state == .poweredOn { return f() }
         pending.append(f)
-        if central == nil { central = CBCentralManager(delegate: self, queue: nil) }
+        // Off or not allowed reports no new state, so say why now instead of leaving the tap without an answer
+        if let central { centralManagerDidUpdateState(central) } else { central = CBCentralManager(delegate: self, queue: nil) }
     }
+
+    private var offMessage: String { String(localized: "Bluetooth is off. Turn it on in Control Center.") }
 
     func centralManagerDidUpdateState(_ c: CBCentralManager) {
         let mesh = Mesh.shared
         switch c.state {
         case .poweredOn:
+            if !mesh.active, mesh.status == offMessage { mesh.status = "" }
             let work = pending
             pending = []
             work.forEach { $0() }
@@ -43,24 +48,30 @@ final class Bluetooth: NSObject, ObservableObject, CBCentralManagerDelegate {
         case .unauthorized:
             pending = []
             if mesh.transport == "Bluetooth" { mesh.disconnect() }
-            mesh.status = String(localized: "Mesh+ isn't allowed to use Bluetooth. Turn it on in Settings → Apps → Mesh+.")
+            // a demo connection keeps its own status
+            if mesh.transport == "Bluetooth" || !mesh.active { mesh.status = String(localized: "Mesh+ isn't allowed to use Bluetooth. Turn it on in Settings → Apps → Mesh+.") }
         case .poweredOff:
-            if mesh.transport == "Bluetooth" { mesh.status = String(localized: "Bluetooth is off. Turn it on in Control Center.") }
+            if mesh.transport == "Bluetooth" || (!mesh.active && !pending.isEmpty) { mesh.status = offMessage }
         case .unsupported:
             pending = []
-            mesh.status = String(localized: "This device has no Bluetooth LE.")
+            if mesh.transport == "Bluetooth" || !mesh.active { mesh.status = String(localized: "This device has no Bluetooth LE.") }
         default: break
         }
     }
 
     func scan() {
+        scanning = true
         whenOn { [self] in
+            guard scanning else { return } // the list closed while Bluetooth was off
             found = [:]
             central?.scanForPeripherals(withServices: [SERVICE])
         }
     }
 
-    func stopScan() { central?.stopScan() }
+    func stopScan() {
+        scanning = false
+        central?.stopScan()
+    }
 
     func centralManager(_ c: CBCentralManager, didDiscover p: CBPeripheral, advertisementData ad: [String: Any], rssi: NSNumber) {
         found[p.identifier] = Found(peripheral: p, name: ad[CBAdvertisementDataLocalNameKey] as? String ?? p.name ?? String(localized: "Meshtastic node"))

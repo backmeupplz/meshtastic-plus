@@ -162,7 +162,8 @@ struct SetupView: View {
                             Text("Your devices").font(.headline).frame(maxWidth: .infinity, alignment: .leading).padding(.bottom, 8)
                             DeviceRows { mesh.connect($0) }.padding(.bottom, 24)
                         }
-                        Button { scanning = true } label: {
+                        // Ask for Bluetooth first: the list and its scroll come after the permission prompt, not under it
+                        Button { Bluetooth.shared.whenOn { scanning = true } } label: {
                             Label(mesh.saved.isEmpty ? String(localized: "Connect with Bluetooth") : String(localized: "Find another node"), systemImage: "antenna.radiowaves.left.and.right")
                                 .frame(maxWidth: .infinity)
                         }
@@ -176,8 +177,9 @@ struct SetupView: View {
                 .padding(24)
                 .readableWidth()
             }
-            // The scan list sits below the buttons, off screen on smaller phones: bring it into view.
-            .onChanged(scanning) { _, on in if on { withAnimation { proxy.scrollTo("scan", anchor: .top) } } }
+            // The scan list sits below the buttons, off screen on smaller phones: bring it into view once it's laid out.
+            // Scrolling in the same update that inserts it left the content shifted up and left until touched (iOS 15).
+            .onChanged(scanning) { _, on in if on { DispatchQueue.main.async { withAnimation { proxy.scrollTo("scan", anchor: .top) } } } }
         }
     }
 }
