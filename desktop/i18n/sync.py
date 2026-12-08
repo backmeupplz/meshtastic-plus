@@ -14,7 +14,8 @@ ANDROID = {'de': 'de', 'en-GB': 'en-rGB', 'es': 'es', 'es-419': 'b+es+419', 'fr'
            'ja': 'ja', 'ko': 'ko', 'nl': 'nl', 'pl': 'pl', 'pt-BR': 'pt-rBR', 'pt-PT': 'pt-rPT', 'ru': 'ru', 'sv': 'sv', 'th': 'th',
            'tr': 'tr', 'uk': 'uk', 'vi': 'vi', 'zh-Hans': 'b+zh+Hans', 'zh-Hant': 'b+zh+Hant'}
 # Where the phone apps' wording doesn't fit the desktop: their "Direct" (0 hops) reads as "direct message" in these
-KEEP = {'Direct': ['th', 'vi', 'zh-Hans', 'zh-Hant', 'ja', 'ko']}
+KEEP = {'Direct': ['th', 'vi', 'zh-Hans', 'zh-Hant', 'ja', 'ko'],
+        'Blocked': ['ru']}  # the blocked nodes' list heading, not one node's state
 
 texts = []
 for f in ['main.rs', 'mesh.rs', 'links.rs', 'settings.rs', 'map.rs']:  # the files i18n.rs's test reads

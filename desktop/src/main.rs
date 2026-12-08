@@ -392,9 +392,21 @@ impl App {
                 ui.heading(match &room { Some(r) => format!("# {}", r.title()), None => self.mesh.name_of(peer) });
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                     if let Some(r) = &room {
-                        if r.index != 0 && ui.button(tr("Leave")).clicked() {
-                            self.mesh.leave_room(r.index);
-                            self.open = None;
+                        // the rest in a menu, as on the phones: the internet toggle (over the node's MQTT, once it's
+                        // on in Node settings) and leaving
+                        let online = self.mesh.mqtt_on().then(|| Mesh::online(r));
+                        if online.is_some() || r.index != 0 {
+                            let more = ui.menu_button(RichText::new("⋮").strong(), |ui| {
+                                if let Some(on) = online {
+                                    let label = if on { tr("Disconnect room from the internet") } else { tr("Connect room to the internet") };
+                                    if ui.add_enabled(self.mesh.connected, egui::Button::new(label)).clicked() { self.mesh.set_online(r, !on); }
+                                }
+                                if r.index != 0 && ui.button(tr("Leave room")).clicked() {
+                                    self.mesh.leave_room(r.index);
+                                    self.open = None;
+                                }
+                            }).response.on_hover_text(tr("More options"));
+                            ui.ctx().accesskit_node_builder(more.id, |n| n.set_label(tr("More options")));
                         }
                         if ui.button(tr("Invite")).clicked() { self.invite = Some(r.index); }
                     } else if ui.button(tr("Profile")).clicked() {
@@ -403,12 +415,6 @@ impl App {
                 });
             });
             ui.label(RichText::new(subtitle).weak());
-            // over the node's MQTT, once it's on in Node settings
-            if let Some(r) = room.as_ref().filter(|_| self.mesh.mqtt_on()) {
-                let on = Mesh::online(r);
-                let label = if on { tr("Disconnect room from the internet") } else { tr("Connect room to the internet") };
-                if ui.add_enabled(self.mesh.connected, egui::Button::new(label)).clicked() { self.mesh.set_online(r, !on); }
-            }
         });
         egui::Panel::bottom("composer").show(ui, |ui| {
             ui.add_space(6.0);
@@ -519,7 +525,7 @@ impl App {
         section(ui, tr("Your name"));
         ui.horizontal(|ui| {
             ui.add(egui::TextEdit::singleline(&mut self.long).hint_text(tr("Name")));
-            ui.add(egui::TextEdit::singleline(&mut self.short).hint_text(tr("Short")).desired_width(48.0));
+            ui.add(egui::TextEdit::singleline(&mut self.short).hint_text(tr("Short")).desired_width(80.0));
             self.long = fit_bytes(&self.long, 39);
             self.short = fit_bytes(&self.short, 4);
             if ui.button(tr("Save")).clicked() && !self.long.trim().is_empty() {

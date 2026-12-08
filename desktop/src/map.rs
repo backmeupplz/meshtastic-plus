@@ -36,7 +36,9 @@ impl MapView {
         let center = lat_lon((south + north) / 2.0, (west + east) / 2.0);
         let (now, me) = (now_ms(), mesh.my_num);
         let mut clicked = None;
-        Map::new(Some(tiles), &mut self.memory, center).show(ui, |ui, response, projector, _| {
+        // the wheel zooms, as on other maps (walkers' default wants Ctrl), and so does a double-click
+        let map = Map::new(Some(tiles), &mut self.memory, center).zoom_with_ctrl(false).double_click_to_zoom(true);
+        let shown = map.show(ui, |ui, response, projector, _| {
             let pointer = response.interact_pointer_pos().filter(|_| response.clicked());
             for n in &placed {
                 let Some((lat, lon)) = n.pos else { continue };
@@ -58,6 +60,14 @@ impl MapView {
             ui.put(egui::Rect::from_min_size(corner, egui::vec2(220.0, 18.0)),
                 egui::Hyperlink::from_label_and_url(RichText::new("© OpenStreetMap contributors").small().color(Color32::from_gray(60)), "https://www.openstreetmap.org/copyright"));
         });
+        // + and - in the top right corner, for a mouse without a wheel or a touchpad
+        let corner = shown.response.rect.right_top() + egui::vec2(-42.0, 10.0);
+        for (i, (sign, label)) in [("+", tr("Zoom in")), ("−", tr("Zoom out"))].into_iter().enumerate() {
+            let at = egui::Rect::from_min_size(corner + egui::vec2(0.0, i as f32 * 38.0), egui::vec2(32.0, 32.0));
+            let b = ui.put(at, egui::Button::new(RichText::new(sign).size(18.0)).corner_radius(16.0)).on_hover_text(label);
+            ui.ctx().accesskit_node_builder(b.id, |n| n.set_label(label));
+            if b.clicked() { let _ = if i == 0 { self.memory.zoom_in() } else { self.memory.zoom_out() }; }
+        }
         clicked
     }
 }

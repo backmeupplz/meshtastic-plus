@@ -351,16 +351,22 @@ impl NodeSettings {
         }
         crate::section(ui, tr("Reset"));
         for (kind, title, summary, ..) in resets() {
-            ui.horizontal(|ui| {
-                ui.vertical(|ui| {
-                    ui.label(if kind == 100 { RichText::new(title) } else { RichText::new(title).color(ui.visuals().error_fg_color) });
-                    ui.label(RichText::new(summary).weak().small());
-                });
-                ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                    if ui.add_enabled(mesh.connected, egui::Button::new(title)).clicked() { self.resetting = Some(kind); }
-                });
-            });
-            ui.add_space(4.0);
+            // the whole row is the button, highlighted under the pointer; each asks before it does anything
+            let row = ui.add_enabled_ui(mesh.connected, |ui| {
+                ui.scope_builder(egui::UiBuilder::new().id_salt(kind).sense(egui::Sense::click()), |ui| {
+                    let fill = ui.style().interact(&ui.response()).bg_fill;
+                    let fill = if ui.response().hovered() { fill } else { egui::Color32::TRANSPARENT };
+                    egui::Frame::new().fill(fill).corner_radius(8.0).inner_margin(egui::Margin::symmetric(8, 5)).show(ui, |ui| {
+                        ui.set_width(ui.available_width());
+                        ui.label(if kind == 100 { RichText::new(title) } else { RichText::new(title).color(ui.visuals().error_fg_color) });
+                        ui.label(RichText::new(summary).weak().small());
+                    });
+                }).response
+            }).inner;
+            let row = row.on_hover_cursor(egui::CursorIcon::PointingHand);
+            row.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, mesh.connected, title));
+            if row.clicked() { self.resetting = Some(kind); }
+            ui.add_space(2.0);
         }
     }
 
