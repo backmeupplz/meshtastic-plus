@@ -77,7 +77,7 @@ fn fit_zoom(south: f64, north: f64, west: f64, east: f64, size: egui::Vec2) -> f
 }
 
 /// Each node's own color, as on the phones: hsl(num mod 360, 55%, 48%).
-fn node_color(num: i64) -> Color32 {
+pub fn node_color(num: i64) -> Color32 {
     egui::ecolor::Hsva::new((num.rem_euclid(360)) as f32 / 360.0, 0.71, 0.744, 1.0).into()
 }
 

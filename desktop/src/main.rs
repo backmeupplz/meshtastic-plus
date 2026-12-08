@@ -19,6 +19,8 @@ use std::time::Instant;
 const GREEN: Color32 = Color32::from_rgb(0x2E, 0x9E, 0x4F);
 // your messages, under white text: the phone app's bubble colors
 const FILL: [Color32; 2] = [Color32::from_rgb(0x1F, 0x8A, 0x43), Color32::from_rgb(0x1E, 0x6E, 0x3A)]; // light, dark
+// others' messages and the message field: the iPhone's secondarySystemBackground
+const GRAY: [Color32; 2] = [Color32::from_rgb(0xF2, 0xF2, 0xF7), Color32::from_rgb(0x1C, 0x1C, 0x1E)];
 const MAX_TEXT: usize = 200; // bytes a Meshtastic text message can carry
 const SUPPORT: &str = "support@borodutch.com";
 
@@ -78,17 +80,27 @@ struct App {
 
 impl App {
     fn new(ctx: &egui::Context) -> App {
+        // Inter, a regular weight close to the iPhone's: egui's own Ubuntu Light reads thin and blurry. Scripts it lacks
+        // (CJK, Devanagari, Thai...) still come from the system's fonts.
+        ctx.add_font(egui::epaint::text::FontInsert::new("Inter", egui::FontData::from_static(include_bytes!("../fonts/Inter-Regular.ttf")),
+            vec![egui::epaint::text::InsertFontFamily { family: egui::FontFamily::Proportional, priority: egui::epaint::text::FontPriority::Highest }]));
         // The selected chat or tab, selected text, and (the stroke) a focused field's outline: white on a field would vanish,
         // so the light theme's is dark green on pale green. egui's text is gray on both themes: near black and near white
-        // read better
+        // read better. Backgrounds are the iPhone app's: white or black, fields and others' messages a gray on them
         let light = (Color32::from_rgb(0xD5, 0xEC, 0xDC), Color32::from_rgb(0x15, 0x5E, 0x2E));
-        for (t, (fill, on), text) in [(egui::Theme::Light, light, 30), (egui::Theme::Dark, (FILL[1], Color32::WHITE), 230)] {
+        for (t, (fill, on), text, (bg, field)) in [
+            (egui::Theme::Light, light, 30, (Color32::WHITE, GRAY[0])),
+            (egui::Theme::Dark, (FILL[1], Color32::WHITE), 230, (Color32::BLACK, GRAY[1])),
+        ] {
             ctx.style_mut_of(t, |s| {
                 s.visuals.selection.bg_fill = fill;
                 s.visuals.selection.stroke.color = on;
                 s.visuals.hyperlink_color = GREEN;
                 s.visuals.widgets.noninteractive.fg_stroke.color = Color32::from_gray(text);
                 s.visuals.widgets.inactive.fg_stroke.color = Color32::from_gray(text);
+                s.visuals.panel_fill = bg;
+                s.visuals.window_fill = bg;
+                s.visuals.extreme_bg_color = field;
                 s.text_styles.insert(egui::TextStyle::Small, egui::FontId::proportional(10.5)); // 9 is hard to read
             });
         }
@@ -400,10 +412,14 @@ impl App {
         });
         egui::Panel::bottom("composer").show(ui, |ui| {
             ui.add_space(6.0);
-            ui.horizontal(|ui| {
-                let send = ui.button(tr("Send"));
-                let field = ui.add_sized([ui.available_width(), 28.0],
-                    egui::TextEdit::singleline(&mut self.draft).hint_text(tr("Message")).char_limit(MAX_TEXT));
+            // as on the phones: a rounded field, then a round send button on its right
+            ui.allocate_ui_with_layout(egui::vec2(ui.available_width(), 32.0), Layout::right_to_left(Align::Center), |ui| {
+                let send = ui.add_enabled(!self.draft.trim().is_empty(), egui::Button::new(RichText::new("↑").size(18.0).strong().color(Color32::WHITE))
+                    .fill(GREEN).corner_radius(16.0).min_size(egui::vec2(32.0, 32.0))).on_hover_text(tr("Send"));
+                ui.ctx().accesskit_node_builder(send.id, |n| n.set_label(tr("Send")));
+                let field = egui::Frame::new().fill(GRAY[ui.visuals().dark_mode as usize]).corner_radius(16.0).inner_margin(egui::Margin::symmetric(12, 7))
+                    .show(ui, |ui| ui.add(egui::TextEdit::singleline(&mut self.draft).hint_text(tr("Message")).char_limit(MAX_TEXT)
+                        .frame(egui::Frame::NONE).desired_width(f32::INFINITY))).inner;
                 let enter = field.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
                 while self.draft.len() > MAX_TEXT { self.draft.pop(); }
                 if (send.clicked() || enter) && !self.draft.trim().is_empty() {
@@ -422,35 +438,40 @@ impl App {
                     let text = if self.mesh.filter() { clean(&m.text) } else { m.text.clone() };
                     let layout = if m.mine { Layout::top_down(Align::Max) } else { Layout::top_down(Align::Min) };
                     ui.with_layout(layout, |ui| {
-                        if m.mine { // white on green, selected text a darker green
-                            ui.visuals_mut().override_text_color = Some(Color32::WHITE);
-                            ui.visuals_mut().selection.bg_fill = Color32::from_black_alpha(90);
-                            ui.visuals_mut().selection.stroke.color = Color32::WHITE;
-                        }
-                        egui::Frame::new()
-                            .fill(if m.mine { FILL[ui.visuals().dark_mode as usize] } else { ui.visuals().faint_bg_color })
-                            .corner_radius(10.0)
-                            .inner_margin(egui::Margin::symmetric(10, 6))
-                            .show(ui, |ui| {
-                                ui.set_max_width(ui.available_width() * 0.7);
-                                if !m.mine && m.peer == 0 { ui.label(RichText::new(&m.name).strong().small()); }
-                                let r = ui.add(egui::Label::new(text).selectable(true).wrap());
-                                if !m.mine {
-                                    r.context_menu(|ui| {
-                                        if ui.button(tr("Report")).clicked() { self.report = Some((m.clone(), true)); }
-                                    });
-                                }
-                                ui.horizontal(|ui| {
-                                    ui.label(RichText::new(time(m.time)).weak().small());
-                                    if m.mine {
-                                        if m.status == "✗" {
-                                            if ui.add(egui::Button::new(format!("✗ {}", tr("Not sent, retry"))).small().fill(Color32::from_black_alpha(60))).clicked() { self.mesh.retry(&m); }
-                                        } else {
-                                            ui.label(RichText::new(&m.status).small());
-                                        }
+                        // the sender's name above it, in the node's color, as on the phones
+                        if !m.mine && m.peer == 0 { ui.label(RichText::new(&m.name).small().color(map::node_color(m.from))); }
+                        let dark = ui.visuals().dark_mode as usize;
+                        let ink = if m.mine { Color32::WHITE } else { ui.visuals().text_color() };
+                        let failed = m.mine && m.status == "✗";
+                        ui.scope(|ui| {
+                            if m.mine { // white on green, selected text a darker green
+                                ui.visuals_mut().override_text_color = Some(Color32::WHITE);
+                                ui.visuals_mut().selection.bg_fill = Color32::from_black_alpha(90);
+                                ui.visuals_mut().selection.stroke.color = Color32::WHITE;
+                            }
+                            egui::Frame::new()
+                                .fill(if m.mine { FILL[dark] } else { GRAY[dark] })
+                                .corner_radius(16.0)
+                                .inner_margin(egui::Margin { left: 12, right: 12, top: 7, bottom: 5 })
+                                .show(ui, |ui| {
+                                    ui.set_max_width(ui.available_width() * 0.7);
+                                    let r = ui.add(egui::Label::new(text).selectable(true).wrap().halign(Align::Min));
+                                    if !m.mine {
+                                        r.context_menu(|ui| {
+                                            if ui.button(tr("Report")).clicked() { self.report = Some((m.clone(), true)); }
+                                        });
                                     }
+                                    // time and status at the bubble's bottom right, faded
+                                    let status = if m.mine && !failed { format!("  {}", m.status) } else { String::new() };
+                                    let meta = RichText::new(format!("{}{status}", time(m.time))).small().color(ink.gamma_multiply(0.7));
+                                    let w = ui.painter().layout_no_wrap(meta.text().into(), egui::TextStyle::Small.resolve(ui.style()), ink).size().x;
+                                    ui.allocate_ui_with_layout(egui::vec2(r.rect.width().max(w), 0.0), Layout::right_to_left(Align::Center), |ui| ui.label(meta));
                                 });
-                            });
+                        });
+                        // as on the phones, below the bubble in red
+                        if failed && ui.add(egui::Button::new(RichText::new(format!("✗ {}", tr("Not sent, retry"))).small().color(ui.visuals().error_fg_color)).frame(false)).clicked() {
+                            self.mesh.retry(&m);
+                        }
                     });
                     ui.add_space(4.0);
                 }
