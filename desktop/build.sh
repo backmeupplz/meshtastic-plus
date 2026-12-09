@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tests the desktop app and builds it for Linux and Windows (cross-compiled with mingw) into desktop/dist:
-# meshplus-windows-x86_64.exe, and for Linux meshplus-linux-x86_64.{AppImage,deb,rpm,tar.gz}. Runs on Ubuntu 22.04 (CI's
+# meshplus-windows-x86_64.exe, and for Linux meshplus-x86_64.AppImage and meshplus-linux-x86_64.{deb,rpm,tar.gz}. Runs on Ubuntu 22.04 (CI's
 # ubuntu-22.04 runner), so the Linux build needs glibc 2.35 or newer (Ubuntu 22.04, Debian 12, Fedora 36 and later). MESHPLUS_VERSION (e.g. 0.8.3) is the version the app shows; Cargo.toml's otherwise.
 #   desktop/build.sh            installs the build packages and Rust first when missing (needs root or sudo)
 #   desktop/build.sh --check    tests, then only type-checks the Windows build: no release builds (CI on PRs, minutes not
@@ -98,7 +98,7 @@ mkdir dist/AppDir/usr/lib
 for l in $appimage_libs; do cp -L "/usr/lib/x86_64-linux-gnu/$l" dist/AppDir/usr/lib/; done
 patchelf --set-rpath '$ORIGIN' dist/AppDir/usr/lib/*
 patchelf --set-rpath '$ORIGIN/../lib' dist/AppDir/usr/bin/meshplus
-ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1 VERSION=$version "$tool" -n dist/AppDir dist/meshplus-linux-x86_64.AppImage 2>&1 | tail -3
+ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1 VERSION=$version "$tool" -n dist/AppDir dist/meshplus-x86_64.AppImage 2>&1 | tail -3
 
 rm -rf dist/root dist/deb dist/rpm dist/AppDir
 ls -l dist

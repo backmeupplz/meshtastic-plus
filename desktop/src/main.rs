@@ -111,6 +111,8 @@ impl App {
             repaint.request_repaint();
         });
         let mesh = Mesh::new(sink.clone());
+        // light when the system states no light or dark preference (X11 without a desktop portal), as desktops default to
+        ctx.options_mut(|o| o.fallback_theme = egui::Theme::Light);
         ctx.set_theme(theme(mesh.theme()));
         ctx.set_zoom_factor(mesh.zoom()); // Ctrl + and Ctrl - change it
         App {
