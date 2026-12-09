@@ -318,7 +318,7 @@ impl App {
     }
 
     fn chat_list(&mut self, ui: &mut egui::Ui) {
-        let mut rows: Vec<(String, String, f64)> = self.mesh.rooms.values().map(|r| {
+        let rooms: Vec<(String, String, f64)> = self.mesh.rooms.values().map(|r| {
             let key = convo_key(r.index, 0);
             let last = self.mesh.messages().filter(|m| m.convo() == key).last().map_or(0.0, |m| m.time);
             (key, format!("# {}", r.title()), last)
@@ -331,21 +331,27 @@ impl App {
             }
         }
         dms.sort_by(|a, b| b.2.total_cmp(&a.2));
-        rows.extend(dms);
-        for (key, title, _) in rows {
-            let unread = self.mesh.unread(&key);
-            let preview = self.mesh.messages().filter(|m| m.convo() == key).last().map(|m| {
-                let text = if self.mesh.filter() { clean(&m.text) } else { m.text.clone() };
-                if m.mine { format!("{}: {text}", tr("You")) } else if m.peer == 0 { format!("{}: {text}", m.name) } else { text }
-            });
-            let selected = self.open == Some(Open::Convo(key.clone()));
-            let label = if unread > 0 { RichText::new(format!("{title}  ({unread})")).strong() } else { RichText::new(&title) };
-            let r = ui.selectable_label(selected, label);
-            if let Some(p) = preview { ui.label(RichText::new(one_line(&p, 48)).weak().small()); }
-            ui.add_space(4.0);
-            if r.clicked() {
-                self.open = Some(Open::Convo(key));
-                self.draft.clear();
+        // two sections, as on the phones
+        let groups = [(tr("Rooms"), rooms), (tr("Direct messages"), dms)];
+        for (i, (heading, rows)) in groups.into_iter().enumerate() {
+            if i > 0 { ui.add_space(8.0); }
+            ui.label(RichText::new(heading).strong());
+            if i == 1 && rows.is_empty() { ui.label(RichText::new(tr("Open someone in Nodes to message them privately.")).weak().small()); }
+            for (key, title, _) in rows {
+                let unread = self.mesh.unread(&key);
+                let preview = self.mesh.messages().filter(|m| m.convo() == key).last().map(|m| {
+                    let text = if self.mesh.filter() { clean(&m.text) } else { m.text.clone() };
+                    if m.mine { format!("{}: {text}", tr("You")) } else if m.peer == 0 { format!("{}: {text}", m.name) } else { text }
+                });
+                let selected = self.open == Some(Open::Convo(key.clone()));
+                let label = if unread > 0 { RichText::new(format!("{title}  ({unread})")).strong() } else { RichText::new(&title) };
+                let r = ui.selectable_label(selected, label);
+                if let Some(p) = preview { ui.label(RichText::new(one_line(&p, 48)).weak().small()); }
+                ui.add_space(4.0);
+                if r.clicked() {
+                    self.open = Some(Open::Convo(key));
+                    self.draft.clear();
+                }
             }
         }
     }
@@ -386,7 +392,7 @@ impl App {
             let subtitle = match &room {
                 Some(r) if r.is_public() => tr("Public room, anyone nearby can read it"),
                 Some(_) => tr("Private room"),
-                None => tr("Messages here are end-to-end encrypted."),
+                None => tr("Messages here are end-to-end encrypted.").trim_end_matches(['.', '。', '।']), // a subtitle, like the rooms'
             };
             ui.horizontal(|ui| {
                 ui.heading(match &room { Some(r) => format!("# {}", r.title()), None => self.mesh.name_of(peer) });
