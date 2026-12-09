@@ -10,7 +10,13 @@ umask 022 # CI runs with 000, and dpkg-deb refuses world-writable package dirs
 cd "$(dirname "$0")"
 sudo=""; [ "$(id -u)" = 0 ] || sudo=sudo
 need=()
-for p in gcc pkg-config libdbus-1-dev libudev-dev gcc-mingw-w64-x86-64 rpm file curl; do dpkg -s "$p" > /dev/null 2>&1 || need+=("$p"); done
+# The window libraries the app loads at runtime (winit and xkbcommon-dl dlopen them) that the AppImage carries itself,
+# since a desktop may not have them (Ubuntu with only X11 has no libxkbcommon-x11, #1472). The AppImage excludelist
+# (github.com/AppImageCommunity/pkg2appimage/blob/master/excludelist) leaves libGL, libEGL, libX11, libX11-xcb, libxcb
+# and libwayland-client to the system, so they aren't here
+appimage_debs="libxkbcommon0 libxkbcommon-x11-0 libxcb-xkb1 libxcursor1 libxrandr2 libxi6 libxrender1 libxfixes3 libxext6 libwayland-cursor0 libwayland-egl1"
+appimage_libs="libxkbcommon.so.0 libxkbcommon-x11.so.0 libxcb-xkb.so.1 libXcursor.so.1 libXrandr.so.2 libXi.so.6 libXrender.so.1 libXfixes.so.3 libXext.so.6 libwayland-cursor.so.0 libwayland-egl.so.1"
+for p in gcc pkg-config libdbus-1-dev libudev-dev gcc-mingw-w64-x86-64 rpm file curl patchelf $appimage_debs; do dpkg -s "$p" > /dev/null 2>&1 || need+=("$p"); done
 [ ${#need[@]} = 0 ] || { $sudo apt-get update -qq && $sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "${need[@]}" > /dev/null; }
 command -v cargo > /dev/null || [ -x "$HOME/.cargo/bin/cargo" ] ||
   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y -q --profile minimal
@@ -86,6 +92,12 @@ tool=target/appimagetool-1.9.1
 cp -a dist/root dist/AppDir
 cp meshplus.desktop dist/AppDir/ && cp icon.png dist/AppDir/meshplus.png && ln -s meshplus.png dist/AppDir/.DirIcon
 ln -s usr/bin/meshplus dist/AppDir/AppRun
+# The app finds the bundled libraries through its RUNPATH and they find each other through theirs ($ORIGIN), not through
+# LD_LIBRARY_PATH, which would leak them into the browser the app opens links in
+mkdir dist/AppDir/usr/lib
+for l in $appimage_libs; do cp -L "/usr/lib/x86_64-linux-gnu/$l" dist/AppDir/usr/lib/; done
+patchelf --set-rpath '$ORIGIN' dist/AppDir/usr/lib/*
+patchelf --set-rpath '$ORIGIN/../lib' dist/AppDir/usr/bin/meshplus
 ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1 VERSION=$version "$tool" -n dist/AppDir dist/meshplus-linux-x86_64.AppImage 2>&1 | tail -3
 
 rm -rf dist/root dist/deb dist/rpm dist/AppDir
