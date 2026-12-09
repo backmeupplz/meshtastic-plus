@@ -448,7 +448,7 @@ impl NodeSettings {
                 ui.set_width(360.0);
                 ui.heading(s.title);
                 ui.horizontal(|ui| {
-                    let field = ui.add(egui::TextEdit::singleline(&mut text).password(matches!(s.kind, Kind::Text { secret: true, .. })).desired_width(260.0));
+                    let field = crate::edit(ui, egui::TextEdit::singleline(&mut text).password(matches!(s.kind, Kind::Text { secret: true, .. })).desired_width(260.0));
                     if matches!(s.kind, Kind::Mhz) { ui.label("MHz"); }
                     field.request_focus();
                     if field.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) && ok { done = Some(None); }

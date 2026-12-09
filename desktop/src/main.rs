@@ -251,7 +251,7 @@ impl App {
         section(ui, tr("Wi-Fi"));
         ui.label(tr("A node with Wi-Fi on the same network: its address, as shown on its screen."));
         ui.horizontal(|ui| {
-            let field = ui.add(egui::TextEdit::singleline(&mut self.address).hint_text("192.168.1.20"));
+            let field = crate::edit(ui, egui::TextEdit::singleline(&mut self.address).hint_text("192.168.1.20"));
             let go = field.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
             if (ui.button(tr("Connect")).clicked() || go) && !self.address.trim().is_empty() {
                 match links::tcp_endpoint(&self.address) {
@@ -424,7 +424,7 @@ impl App {
                     .fill(GREEN).corner_radius(16.0).min_size(egui::vec2(32.0, 32.0))).on_hover_text(tr("Send"));
                 ui.ctx().accesskit_node_builder(send.id, |n| n.set_label(tr("Send")));
                 let field = egui::Frame::new().fill(GRAY[ui.visuals().dark_mode as usize]).corner_radius(16.0).inner_margin(egui::Margin::symmetric(12, 7))
-                    .show(ui, |ui| ui.add(egui::TextEdit::singleline(&mut self.draft).hint_text(tr("Message")).char_limit(MAX_TEXT)
+                    .show(ui, |ui| crate::edit(ui, egui::TextEdit::singleline(&mut self.draft).hint_text(tr("Message")).char_limit(MAX_TEXT)
                         .frame(egui::Frame::NONE).desired_width(f32::INFINITY))).inner;
                 let enter = field.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
                 while self.draft.len() > MAX_TEXT { self.draft.pop(); }
@@ -461,12 +461,11 @@ impl App {
                                 .inner_margin(egui::Margin { left: 12, right: 12, top: 7, bottom: 5 })
                                 .show(ui, |ui| {
                                     ui.set_max_width(ui.available_width() * 0.7);
-                                    let r = ui.add(egui::Label::new(text).selectable(true).wrap().halign(Align::Min));
-                                    if !m.mine {
-                                        r.context_menu(|ui| {
-                                            if ui.button(tr("Report")).clicked() { self.report = Some((m.clone(), true)); }
-                                        });
-                                    }
+                                    let r = ui.add(egui::Label::new(&text).selectable(true).wrap().halign(Align::Min));
+                                    r.context_menu(|ui| {
+                                        if ui.button(tr("Copy")).clicked() { ui.ctx().copy_text(text.clone()); }
+                                        if !m.mine && ui.button(tr("Report")).clicked() { self.report = Some((m.clone(), true)); }
+                                    });
                                     // time and status at the bubble's bottom right, faded
                                     let status = if m.mine && !failed { format!("  {}", m.status) } else { String::new() };
                                     let meta = RichText::new(format!("{}{status}", time(m.time))).small().color(ink.gamma_multiply(0.7));
@@ -524,8 +523,8 @@ impl App {
         ui.add_space(8.0);
         section(ui, tr("Your name"));
         ui.horizontal(|ui| {
-            ui.add(egui::TextEdit::singleline(&mut self.long).hint_text(tr("Name")));
-            ui.add(egui::TextEdit::singleline(&mut self.short).hint_text(tr("Short")).desired_width(80.0));
+            crate::edit(ui, egui::TextEdit::singleline(&mut self.long).hint_text(tr("Name")));
+            crate::edit(ui, egui::TextEdit::singleline(&mut self.short).hint_text(tr("Short")).desired_width(80.0));
             self.long = fit_bytes(&self.long, 39);
             self.short = fit_bytes(&self.short, 4);
             if ui.button(tr("Save")).clicked() && !self.long.trim().is_empty() {
@@ -633,7 +632,7 @@ impl App {
             ui.heading(tr("Create a room"));
             ui.label(tr("Private and encrypted. Only people you invite can read it."));
             ui.horizontal(|ui| {
-                ui.add(egui::TextEdit::singleline(name).hint_text(tr("Room name")));
+                crate::edit(ui, egui::TextEdit::singleline(name).hint_text(tr("Room name")));
                 *name = fit_bytes(&name.replace(' ', ""), 11);
                 if ui.add_enabled(!name.trim().is_empty(), egui::Button::new(tr("Create"))).clicked() { create = Some(name.trim().to_string()); }
             });
@@ -641,7 +640,7 @@ impl App {
             ui.heading(tr("Join a room"));
             ui.label(tr("Paste an invite link (from Mesh+ or the official Meshtastic apps)."));
             ui.horizontal(|ui| {
-                ui.add(egui::TextEdit::singleline(link).hint_text("https://meshtastic.org/e/#…"));
+                crate::edit(ui, egui::TextEdit::singleline(link).hint_text("https://meshtastic.org/e/#…"));
                 if ui.add_enabled(!link.trim().is_empty(), egui::Button::new(tr("Join"))).clicked() { result = Some((String::new(), None)); }
             });
             if !msg.is_empty() { ui.label(RichText::new(msg.as_str()).color(Color32::LIGHT_RED)); }
@@ -831,6 +830,37 @@ fn region_picker(ui: &mut egui::Ui, region: &mut i64) {
     egui::ComboBox::from_id_salt("region").selected_text(region_name(*region)).width(280.0).show_ui(ui, |ui| {
         for (code, name) in REGIONS { ui.selectable_value(region, *code, tr(name)); }
     });
+}
+
+/// A text field with the right-click menu every other app has (egui's fields have none): cut, copy and paste,
+/// through the system clipboard. Clicking the menu takes the focus, so it goes back to the field before the command.
+fn edit(ui: &mut egui::Ui, field: egui::TextEdit) -> egui::Response {
+    let r = ui.add(field);
+    // egui moves the caret on any press, right-clicks too, and drops the selection when the menu takes the focus, so
+    // the selection the menu cuts or copies is remembered while the field has the focus and the right button is up,
+    // and put back while it's down and when an item is clicked
+    let key = r.id.with("selection");
+    let selection = |ui: &egui::Ui| ui.data(|d| d.get_temp::<egui::text::CCursorRange>(key));
+    let restore = |ui: &egui::Ui, range| if let Some(mut state) = egui::TextEdit::load_state(ui.ctx(), r.id) {
+        state.cursor.set_char_range(Some(range));
+        state.store(ui.ctx(), r.id);
+    };
+    if ui.input(|i| i.pointer.secondary_down() || i.pointer.secondary_released()) {
+        if let Some(range) = selection(ui) { restore(ui, range); }
+    } else if r.has_focus() && let Some(range) = egui::TextEdit::load_state(ui.ctx(), r.id).and_then(|s| s.cursor.char_range()) {
+        ui.data_mut(|d| d.insert_temp(key, range));
+    }
+    r.context_menu(|ui| {
+        for (label, command) in [(tr("Cut"), egui::ViewportCommand::RequestCut), (tr("Copy"), egui::ViewportCommand::RequestCopy),
+            (tr("Paste"), egui::ViewportCommand::RequestPaste)] {
+            if ui.button(label).clicked() {
+                if let Some(range) = selection(ui) { restore(ui, range); }
+                r.request_focus();
+                ui.ctx().send_viewport_cmd(command);
+            }
+        }
+    });
+    r
 }
 
 /// Initials for the short name: "Maya Lin" -> "ML", "Bob" -> "BOB".
