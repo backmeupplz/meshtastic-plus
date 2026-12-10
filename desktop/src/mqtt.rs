@@ -39,9 +39,11 @@ fn packet(kind: u8, body: &[u8]) -> Vec<u8> {
 }
 
 fn connect_packet(client_id: &str, user: &str, pass: &str, keep_alive: u16) -> Vec<u8> {
-    let flags = 0x02 | if user.is_empty() { 0 } else { 0x80 } | if pass.is_empty() { 0 } else { 0x40 }; // clean session
+    // a password needs a username in MQTT 3.1.1, even an empty one
+    let named = !user.is_empty() || !pass.is_empty();
+    let flags = 0x02 | if named { 0x80 } else { 0 } | if pass.is_empty() { 0 } else { 0x40 }; // clean session
     let mut body = [mqtt_str("MQTT"), vec![4, flags], keep_alive.to_be_bytes().to_vec(), mqtt_str(client_id)].concat();
-    if !user.is_empty() { body.extend(mqtt_str(user)); }
+    if named { body.extend(mqtt_str(user)); }
     if !pass.is_empty() { body.extend(mqtt_str(pass)); }
     packet(0x10, &body)
 }
@@ -94,7 +96,8 @@ fn open(t: &Target) -> Result<Box<dyn Conn>, String> {
         if tried.is_ok() { break; }
     }
     let mut tcp = tried?;
-    let quick = |tcp: &TcpStream| tcp.set_read_timeout(Some(Duration::from_millis(250))).map_err(|e| e.to_string()); // to send what's queued between reads
+    tcp.set_write_timeout(Some(Duration::from_secs(15))).map_err(|e| e.to_string())?; // a dead link mustn't hold the thread for good
+    let quick = |tcp: &TcpStream| tcp.set_read_timeout(Some(Duration::from_millis(100))).map_err(|e| e.to_string()); // to send what's queued between reads
     if !t.tls { quick(&tcp)?; return Ok(Box::new(tcp)); }
     use rustls_platform_verifier::ConfigVerifierExt;
     let config = rustls::ClientConfig::with_platform_verifier().map_err(|e| e.to_string())?;
@@ -152,7 +155,7 @@ fn run(t: Target, rx: Receiver<Vec<u8>>, stop: Arc<AtomicBool>, state: Arc<Mutex
     let mut backoff = Duration::from_secs(5);
     while !stop.load(Ordering::SeqCst) {
         say(trf("Connecting to {}…", &[&t.host]), false);
-        match session(&t, &rx, &stop, &say, &sink) {
+        match session(&t, &rx, &stop, &say, &sink, &mut backoff) {
             Ok(()) => return, // stopped
             Err(why) => {
                 if stop.load(Ordering::SeqCst) { return; }
@@ -166,17 +169,28 @@ fn run(t: Target, rx: Receiver<Vec<u8>>, stop: Arc<AtomicBool>, state: Arc<Mutex
     }
 }
 
-/// One connection, until it drops (Err, why) or the proxy stops (Ok).
-fn session(t: &Target, rx: &Receiver<Vec<u8>>, stop: &AtomicBool, say: &dyn Fn(String, bool), sink: &Sink) -> Result<(), String> {
+/// One connection, until it drops (Err, why) or the proxy stops (Ok). A minute logged in resets `backoff`.
+fn session(t: &Target, rx: &Receiver<Vec<u8>>, stop: &AtomicBool, say: &dyn Fn(String, bool), sink: &Sink, backoff: &mut Duration) -> Result<(), String> {
     let mut conn = open(t)?;
     let mut id = [0u8; 2];
     getrandom::fill(&mut id).ok();
     let client_id = format!("{}_{:04x}", t.client_id, u16::from_le_bytes(id));
     conn.write_all(&connect_packet(&client_id, &t.user, &t.pass, 60)).map_err(|e| e.to_string())?;
     let (mut buf, mut chunk, mut up) = (vec![], [0u8; 4096], false);
-    let (mut pinged, mut last_down) = (Instant::now(), Instant::now() - Duration::from_secs(1));
+    let (mut pinged, mut heard, mut last_down) = (Instant::now(), Instant::now(), Instant::now());
+    let mut down = std::collections::VecDeque::new();
+    let mut login: Option<Instant> = None;
     loop {
         if stop.load(Ordering::SeqCst) { return Ok(()); }
+        // not at the login: a server that lets us in and then kicks us out still gets the longer waits
+        if login.is_some_and(|l| l.elapsed() >= Duration::from_secs(60)) { *backoff = Duration::from_secs(5); }
+        // the login, or a ping's answer, overdue: after sleep or a network change the socket can look open for minutes
+        if heard.elapsed() >= Duration::from_secs(75) { return Err(tr("the server stopped answering").into()); }
+        // to the node at a steady pace, so a busy topic can't swamp its queue
+        if last_down.elapsed() >= Duration::from_millis(100) && let Some((topic, payload, retain)) = down.pop_front() {
+            last_down = Instant::now();
+            sink(Event::MqttDown(topic, payload, retain));
+        }
         if up { while let Ok(p) = rx.try_recv() { conn.write_all(&p).map_err(|e| e.to_string())?; } }
         // ping on a clock, half the keepalive: the server drops a client that sends nothing
         if pinged.elapsed() >= Duration::from_secs(30) {
@@ -185,7 +199,7 @@ fn session(t: &Target, rx: &Receiver<Vec<u8>>, stop: &AtomicBool, say: &dyn Fn(S
         }
         match conn.read(&mut chunk) {
             Ok(0) => return Err(tr("the server closed the connection").into()),
-            Ok(n) => buf.extend_from_slice(&chunk[..n]),
+            Ok(n) => { buf.extend_from_slice(&chunk[..n]); heard = Instant::now(); }
             Err(e) if matches!(e.kind(), std::io::ErrorKind::WouldBlock | std::io::ErrorKind::TimedOut) => {}
             Err(e) => return Err(e.to_string()),
         }
@@ -195,14 +209,13 @@ fn session(t: &Target, rx: &Receiver<Vec<u8>>, stop: &AtomicBool, say: &dyn Fn(S
                     if body.len() < 2 || body[1] != 0 { return Err(tr("the server refused the login").into()); }
                     if !t.topics.is_empty() { conn.write_all(&subscribe_packet(1, &t.topics)).map_err(|e| e.to_string())?; }
                     up = true;
+                    login = Some(Instant::now());
                     say(trf("Connected to {} through this computer", &[&t.host]), true);
                 }
-                3 => if let Some((topic, payload, retain)) = parse_publish(kind & 15, &body) {
-                    // ponytail: drops downlink above 5/s so a busy topic can't swamp the node's queue; a real queue if people miss messages
-                    if last_down.elapsed() >= Duration::from_millis(200) {
-                        last_down = Instant::now();
-                        sink(Event::MqttDown(topic, payload, retain));
-                    }
+                3 => if let Some(p) = parse_publish(kind & 15, &body) {
+                    // ponytail: over 10/s for a long while, the oldest go; filter the node's own echoes if that bites
+                    if down.len() >= 200 { down.pop_front(); }
+                    down.push_back(p);
                 },
                 _ => {}
             }
@@ -225,6 +238,7 @@ mod tests {
         assert_eq!(take_packet(&mut buf).unwrap(), None);
         assert_eq!(buf, [0xD0]);
         assert_eq!(connect_packet("c", "u", "", 60), [0x10, 16, 0, 4, b'M', b'Q', b'T', b'T', 4, 0x82, 0, 60, 0, 1, b'c', 0, 1, b'u']);
+        assert_eq!(connect_packet("c", "", "p", 60)[9], 0xC2); // a password alone still sends a (blank) username
         assert_eq!(subscribe_packet(1, &["a/+".into()]), [0x82, 8, 0, 1, 0, 3, b'a', b'/', b'+', 0]);
     }
 

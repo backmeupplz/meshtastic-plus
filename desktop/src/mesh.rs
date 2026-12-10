@@ -115,7 +115,7 @@ const STORE_FORWARD_APP: i64 = 65;
 const TELEMETRY_APP: i64 = 67;
 
 /// MQTT topic names of the LoRa presets, by ModemPreset number (the firmware's, for the unnamed primary room)
-const PRESET_IDS: &[&str] = &["LongFast", "LongSlow", "", "MediumSlow", "MediumFast", "ShortSlow", "ShortFast", "LongMod", "ShortTurbo", "LongTurbo"];
+const PRESET_IDS: &[&str] = &["LongFast", "LongSlow", "VLongSlow", "MediumSlow", "MediumFast", "ShortSlow", "ShortFast", "LongMod", "ShortTurbo", "LongTurbo"];
 
 pub const REGIONS: &[(i64, &str)] = &[
     (1, "United States, Canada, Mexico"), (3, "Europe & UK 868 MHz"), (2, "Europe & UK 433 MHz"), (6, "Australia / New Zealand"),
@@ -718,7 +718,7 @@ impl Mesh {
         self.set_room(room.index, &settings, if room.index == 0 { 1 } else { 2 });
     }
 
-    fn mqtt_config(&self) -> Option<Msg> {
+    pub fn mqtt_config(&self) -> Option<Msg> {
         self.configs.get(&(MODULE + 1)).and_then(|m| Msg::parse(m))
     }
 
@@ -756,14 +756,16 @@ impl Mesh {
         Some(Target { host, port, tls, user, pass, client_id: format!("MeshPlus_{:08x}", self.my_num as u32), topics })
     }
 
-    /// What Node settings and the top bar say about the node's internet, and whether it's known to be up.
-    pub fn mqtt_note(&self) -> Option<(String, bool)> {
+    /// What Node settings and the top bar say about the node's internet, and whether it's up (None: the node's own
+    /// connection, which it doesn't report).
+    pub fn mqtt_note(&self) -> Option<(String, Option<bool>)> {
         if !self.mqtt_on() { return None; }
-        if !self.rooms.values().any(Mesh::online) { return Some((tr("No room is connected to the internet yet. Open a room and click Connect room to the internet.").into(), false)); }
+        if !self.rooms.values().any(Mesh::online) { return Some((tr("No room is connected to the internet yet. Open a room and click Connect room to the internet.").into(), Some(false))); }
         if self.mqtt_config().is_some_and(|m| m.long(9) == 1) {
-            return self.mqtt.active().then(|| self.mqtt.state()).filter(|s| !s.0.is_empty());
+            return self.mqtt.active().then(|| self.mqtt.state()).filter(|s| !s.0.is_empty()).map(|(t, up)| (t, Some(up)));
         }
-        Some((tr("The node connects over its own Wi-Fi.").into(), false))
+        let wifi = self.has_wifi && self.configs.get(&4).and_then(|n| Msg::parse(n)).is_some_and(|n| n.long(1) == 1);
+        Some((if wifi { tr("The node connects over its own Wi-Fi.") } else { tr("The node connects to the server by itself.") }.into(), None))
     }
 
     fn set_room(&mut self, index: i32, settings: &[u8], role: i64) {
@@ -959,17 +961,18 @@ fn live_mqtt_proxy() {
     mesh.connect(&key);
     wait(&mut mesh, "sync", 60, &|m| m.connected);
     let ignores = |m: &Mesh| m.configs.get(&6).and_then(|l| Msg::parse(l)).is_some_and(|l| l.long(104) == 1); // Ignore internet messages
-    if mesh.region == 0 || !mesh.mqtt_on() || ignores(&mesh) {
-        let mut edits = vec![((MODULE + 1, 1), Ok(1)), ((6, 104), Ok(0))];
+    let proxied = |m: &Mesh| m.mqtt_config().is_some_and(|c| c.long(9) == 1);
+    if mesh.region == 0 || !mesh.mqtt_on() || !proxied(&mesh) || ignores(&mesh) {
+        let mut edits = vec![((MODULE + 1, 1), Ok(1)), ((MODULE + 1, 9), Ok(1)), ((6, 104), Ok(0))];
         if mesh.region == 0 { edits.push(((6, 7), Ok(3))); }
-        mesh.save_settings(crate::settings::changes_for(&mesh, &edits)); // as Save does: no Wi-Fi, so through this computer
+        mesh.save_settings(crate::settings::changes_for(&mesh, &edits)); // as Save does
         wait(&mut mesh, "the restart", 60, &|m| !m.connected);
         wait(&mut mesh, "the resync", 60, &|m| m.connected);
     }
     assert!(mesh.mqtt_config().is_some_and(|m| m.long(1) == 1 && m.long(9) == 1), "MQTT not on through this computer");
     let primary = mesh.rooms[&0].clone();
     if !Mesh::online(&primary) { mesh.set_online(&primary, true); }
-    wait(&mut mesh, "the server", 60, &|m| m.mqtt_note().is_some_and(|n| n.1));
+    wait(&mut mesh, "the server", 60, &|m| m.mqtt_note().is_some_and(|n| n.1 == Some(true)));
     println!("{:?}, topics {:?}", mesh.mqtt_note(), mesh.mqtt_target().map(|t| t.topics));
     let since = now_ms();
     wait(&mut mesh, "a node from the internet", 300, &|m| m.nodes.values().any(|n| n.num != m.my_num && n.last_heard > since));

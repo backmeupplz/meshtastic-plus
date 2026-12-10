@@ -218,7 +218,8 @@ fn settings(mesh: &Mesh) -> Vec<(&'static str, Vec<Setting>)> {
             // without Wi-Fi or Ethernet on, MQTT can only go through this computer: `changes` turns the proxy on then
             toggle(MQTT, 1, tr("Internet (MQTT)"), tr("Connects the node to an MQTT server on the internet, so the rooms you connect reach people far beyond radio range, and theirs reach you. After saving, open a room and click Connect room to the internet. A node without Wi-Fi goes online through this computer while Mesh+ is connected to it.")),
             toggle(MQTT, 9, tr("Through this computer"), tr("Uses this computer's internet instead of the node's Wi-Fi. Works only while Mesh+ is connected to the node."))
-                .shown(|v| (v.mesh.has_wifi && v.get(4, 1) == 1 || v.get(4, 6) == 1) && v.get(MQTT, 1) == 1),
+                // whenever MQTT is on: a node without Wi-Fi that has it off (set from another app) can switch it on here
+                .shown(mqtt_on),
             set(MQTT, 2, tr("Server"), tr("The MQTT server's address, with :port if it isn't the standard one. Leave it empty for the public Meshtastic server (mqtt.meshtastic.org). Many local communities run their own: ask in yours."),
                 Kind::Text { secret: false, max: 63 }).shown(mqtt_on),
             set(MQTT, 3, tr("Username"), tr("Only for your own server. The public one needs nothing here."), Kind::Text { secret: false, max: 63 }).shown(mqtt_on),
@@ -295,9 +296,11 @@ impl NodeSettings {
             put(s.section, &|pb| match v { Val::Text(t) => pb.str(s.field, t), Val::Int(i) if mhz => pb.fixed32(s.field, *i), Val::Int(i) => pb.set(s.field, *i) });
             if let Some((f, v)) = s.also { put(s.section, &|pb| pb.set(f, v)); }
         }
-        // MQTT on and no Wi-Fi or Ethernet to reach it (none, or switched off): only this computer can, whichever switch was flipped
+        // MQTT on and no Wi-Fi or Ethernet to reach it (none, or switched off): only this computer can, whichever switch was
+        // flipped (MQTT itself, or the network). Only when one was, and not over the user's own pick: a node on a
+        // networked Linux host reports neither and reaches its server by itself.
         let v = View { mesh, edits: &self.edits };
-        if v.get(MQTT, 1) == 1 && !(mesh.has_wifi && v.get(4, 1) == 1) && v.get(4, 6) != 1 && v.get(MQTT, 9) != 1 { put(MQTT, &|pb| pb.set(9, 1)); }
+        if (self.edits.contains_key(&(MQTT, 1)) || self.edits.keys().any(|k| k.0 == 4)) && !self.edits.contains_key(&(MQTT, 9)) && v.get(MQTT, 1) == 1 && !(mesh.has_wifi && v.get(4, 1) == 1) && v.get(4, 6) != 1 && v.get(MQTT, 9) != 1 { put(MQTT, &|pb| pb.set(9, 1)); }
         // a new region without a power, slot or override picked: "Maximum allowed", the usual slot, no override
         if self.edits.contains_key(&(6, 7)) {
             if !self.edits.contains_key(&(6, 10)) { put(6, &|pb| pb.set(10, 0)); }

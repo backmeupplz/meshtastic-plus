@@ -304,7 +304,8 @@ impl App {
                 if ui.selectable_label(self.open == Some(Open::Map), tr("Map")).clicked() { self.open = Some(Open::Map); }
                 // the node's internet: green once this computer has it on the server, its state on hover, its settings on a click
                 if let Some((note, up)) = self.mesh.mqtt_note() {
-                    let dot = if up { RichText::new("●").color(GREEN) } else { RichText::new("○").weak() };
+                    // no dot for the node's own connection: it doesn't say whether that's up
+                    let dot = match up { Some(true) => RichText::new("●").color(GREEN), Some(false) => RichText::new("○").weak(), None => RichText::new("") };
                     let r = ui.add(egui::Button::new(RichText::new(tr("Internet (MQTT)")).weak()).right_text(dot).frame(false)).on_hover_text(&note);
                     ui.ctx().accesskit_node_builder(r.id, |n| n.set_description(note.clone()));
                     if r.clicked() { self.open = Some(Open::NodeSettings); }
