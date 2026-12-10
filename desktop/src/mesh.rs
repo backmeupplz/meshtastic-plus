@@ -1,6 +1,7 @@
 //! The whole app state, like the iPhone app's Mesh class: the node's rooms, nodes and messages, and what we send it.
 use crate::i18n::{tr, trf};
 use crate::links::{self, Event, Link, Sink};
+use crate::mqtt::{Proxy, Target};
 use crate::proto::{Msg, Pb, invite_link, invite_rooms, lat_lon};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap};
@@ -113,6 +114,9 @@ const ADMIN_APP: i64 = 6;
 const STORE_FORWARD_APP: i64 = 65;
 const TELEMETRY_APP: i64 = 67;
 
+/// MQTT topic names of the LoRa presets, by ModemPreset number (the firmware's, for the unnamed primary room)
+const PRESET_IDS: &[&str] = &["LongFast", "LongSlow", "", "MediumSlow", "MediumFast", "ShortSlow", "ShortFast", "LongMod", "ShortTurbo", "LongTurbo"];
+
 pub const REGIONS: &[(i64, &str)] = &[
     (1, "United States, Canada, Mexico"), (3, "Europe & UK 868 MHz"), (2, "Europe & UK 433 MHz"), (6, "Australia / New Zealand"),
     (11, "New Zealand 865 MHz"), (22, "Australia / New Zealand 433 MHz"), (26, "Brazil"), (4, "China"), (10, "India"), (5, "Japan"),
@@ -192,6 +196,7 @@ pub struct Mesh {
     up_at: Option<Instant>,
     restart_at: Option<Instant>, // asked the node to restart
     leave_at: Option<(Instant, String, bool)>, // let go of the node then, saying why; true: forget it in Your devices too
+    pub mqtt: Proxy, // the node's MQTT through this computer, when it has no internet of its own
 }
 
 impl Mesh {
@@ -212,6 +217,7 @@ impl Mesh {
             active: false, ready: false, connected: false, ask_name: false, region: -1, my_num: 0, my_long: String::new(),
             my_short: String::new(), firmware: String::new(), hw_model: 0, pio_env: String::new(), has_wifi: false, configs: HashMap::new(),
             link: None, next_id: 0, heartbeat: Instant::now(), last_rx: Instant::now(), up_at: None, restart_at: None, leave_at: None,
+            mqtt: Proxy::default(),
         };
         if let Some(last) = m.store.last.clone() { m.connect(&last); }
         m
@@ -346,6 +352,10 @@ impl Mesh {
                 self.connected = false;
                 self.status = why;
             }
+            Event::MqttDown(topic, payload, retained) => if self.connected {
+                // ToRadio.mqttClientProxyMessage
+                self.send(Pb::default().msg(6, Pb::default().str(1, &topic).bytes(2, &payload).uint(4, retained as i64)).build());
+            },
             Event::Frame(id, b) if ours(id) => {
                 if let Some(fr) = Msg::parse(&b) {
                     if !fr.has(6) { self.last_rx = Instant::now(); } // debug log lines keep coming from a node that ignores us
@@ -358,6 +368,7 @@ impl Mesh {
 
     /// Timers, called by the UI about once a second.
     pub fn tick(&mut self) {
+        self.mqtt.sync(self.mqtt_target(), &self.sink); // follows the link, the MQTT settings and the rooms' internet switches
         if self.link.is_none() { return; }
         if let Some((_, why, forget)) = self.leave_at.take_if(|l| l.0.elapsed() > Duration::from_millis(1500)) {
             if let (true, Some(key)) = (forget, self.current.clone()) { self.forget_saved(&key); }
@@ -452,6 +463,8 @@ impl Mesh {
             }
         }
         if let Some(p) = fr.msg(2) { self.packet(&p); }
+        // MqttClientProxyMessage: the node's uplink, for its MQTT server
+        if let Some(m) = fr.msg(14) { self.mqtt.publish(&m.str(1), m.bytes(2).or(m.bytes(3)).unwrap_or_default(), m.long(4) == 1); }
     }
 
     fn user(&mut self, num: i64, u: &Msg) {
@@ -705,9 +718,52 @@ impl Mesh {
         self.set_room(room.index, &settings, if room.index == 0 { 1 } else { 2 });
     }
 
-    /// The node's MQTT module is on (as saved on it) and goes online by itself, not through a phone's proxy.
+    fn mqtt_config(&self) -> Option<Msg> {
+        self.configs.get(&(MODULE + 1)).and_then(|m| Msg::parse(m))
+    }
+
+    /// The node's MQTT module is on (as saved on it).
     pub fn mqtt_on(&self) -> bool {
-        self.configs.get(&(MODULE + 1)).and_then(|m| Msg::parse(m)).is_some_and(|m| m.long(1) == 1 && m.long(9) != 1)
+        self.mqtt_config().is_some_and(|m| m.long(1) == 1)
+    }
+
+    /// The topic name the firmware uses for a room: its name, or the preset's for the unnamed primary room.
+    fn global_id(&self, room: &Room) -> String {
+        if !room.name.is_empty() { return room.name.clone(); }
+        match self.configs.get(&6).and_then(|l| Msg::parse(l)) {
+            Some(l) if l.long(1) == 1 => PRESET_IDS.get(l.long(2) as usize).filter(|p| !p.is_empty()).unwrap_or(&"Invalid").to_string(),
+            _ => "Custom".into(),
+        }
+    }
+
+    /// Where this computer connects for the node in client proxy mode, or None when it shouldn't. Mirrors the
+    /// firmware's PubSubConfig, as the phones do.
+    fn mqtt_target(&self) -> Option<Target> {
+        let m = self.mqtt_config()?;
+        if self.link.is_none() || !self.connected || m.long(1) != 1 || m.long(9) != 1 || !self.rooms.values().any(Mesh::online) { return None; }
+        let tls = m.long(7) == 1;
+        let address = m.str(2);
+        let (host, port) = match address.rsplit_once(':').and_then(|(h, p)| Some((h, p.parse::<u16>().ok()?))) {
+            Some((h, p)) => (h.to_string(), p),
+            None if address.is_empty() => ("mqtt.meshtastic.org".into(), if tls { 8883 } else { 1883 }),
+            None => (address.clone(), if tls { 8883 } else { 1883 }),
+        };
+        let (user, pass) = if address.is_empty() { ("meshdev".into(), "large4cats".into()) } else { (m.str(3), m.str(4)) };
+        let root = format!("{}/2/e/", if m.str(8).is_empty() { "msh".into() } else { m.str(8) });
+        let mut topics: Vec<String> = self.rooms.values().filter(|r| Msg::parse(&r.settings).is_some_and(|s| s.long(6) == 1))
+            .map(|r| format!("{root}{}/+", self.global_id(r))).collect(); // rooms is by index
+        if !topics.is_empty() { topics.push(format!("{root}PKI/+")); }
+        Some(Target { host, port, tls, user, pass, client_id: format!("MeshPlus_{:08x}", self.my_num as u32), topics })
+    }
+
+    /// What Node settings and the top bar say about the node's internet, and whether it's known to be up.
+    pub fn mqtt_note(&self) -> Option<(String, bool)> {
+        if !self.mqtt_on() { return None; }
+        if !self.rooms.values().any(Mesh::online) { return Some((tr("No room is connected to the internet yet. Open a room and click Connect room to the internet.").into(), false)); }
+        if self.mqtt_config().is_some_and(|m| m.long(9) == 1) {
+            return self.mqtt.active().then(|| self.mqtt.state()).filter(|s| !s.0.is_empty());
+        }
+        Some((tr("The node connects over its own Wi-Fi.").into(), false))
     }
 
     fn set_room(&mut self, index: i32, settings: &[u8], role: i64) {
@@ -878,4 +934,44 @@ fn live_node() {
     assert!(mesh.rooms.values().any(|r| r.name == "Test"), "room not saved on the node");
     println!("ok: region {}, rooms {:?}", region_name(mesh.region), mesh.rooms.values().map(|r| r.title()).collect::<Vec<_>>());
     mesh.leave_room(index);
+}
+
+/// MQTT through this computer, against `meshtasticd` (no Wi-Fi, so turning MQTT on in Node settings picks this
+/// computer): `MESHPLUS_NODE=tcp:127.0.0.1:14403 cargo test -- --ignored live_mqtt_proxy`. The node's primary room goes
+/// online, the app reaches the public server for it, and the node hears nodes from the internet through it.
+#[test]
+#[ignore]
+fn live_mqtt_proxy() {
+    let _ = rustls::crypto::ring::default_provider().install_default();
+    let key = std::env::var("MESHPLUS_NODE").expect("MESHPLUS_NODE=tcp:host:port");
+    let (tx, rx) = std::sync::mpsc::channel();
+    let mut mesh = Mesh::new(std::sync::Arc::new(move |e| { let _ = tx.send(e); }));
+    mesh.file = std::env::temp_dir().join("meshplus-live-test.json");
+    mesh.store = Store { filter: true, ..Default::default() };
+    let wait = |mesh: &mut Mesh, what: &str, secs: u64, done: &dyn Fn(&Mesh) -> bool| {
+        let start = Instant::now();
+        while !done(mesh) {
+            assert!(start.elapsed() < Duration::from_secs(secs), "timed out waiting for {what}: {} / {:?}", mesh.status, mesh.mqtt_note());
+            if let Ok(e) = rx.recv_timeout(Duration::from_millis(200)) { mesh.event(e); }
+            mesh.tick();
+        }
+    };
+    mesh.connect(&key);
+    wait(&mut mesh, "sync", 60, &|m| m.connected);
+    let ignores = |m: &Mesh| m.configs.get(&6).and_then(|l| Msg::parse(l)).is_some_and(|l| l.long(104) == 1); // Ignore internet messages
+    if mesh.region == 0 || !mesh.mqtt_on() || ignores(&mesh) {
+        let mut edits = vec![((MODULE + 1, 1), Ok(1)), ((6, 104), Ok(0))];
+        if mesh.region == 0 { edits.push(((6, 7), Ok(3))); }
+        mesh.save_settings(crate::settings::changes_for(&mesh, &edits)); // as Save does: no Wi-Fi, so through this computer
+        wait(&mut mesh, "the restart", 60, &|m| !m.connected);
+        wait(&mut mesh, "the resync", 60, &|m| m.connected);
+    }
+    assert!(mesh.mqtt_config().is_some_and(|m| m.long(1) == 1 && m.long(9) == 1), "MQTT not on through this computer");
+    let primary = mesh.rooms[&0].clone();
+    if !Mesh::online(&primary) { mesh.set_online(&primary, true); }
+    wait(&mut mesh, "the server", 60, &|m| m.mqtt_note().is_some_and(|n| n.1));
+    println!("{:?}, topics {:?}", mesh.mqtt_note(), mesh.mqtt_target().map(|t| t.topics));
+    let since = now_ms();
+    wait(&mut mesh, "a node from the internet", 300, &|m| m.nodes.values().any(|n| n.num != m.my_num && n.last_heard > since));
+    println!("ok: heard {}", mesh.nodes.values().filter(|n| n.last_heard > since).map(|n| n.name()).collect::<Vec<_>>().join(", "));
 }

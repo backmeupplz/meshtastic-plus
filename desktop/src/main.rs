@@ -5,6 +5,7 @@ mod i18n;
 mod links;
 mod map;
 mod mesh;
+mod mqtt;
 mod proto;
 mod settings;
 
@@ -102,6 +103,9 @@ impl App {
                 s.visuals.window_fill = bg;
                 s.visuals.extreme_bg_color = field;
                 s.text_styles.insert(egui::TextStyle::Small, egui::FontId::proportional(10.5)); // 9 is hard to read
+                // scroll bars that take their own room, as in other apps: egui's float over the content's right edge,
+                // over your own messages in a chat
+                s.spacing.scroll = egui::style::ScrollStyle::solid();
             });
         }
         let (tx, events) = mpsc::channel();
@@ -298,6 +302,13 @@ impl App {
                     self.open = Some(Open::Settings);
                 }
                 if ui.selectable_label(self.open == Some(Open::Map), tr("Map")).clicked() { self.open = Some(Open::Map); }
+                // the node's internet: green once this computer has it on the server, its state on hover, its settings on a click
+                if let Some((note, up)) = self.mesh.mqtt_note() {
+                    let dot = if up { RichText::new("●").color(GREEN) } else { RichText::new("○").weak() };
+                    let r = ui.add(egui::Button::new(RichText::new(tr("Internet (MQTT)")).weak()).right_text(dot).frame(false)).on_hover_text(&note);
+                    ui.ctx().accesskit_node_builder(r.id, |n| n.set_description(note.clone()));
+                    if r.clicked() { self.open = Some(Open::NodeSettings); }
+                }
                 if let Some((text, at)) = &self.note {
                     if at.elapsed().as_secs() < 4 { ui.label(RichText::new(text).color(GREEN)); }
                 }

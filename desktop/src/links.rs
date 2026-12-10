@@ -23,6 +23,8 @@ pub enum Event {
     /// Linux pairing asks for the node's PIN: send the digits, or drop the sender to cancel
     #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
     Pin(tokio::sync::oneshot::Sender<String>),
+    /// From the node's MQTT server, through the proxy (mqtt.rs): topic, payload, retained
+    MqttDown(String, Vec<u8>, bool),
 }
 
 pub type Sink = Arc<dyn Fn(Event) + Send + Sync>;

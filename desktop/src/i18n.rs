@@ -106,7 +106,7 @@ mod tests {
     #[test]
     fn complete() {
         let mut texts = vec![];
-        for file in ["main.rs", "mesh.rs", "links.rs", "settings.rs", "map.rs"] {
+        for file in ["main.rs", "mesh.rs", "links.rs", "settings.rs", "map.rs", "mqtt.rs"] {
             let src = std::fs::read_to_string(format!("{}/src/{file}", env!("CARGO_MANIFEST_DIR"))).unwrap();
             for call in ["tr(\"", "trf(\""] {
                 for (i, _) in src.match_indices(call).filter(|(i, _)| !src[..*i].ends_with(|c: char| c.is_alphanumeric() || c == '_')) {

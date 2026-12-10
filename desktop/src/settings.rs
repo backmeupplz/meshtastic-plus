@@ -1,6 +1,5 @@
 //! Node settings: the node's role, radio, location, power, screen, Bluetooth, Wi-Fi, MQTT and Store & Forward, plus
-//! resets. A port of the Android app's Settings.kt, with its English texts so the translations carry over. No MQTT
-//! through the app (the phones' client proxy): a node goes online over its own Wi-Fi here.
+//! resets. A port of the Android app's Settings.kt, with its English texts so the translations carry over.
 use crate::i18n::{tr, trf};
 use crate::mesh::{MODULE, Mesh, REGIONS, hex_id};
 use crate::proto::{Msg, Pb};
@@ -145,7 +144,7 @@ impl View<'_> {
         match self.edits.get(&(section, field)) {
             Some(Val::Int(v)) => *v,
             _ => self.mesh.configs.get(&section).and_then(|c| Msg::parse(c))
-                .map_or(0, |c| if (section, field) == (MQTT, 1) && c.long(9) == 1 { 0 } else { c.long(field) }), // as `original`
+                .map_or(0, |c| c.long(field)),
         }
     }
     /// No new region waiting to be saved: slot, override and power belong to the region, and a new one resets them.
@@ -156,7 +155,7 @@ impl View<'_> {
 
 fn settings(mesh: &Mesh) -> Vec<(&'static str, Vec<Setting>)> {
     let regions = REGIONS.iter().map(|r| (r.0, tr(r.1).to_string())).collect();
-    let mqtt_on: fn(&View) -> bool = |v| v.get(MQTT, 1) == 1 && (v.mesh.has_wifi || v.get(4, 6) == 1);
+    let mqtt_on: fn(&View) -> bool = |v| v.get(MQTT, 1) == 1;
     vec![
         (tr("Role"), vec![
             options(1, 1, tr("Role"), tr("What job this node does on the mesh.\n\n• Client: the normal choice for a node you carry and chat from. It relays other people's messages too.\n• Client (mute): doesn't relay. Use it when another node of yours nearby already does.\n• Client (hidden): stays quiet and only talks when needed, for privacy or battery.\n• Client base: a home node that relays eagerly for your favorites.\n• Router / Router (late): for nodes in high, well-placed spots that exist to extend the mesh. Late waits for others to relay first.\n• Tracker / Sensor: sends its position or sensor readings first.\n• Lost and found: keeps announcing its location so you can find it.\n\nRouter roles may turn on power saving, which switches Bluetooth off most of the time."),
@@ -216,9 +215,10 @@ fn settings(mesh: &Mesh) -> Vec<(&'static str, Vec<Setting>)> {
             set(4, 4, tr("Password"), tr("The Wi-Fi password."), Kind::Text { secret: true, max: 64 }).shown(|v| v.mesh.has_wifi),
         ]),
         (tr("Internet (MQTT)"), vec![
-            // only with Wi-Fi or Ethernet: the phones' "through this phone" proxy isn't here
-            toggle(MQTT, 1, tr("Internet (MQTT)"), tr("Connects the node to an MQTT server on the internet over its own Wi-Fi, so the rooms you connect reach people far beyond radio range, and theirs reach you. After saving, open a room and click Connect room to the internet."))
-                .shown(|v| v.mesh.has_wifi || v.get(4, 6) == 1),
+            // without Wi-Fi or Ethernet on, MQTT can only go through this computer: `changes` turns the proxy on then
+            toggle(MQTT, 1, tr("Internet (MQTT)"), tr("Connects the node to an MQTT server on the internet, so the rooms you connect reach people far beyond radio range, and theirs reach you. After saving, open a room and click Connect room to the internet. A node without Wi-Fi goes online through this computer while Mesh+ is connected to it.")),
+            toggle(MQTT, 9, tr("Through this computer"), tr("Uses this computer's internet instead of the node's Wi-Fi. Works only while Mesh+ is connected to the node."))
+                .shown(|v| (v.mesh.has_wifi && v.get(4, 1) == 1 || v.get(4, 6) == 1) && v.get(MQTT, 1) == 1),
             set(MQTT, 2, tr("Server"), tr("The MQTT server's address, with :port if it isn't the standard one. Leave it empty for the public Meshtastic server (mqtt.meshtastic.org). Many local communities run their own: ask in yours."),
                 Kind::Text { secret: false, max: 63 }).shown(mqtt_on),
             set(MQTT, 3, tr("Username"), tr("Only for your own server. The public one needs nothing here."), Kind::Text { secret: false, max: 63 }).shown(mqtt_on),
@@ -269,8 +269,6 @@ impl NodeSettings {
         let c = mesh.configs.get(&s.section).and_then(|c| Msg::parse(c)).unwrap_or_default();
         if s.text() { return Val::Text(c.str(s.field)); }
         let v = c.long(s.field);
-        // MQTT through a phone's proxy, which nothing answers here, is off: turning it on goes over the node's Wi-Fi
-        if s.key() == (MQTT, 1) && c.long(9) == 1 { return Val::Int(0); }
         // the firmware saves "maximum" as the region's limit
         if s.key() == (6, 10) && Some(v) == power_limit(mesh.region) { Val::Int(0) } else { Val::Int(v) }
     }
@@ -297,8 +295,9 @@ impl NodeSettings {
             put(s.section, &|pb| match v { Val::Text(t) => pb.str(s.field, t), Val::Int(i) if mhz => pb.fixed32(s.field, *i), Val::Int(i) => pb.set(s.field, *i) });
             if let Some((f, v)) = s.also { put(s.section, &|pb| pb.set(f, v)); }
         }
-        // a phone may have left MQTT going through its proxy, which nothing answers here: the node's own Wi-Fi instead
-        if self.edits.keys().any(|k| k.0 == MQTT) { put(MQTT, &|pb| pb.set(9, 0)); }
+        // MQTT on and no Wi-Fi or Ethernet to reach it (none, or switched off): only this computer can, whichever switch was flipped
+        let v = View { mesh, edits: &self.edits };
+        if v.get(MQTT, 1) == 1 && !(mesh.has_wifi && v.get(4, 1) == 1) && v.get(4, 6) != 1 && v.get(MQTT, 9) != 1 { put(MQTT, &|pb| pb.set(9, 1)); }
         // a new region without a power, slot or override picked: "Maximum allowed", the usual slot, no override
         if self.edits.contains_key(&(6, 7)) {
             if !self.edits.contains_key(&(6, 10)) { put(6, &|pb| pb.set(10, 0)); }
@@ -348,6 +347,7 @@ impl NodeSettings {
             if shown.is_empty() { continue; }
             crate::section(ui, title);
             for s in shown { self.row(ui, mesh, s); }
+            if *title == tr("Internet (MQTT)") && let Some((note, _)) = mesh.mqtt_note() { ui.label(RichText::new(note).weak()); }
         }
         crate::section(ui, tr("Reset"));
         for (kind, title, summary, ..) in resets() {

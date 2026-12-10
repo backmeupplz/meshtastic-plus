@@ -3,6 +3,7 @@
  "Add to favorites": "Add to favourites",
  "Also block {}": "Also block {1}",
  "Block {}?": "Block {1}?",
+ "Can't reach {} ({}). Trying again…": "Can't reach {1} ({2}). Trying again…",
  "Connect your Meshtastic node to start chatting, no internet or cell service needed.": "Connect your Meshtastic node to start chatting, no internet or mobile signal needed.",
  "Forget every node it has heard; favorites stay": "Forget every node it has heard; favourites stay",
  "No email app found. Email {} instead.": "No email app found. Email {1} instead.",

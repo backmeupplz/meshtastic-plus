@@ -18,7 +18,7 @@ KEEP = {'Direct': ['th', 'vi', 'zh-Hans', 'zh-Hant', 'ja', 'ko'],
         'Blocked': ['ru']}  # the blocked nodes' list heading, not one node's state
 
 texts = []
-for f in ['main.rs', 'mesh.rs', 'links.rs', 'settings.rs', 'map.rs']:  # the files i18n.rs's test reads
+for f in ['main.rs', 'mesh.rs', 'links.rs', 'settings.rs', 'map.rs', 'mqtt.rs']:  # the files i18n.rs's test reads
     src = open(f'{ROOT}/desktop/src/{f}').read()
     texts += [m.replace('\\"', '"').replace('\\n', '\n') for m in re.findall(r'(?<![\w])trf?\("((?:[^"\\]|\\.)*)"', src)]
     if f.endswith('mesh.rs'):
