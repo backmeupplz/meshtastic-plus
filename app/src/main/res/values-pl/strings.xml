@@ -494,6 +494,7 @@
     <string name="s_tls_info">Szyfruje połączenie z serwerem. Serwer musi to obsługiwać.</string>
     <string name="mqtt_no_room">Żaden pokój nie jest jeszcze połączony z internetem. Otwórz pokój i stuknij globus.</string>
     <string name="mqtt_via_wifi">Węzeł łączy się przez własne Wi-Fi.</string>
+    <string name="mqtt_by_itself">Węzeł sam łączy się z serwerem.</string>
     <string name="mqtt_connecting">Łączenie z %1$s…</string>
     <string name="mqtt_connected">Połączono z %1$s przez ten telefon</string>
     <string name="mqtt_failed">Nie można połączyć się z %1$s (%2$s). Ponawianie…</string>
@@ -501,6 +502,7 @@
     <string name="room_internet_on">Połącz pokój z internetem</string>
     <string name="room_internet_off">Odłącz pokój od internetu</string>
     <string name="mqtt_closed">serwer zamknął połączenie</string>
+    <string name="mqtt_silent">serwer przestał odpowiadać</string>
     <string name="connect_wifi">Połącz przez Wi-Fi</string>
     <string name="wifi_hint">Węzły w tej sieci Wi-Fi pojawią się tutaj. Możesz też wpisać adres węzła widoczny na jego ekranie.</string>
     <string name="node_address">Adres węzła</string>

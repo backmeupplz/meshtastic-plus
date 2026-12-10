@@ -482,6 +482,7 @@
     <string name="s_tls_info">Sunucuyla bağlantıyı şifreler. Sunucunun bunu desteklemesi gerekir.</string>
     <string name="mqtt_no_room">Henüz internete bağlı bir oda yok. Bir oda aç ve dünya simgesine dokun.</string>
     <string name="mqtt_via_wifi">Düğüm kendi Wi-Fi bağlantısı üzerinden bağlanır.</string>
+    <string name="mqtt_by_itself">Düğüm sunucuya kendisi bağlanır.</string>
     <string name="mqtt_connecting">%1$s sunucusuna bağlanılıyor…</string>
     <string name="mqtt_connected">Bu telefon üzerinden %1$s sunucusuna bağlı</string>
     <string name="mqtt_failed">%1$s sunucusuna ulaşılamıyor (%2$s). Yeniden deneniyor…</string>
@@ -489,6 +490,7 @@
     <string name="room_internet_on">Odayı internete bağla</string>
     <string name="room_internet_off">Odanın internet bağlantısını kes</string>
     <string name="mqtt_closed">sunucu bağlantıyı kapattı</string>
+    <string name="mqtt_silent">sunucu yanıt vermeyi bıraktı</string>
     <string name="connect_wifi">Wi-Fi ile bağlan</string>
     <string name="wifi_hint">Bu Wi-Fi ağındaki düğümler burada görünür. Düğümün ekranında yazan adresi de girebilirsin.</string>
     <string name="node_address">Düğüm adresi</string>

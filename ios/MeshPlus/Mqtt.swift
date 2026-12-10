@@ -18,9 +18,10 @@ enum MqttWire {
     }
 
     static func connect(_ clientId: String, _ user: String, _ pass: String, keepAlive: Int) -> [UInt8] {
-        let flags: UInt8 = 0x02 | (user.isEmpty ? 0 : 0x80) | (pass.isEmpty ? 0 : 0x40) // clean session
+        let named = !user.isEmpty || !pass.isEmpty // a password needs a username in MQTT 3.1.1, even an empty one
+        let flags: UInt8 = 0x02 | (named ? 0x80 : 0) | (pass.isEmpty ? 0 : 0x40) // clean session
         var body = str("MQTT") + [4, flags, UInt8(keepAlive >> 8 & 0xFF), UInt8(keepAlive & 0xFF)] + str(clientId)
-        if !user.isEmpty { body += str(user) }
+        if named { body += str(user) }
         if !pass.isEmpty { body += str(pass) }
         return packet(0x10, body)
     }
@@ -39,6 +40,13 @@ enum MqttWire {
         guard body.count >= start else { return nil }
         return (String(decoding: body[2..<2 + len], as: UTF8.self), Array(body[start...]), flags & 1 == 1)
     }
+
+    /// Queues a server message for the node; past `max` waiting, the oldest goes.
+    static func push<T>(_ queue: inout [T], _ m: T, max: Int = 200) {
+        // ponytail: over 10/s for a long while, the oldest go (an O(n) removeFirst on 200); filter the node's own echoes if that bites
+        if queue.count >= max { queue.removeFirst() }
+        queue.append(m)
+    }
 }
 
 /// The phone's half of MQTT client proxy: connects to the node's MQTT server on the node's behalf, publishes what the
@@ -54,7 +62,9 @@ final class Mqtt: ObservableObject {
     private var ping: Timer?
     private var up = false
     private var backoff = 5.0
-    private var lastDown = Date.distantPast
+    private var heard = Date() // last packet from the server
+    private var down: [(String, [UInt8], Bool)] = [] // server messages waiting for the node
+    private var draining = false
 
     /// Starts, restarts or stops the connection so it matches `t` (nil = none).
     func sync(_ t: MqttTarget?) {
@@ -62,6 +72,7 @@ final class Mqtt: ObservableObject {
         target = t
         session += 1
         stop()
+        down = []
         state = ""
         backoff = 5
         if let t { start(t, session) }
@@ -70,6 +81,15 @@ final class Mqtt: ObservableObject {
     func publish(_ topic: String, _ payload: [UInt8], retain: Bool) {
         guard up, let conn else { return } // offline: the node keeps its own queue and the mesh doesn't wait for us
         conn.send(content: Data(MqttWire.publish(topic, payload, retain: retain)), completion: .contentProcessed { _ in })
+    }
+
+    /// To the node at up to 10/s, so a busy topic can't swamp the Bluetooth queue; the rest wait.
+    private func drain() {
+        guard !down.isEmpty else { draining = false; return }
+        draining = true
+        let (topic, payload, retain) = down.removeFirst()
+        Mesh.shared.mqttDown(topic, payload, retained: retain)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in self?.drain() }
     }
 
     private func stop() {
@@ -82,13 +102,18 @@ final class Mqtt: ObservableObject {
         state = String(localized: "Connecting to \(t.host)…")
         let c = NWConnection(host: .init(t.host), port: .init(rawValue: t.port) ?? 1883, using: t.tls ? .tls : .tcp)
         conn = c
+        // Only the current connection counts: a cancelled one still calls back (its read ends as closed) and mustn't retry again.
         c.stateUpdateHandler = { [weak self] st in
-            guard let self, s == self.session else { return }
+            guard let self, s == self.session, c === conn else { return }
             switch st {
             case .ready:
                 let id = t.clientId + String(format: "_%04x", Int.random(in: 0...0xFFFF))
                 c.send(content: Data(MqttWire.connect(id, t.user, t.pass, keepAlive: 60)), completion: .contentProcessed { _ in })
-                ping = Timer.scheduledTimer(withTimeInterval: 30, repeats: true) { _ in
+                heard = Date()
+                ping = Timer.scheduledTimer(withTimeInterval: 15, repeats: true) { [weak self] _ in
+                    guard let self, s == self.session, c === conn else { return }
+                    // The login, or a ping's answer, overdue: after sleep or a network change the connection can look open for minutes.
+                    if Date().timeIntervalSince(heard) >= 75 { return retry(t, s, String(localized: "the server stopped answering")) }
                     c.send(content: Data([0xC0, 0]), completion: .contentProcessed { _ in }) // PINGREQ
                 }
                 receive(c, t, s)
@@ -111,9 +136,9 @@ final class Mqtt: ObservableObject {
 
     private func receive(_ c: NWConnection, _ t: MqttTarget, _ s: Int) {
         c.receive(minimumIncompleteLength: 1, maximumLength: 65536) { [weak self] data, _, done, error in
-            guard let self, s == self.session else { return }
-            if let data { buffer += data; parse(c, t) }
-            if s != session { return }
+            guard let self, s == self.session, c === conn else { return }
+            if let data { heard = Date(); buffer += data; parse(c, t) }
+            if s != session || c !== conn { return } // parse retried
             if done || error != nil { retry(t, s, error?.localizedDescription ?? String(localized: "the server closed the connection")) }
             else { receive(c, t, s) }
         }
@@ -139,11 +164,11 @@ final class Mqtt: ObservableObject {
                 up = true
                 backoff = 5
                 state = String(localized: "Connected to \(t.host) through this phone")
-            case 3: // PUBLISH (always QoS 0: that's what we subscribe with)
-                // ponytail: drops downlink above 5/s so a busy server topic can't swamp the Bluetooth queue; a real queue if people miss messages
-                guard let (topic, payload, retain) = MqttWire.parsePublish(type & 15, body), Date().timeIntervalSince(lastDown) >= 0.2 else { continue }
-                lastDown = Date()
-                Mesh.shared.mqttDown(topic, payload, retained: retain)
+            // PUBLISH (always QoS 0: that's what we subscribe with). Skips anything over 64 KB: a mesh packet is under 1 KB, and 200 wait.
+            case 3 where len <= 1 << 16:
+                guard let m = MqttWire.parsePublish(type & 15, body) else { continue }
+                MqttWire.push(&down, m)
+                if !draining { drain() }
             default: break
             }
         }

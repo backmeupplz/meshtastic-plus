@@ -476,6 +476,7 @@
     <string name="s_tls_info">サーバーへの接続を暗号化します。サーバーが対応している必要があります。</string>
     <string name="mqtt_no_room">インターネットに接続しているルームはまだありません。ルームを開いて地球儀をタップしてください。</string>
     <string name="mqtt_via_wifi">ノードは自身のWi-Fiで接続します。</string>
+    <string name="mqtt_by_itself">ノードは自分でサーバーに接続します。</string>
     <string name="mqtt_connecting">%1$sに接続中…</string>
     <string name="mqtt_connected">このスマートフォン経由で%1$sに接続済み</string>
     <string name="mqtt_failed">%1$sに接続できません（%2$s）。再試行しています…</string>
@@ -483,6 +484,7 @@
     <string name="room_internet_on">ルームをインターネットに接続</string>
     <string name="room_internet_off">ルームをインターネットから切断</string>
     <string name="mqtt_closed">サーバーが接続を切断しました</string>
+    <string name="mqtt_silent">サーバーが応答しなくなりました</string>
     <string name="connect_wifi">Wi-Fiで接続</string>
     <string name="wifi_hint">このWi-Fiネットワーク上のノードがここに表示されます。ノードの画面に表示されたアドレスを入力することもできます。</string>
     <string name="node_address">ノードのアドレス</string>

@@ -482,6 +482,7 @@
     <string name="s_tls_info">Krypterar anslutningen till servern. Servern måste ha stöd för det.</string>
     <string name="mqtt_no_room">Inget rum är anslutet till internet än. Öppna ett rum och tryck på jordgloben.</string>
     <string name="mqtt_via_wifi">Noden ansluter via sitt eget Wi-Fi.</string>
+    <string name="mqtt_by_itself">Noden ansluter till servern på egen hand.</string>
     <string name="mqtt_connecting">Ansluter till %1$s…</string>
     <string name="mqtt_connected">Ansluten till %1$s via den här telefonen</string>
     <string name="mqtt_failed">Når inte %1$s (%2$s). Försöker igen…</string>
@@ -489,6 +490,7 @@
     <string name="room_internet_on">Anslut rummet till internet</string>
     <string name="room_internet_off">Koppla bort rummet från internet</string>
     <string name="mqtt_closed">servern stängde anslutningen</string>
+    <string name="mqtt_silent">servern slutade svara</string>
     <string name="connect_wifi">Anslut via Wi-Fi</string>
     <string name="wifi_hint">Noder i det här Wi-Fi-nätverket visas här. Du kan också skriva in nodens adress, som syns på dess skärm.</string>
     <string name="node_address">Nodens adress</string>

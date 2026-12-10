@@ -506,6 +506,7 @@
     <string name="s_tls_info">يشفّر الاتصال بالخادم. يجب أن يدعمه الخادم.</string>
     <string name="mqtt_no_room">لا توجد غرفة متصلة بالإنترنت بعد. افتح غرفة واضغط على الكرة الأرضية.</string>
     <string name="mqtt_via_wifi">تتصل العقدة عبر شبكة Wi-Fi الخاصة بها.</string>
+    <string name="mqtt_by_itself">تتصل العقدة بالخادم بنفسها.</string>
     <string name="mqtt_connecting">جارٍ الاتصال بـ %1$s…</string>
     <string name="mqtt_connected">متصل بـ %1$s عبر هذا الهاتف</string>
     <string name="mqtt_failed">تعذّر الوصول إلى %1$s (%2$s). جارٍ إعادة المحاولة…</string>
@@ -513,6 +514,7 @@
     <string name="room_internet_on">ربط الغرفة بالإنترنت</string>
     <string name="room_internet_off">فصل الغرفة عن الإنترنت</string>
     <string name="mqtt_closed">أغلق الخادم الاتصال</string>
+    <string name="mqtt_silent">توقف الخادم عن الرد</string>
     <string name="connect_wifi">الاتصال عبر Wi-Fi</string>
     <string name="wifi_hint">تظهر هنا العقد الموجودة على شبكة Wi-Fi هذه. ويمكنك أيضًا كتابة عنوان العقدة الظاهر على شاشتها.</string>
     <string name="node_address">عنوان العقدة</string>

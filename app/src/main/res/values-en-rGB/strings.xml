@@ -482,6 +482,7 @@
     <string name="s_tls_info">Encrypts the connection to the server. The server must support it.</string>
     <string name="mqtt_no_room">No room is connected to the internet yet. Open a room and tap the globe.</string>
     <string name="mqtt_via_wifi">The node connects over its own Wi-Fi.</string>
+    <string name="mqtt_by_itself">The node connects to the server by itself.</string>
     <string name="mqtt_connecting">Connecting to %1$s…</string>
     <string name="mqtt_connected">Connected to %1$s through this phone</string>
     <string name="mqtt_failed">Can\'t reach %1$s (%2$s). Trying again…</string>
@@ -489,6 +490,7 @@
     <string name="room_internet_on">Connect room to the internet</string>
     <string name="room_internet_off">Disconnect room from the internet</string>
     <string name="mqtt_closed">the server closed the connection</string>
+    <string name="mqtt_silent">the server stopped answering</string>
     <string name="connect_wifi">Connect over Wi-Fi</string>
     <string name="wifi_hint">Nodes on this Wi-Fi network show up here. You can also type the node\'s address, shown on its screen.</string>
     <string name="node_address">Node address</string>

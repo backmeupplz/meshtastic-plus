@@ -482,6 +482,7 @@
     <string name="s_tls_info">Versleutelt de verbinding met de server. De server moet dit ondersteunen.</string>
     <string name="mqtt_no_room">Er is nog geen ruimte met internet verbonden. Open een ruimte en tik op de wereldbol.</string>
     <string name="mqtt_via_wifi">De node maakt verbinding via zijn eigen wifi.</string>
+    <string name="mqtt_by_itself">De node maakt zelf verbinding met de server.</string>
     <string name="mqtt_connecting">Verbinden met %1$s…</string>
     <string name="mqtt_connected">Verbonden met %1$s via deze telefoon</string>
     <string name="mqtt_failed">Kan %1$s niet bereiken (%2$s). Opnieuw proberen…</string>
@@ -489,6 +490,7 @@
     <string name="room_internet_on">Ruimte met internet verbinden</string>
     <string name="room_internet_off">Ruimte loskoppelen van internet</string>
     <string name="mqtt_closed">de server verbrak de verbinding</string>
+    <string name="mqtt_silent">de server antwoordt niet meer</string>
     <string name="connect_wifi">Verbind via wifi</string>
     <string name="wifi_hint">Nodes op dit wifinetwerk verschijnen hier. Je kunt ook het adres van de node typen; dat staat op zijn scherm.</string>
     <string name="node_address">Adres van de node</string>

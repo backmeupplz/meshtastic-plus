@@ -110,8 +110,10 @@ interface Link {
 
 const val BROADCAST = 0xFFFFFFFFL
 const val MODULE = 100 // [Mesh.configs] key offset for ModuleConfig sections
-// Config.LoRaConfig.ModemPreset → the name the firmware uses for the unnamed primary room's MQTT topic (DisplayFormatters).
-private val PRESET_IDS = listOf("LongFast", "LongSlow", "", "MediumSlow", "MediumFast", "ShortSlow", "ShortFast", "LongMod", "ShortTurbo", "LongTurbo")
+// Config.LoRaConfig.ModemPreset → the name the firmware uses for the unnamed primary room's MQTT topic (DisplayFormatters;
+// none for the retired VERY_LONG_SLOW).
+private val PRESET_IDS = listOf("LongFast", "LongSlow", "", "MediumSlow", "MediumFast", "ShortSlow", "ShortFast", "LongMod", "ShortTurbo", "LongTurbo",
+    "LiteFast", "LiteSlow", "NarrowFast", "NarrowSlow", "TinyFast", "TinySlow", "MediumTurbo")
 private const val TEXT_APP = 1L
 private const val NODEINFO_APP = 4L
 private const val ROUTING_APP = 5L
@@ -130,7 +132,7 @@ fun historyRoom(rooms: Collection<Room>) = rooms.sortedBy { it.index }
 
 /** Channel names the firmware gives a preset's default room; with the default key, S&F servers refuse requests there. */
 private val PRESET_NAMES = setOf("LongFast", "LongSlow", "LongMod", "LongTurbo", "VLongSlow", "MediumSlow", "MediumFast",
-    "ShortSlow", "ShortFast", "ShortTurbo", "Custom")
+    "ShortSlow", "ShortFast", "ShortTurbo", "LiteFast", "LiteSlow", "NarrowFast", "NarrowSlow", "TinyFast", "TinySlow", "MediumTurbo", "Custom")
 private const val USB_PERMISSION = "com.backmeupplz.meshtasticplus.USB_PERMISSION"
 private const val INVITE = "https://meshtastic.org/e/#"
 const val USB = "usb" // [Mesh.saved] key for whatever node is on the cable
@@ -232,6 +234,7 @@ object Mesh {
     var hwModel by mutableIntStateOf(0) // HardwareModel enum
     var pioEnv by mutableStateOf("") // exact firmware build target, e.g. heltec-mesh-node-t114 (firmware 2.6+)
     var hasWifi by mutableStateOf(false)
+    var hasEthernet by mutableStateOf(false)
     var updating = false // firmware update owns the USB port: don't auto-connect to whatever enumerates
 
     private lateinit var ctx: Context
@@ -450,7 +453,7 @@ object Mesh {
         status = ""
         rooms.clear()
         configs.clear()
-        firmware = ""; hwModel = 0; pioEnv = ""; hasWifi = false
+        firmware = ""; hwModel = 0; pioEnv = ""; hasWifi = false; hasEthernet = false
         nodes.clear() // each node has its own node list and favorites
         myNum = 0
     }
@@ -560,7 +563,7 @@ object Mesh {
         fr.msg(9)?.let { c -> c.fields.keys.forEach { configs[MODULE + it] = c.bytes(it) ?: ByteArray(0) } } // ModuleConfig, one section per frame
         fr.msg(14)?.let { Mqtt.publish(it.str(1), it.bytes(2) ?: it.bytes(3) ?: ByteArray(0), it.long(4) == 1L) } // MqttClientProxyMessage
         fr.msg(6)?.let { Log.i("NodeLog", "${it.str(3)}: ${it.str(1)}") } // LogRecord, when the node's debug log is on
-        fr.msg(13)?.let { firmware = it.str(1); hwModel = it.long(9).toInt(); hasWifi = it.long(4) == 1L } // DeviceMetadata
+        fr.msg(13)?.let { firmware = it.str(1); hwModel = it.long(9).toInt(); hasWifi = it.long(4) == 1L; hasEthernet = it.long(6) == 1L } // DeviceMetadata
         fr.msg(10)?.let { c ->
             val index = c.long(1).toInt()
             val role = c.long(3)
@@ -908,6 +911,10 @@ object Mesh {
     val mqttOn get() = mqtt?.long(1) == 1L
     /** The node has Wi-Fi and it's switched on (as saved): otherwise MQTT can only go through the phone. */
     val wifiOn get() = hasWifi && configs[4]?.let { Msg(it).long(1) } == 1L
+    /** The node can reach a server without the phone (the firmware's HAS_NETWORKING): it refuses MQTT without the proxy otherwise. */
+    val hasNetwork get() = hasWifi || hasEthernet
+    /** The node goes online through the phone (MQTT client proxy, as saved). */
+    val mqttProxy get() = mqtt?.long(9) == 1L
 
     /** The room goes to and comes from the internet (ChannelSettings uplink + downlink). */
     fun online(room: Room) = Msg(room.settings).let { it.long(5) == 1L || it.long(6) == 1L }
@@ -950,8 +957,9 @@ object Mesh {
     fun mqttNote(): String? = when {
         !mqttOn -> null
         rooms.values.none(::online) -> string(R.string.mqtt_no_room)
-        mqtt?.long(9) == 1L -> Mqtt.state.ifEmpty { null }
-        else -> string(R.string.mqtt_via_wifi)
+        mqttProxy -> Mqtt.state.ifEmpty { null }
+        wifiOn -> string(R.string.mqtt_via_wifi)
+        else -> string(R.string.mqtt_by_itself)
     }
 
     private fun freeSlot() = (1..7).firstOrNull { it !in rooms }

@@ -476,6 +476,7 @@
     <string name="s_tls_info">加密与服务器之间的连接。服务器必须支持。</string>
     <string name="mqtt_no_room">还没有房间连接到互联网。打开一个房间并轻点地球图标。</string>
     <string name="mqtt_via_wifi">节点通过自己的 Wi-Fi 连接。</string>
+    <string name="mqtt_by_itself">节点自行连接服务器。</string>
     <string name="mqtt_connecting">正在连接到 %1$s…</string>
     <string name="mqtt_connected">已通过这部手机连接到 %1$s</string>
     <string name="mqtt_failed">无法连接到 %1$s（%2$s）。正在重试…</string>
@@ -483,6 +484,7 @@
     <string name="room_internet_on">将房间连接到互联网</string>
     <string name="room_internet_off">断开房间与互联网的连接</string>
     <string name="mqtt_closed">服务器关闭了连接</string>
+    <string name="mqtt_silent">服务器停止响应</string>
     <string name="connect_wifi">通过 Wi-Fi 连接</string>
     <string name="wifi_hint">此 Wi-Fi 网络中的节点会显示在这里。也可以输入节点屏幕上显示的地址。</string>
     <string name="node_address">节点地址</string>

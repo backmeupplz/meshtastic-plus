@@ -476,6 +476,7 @@
     <string name="s_tls_info">Mã hóa kết nối đến máy chủ. Máy chủ phải hỗ trợ tính năng này.</string>
     <string name="mqtt_no_room">Chưa có phòng nào được kết nối với internet. Hãy mở một phòng và chạm vào quả địa cầu.</string>
     <string name="mqtt_via_wifi">Node kết nối qua Wi-Fi của chính nó.</string>
+    <string name="mqtt_by_itself">Node tự kết nối với máy chủ.</string>
     <string name="mqtt_connecting">Đang kết nối với %1$s…</string>
     <string name="mqtt_connected">Đã kết nối với %1$s qua điện thoại này</string>
     <string name="mqtt_failed">Không thể kết nối tới %1$s (%2$s). Đang thử lại…</string>
@@ -483,6 +484,7 @@
     <string name="room_internet_on">Kết nối phòng với internet</string>
     <string name="room_internet_off">Ngắt kết nối phòng khỏi internet</string>
     <string name="mqtt_closed">máy chủ đã đóng kết nối</string>
+    <string name="mqtt_silent">máy chủ đã ngừng phản hồi</string>
     <string name="connect_wifi">Kết nối qua Wi-Fi</string>
     <string name="wifi_hint">Các node trong mạng Wi-Fi này sẽ hiện ở đây. Bạn cũng có thể nhập địa chỉ của node, hiển thị trên màn hình của nó.</string>
     <string name="node_address">Địa chỉ node</string>

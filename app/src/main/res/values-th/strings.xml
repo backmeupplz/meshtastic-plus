@@ -476,6 +476,7 @@
     <string name="s_tls_info">เข้ารหัสการเชื่อมต่อกับเซิร์ฟเวอร์ เซิร์ฟเวอร์ต้องรองรับด้วย</string>
     <string name="mqtt_no_room">ยังไม่มีห้องที่เชื่อมต่อกับอินเทอร์เน็ต เปิดห้องแล้วแตะลูกโลก</string>
     <string name="mqtt_via_wifi">โหนดเชื่อมต่อผ่าน Wi-Fi ของตัวเอง</string>
+    <string name="mqtt_by_itself">โหนดเชื่อมต่อกับเซิร์ฟเวอร์เอง</string>
     <string name="mqtt_connecting">กำลังเชื่อมต่อกับ %1$s…</string>
     <string name="mqtt_connected">เชื่อมต่อกับ %1$s ผ่านโทรศัพท์เครื่องนี้แล้ว</string>
     <string name="mqtt_failed">ติดต่อ %1$s ไม่ได้ (%2$s) กำลังลองอีกครั้ง…</string>
@@ -483,6 +484,7 @@
     <string name="room_internet_on">เชื่อมต่อห้องกับอินเทอร์เน็ต</string>
     <string name="room_internet_off">ยกเลิกการเชื่อมต่อห้องกับอินเทอร์เน็ต</string>
     <string name="mqtt_closed">เซิร์ฟเวอร์ปิดการเชื่อมต่อ</string>
+    <string name="mqtt_silent">เซิร์ฟเวอร์หยุดตอบสนอง</string>
     <string name="connect_wifi">เชื่อมต่อผ่าน Wi-Fi</string>
     <string name="wifi_hint">โหนดในเครือข่าย Wi-Fi นี้จะแสดงที่นี่ หรือพิมพ์ที่อยู่ของโหนดที่แสดงบนหน้าจอของโหนดก็ได้</string>
     <string name="node_address">ที่อยู่ของโหนด</string>

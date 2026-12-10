@@ -488,6 +488,7 @@
     <string name="s_tls_info">Encripta a ligação ao servidor. O servidor tem de a suportar.</string>
     <string name="mqtt_no_room">Ainda nenhuma sala está ligada à internet. Abra uma sala e toque no globo.</string>
     <string name="mqtt_via_wifi">O nó liga-se através do seu próprio Wi-Fi.</string>
+    <string name="mqtt_by_itself">O nó liga-se ao servidor por si próprio.</string>
     <string name="mqtt_connecting">A ligar a %1$s…</string>
     <string name="mqtt_connected">Ligado a %1$s através deste telemóvel</string>
     <string name="mqtt_failed">Não foi possível contactar %1$s (%2$s). A tentar novamente…</string>
@@ -495,6 +496,7 @@
     <string name="room_internet_on">Ligar sala à internet</string>
     <string name="room_internet_off">Desligar sala da internet</string>
     <string name="mqtt_closed">o servidor terminou a ligação</string>
+    <string name="mqtt_silent">o servidor deixou de responder</string>
     <string name="connect_wifi">Ligar por Wi-Fi</string>
     <string name="wifi_hint">Os nós desta rede Wi-Fi aparecem aqui. Também pode escrever o endereço do nó, que aparece no ecrã dele.</string>
     <string name="node_address">Endereço do nó</string>

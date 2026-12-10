@@ -98,6 +98,31 @@ func regionName(_ code: Int) -> String { REGIONS.first { $0.0 == code }?.1 ?? St
 private let MQTT = MODULE + 1
 private let mqttOnly: ((Int, Int) -> Int64) -> Bool = { get in get(MQTT, 1) == 1 }
 
+/// After `edits` got an edit to `key`: switching MQTT, Wi-Fi or Ethernet turns "Through this phone" on when the edits
+/// make MQTT need it (on, and no Wi-Fi or Ethernet, none or switched off) and the saved settings didn't; when they stop
+/// needing it, the rule takes back only an edit it made itself (`auto`), never the user's own pick. On screen, so the user
+/// can switch it off again before saving: a node on a networked Linux host has its Wi-Fi setting off and reaches its
+/// server by itself. A node that can't network has it hidden and on with MQTT, whatever was saved: the firmware refuses
+/// MQTT without it there. Returns whether the pending "Through this phone" edit is now the rule's.
+func proxyAfterEdit(_ edits: inout [String: SettingValue], _ key: String, hasWifi: Bool, hasEthernet: Bool, auto: Bool,
+                    saved: (Int, Int) -> Int64) -> Bool {
+    let e = edits
+    func get(_ s: Int, _ f: Int) -> Int64 { if case .int(let v) = e["\(s)/\(f)"] { return v }; return saved(s, f) }
+    func need(_ get: (Int, Int) -> Int64) -> Bool { get(MQTT, 1) == 1 && !(hasWifi && get(4, 1) == 1) && !(hasEthernet && get(4, 6) == 1) }
+    let on: Bool
+    if key == "\(MQTT)/9" { return false } // the user's own pick
+    if !hasWifi && !hasEthernet {
+        guard key.hasPrefix("\(MQTT)/") else { return auto }
+        on = get(MQTT, 1) == 1
+    } else {
+        guard key == "\(MQTT)/1" || key == "4/1" || key == "4/6" else { return auto }
+        on = need(get) && !need(saved)
+    }
+    if on && saved(MQTT, 9) != 1 { edits["\(MQTT)/9"] = .int(1); return true }
+    if on || auto { edits["\(MQTT)/9"] = nil }
+    return false
+}
+
 /// Computed, so the MQTT switch can depend on whether the connected node has Wi-Fi.
 var SETTINGS: [SettingGroup] { [
     SettingGroup(title: String(localized: "Role"), settings: [
@@ -193,13 +218,15 @@ var SETTINGS: [SettingGroup] { [
     ]),
     SettingGroup(title: String(localized: "Internet (MQTT)"), settings: [
         // Without Wi-Fi on, MQTT can only go through the phone (the firmware refuses it without the proxy on a board with no
-        // Wi-Fi). Turning Wi-Fi on in the same save still sets the proxy; the switch below can turn it off after that.
+        // Wi-Fi): switching MQTT on or the network off turns the proxy on (proxyAfterEdit).
         Setting(section: MQTT, field: 1, title: String(localized: "Internet (MQTT)"), info:
             String(localized: "Connects the node to an MQTT server on the internet, so the rooms you connect reach people far beyond radio range, and theirs reach you. After saving, open a room and tap the globe to connect it. A node without Wi-Fi goes online through this phone while Mesh+ is connected to it."),
-            toggle: true, also: Mesh.shared.wifiOn ? nil : (9, 1)),
+            toggle: true),
         Setting(section: MQTT, field: 9, title: String(localized: "Through this phone"), info:
             String(localized: "Uses this phone's internet instead of the node's Wi-Fi. Works only while Mesh+ is connected to the node."),
-            toggle: true, visible: { get in Mesh.shared.hasWifi && get(4, 1) == 1 && get(MQTT, 1) == 1 }),
+            // Shown on any node that can network, Wi-Fi switched on or not: one that reaches its server by itself (meshtasticd on a
+            // networked Linux host, whose Wi-Fi setting is off) can be switched off the phone, and back.
+            toggle: true, visible: { get in Mesh.shared.hasNetwork && get(MQTT, 1) == 1 }),
         Setting(section: MQTT, field: 2, title: String(localized: "Server"), info:
             String(localized: "The MQTT server's address, with :port if it isn't the standard one. Leave it empty for the public Meshtastic server (mqtt.meshtastic.org). Many local communities run their own: ask in yours."),
             text: true, max: 63, visible: mqttOnly),
@@ -281,6 +308,7 @@ private let RESETS = [
 struct NodeSettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var edits: [String: SettingValue] = [:]
+    @State private var autoProxy = false // the pending "Through this phone" edit is proxyAfterEdit's, not the user's
     @State private var info: Setting?
     @State private var editing: Setting?
     @State private var draft = ""
@@ -299,6 +327,9 @@ struct NodeSettingsView: View {
     }
     private func set(_ s: Setting, _ v: SettingValue) {
         edits[s.id] = v == original(s) ? nil : v
+        autoProxy = proxyAfterEdit(&edits, s.id, hasWifi: mesh.hasWifi, hasEthernet: mesh.hasEthernet, auto: autoProxy) {
+            mesh.configs[$0].flatMap(Msg.init)?.long($1) ?? 0
+        }
         // A new region resets power, slot and override on save (save()), so earlier picks for the old one go.
         if s.id == "6/7", v != original(s) { for k in ["6/10", "6/11", "6/14"] { edits[k] = nil } }
         if s.id == "6/14", v != .int(0) { edits["6/11"] = nil } // the firmware ignores the slot under an override

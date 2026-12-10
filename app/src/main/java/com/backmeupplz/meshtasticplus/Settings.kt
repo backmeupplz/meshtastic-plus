@@ -200,10 +200,12 @@ val SETTINGS get() = listOf(
         Setting(4, 4, string(R.string.s_password), string(R.string.s_the_wi_fi_password), text = true, secret = true, visible = { Mesh.hasWifi }),
     )),
     Group(string(R.string.s_internet_mqtt), listOf(
-        // Without Wi-Fi on, MQTT can only go through the phone: NodeSettingsScreen's save turns the proxy on then.
+        // Without Wi-Fi on, MQTT can only go through the phone: switching MQTT on or the network off turns the proxy on (proxyAfterEdit).
         Setting(MQTT, 1, string(R.string.s_internet_mqtt), string(R.string.s_mqtt_info), toggle = true),
+        // Shown on any node that can network, Wi-Fi switched on or not: one that reaches its server by itself (meshtasticd on a
+        // networked Linux host, whose Wi-Fi setting is off) can be switched off the phone, and back.
         Setting(MQTT, 9, string(R.string.s_through_this_phone), string(R.string.s_through_this_phone_info),
-            toggle = true, visible = { get -> (Mesh.hasWifi && get(4, 1) == 1L || get(4, 6) == 1L) && get(MQTT, 1) == 1L }),
+            toggle = true, visible = { get -> Mesh.hasNetwork && get(MQTT, 1) == 1L }),
         Setting(MQTT, 2, string(R.string.s_server), string(R.string.s_server_info), text = true, max = 63, visible = { get -> get(MQTT, 1) == 1L }),
         Setting(MQTT, 3, string(R.string.s_username), string(R.string.s_username_info), text = true, max = 63, visible = { get -> get(MQTT, 1) == 1L }),
         Setting(MQTT, 4, string(R.string.s_password), string(R.string.s_username_info), text = true, secret = true, max = 31, visible = { get -> get(MQTT, 1) == 1L }),
@@ -220,6 +222,29 @@ val SETTINGS get() = listOf(
 )
 
 private const val MQTT = MODULE + 1
+
+/**
+ * After [edits] got an edit to [key]: switching MQTT, Wi-Fi or Ethernet turns "Through this phone" on when the edits
+ * make MQTT need it (on, and no Wi-Fi or Ethernet, none or switched off) and the saved settings didn't; when they stop
+ * needing it, the rule takes back only an edit it made itself ([auto]), never the user's own pick. On screen, so the user
+ * can switch it off again before saving: a node on a networked Linux host has its Wi-Fi setting off and reaches its
+ * server by itself. A node that can't network has it hidden and on with MQTT, whatever was saved: the firmware refuses
+ * MQTT without it there. Returns whether the pending "Through this phone" edit is now the rule's.
+ */
+fun proxyAfterEdit(edits: MutableMap<String, Any>, key: String, hasWifi: Boolean, hasEthernet: Boolean, auto: Boolean,
+                   saved: (Int, Int) -> Long): Boolean {
+    val get = { s: Int, f: Int -> edits["$s/$f"] as? Long ?: saved(s, f) }
+    fun need(get: (Int, Int) -> Long) = get(MQTT, 1) == 1L && !(hasWifi && get(4, 1) == 1L) && !(hasEthernet && get(4, 6) == 1L)
+    val on = when {
+        key == "$MQTT/9" -> return false // the user's own pick
+        !hasWifi && !hasEthernet -> if (key.startsWith("$MQTT/")) get(MQTT, 1) == 1L else return auto
+        key == "$MQTT/1" || key == "4/1" || key == "4/6" -> need(get) && !need(saved)
+        else -> return auto
+    }
+    if (on && saved(MQTT, 9) != 1L) { edits["$MQTT/9"] = 1L; return true }
+    if (on || auto) edits.remove("$MQTT/9")
+    return false
+}
 
 /** Firmware before 2.8.1 deadlocks halfway through a reset on boards with a screen (nested spiLock in MessageStore). */
 fun resetFreezes() = Mesh.firmware.isNotEmpty() && isNewer("2.8.1", Mesh.firmware)
@@ -252,6 +277,7 @@ fun NodeSettingsScreen(onBack: () -> Unit, onUpdate: () -> Unit) {
     var editingKey by rememberSaveable { mutableStateOf<String?>(null) }
     var resettingKind by rememberSaveable { mutableStateOf<Int?>(null) }
     var cutOff by rememberSaveable { mutableStateOf(false) }
+    var autoProxy by rememberSaveable { mutableStateOf(false) } // the pending "Through this phone" edit is proxyAfterEdit's, not the user's
     val info = infoKey?.let { k -> SETTINGS.flatMap { it.settings }.find { it.key == k } }
     val editing = editingKey?.let { k -> SETTINGS.flatMap { it.settings }.find { it.key == k } }
     val resetting = resettingKind?.let { k -> RESETS.find { it.kind == k } }
@@ -261,6 +287,7 @@ fun NodeSettingsScreen(onBack: () -> Unit, onUpdate: () -> Unit) {
     val get = { section: Int, field: Int -> (edits["$section/$field"] ?: sections[section]?.long(field) ?: 0L) as Long }
     fun set(s: Setting, v: Any) {
         if (v == original(s)) edits.remove(s.key) else edits[s.key] = v
+        autoProxy = proxyAfterEdit(edits, s.key, Mesh.hasWifi, Mesh.hasEthernet, autoProxy) { section, field -> sections[section]?.long(field) ?: 0L }
         // A new region resets power, slot and override on save (doSave), so earlier picks for the old one go.
         if (s.key == "6/7" && v != original(s)) listOf("6/10", "6/11", "6/14").forEach { edits.remove(it) }
         if (s.key == "6/14" && v != 0L) edits.remove("6/11") // the firmware ignores the slot under an override
@@ -272,12 +299,10 @@ fun NodeSettingsScreen(onBack: () -> Unit, onUpdate: () -> Unit) {
             when (val v = edits[s.key]) { is String -> pb.str(s.field, v); is Long -> if (s.mhz) pb.fixed32(s.field, v) else pb.set(s.field, v) }
             s.also?.let { (f, v) -> pb.set(f, v) }
         }
-        // MQTT on and no Wi-Fi or Ethernet to reach it (none, or switched off): only the phone can, whichever switch was flipped.
         // New region, power or frequency untouched: back to "Maximum allowed", the default slot and no override, as in Mesh.saveRegion.
         if ("6/7" in edits && "6/10" !in edits) changes.getOrPut(6) { Pb() }.set(10, 0)
         if ("6/7" in edits && "6/11" !in edits) changes.getOrPut(6) { Pb() }.set(11, 0)
         if ("6/7" in edits && "6/14" !in edits) changes.getOrPut(6) { Pb() }.fixed32(14, 0)
-        if (get(MQTT, 1) == 1L && !(Mesh.hasWifi && get(4, 1) == 1L) && get(4, 6) != 1L && get(MQTT, 9) != 1L) changes.getOrPut(MQTT) { Pb() }.set(9, 1)
         Mesh.saveSettings(changes)
         onBack()
     }

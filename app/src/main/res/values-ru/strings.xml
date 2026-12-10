@@ -494,6 +494,7 @@
     <string name="s_tls_info">Шифрует соединение с сервером. Сервер должен это поддерживать.</string>
     <string name="mqtt_no_room">Ни одна комната ещё не подключена к интернету. Откройте комнату и нажмите на глобус.</string>
     <string name="mqtt_via_wifi">Узел подключается через собственный Wi-Fi.</string>
+    <string name="mqtt_by_itself">Узел сам подключается к серверу.</string>
     <string name="mqtt_connecting">Подключение к %1$s…</string>
     <string name="mqtt_connected">Подключено к %1$s через этот телефон</string>
     <string name="mqtt_failed">Не удаётся связаться с %1$s (%2$s). Повторная попытка…</string>
@@ -501,6 +502,7 @@
     <string name="room_internet_on">Подключить комнату к интернету</string>
     <string name="room_internet_off">Отключить комнату от интернета</string>
     <string name="mqtt_closed">сервер закрыл соединение</string>
+    <string name="mqtt_silent">сервер перестал отвечать</string>
     <string name="connect_wifi">Подключить по Wi-Fi</string>
     <string name="wifi_hint">Узлы в этой сети Wi-Fi появятся здесь. Можно и ввести адрес узла — он показан на его экране.</string>
     <string name="node_address">Адрес узла</string>

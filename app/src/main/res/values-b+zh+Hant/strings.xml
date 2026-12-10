@@ -476,6 +476,7 @@
     <string name="s_tls_info">加密與伺服器之間的連線。伺服器必須支援。</string>
     <string name="mqtt_no_room">目前還沒有聊天室連上網際網路。開啟聊天室並點一下地球圖示。</string>
     <string name="mqtt_via_wifi">節點透過自己的 Wi-Fi 連線。</string>
+    <string name="mqtt_by_itself">節點自行連線伺服器。</string>
     <string name="mqtt_connecting">正在連線到 %1$s…</string>
     <string name="mqtt_connected">已透過這支手機連線到 %1$s</string>
     <string name="mqtt_failed">無法連上 %1$s（%2$s）。正在重試…</string>
@@ -483,6 +484,7 @@
     <string name="room_internet_on">將聊天室連上網際網路</string>
     <string name="room_internet_off">中斷聊天室與網際網路的連線</string>
     <string name="mqtt_closed">伺服器關閉了連線</string>
+    <string name="mqtt_silent">伺服器停止回應</string>
     <string name="connect_wifi">透過 Wi-Fi 連線</string>
     <string name="wifi_hint">此 Wi-Fi 網路中的節點會顯示在這裡。也可以輸入節點螢幕上顯示的位址。</string>
     <string name="node_address">節點位址</string>

@@ -482,6 +482,7 @@
     <string name="s_tls_info">सर्वर से कनेक्शन को एन्क्रिप्ट करता है। सर्वर में इसका सपोर्ट होना चाहिए।</string>
     <string name="mqtt_no_room">अभी कोई रूम इंटरनेट से नहीं जुड़ा है। कोई रूम खोलें और ग्लोब पर टैप करें।</string>
     <string name="mqtt_via_wifi">नोड अपने Wi-Fi से कनेक्ट होता है।</string>
+    <string name="mqtt_by_itself">नोड ख़ुद सर्वर से जुड़ता है।</string>
     <string name="mqtt_connecting">%1$s से कनेक्ट हो रहा है…</string>
     <string name="mqtt_connected">इस फ़ोन के ज़रिए %1$s से कनेक्टेड</string>
     <string name="mqtt_failed">%1$s तक नहीं पहुँच पा रहे (%2$s)। फिर से कोशिश कर रहे हैं…</string>
@@ -489,6 +490,7 @@
     <string name="room_internet_on">रूम को इंटरनेट से जोड़ें</string>
     <string name="room_internet_off">रूम को इंटरनेट से डिस्कनेक्ट करें</string>
     <string name="mqtt_closed">सर्वर ने कनेक्शन बंद कर दिया</string>
+    <string name="mqtt_silent">सर्वर ने जवाब देना बंद कर दिया</string>
     <string name="connect_wifi">Wi-Fi से कनेक्ट करें</string>
     <string name="wifi_hint">इस Wi-Fi नेटवर्क के नोड यहाँ दिखेंगे। आप नोड का पता भी टाइप कर सकते हैं, जो उसकी स्क्रीन पर दिखता है।</string>
     <string name="node_address">नोड का पता</string>

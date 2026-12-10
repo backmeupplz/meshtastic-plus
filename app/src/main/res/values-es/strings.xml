@@ -488,6 +488,7 @@
     <string name="s_tls_info">Cifra la conexión con el servidor. El servidor debe admitirlo.</string>
     <string name="mqtt_no_room">Todavía no hay ninguna sala conectada a internet. Abre una sala y toca el globo.</string>
     <string name="mqtt_via_wifi">El nodo se conecta por su propio Wi-Fi.</string>
+    <string name="mqtt_by_itself">El nodo se conecta al servidor por sí mismo.</string>
     <string name="mqtt_connecting">Conectando con %1$s…</string>
     <string name="mqtt_connected">Conectado a %1$s a través de este móvil</string>
     <string name="mqtt_failed">No se puede conectar con %1$s (%2$s). Reintentando…</string>
@@ -495,6 +496,7 @@
     <string name="room_internet_on">Conectar la sala a internet</string>
     <string name="room_internet_off">Desconectar la sala de internet</string>
     <string name="mqtt_closed">el servidor cerró la conexión</string>
+    <string name="mqtt_silent">el servidor dejó de responder</string>
     <string name="connect_wifi">Conectar por Wi-Fi</string>
     <string name="wifi_hint">Los nodos de esta red Wi-Fi aparecen aquí. También puedes escribir la dirección del nodo, que se ve en su pantalla.</string>
     <string name="node_address">Dirección del nodo</string>

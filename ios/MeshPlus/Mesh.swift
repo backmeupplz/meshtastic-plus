@@ -76,12 +76,15 @@ func storedText(_ payload: [UInt8]) -> ([UInt8], Bool)? {
 
 /// Channel names the firmware gives a preset's default room; with the default key, S&F servers refuse requests there.
 private let PRESET_NAMES: Set<String> = ["LongFast", "LongSlow", "LongMod", "LongTurbo", "VLongSlow", "MediumSlow", "MediumFast",
-                                          "ShortSlow", "ShortFast", "ShortTurbo", "Custom"]
+                                          "ShortSlow", "ShortFast", "ShortTurbo", "LiteFast", "LiteSlow", "NarrowFast", "NarrowSlow", "TinyFast",
+                                          "TinySlow", "MediumTurbo", "Custom"]
 private let INVITE = "https://meshtastic.org/e/#"
 let DEMO = "demo" // `Mesh.current` while the simulated node is in use
 let MODULE = 100 // `Mesh.configs` key offset for ModuleConfig sections
-/// Config.LoRaConfig.ModemPreset → the name the firmware uses for the unnamed primary room's MQTT topic (DisplayFormatters).
-private let PRESET_IDS = ["LongFast", "LongSlow", "", "MediumSlow", "MediumFast", "ShortSlow", "ShortFast", "LongMod", "ShortTurbo", "LongTurbo"]
+/// Config.LoRaConfig.ModemPreset → the name the firmware uses for the unnamed primary room's MQTT topic (DisplayFormatters;
+/// none for the retired VERY_LONG_SLOW).
+private let PRESET_IDS = ["LongFast", "LongSlow", "", "MediumSlow", "MediumFast", "ShortSlow", "ShortFast", "LongMod", "ShortTurbo", "LongTurbo",
+                          "LiteFast", "LiteSlow", "NarrowFast", "NarrowSlow", "TinyFast", "TinySlow", "MediumTurbo"]
 
 func randomId() -> Int64 { Int64.random(in: 1...0xFFFF_FFFF) }
 
@@ -116,6 +119,7 @@ final class Mesh: ObservableObject {
     @Published var hwModel = 0 // HardwareModel enum
     @Published var pioEnv = "" // exact firmware build target, e.g. heltec-mesh-node-t114 (firmware 2.6+)
     @Published var hasWifi = false
+    @Published var hasEthernet = false
     @Published var agreedTerms = false // the community rules were accepted on this phone
     @Published var pendingConvo: String? // a notification was tapped
     var visible = false // the app is on screen
@@ -273,7 +277,7 @@ final class Mesh: ObservableObject {
         status = ""
         rooms = [:]
         configs = [:]
-        firmware = ""; hwModel = 0; pioEnv = ""; hasWifi = false
+        firmware = ""; hwModel = 0; pioEnv = ""; hasWifi = false; hasEthernet = false
         nodes = [:] // each node has its own node list and favorites
         myNum = 0
     }
@@ -344,7 +348,7 @@ final class Mesh: ObservableObject {
         }
         if let c = fr.msg(9) { for k in c.fields.keys { configs[MODULE + k] = c.bytes(k) ?? [] } } // ModuleConfig, one section per frame
         if let m = fr.msg(14) { Mqtt.shared.publish(m.str(1), m.bytes(2) ?? m.bytes(3) ?? [], retain: m.long(4) == 1) } // MqttClientProxyMessage
-        if let md = fr.msg(13) { firmware = md.str(1); hwModel = Int(md.long(9)); hasWifi = md.long(4) == 1 } // DeviceMetadata
+        if let md = fr.msg(13) { firmware = md.str(1); hwModel = Int(md.long(9)); hasWifi = md.long(4) == 1; hasEthernet = md.long(6) == 1 } // DeviceMetadata
         if let c = fr.msg(10) {
             let index = Int(c.long(1)), role = c.long(3)
             rooms[index] = role == 0 ? nil : room(index, c.bytes(2) ?? [], role == 1)
@@ -577,6 +581,10 @@ final class Mesh: ObservableObject {
     var mqttOn: Bool { mqtt?.long(1) == 1 }
     /// The node has Wi-Fi and it's switched on (as saved): otherwise MQTT can only go through the phone.
     var wifiOn: Bool { hasWifi && configs[4].flatMap(Msg.init)?.long(1) == 1 }
+    /// The node can reach a server without the phone (the firmware's HAS_NETWORKING): it refuses MQTT without the proxy otherwise.
+    var hasNetwork: Bool { hasWifi || hasEthernet }
+    /// The node goes online through the phone (MQTT client proxy, as saved).
+    var mqttProxy: Bool { mqtt?.long(9) == 1 }
 
     /// The room goes to and comes from the internet (ChannelSettings uplink + downlink).
     func online(_ room: Room) -> Bool { Msg(room.settings).map { $0.long(5) == 1 || $0.long(6) == 1 } ?? false }
@@ -618,8 +626,8 @@ final class Mesh: ObservableObject {
     var mqttNote: String? {
         if !mqttOn { return nil }
         if !rooms.values.contains(where: online) { return String(localized: "No room is connected to the internet yet. Open a room and tap the globe.") }
-        if mqtt?.long(9) == 1 { return Mqtt.shared.state.isEmpty ? nil : Mqtt.shared.state }
-        return String(localized: "The node connects over its own Wi-Fi.")
+        if mqttProxy { return Mqtt.shared.state.isEmpty ? nil : Mqtt.shared.state }
+        return wifiOn ? String(localized: "The node connects over its own Wi-Fi.") : String(localized: "The node connects to the server by itself.")
     }
 
     private func freeSlot() -> Int? { (1...7).first { rooms[$0] == nil } }

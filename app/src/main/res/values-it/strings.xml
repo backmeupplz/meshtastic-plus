@@ -488,6 +488,7 @@
     <string name="s_tls_info">Crittografa la connessione al server. Il server deve supportarla.</string>
     <string name="mqtt_no_room">Nessuna stanza è ancora collegata a internet. Apri una stanza e tocca il globo.</string>
     <string name="mqtt_via_wifi">Il nodo si connette tramite il proprio Wi-Fi.</string>
+    <string name="mqtt_by_itself">Il nodo si collega al server da solo.</string>
     <string name="mqtt_connecting">Connessione a %1$s…</string>
     <string name="mqtt_connected">Connesso a %1$s tramite questo telefono</string>
     <string name="mqtt_failed">Impossibile raggiungere %1$s (%2$s). Nuovo tentativo…</string>
@@ -495,6 +496,7 @@
     <string name="room_internet_on">Collega la stanza a internet</string>
     <string name="room_internet_off">Scollega la stanza da internet</string>
     <string name="mqtt_closed">il server ha chiuso la connessione</string>
+    <string name="mqtt_silent">il server ha smesso di rispondere</string>
     <string name="connect_wifi">Connetti via Wi-Fi</string>
     <string name="wifi_hint">I nodi su questa rete Wi-Fi compaiono qui. Puoi anche digitare l\'indirizzo del nodo, mostrato sul suo schermo.</string>
     <string name="node_address">Indirizzo del nodo</string>
