@@ -178,8 +178,9 @@ struct SetupView: View {
                 .readableWidth()
             }
             // The scan list sits below the buttons, off screen on smaller phones: bring it into view once it's laid out.
-            // Scrolling in the same update that inserts it left the content shifted up and left until touched (iOS 15).
-            .onChanged(scanning) { _, on in if on { DispatchQueue.main.async { withAnimation { proxy.scrollTo("scan", anchor: .top) } } } }
+            // No anchor: the least scroll that shows it. `.top` asked for more than the content can scroll (and centers
+            // sideways), which iOS 15 doesn't clamp, leaving the screen shifted up and left until touched.
+            .onChanged(scanning) { _, on in if on { DispatchQueue.main.async { withAnimation { proxy.scrollTo("scan") } } } }
         }
     }
 }
