@@ -1,0 +1,1 @@
+Steadier internet (MQTT) connection through your phone or computer, and the setup screen no longer shifts away while searching for your node.
