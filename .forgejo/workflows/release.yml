@@ -8,7 +8,8 @@
 # Before releasing: bump versionName/versionCode in app/build.gradle.kts and add
 # fastlane/metadata/android/en-US/changelogs/<versionCode>.txt, the notes Play, the App Store and F-Droid all show.
 # Run by hand (Actions → Release → Run workflow): dry-run builds everything and publishes nothing,
-# testflight-only uploads the iPhone build without submitting it, full is what a published release does.
+# testflight-only uploads the iPhone build without submitting it, full is what a published release does,
+# desktop-only builds the Windows and Linux app again and attaches it to an existing release (when only that job failed).
 # Secrets: UPLOAD_KEYSTORE_BASE64, UPLOAD_PROPERTIES, PLAY_SERVICE_ACCOUNT_JSON, ASC_KEY_P8 (the .p8 key), GITLAB_TOKEN
 # (write_repository on the fdroiddata fork), GH_MIRROR_TOKEN (GitHub token with repo scope, for the GitHub release).
 # A step whose secret is missing is skipped with a warning.
@@ -25,7 +26,7 @@ on:
       mode:
         description: What to publish
         type: choice
-        options: [dry-run, testflight-only, full]
+        options: [dry-run, testflight-only, full, desktop-only]
         default: dry-run
 permissions:
   contents: write # attach the APK
@@ -74,6 +75,7 @@ jobs:
 
   android:
     needs: version
+    if: inputs.mode != 'desktop-only'
     runs-on: ubuntu-latest
     env:
       VERSION: ${{ needs.version.outputs.name }}
@@ -134,7 +136,7 @@ jobs:
     needs: [version, android]
     if: ${{ !cancelled() && needs.version.result == 'success' }}
     runs-on: ubuntu-22.04
-    timeout-minutes: 40
+    timeout-minutes: 60 # 19-35 min so far; a busy runner took more than 40 (0.8.15)
     steps:
       - uses: actions/checkout@v5
         with:
@@ -145,7 +147,7 @@ jobs:
         run: desktop/build.sh
       - name: Attach the Windows and Linux apps
         # only next to the APK: a GitHub release made without it would become "latest" and break meshplus.apk downloads
-        if: env.MODE == 'full' && needs.android.result == 'success'
+        if: (env.MODE == 'full' && needs.android.result == 'success') || env.MODE == 'desktop-only'
         env:
           FORGEJO_TOKEN: ${{ github.token }}
           GH_TOKEN: ${{ secrets.GH_MIRROR_TOKEN }}
@@ -157,7 +159,7 @@ jobs:
   ios:
     needs: version
     # repo variable STORE_APPSTORE_PAUSED=true skips the App Store for one release (e.g. while a review must not be cancelled)
-    if: vars.STORE_APPSTORE_PAUSED != 'true'
+    if: vars.STORE_APPSTORE_PAUSED != 'true' && inputs.mode != 'desktop-only'
     runs-on: macos-26
     # The first release with every locale's 120 screenshots waits for the build, then uploads them all
     # (the Mac .dmg gets the last 75 minutes, after the Mac deadlines below)

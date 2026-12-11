@@ -19,7 +19,7 @@ Before publishing, in one commit on `main`:
 
 Then run `tea release create --repo backmeupplz/meshtastic-plus --tag vX.Y.Z --target main --title "Mesh+ X.Y.Z" --note-file fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` and check the Release workflow run on git.borodutch.com.
 
-To try a release without publishing anything, run the Release workflow by hand (Actions → Release → Run workflow on git.borodutch.com) with mode `dry-run`. It builds both apps and shows what it would do. Mode `testflight-only` uploads the iPhone build to TestFlight without submitting it.
+To try a release without publishing anything, run the Release workflow by hand (Actions → Release → Run workflow on git.borodutch.com) with mode `dry-run`. It builds both apps and shows what it would do. Mode `testflight-only` uploads the iPhone build to TestFlight without submitting it. If only the desktop job of a release failed, run it with that release's tag and mode `desktop-only`: it builds the Windows and Linux app again and attaches it to both releases, without touching the stores.
 
 `.github/scripts` is shared with ABS+ and Todorant, so keep it identical in all three repos. The repo-specific values live in the workflow's `env`.
 
