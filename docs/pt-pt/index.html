@@ -244,7 +244,9 @@
     .duo .back { margin-top: 50px; }
     .steps, .grid, .needs { grid-template-columns: 1fr; }
     .shots { gap: 14px; }
-    .shots .phone { --w: 46vw; }
+    .shots .phone { --w: calc(50% - 7px); }
+    .shots .phone:only-child { --w: 46vw; }
+    .point code { white-space: normal; }
     .shots .phone:nth-child(2) { margin-top: 40px; }
     .feature + .feature { margin-top: 100px; }
     .diagram { padding: 14px 12px; margin-bottom: 50px; }
