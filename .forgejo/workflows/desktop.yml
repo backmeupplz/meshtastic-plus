@@ -14,8 +14,23 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   desktop:
-    runs-on: ubuntu-22.04
+    # Our own PRs and pushes run on linux-fast (borodutch-pc first, Hetzner only as a fallback; see ci-fleet's README),
+    # outsiders' PRs on Hetzner's ubuntu-22.04. Ubuntu 22.04 either way: the shipped Linux build needs glibc 2.35.
+    runs-on: ${{ (github.event_name != 'pull_request' || contains(fromJSON('["backmeupplz","radiant"]'), github.event.pull_request.user.login)) && 'linux-fast-22.04' || 'ubuntu-22.04' }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
+      # Before the cache, whose key has the Rust version in it (only the home runners' image has Rust preinstalled)
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-gnu
+      # The dependencies, built once: pushes to main save them to the cache server of the machine that ran them (nearly
+      # always the PC) and our PRs there restore them. PRs never save (only that PR would see it), so outsiders' PRs on
+      # Hetzner usually build cold. The key has the Rust version in it, so after a Rust release, or once the cache server
+      # has dropped the entry (unused for 7 days, or 30 days old), PRs build cold (~2 min on the PC) until the next push
+      # to main that changes desktop/ or this file. release.yml builds from scratch.
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop
+          save-if: ${{ github.event_name == 'push' }}
       - run: desktop/build.sh --check
