@@ -9,7 +9,7 @@
 # folder is skipped. Writes
 #   appstore/screenshots/<locale>/<n>.jpg                     iPhone 6.9" (1320x2868), uploaded by listings.py
 #   appstore/screenshots/<locale>/ipad-13/<n>.jpg             13" iPad (2064x2752), uploaded by listings.py
-#   appstore/screenshots/<locale>/duo-outer/<n>.jpg           iPhone Duo cover display (1398x2034), kept in the repo (from #249)
+#   appstore/screenshots/<locale>/duo-outer/<n>.jpg           iPhone Duo cover display (1398x2034), uploaded by listings.py (from #249)
 #   appstore/screenshots/<locale>/mac/<n>.jpg                 Mac (2880x1800), uploaded by listings.py
 #   fastlane/metadata/android/<Play code>/images/{phone,sevenInch,tenInch}Screenshots/<n>.jpg and featureGraphic.jpg
 # (replacing what a set's folder held) and prints a JSON report; exits 1 if any check fails. Shared with Quilcast's and
