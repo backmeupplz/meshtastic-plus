@@ -140,6 +140,8 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -309,7 +311,18 @@ fun TermsScreen() {
                 Spacer(Modifier.width(10.dp))
                 Text(stringResource(R.string.agree))
             }
+            Spacer(Modifier.height(16.dp))
+            FeedbackLink()
         }
+    }
+}
+
+/** The small *Send feedback* link at the foot of the first-run and connect screens, where people get stuck. */
+@Composable
+fun FeedbackLink() {
+    val ctx = LocalContext.current
+    TextButton({ sendFeedback(ctx) }) {
+        Text(stringResource(R.string.send_feedback), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -428,6 +441,8 @@ fun SetupScreen(onRescue: () -> Unit) {
                 Text(Mesh.status, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
                 Spacer(Modifier.height(16.dp))
                 TextButton({ Mesh.forget() }) { Text(stringResource(R.string.cancel)) }
+                Spacer(Modifier.height(24.dp))
+                FeedbackLink()
                 return@Column
             }
             if (Mesh.status.isNotEmpty()) {
@@ -474,6 +489,8 @@ fun SetupScreen(onRescue: () -> Unit) {
             Spacer(Modifier.height(24.dp))
             TextButton({ scanning = false; Mesh.connectDemo() }) { Text(stringResource(R.string.try_demo)) }
             TextButton(onRescue) { Text(stringResource(R.string.node_stuck)) }
+            Spacer(Modifier.height(16.dp))
+            FeedbackLink()
         }
     }
 }
@@ -602,6 +619,7 @@ fun RegionScreen(editing: Boolean, onDone: () -> Unit) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
                     )
+                    if (!editing) FeedbackLink()
                 }
             }
             items(REGIONS, key = { it.first }) { (code, label) ->
@@ -687,6 +705,7 @@ fun NameScreen(editing: Boolean, onClose: () -> Unit) {
                 Text(stringResource(R.string.save))
             }
             TextButton({ if (!editing) Mesh.nameAsked(); onClose() }) { Text(if (editing) stringResource(R.string.cancel) else stringResource(R.string.skip_for_now)) }
+            if (!editing) FeedbackLink()
         }
     }
 }
@@ -733,6 +752,7 @@ fun HomeScreen(
     // A conversation opened from outside (a notification, an invite) comes up without Home's sheets over it, as on iOS.
     var shown by rememberSaveable { mutableStateOf(open) }
     LaunchedEffect(open) { if (open != shown) { shown = open; if (open != null) { settings = false; devices = false; newRoom = false } } }
+    val ctx = LocalContext.current
     val now = rememberNow()
     val online = Mesh.nodes.values.count { it.num != Mesh.myNum && it.online(now) }
     val unread = Mesh.messages.filter { !it.mine }.map { it.convo }.distinct().sumOf { Mesh.unread(it) }
@@ -754,6 +774,15 @@ fun HomeScreen(
     Row(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         if (rail) NavigationRail(windowInsets = WindowInsets.systemBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Vertical + WindowInsetsSides.Start)) {
             tabs.forEachIndexed { i, t -> NavigationRailItem(tab == i, { tab = i }, { TabIcon(i) }, label = { Text(t.first) }) }
+            Spacer(Modifier.weight(1f))
+            // A button, not a tab: TalkBack shouldn't read it as an unselected destination.
+            Column(
+                Modifier.padding(bottom = 12.dp).widthIn(min = 56.dp).clip(RoundedCornerShape(16.dp)).clickable(role = Role.Button) { sendFeedback(ctx) }.padding(8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Icon(Icons.Outlined.Feedback, null)
+                Text(stringResource(R.string.feedback), style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(top = 4.dp))
+            }
         }
         val sides = if (rail) WindowInsetsSides.Horizontal else WindowInsetsSides.End // the rail has the start inset
         if (!alone) Scaffold(
@@ -768,7 +797,10 @@ fun HomeScreen(
                                 Icon(Icons.Rounded.ExpandMore, stringResource(R.string.switch_device), Modifier.padding(start = 4.dp))
                             }
                         },
-                        actions = { IconButton({ settings = true }) { Icon(Icons.Outlined.Settings, stringResource(R.string.settings)) } },
+                        actions = {
+                            IconButton({ sendFeedback(ctx) }) { Icon(Icons.Outlined.Feedback, stringResource(R.string.send_feedback)) }
+                            IconButton({ settings = true }) { Icon(Icons.Outlined.Settings, stringResource(R.string.settings)) }
+                        },
                     )
                     if (!rail) PrimaryTabRow(selectedTabIndex = tab) {
                         tabs.forEachIndexed { i, t -> Tab(tab == i, { tab = i }, text = { Text(t.first, maxLines = 1, overflow = TextOverflow.Ellipsis) }, icon = { TabIcon(i) }) }
@@ -1164,11 +1196,7 @@ fun SettingsSheet(onDismiss: () -> Unit, onEditName: () -> Unit, onEditRegion: (
                 leadingContent = { Icon(Icons.Outlined.Feedback, null) },
                 headlineContent = { Text(stringResource(R.string.send_feedback)) },
                 supportingContent = { Text(SUPPORT) },
-                modifier = Modifier.clickable {
-                    val version = ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName
-                    val body = "\n\nMesh+ $version on Android ${Build.VERSION.RELEASE}"
-                    runCatching { ctx.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$SUPPORT?subject=${Uri.encode("Mesh+ feedback")}&body=${Uri.encode(body)}"))) }
-                },
+                modifier = Modifier.clickable { sendFeedback(ctx) },
             )
             ListItem(
                 leadingContent = { Icon(Icons.AutoMirrored.Outlined.Logout, null, tint = MaterialTheme.colorScheme.error) },

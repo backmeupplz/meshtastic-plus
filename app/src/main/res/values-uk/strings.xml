@@ -366,6 +366,8 @@
     <string name="scanning_hint">Пошук… Переконайтеся, що вузол увімкнено й не під’єднано до іншого телефона.</string>
     <string name="send">Надіслати</string>
     <string name="send_feedback">Надіслати відгук</string>
+    <string name="feedback">Відгук</string>
+    <string name="feedback_copied">Немає поштового застосунку. Дані для %1$s скопійовано.</string>
     <string name="send_sms">Надіслати SMS</string>
     <string name="sending">Надсилання</string>
     <string name="settings">Налаштування</string>

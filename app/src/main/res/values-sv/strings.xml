@@ -366,6 +366,8 @@
     <string name="scanning_hint">Söker… se till att noden är på och inte ansluten till en annan telefon.</string>
     <string name="send">Skicka</string>
     <string name="send_feedback">Skicka feedback</string>
+    <string name="feedback">Feedback</string>
+    <string name="feedback_copied">Ingen e-postapp hittades. Detaljerna till %1$s har kopierats.</string>
     <string name="send_sms">Skicka SMS</string>
     <string name="sending">Skickar</string>
     <string name="settings">Inställningar</string>

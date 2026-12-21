@@ -366,6 +366,8 @@
     <string name="scanning_hint">検索中…ノードの電源が入っていて、ほかのスマートフォンに接続されていないことを確認してください。</string>
     <string name="send">送信</string>
     <string name="send_feedback">フィードバックを送信</string>
+    <string name="feedback">フィードバック</string>
+    <string name="feedback_copied">メールアプリがありません。%1$s 宛ての詳細をコピーしました。</string>
     <string name="send_sms">SMSを送信</string>
     <string name="sending">送信中</string>
     <string name="settings">設定</string>

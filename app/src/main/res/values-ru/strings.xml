@@ -366,6 +366,8 @@
     <string name="scanning_hint">Поиск… Убедитесь, что узел включён и не подключён к другому телефону.</string>
     <string name="send">Отправить</string>
     <string name="send_feedback">Отправить отзыв</string>
+    <string name="feedback">Отзыв</string>
+    <string name="feedback_copied">Нет почтового приложения. Данные для %1$s скопированы.</string>
     <string name="send_sms">Отправить SMS</string>
     <string name="sending">Отправка</string>
     <string name="settings">Настройки</string>

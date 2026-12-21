@@ -366,6 +366,8 @@
     <string name="scanning_hint">Suche … Achte darauf, dass der Knoten an ist und nicht mit einem anderen Telefon verbunden.</string>
     <string name="send">Senden</string>
     <string name="send_feedback">Feedback senden</string>
+    <string name="feedback">Feedback</string>
+    <string name="feedback_copied">Keine E-Mail-App gefunden. Details für %1$s kopiert.</string>
     <string name="send_sms">SMS senden</string>
     <string name="sending">Wird gesendet</string>
     <string name="settings">Einstellungen</string>

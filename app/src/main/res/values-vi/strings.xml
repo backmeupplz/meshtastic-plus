@@ -366,6 +366,8 @@
     <string name="scanning_hint">Đang tìm… hãy đảm bảo node đang bật và không kết nối với điện thoại khác.</string>
     <string name="send">Gửi</string>
     <string name="send_feedback">Gửi phản hồi</string>
+    <string name="feedback">Phản hồi</string>
+    <string name="feedback_copied">Không có ứng dụng email. Đã sao chép chi tiết gửi %1$s.</string>
     <string name="send_sms">Gửi SMS</string>
     <string name="sending">Đang gửi</string>
     <string name="settings">Cài đặt</string>

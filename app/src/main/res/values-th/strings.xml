@@ -366,6 +366,8 @@
     <string name="scanning_hint">กำลังค้นหา… ตรวจสอบว่าโหนดเปิดอยู่และไม่ได้เชื่อมต่อกับโทรศัพท์เครื่องอื่น</string>
     <string name="send">ส่ง</string>
     <string name="send_feedback">ส่งคำติชม</string>
+    <string name="feedback">คำติชม</string>
+    <string name="feedback_copied">ไม่พบแอปอีเมล คัดลอกรายละเอียดสำหรับ %1$s แล้ว</string>
     <string name="send_sms">ส่ง SMS</string>
     <string name="sending">กำลังส่ง</string>
     <string name="settings">การตั้งค่า</string>

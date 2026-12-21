@@ -1,0 +1,1 @@
+A Send feedback button now sits on the main screen and on the first screens, and opens an email with the app version and your system already filled in. With no email app, it copies the details for you instead.

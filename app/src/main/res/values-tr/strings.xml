@@ -366,6 +366,8 @@
     <string name="scanning_hint">Aranıyor… Düğümün açık olduğundan ve başka bir telefona bağlı olmadığından emin ol.</string>
     <string name="send">Gönder</string>
     <string name="send_feedback">Geri bildirim gönder</string>
+    <string name="feedback">Geri bildirim</string>
+    <string name="feedback_copied">E-posta uygulaması yok. %1$s için ayrıntılar kopyalandı.</string>
     <string name="send_sms">SMS gönder</string>
     <string name="sending">Gönderiliyor</string>
     <string name="settings">Ayarlar</string>

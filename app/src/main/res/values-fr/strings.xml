@@ -366,6 +366,8 @@
     <string name="scanning_hint">Recherche… Vérifiez que le nœud est allumé et qu\'il n\'est pas connecté à un autre téléphone.</string>
     <string name="send">Envoyer</string>
     <string name="send_feedback">Envoyer un commentaire</string>
+    <string name="feedback">Commentaires</string>
+    <string name="feedback_copied">Aucune app de messagerie. Détails copiés pour %1$s.</string>
     <string name="send_sms">Envoyer un SMS</string>
     <string name="sending">Envoi…</string>
     <string name="settings">Réglages</string>

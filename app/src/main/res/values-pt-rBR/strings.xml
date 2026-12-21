@@ -366,6 +366,8 @@
     <string name="scanning_hint">Procurando… verifique se o nó está ligado e não está conectado a outro celular.</string>
     <string name="send">Enviar</string>
     <string name="send_feedback">Enviar feedback</string>
+    <string name="feedback">Feedback</string>
+    <string name="feedback_copied">Nenhum app de e-mail. Detalhes para %1$s copiados.</string>
     <string name="send_sms">Enviar SMS</string>
     <string name="sending">Enviando</string>
     <string name="settings">Configurações</string>

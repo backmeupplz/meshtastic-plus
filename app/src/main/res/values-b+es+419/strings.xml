@@ -366,6 +366,8 @@
     <string name="scanning_hint">Buscando… asegúrate de que el nodo esté encendido y no esté conectado a otro celular.</string>
     <string name="send">Enviar</string>
     <string name="send_feedback">Enviar comentarios</string>
+    <string name="feedback">Comentarios</string>
+    <string name="feedback_copied">No hay app de correo. Se copiaron los detalles para %1$s.</string>
     <string name="send_sms">Enviar SMS</string>
     <string name="sending">Enviando</string>
     <string name="settings">Configuración</string>

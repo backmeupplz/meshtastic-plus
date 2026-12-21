@@ -366,6 +366,8 @@
     <string name="scanning_hint">ढूँढ रहे हैं… पक्का करें कि नोड चालू है और किसी दूसरे फ़ोन से कनेक्ट नहीं है।</string>
     <string name="send">भेजें</string>
     <string name="send_feedback">फ़ीडबैक भेजें</string>
+    <string name="feedback">फ़ीडबैक</string>
+    <string name="feedback_copied">कोई ईमेल ऐप नहीं मिला। %1$s के लिए विवरण कॉपी किए गए।</string>
     <string name="send_sms">SMS भेजें</string>
     <string name="sending">भेजा जा रहा है</string>
     <string name="settings">सेटिंग्ज़</string>

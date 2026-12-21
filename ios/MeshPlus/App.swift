@@ -55,6 +55,7 @@ struct RootView: View {
             screen
             #endif
         }
+        .modifier(ToastOverlay())
         // On the windows, not .preferredColorScheme: an open sheet (Settings) doesn't leave dark for nil with that.
         .onChanged(theme, initial: true) { _, t in
             for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {

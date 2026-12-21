@@ -23,13 +23,6 @@ func hops(_ n: Node) -> String? { n.hops.map { $0 == 0 ? String(localized: "Dire
 
 let supportEmail = "support@borodutch.com"
 
-func mailURL(subject: String, body: String) -> URL {
-    var allowed = CharacterSet.alphanumerics
-    allowed.insert(charactersIn: "-._~ ")
-    func enc(_ s: String) -> String { s.addingPercentEncoding(withAllowedCharacters: allowed)!.replacingOccurrences(of: " ", with: "%20") }
-    return URL(string: "mailto:\(supportEmail)?subject=\(enc(subject))&body=\(enc(body))")!
-}
-
 struct StatusTitle: View {
     let title: String, subtitle: String, ok: Bool
     var body: some View {
@@ -187,6 +180,11 @@ struct HomeView: View {
                 case 1: NodesTab { model.sheet = .profile($0) }
                 default: MapTab { model.sheet = .profile($0) }
                 }
+                // *Send feedback* at the sidebar's foot too, on iPad, the Mac and Duo's inner display.
+                Divider()
+                Button { FeedbackMail.send() } label: { Label("Send feedback", systemImage: "envelope").frame(maxWidth: .infinity, alignment: .leading) }
+                    .accessibilityIdentifier("sidebarFeedback")
+                    .padding(.horizontal, 20).padding(.vertical, 12)
             }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }
@@ -219,6 +217,7 @@ struct HomeView: View {
         ToolbarItem(placement: .navigationBarLeading) {
             Button { model.sheet = .settings } label: { Label("Settings", systemImage: "gearshape").labelStyle(.iconOnly) }
         }
+        ToolbarItem(placement: .navigationBarLeading) { FeedbackButton() }
         #if !targetEnvironment(macCatalyst) // the Mac's window toolbar leaves it out: `split` shows it above the tabs
         ToolbarItem(placement: .principal) { status }
         #endif
@@ -429,7 +428,6 @@ struct ProfileSheet: View {
 
 struct SettingsSheet: View {
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.openURL) private var openURL
     @AppStorage("theme") private var theme = 0
     @ObservedObject private var mesh = Mesh.shared
 
@@ -467,10 +465,7 @@ struct SettingsSheet: View {
                     }
                     Link("Terms of use", destination: URL(string: "https://meshplus.app/terms.html")!)
                     Link("Privacy policy", destination: URL(string: "https://meshplus.app/privacy.html")!)
-                    Button("Send feedback") {
-                        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
-                        openURL(mailURL(subject: "Mesh+ feedback", body: "\n\nMesh+ \(version) on \(osName)"))
-                    }
+                    Button("Send feedback") { dismiss(); FeedbackMail.send() } // its toast shows over the window, not this sheet
                 }
                 Section {
                     Button("Disconnect", role: .destructive) { dismiss(); mesh.forget() }

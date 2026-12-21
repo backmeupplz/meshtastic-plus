@@ -366,6 +366,8 @@
     <string name="scanning_hint">Szukanie… Upewnij się, że węzeł jest włączony i nie jest połączony z innym telefonem.</string>
     <string name="send">Wyślij</string>
     <string name="send_feedback">Wyślij opinię</string>
+    <string name="feedback">Opinia</string>
+    <string name="feedback_copied">Brak aplikacji poczty. Skopiowano szczegóły dla %1$s.</string>
     <string name="send_sms">Wyślij SMS</string>
     <string name="sending">Wysyłanie</string>
     <string name="settings">Ustawienia</string>

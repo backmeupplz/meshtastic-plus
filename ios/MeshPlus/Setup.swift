@@ -35,6 +35,7 @@ struct TermsView: View {
                 Button { Mesh.shared.agree() } label: { Text("Agree").frame(maxWidth: .infinity) }
                     .buttonStyle(.borderedProminent).controlSize(.large).padding(.top, 8)
                 Text("By tapping Agree you accept the terms of use.").font(.footnote).foregroundStyle(.secondary)
+                FeedbackLink().padding(.top, 8)
             }
             .padding(24)
             .readableWidth()
@@ -173,6 +174,7 @@ struct SetupView: View {
                         }
                         Button("No radio yet? Try the demo") { scanning = false; mesh.connectDemo() }.padding(.top, 24)
                     }
+                    FeedbackLink().padding(.top, 16)
                 }
                 .padding(24)
                 .readableWidth()
@@ -207,6 +209,7 @@ struct RegionView: View {
                     Text("Where are you?").font(.title2.weight(.semibold))
                     Text("Your node stays silent until it knows which radio band is legal where you are. Pick the one for your country.")
                         .multilineTextAlignment(.center).foregroundStyle(.secondary)
+                    if !editing { FeedbackLink() }
                 }
                 .frame(maxWidth: .infinity).listRowBackground(Color.clear)
             }
@@ -293,7 +296,7 @@ struct NameView: View {
                     if editing { dismiss() }
                 } label: { Label("Save", systemImage: "checkmark").frame(maxWidth: .infinity) }
                     .buttonStyle(.borderedProminent).controlSize(.large).disabled(!canSave).padding(.top, 12)
-                if !editing { Button("Skip for now") { mesh.nameAsked() } }
+                if !editing { Button("Skip for now") { mesh.nameAsked() }; FeedbackLink() }
             }
             .padding(24)
             .readableWidth()

@@ -366,6 +366,8 @@
     <string name="scanning_hint">Ricerca in corso… Assicurati che il nodo sia acceso e non connesso a un altro telefono.</string>
     <string name="send">Invia</string>
     <string name="send_feedback">Invia feedback</string>
+    <string name="feedback">Feedback</string>
+    <string name="feedback_copied">Nessuna app di posta. Dettagli per %1$s copiati.</string>
     <string name="send_sms">Invia SMS</string>
     <string name="sending">Invio</string>
     <string name="settings">Impostazioni</string>

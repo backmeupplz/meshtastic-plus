@@ -366,6 +366,8 @@
     <string name="scanning_hint">Looking… make sure the node is on and not connected to another phone.</string>
     <string name="send">Send</string>
     <string name="send_feedback">Send feedback</string>
+    <string name="feedback">Feedback</string>
+    <string name="feedback_copied">No email app found. Copied the details for %1$s.</string>
     <string name="send_sms">Send SMS</string>
     <string name="sending">Sending</string>
     <string name="settings">Settings</string>

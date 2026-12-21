@@ -366,6 +366,8 @@
     <string name="scanning_hint">جارٍ البحث… تأكد من أن العقدة قيد التشغيل وغير متصلة بهاتف آخر.</string>
     <string name="send">إرسال</string>
     <string name="send_feedback">إرسال ملاحظات</string>
+    <string name="feedback">ملاحظات</string>
+    <string name="feedback_copied">لا يوجد تطبيق بريد. نُسخت التفاصيل لإرسالها إلى %1$s.</string>
     <string name="send_sms">إرسال SMS</string>
     <string name="sending">جارٍ الإرسال</string>
     <string name="settings">الإعدادات</string>

@@ -366,6 +366,8 @@
     <string name="scanning_hint">正在查找…请确保节点已开机，且未连接到其他手机。</string>
     <string name="send">发送</string>
     <string name="send_feedback">发送反馈</string>
+    <string name="feedback">反馈</string>
+    <string name="feedback_copied">未找到邮件应用。已复制发给 %1$s 的详细信息。</string>
     <string name="send_sms">发送 SMS</string>
     <string name="sending">正在发送</string>
     <string name="settings">设置</string>

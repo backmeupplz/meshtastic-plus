@@ -366,6 +366,8 @@
     <string name="scanning_hint">Zoeken… Zorg dat de node aan staat en niet met een andere telefoon is verbonden.</string>
     <string name="send">Stuur</string>
     <string name="send_feedback">Stuur feedback</string>
+    <string name="feedback">Feedback</string>
+    <string name="feedback_copied">Geen e-mailapp gevonden. Details voor %1$s gekopieerd.</string>
     <string name="send_sms">Stuur SMS</string>
     <string name="sending">Versturen</string>
     <string name="settings">Instellingen</string>
