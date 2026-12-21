@@ -25,6 +25,8 @@ pub enum Event {
     Pin(tokio::sync::oneshot::Sender<String>),
     /// From the node's MQTT server, through the proxy (mqtt.rs): topic, payload, retained
     MqttDown(String, Vec<u8>, bool),
+    /// A link main.rs's open_url gave the system didn't open: the note to show, text to copy
+    Note(String, Option<String>),
 }
 
 pub type Sink = Arc<dyn Fn(Event) + Send + Sync>;

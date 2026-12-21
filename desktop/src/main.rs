@@ -24,6 +24,7 @@ const FILL: [Color32; 2] = [Color32::from_rgb(0x1F, 0x8A, 0x43), Color32::from_r
 const GRAY: [Color32; 2] = [Color32::from_rgb(0xF2, 0xF2, 0xF7), Color32::from_rgb(0x1C, 0x1C, 0x1E)];
 const MAX_TEXT: usize = 200; // bytes a Meshtastic text message can carry
 const SUPPORT: &str = "support@borodutch.com";
+const VERSION: &str = match option_env!("MESHPLUS_VERSION") { Some(v) => v, None => env!("CARGO_PKG_VERSION") };
 
 fn main() -> eframe::Result {
     // for the map's tiles over HTTPS. ring, not aws-lc-rs: that one needs cmake and nasm for the Windows cross-build
@@ -144,7 +145,20 @@ impl App {
         self.mesh.connect_named(&key, name);
     }
 
-    fn pump(&mut self) {
+    /// *Send feedback*: opens the email app; with none, copies the address and details and says so.
+    fn send_feedback(&self) {
+        let platform = if cfg!(windows) { "Windows" } else if cfg!(target_os = "macos") { "Mac" } else { "Linux" };
+        let m = feedback_mail(platform, VERSION, &system(), &sys_locale::get_locale().unwrap_or_default());
+        open_url(&m.url, self.sink.clone(), Event::Note(trf("No email app found. Copied the details for {}.", &[SUPPORT]), Some(m.text)));
+    }
+
+    /// The small *Send feedback* link under the connect and region screens, where people get stuck.
+    fn feedback_link(&self, ui: &mut egui::Ui) {
+        ui.add_space(12.0);
+        if ui.add(egui::Button::new(RichText::new(tr("Send feedback")).weak()).frame(false)).clicked() { self.send_feedback(); }
+    }
+
+    fn pump(&mut self, ctx: &egui::Context) {
         while let Ok(e) = self.events.try_recv() {
             match e {
                 Event::Found(id, name) => {
@@ -155,6 +169,10 @@ impl App {
                     self.scanning = None;
                 }
                 Event::Pin(reply) => self.pin = Some((String::new(), reply)),
+                Event::Note(text, copy) => {
+                    if let Some(c) = copy { ctx.copy_text(c); }
+                    self.say(text);
+                }
                 e => self.mesh.event(e),
             }
         }
@@ -186,6 +204,7 @@ impl App {
                     ui.label(tr("The first time, your computer asks for the PIN shown on the node's screen."));
                 }
                 if ui.button(tr("Cancel")).clicked() { self.mesh.forget(); }
+                self.feedback_link(ui);
             }
         });
         if self.mesh.active { return; }
@@ -194,6 +213,7 @@ impl App {
         ui.vertical_centered(|ui| {
             ui.set_max_width(width);
             ui.with_layout(Layout::top_down(Align::Min), |ui| self.connect_options(ui));
+            self.feedback_link(ui);
         });
     }
 
@@ -281,6 +301,7 @@ impl App {
             if ui.add_enabled(self.region != 0, egui::Button::new(tr("Use this region"))).clicked() {
                 self.mesh.save_region(self.region);
             }
+            self.feedback_link(ui);
         });
     }
 
@@ -310,9 +331,6 @@ impl App {
                     ui.ctx().accesskit_node_builder(r.id, |n| n.set_description(note.clone()));
                     if r.clicked() { self.open = Some(Open::NodeSettings); }
                 }
-                if let Some((text, at)) = &self.note {
-                    if at.elapsed().as_secs() < 4 { ui.label(RichText::new(text).color(GREEN)); }
-                }
             });
         });
     }
@@ -328,6 +346,12 @@ impl App {
             }
         });
         ui.separator();
+        // *Send feedback* at the sidebar's foot, as on the iPad and the Mac
+        egui::Panel::bottom("sidebar-foot").show(ui, |ui| {
+            ui.add_space(4.0);
+            if ui.add(egui::Button::new(format!("✉ {}", tr("Send feedback"))).frame(false)).clicked() { self.send_feedback(); }
+            ui.add_space(2.0);
+        });
         egui::ScrollArea::vertical().auto_shrink(false).show(ui, |ui| if self.nodes_tab { self.node_list(ui) } else { self.chat_list(ui) });
     }
 
@@ -591,8 +615,10 @@ impl App {
             self.node_settings = Default::default();
         }
         ui.add_space(16.0);
+        if ui.button(tr("Send feedback")).clicked() { self.send_feedback(); }
+        ui.add_space(8.0);
         ui.horizontal(|ui| {
-            ui.label(RichText::new(format!("Mesh+ {}", option_env!("MESHPLUS_VERSION").unwrap_or(env!("CARGO_PKG_VERSION")))).weak().small());
+            ui.label(RichText::new(format!("Mesh+ {VERSION}")).weak().small());
             ui.hyperlink_to("meshplus.app", "https://meshplus.app");
         });
     }
@@ -725,7 +751,7 @@ impl App {
                 let (msg, block) = (msg.clone(), *also_block);
                 let place = if msg.peer != 0 { "Direct message".into() } else { self.mesh.rooms.get(&msg.channel).map_or(format!("Room {}", msg.channel), |r| r.title()) };
                 let url = report_url(&msg, &format!("{sender} ({})", hex_id(msg.from)), &place);
-                if !open_url(&url) { self.say(trf("No email app found. Email {} instead.", &[SUPPORT])); }
+                open_url(&url, self.sink.clone(), Event::Note(trf("No email app found. Email {} instead.", &[SUPPORT]), None));
                 if block {
                     self.mesh.set_blocked(msg.from, true);
                     if self.open == Some(Open::Convo(convo_key(0, msg.from))) { self.open = None; }
@@ -763,8 +789,9 @@ impl App {
 
 impl eframe::App for App {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
-        self.pump();
+        self.pump(ui.ctx());
         self.pin_dialog(ui.ctx());
+        self.toast(ui.ctx());
         ui.ctx().request_repaint_after(std::time::Duration::from_secs(1));
         let zoom = ui.ctx().zoom_factor();
         if zoom != self.mesh.zoom() { self.mesh.set_zoom(zoom); }
@@ -790,6 +817,21 @@ impl eframe::App for App {
             }
         });
         self.dialogs(ui);
+    }
+}
+
+impl App {
+    /// A short note at the bottom of the window, over every screen, that goes away by itself, as on the phones.
+    fn toast(&self, ctx: &egui::Context) {
+        let Some((text, at)) = &self.note else { return };
+        if at.elapsed().as_secs() >= 5 { return; }
+        egui::Area::new(egui::Id::unique("toast")).order(egui::Order::Tooltip).interactable(false)
+            .anchor(egui::Align2::CENTER_BOTTOM, [0.0, -24.0]).show(ctx, |ui| {
+                egui::Frame::popup(ui.style()).corner_radius(16.0).inner_margin(egui::Margin::symmetric(16, 10)).show(ui, |ui| {
+                    ui.set_max_width(480.0);
+                    ui.label(text);
+                });
+            });
     }
 }
 
@@ -820,13 +862,49 @@ fn report_url(m: &Message, sender: &str, place: &str) -> String {
     format!("mailto:{SUPPORT}?subject={}&body={}", encode(&format!("Mesh+ report: {sender}")), encode(&body))
 }
 
+/// *Send feedback*'s email, the same as the phone apps' (Feedback.kt, Feedback.swift): its details say only which app,
+/// system and language it came from, never a node, room, key, place or message.
+#[cfg_attr(not(test), allow(dead_code))] // subject and body: pinned by the test
+struct FeedbackMail { subject: String, body: String, url: String, text: String }
+
+fn feedback_mail(platform: &str, version: &str, os: &str, language: &str) -> FeedbackMail {
+    let subject = format!("Mesh+ feedback ({platform} {version})");
+    let details: String = [("App", format!("Mesh+ {platform} {version}")), ("System", os.into()), ("Language", language.into())]
+        .into_iter().filter(|d| !d.1.trim().is_empty()).map(|(k, v)| format!("{k}: {v}\n")).collect();
+    let body = format!("\n\n--\n{details}");
+    let url = format!("mailto:{SUPPORT}?subject={}&body={}", encode(&subject), encode(&body.replace('\n', "\r\n")));
+    FeedbackMail { text: format!("To: {SUPPORT}\nSubject: {subject}\n\n{details}"), subject, body, url }
+}
+
+/// The system's name and version ("Ubuntu 24.04.1 LTS", "Windows 10.0.26100.2605"), never the computer's or user's name.
+fn system() -> String {
+    if cfg!(windows) {
+        // "Microsoft Windows [Version 10.0.26100.2605]", "Version" in the system's language
+        let mut c = std::process::Command::new("cmd");
+        c.args(["/c", "ver"]);
+        #[cfg(windows)]
+        std::os::windows::process::CommandExt::creation_flags(&mut c, 0x0800_0000); // CREATE_NO_WINDOW: no console flashes up
+        return windows_version(&c.output().map(|o| String::from_utf8_lossy(&o.stdout).into_owned()).unwrap_or_default());
+    }
+    let release = std::fs::read_to_string("/etc/os-release").or_else(|_| std::fs::read_to_string("/usr/lib/os-release")).unwrap_or_default();
+    release.lines().find_map(|l| l.strip_prefix("PRETTY_NAME=")).map(|v| v.trim_matches(['"', '\'']).to_string())
+        .filter(|v| !v.is_empty()).unwrap_or_else(|| if cfg!(target_os = "macos") { "macOS".into() } else { "Linux".into() })
+}
+
+/// `ver`'s "Microsoft Windows [Version 10.0.26100.2605]" (Version in the system's language) -> "Windows 10.0.26100.2605".
+fn windows_version(ver: &str) -> String {
+    let v = ver.split_once('[').and_then(|v| v.1.split_once(']')).and_then(|v| v.0.split_whitespace().last());
+    v.map_or("Windows".into(), |v| format!("Windows {v}"))
+}
+
 /// Percent-encodes everything but unreserved characters (RFC 3986).
 fn encode(s: &str) -> String {
     s.bytes().map(|b| if b.is_ascii_alphanumeric() || b"-_.~".contains(&b) { (b as char).to_string() } else { format!("%{b:02X}") }).collect()
 }
 
-/// Opens a link with the system's handler (mailto: too, which the browser opener doesn't promise). False if none ran.
-fn open_url(url: &str) -> bool {
+/// Opens a link with the system's handler (mailto: too, which the browser opener doesn't promise). `failed` goes to the
+/// window if none ran: xdg-open exits with an error when no app handles the link (Windows asks which app to use instead).
+fn open_url(url: &str, sink: links::Sink, failed: Event) {
     let mut c = if cfg!(windows) {
         let mut c = std::process::Command::new("rundll32");
         c.args(["url.dll,FileProtocolHandler", url]);
@@ -836,8 +914,13 @@ fn open_url(url: &str) -> bool {
         c.arg(url);
         c
     };
-    // reaped in the background, so no zombie is left behind
-    c.spawn().map(|mut child| { std::thread::spawn(move || child.wait()); }).is_ok()
+    // waited for in the background, so no zombie is left behind. Without a desktop, xdg-open waits for the app it ran:
+    // an error long after says nothing about whether it opened
+    let started = Instant::now();
+    match c.spawn() {
+        Ok(mut child) => { std::thread::spawn(move || if !child.wait().is_ok_and(|s| s.success()) && started.elapsed().as_secs() < 10 { sink(failed) }); }
+        Err(_) => sink(failed),
+    }
 }
 
 fn section(ui: &mut egui::Ui, title: &str) {
@@ -935,6 +1018,21 @@ mod tests {
         assert_eq!(super::encode("a b&c=ü"), "a%20b%26c%3D%C3%BC");
         let m = super::Message { text: "hi".into(), time: 0.0, ..serde_json::from_str(r#"{"id":1,"name":"","text":"","time":0,"mine":false}"#).unwrap() };
         assert!(super::report_url(&m, "Bob (!00000001)", "Room 1").starts_with("mailto:support@borodutch.com?subject=Mesh%2B%20report%3A%20Bob"));
+    }
+
+    #[test]
+    fn same_feedback_email_as_the_phone_apps() {
+        let m = super::feedback_mail("Linux", "0.8.16", "Ubuntu 24.04.1 LTS", "en-US");
+        assert_eq!(m.subject, "Mesh+ feedback (Linux 0.8.16)");
+        assert_eq!(m.body, "\n\n--\nApp: Mesh+ Linux 0.8.16\nSystem: Ubuntu 24.04.1 LTS\nLanguage: en-US\n");
+        assert_eq!(m.url, "mailto:support@borodutch.com?subject=Mesh%2B%20feedback%20%28Linux%200.8.16%29\
+            &body=%0D%0A%0D%0A--%0D%0AApp%3A%20Mesh%2B%20Linux%200.8.16%0D%0ASystem%3A%20Ubuntu%2024.04.1%20LTS%0D%0ALanguage%3A%20en-US%0D%0A");
+        assert_eq!(m.text, "To: support@borodutch.com\nSubject: Mesh+ feedback (Linux 0.8.16)\n\nApp: Mesh+ Linux 0.8.16\nSystem: Ubuntu 24.04.1 LTS\nLanguage: en-US\n");
+        // an empty value leaves its line out
+        assert_eq!(super::feedback_mail("Windows", "0.8.16", "Windows 10.0.26100.2605", "").body, "\n\n--\nApp: Mesh+ Windows 0.8.16\nSystem: Windows 10.0.26100.2605\n");
+        assert_eq!(super::windows_version("\r\nMicrosoft Windows [Versión 10.0.19045.5247]\r\n"), "Windows 10.0.19045.5247");
+        assert_eq!(super::windows_version(""), "Windows");
+        assert_eq!(super::encode("a-Z_0.~+ &=?#é"), "a-Z_0.~%2B%20%26%3D%3F%23%C3%A9");
     }
 
     #[test]
