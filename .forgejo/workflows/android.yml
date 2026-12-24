@@ -73,7 +73,7 @@ jobs:
       - run: python3 -m unittest discover -s .github/scripts
       - uses: actions/setup-java@v5
         with:
-          distribution: temurin
+          distribution: zulu
           java-version: 21
       - name: SDK license
         run: |

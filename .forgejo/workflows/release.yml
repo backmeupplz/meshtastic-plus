@@ -89,7 +89,7 @@ jobs:
           ref: ${{ env.TAG }}
       - uses: actions/setup-java@v5
         with:
-          distribution: temurin
+          distribution: zulu
           java-version: 17
       # GitHub-hosted runners ship the Android SDK; the Forgejo job image does not
       - uses: android-actions/setup-android@v3
