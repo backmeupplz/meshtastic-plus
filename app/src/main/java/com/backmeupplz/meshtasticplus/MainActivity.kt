@@ -91,6 +91,7 @@ import androidx.compose.material.icons.rounded.CellTower
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Done
+import androidx.compose.material.icons.rounded.DoneAll
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.PersonAdd
@@ -1717,7 +1718,8 @@ fun Bubble(m: Message, showName: Boolean) {
                     if (m.mine) {
                         Spacer(Modifier.width(4.dp))
                         val (icon, label) = when (m.status) {
-                            "✓" -> Icons.Rounded.Done to if (m.peer != 0L) stringResource(R.string.delivered) else stringResource(R.string.relayed)
+                            "✓✓" -> Icons.Rounded.DoneAll to stringResource(R.string.delivered)
+                            "✓" -> Icons.Rounded.Done to stringResource(R.string.relayed)
                             "✗" -> Icons.Rounded.ErrorOutline to if (m.peer != 0L) stringResource(R.string.not_delivered) else stringResource(R.string.not_confirmed)
                             else -> Icons.Rounded.Schedule to stringResource(R.string.sending)
                         }
@@ -1745,6 +1747,14 @@ fun Bubble(m: Message, showName: Boolean) {
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.error,
             )
+            failReason(m.error, m.peer != 0L)?.let {
+                Text(
+                    stringResource(it, m.error),
+                    Modifier.widthIn(max = 300.dp).padding(end = 4.dp),
+                    style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.End,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
 }

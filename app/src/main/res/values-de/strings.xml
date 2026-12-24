@@ -155,6 +155,15 @@
     <string name="not_an_invite">Das sieht nicht nach einer Meshtastic-Einladung aus</string>
     <string name="not_confirmed">Nicht bestätigt</string>
     <string name="not_confirmed_resend">Nicht bestätigt · Tippen zum erneuten Senden</string>
+    <string name="fail_no_answer">Keine Antwort. Der Empfänger ist vielleicht aus oder außer Reichweite.</string>
+    <string name="fail_not_relayed">Kein Knoten in der Nähe hat sie hörbar weitergegeben.</string>
+    <string name="fail_no_key_there">Der Knoten des Empfängers hat deinen Schlüssel noch nicht. Versuch es in einer Minute erneut.</string>
+    <string name="fail_no_key_here">Dein Knoten hat den Schlüssel des Empfängers noch nicht. Versuch es erneut, sobald er ihn gehört hat.</string>
+    <string name="fail_not_decrypted">Sie kam beim Knoten des Empfängers an, aber er konnte sie nicht entschlüsseln.</string>
+    <string name="fail_airtime">Dein Knoten hat die erlaubte Sendezeit für diese Stunde aufgebraucht. Versuch es später erneut.</string>
+    <string name="fail_too_soon">Zu kurz nach der letzten Nachricht gesendet. Warte ein paar Sekunden.</string>
+    <string name="fail_tx_off">Dein Knoten hört nur zu. Schalte „Senden“ unter Knoteneinstellungen → Funk ein.</string>
+    <string name="fail_code">Fehlercode %1$d</string>
     <string name="not_connected">Nicht verbunden</string>
     <string name="not_delivered">Nicht zugestellt</string>
     <string name="not_delivered_retry">Nicht zugestellt · Tippen zum Wiederholen</string>

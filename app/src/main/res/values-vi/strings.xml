@@ -155,6 +155,15 @@
     <string name="not_an_invite">Đây không phải lời mời Meshtastic</string>
     <string name="not_confirmed">Chưa xác nhận</string>
     <string name="not_confirmed_resend">Chưa xác nhận · Chạm để gửi lại</string>
+    <string name="fail_no_answer">Không có phản hồi. Người nhận có thể đang tắt máy hoặc ngoài vùng phủ sóng.</string>
+    <string name="fail_not_relayed">Không nghe thấy node nào gần đây chuyển tiếp tin này.</string>
+    <string name="fail_no_key_there">Node của người nhận chưa có khóa mã hóa của bạn. Hãy thử lại sau một phút.</string>
+    <string name="fail_no_key_here">Node của bạn chưa có khóa mã hóa của người nhận. Hãy thử lại sau khi bắt được tín hiệu của họ.</string>
+    <string name="fail_not_decrypted">Tin đã đến node của người nhận nhưng node đó không giải mã được.</string>
+    <string name="fail_airtime">Node của bạn đã dùng hết thời gian phát sóng hợp pháp trong giờ này. Hãy thử lại sau.</string>
+    <string name="fail_too_soon">Gửi quá sớm sau tin nhắn trước. Hãy chờ vài giây.</string>
+    <string name="fail_tx_off">Node của bạn chỉ đang nghe. Bật “Phát” trong Cài đặt node → Radio.</string>
+    <string name="fail_code">Mã lỗi %1$d</string>
     <string name="not_connected">Chưa kết nối</string>
     <string name="not_delivered">Chưa gửi được</string>
     <string name="not_delivered_retry">Chưa gửi được · Chạm để thử lại</string>

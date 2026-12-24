@@ -155,6 +155,15 @@
     <string name="not_an_invite">यह Meshtastic आमंत्रण नहीं लगता</string>
     <string name="not_confirmed">पुष्टि नहीं हुई</string>
     <string name="not_confirmed_resend">पुष्टि नहीं हुई · फिर से भेजने के लिए टैप करें</string>
+    <string name="fail_no_answer">कोई जवाब नहीं। हो सकता है उनका नोड बंद हो या रेंज से बाहर हो।</string>
+    <string name="fail_not_relayed">आसपास का कोई नोड इसे आगे भेजता नहीं सुनाई दिया।</string>
+    <string name="fail_no_key_there">उनके नोड के पास अभी आपकी एन्क्रिप्शन कुंजी नहीं है। एक मिनट बाद फिर कोशिश करें।</string>
+    <string name="fail_no_key_here">आपके नोड के पास अभी उनकी एन्क्रिप्शन कुंजी नहीं है। उनका सिग्नल मिलने के बाद फिर कोशिश करें।</string>
+    <string name="fail_not_decrypted">यह उनके नोड तक पहुँचा, लेकिन नोड इसे डिक्रिप्ट नहीं कर सका।</string>
+    <string name="fail_airtime">आपके नोड ने इस घंटे का कानूनी प्रसारण समय इस्तेमाल कर लिया है। बाद में फिर कोशिश करें।</string>
+    <string name="fail_too_soon">पिछले मैसेज के तुरंत बाद भेजा गया। कुछ सेकंड रुकें।</string>
+    <string name="fail_tx_off">आपका नोड सिर्फ़ सुन रहा है। नोड सेटिंग्ज़ → रेडियो में “ट्रांसमिट” चालू करें।</string>
+    <string name="fail_code">त्रुटि कोड %1$d</string>
     <string name="not_connected">कनेक्टेड नहीं है</string>
     <string name="not_delivered">डिलीवर नहीं हुआ</string>
     <string name="not_delivered_retry">डिलीवर नहीं हुआ · फिर कोशिश करने के लिए टैप करें</string>

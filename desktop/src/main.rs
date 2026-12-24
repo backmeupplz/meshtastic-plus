@@ -514,12 +514,23 @@ impl App {
                                     let status = if m.mine && !failed { format!("  {}", m.status) } else { String::new() };
                                     let meta = RichText::new(format!("{}{status}", time(m.time))).small().color(ink.gamma_multiply(0.7));
                                     let w = ui.painter().layout_no_wrap(meta.text().into(), egui::TextStyle::Small.resolve(ui.style()), ink).size().x;
-                                    ui.allocate_ui_with_layout(egui::vec2(r.rect.width().max(w), 0.0), Layout::right_to_left(Align::Center), |ui| ui.label(meta));
+                                    ui.allocate_ui_with_layout(egui::vec2(r.rect.width().max(w), 0.0), Layout::right_to_left(Align::Center), |ui| {
+                                        let r = ui.label(meta);
+                                        match m.status.as_str() {
+                                            "✓✓" => { r.on_hover_text(tr("Delivered")); }
+                                            "✓" => { r.on_hover_text(tr("Relayed by the mesh")); }
+                                            _ => {}
+                                        }
+                                    });
                                 });
                         });
                         // as on the phones, below the bubble in red
-                        if failed && ui.add(egui::Button::new(RichText::new(format!("✗ {}", tr("Not sent, retry"))).small().color(ui.visuals().error_fg_color)).frame(false)).clicked() {
-                            self.mesh.retry(&m);
+                        if failed {
+                            let what = if m.peer != 0 { tr("Not delivered") } else { tr("Not confirmed") };
+                            if ui.add(egui::Button::new(RichText::new(format!("✗ {what} · {}", tr("Retry"))).small().color(ui.visuals().error_fg_color)).frame(false)).clicked() {
+                                self.mesh.retry(&m);
+                            }
+                            if let Some(why) = m.fail_reason() { ui.label(RichText::new(why).small().weak()); }
                         }
                     });
                     ui.add_space(4.0);

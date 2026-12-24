@@ -21,7 +21,8 @@ struct Bubble: View {
 
     var body: some View {
         let failed = m.mine && m.status == "✗"
-        let (icon, label) = m.status == "✓" ? ("checkmark", m.peer != 0 ? String(localized: "Delivered") : String(localized: "Relayed by the mesh"))
+        let (icon, label) = m.status == "✓✓" ? ("checkmark", String(localized: "Delivered"))
+            : m.status == "✓" ? ("checkmark", String(localized: "Relayed by the mesh"))
             : failed ? ("exclamationmark.circle", m.peer != 0 ? String(localized: "Not delivered") : String(localized: "Not confirmed"))
             : ("clock", String(localized: "Sending"))
         VStack(alignment: m.mine ? .trailing : .leading, spacing: 2) {
@@ -32,7 +33,12 @@ struct Bubble: View {
                 Text(clean(m.text)).multilineTextAlignment(.leading)
                 HStack(spacing: 4) {
                     Text(Date(timeIntervalSince1970: m.time / 1000).formatted(date: .omitted, time: .shortened))
-                    if m.mine { Image(systemName: icon).accessibilityLabel(label) }
+                    if m.mine {
+                        HStack(spacing: -5) {
+                            Image(systemName: icon).accessibilityLabel(label)
+                            if m.status == "✓✓" { Image(systemName: icon).accessibilityHidden(true) }
+                        }
+                    }
                 }
                 .font(.caption2).opacity(0.7)
             }
@@ -44,6 +50,9 @@ struct Bubble: View {
             if failed {
                 // Room messages have no delivery receipts, only "someone relayed it"; missing that isn't proof of failure.
                 Text(m.peer != 0 ? String(localized: "Not delivered · Tap to retry") : String(localized: "Not confirmed · Tap to resend")).font(.caption2).foregroundStyle(.red)
+                if let why = failReason(m.error, dm: m.peer != 0) {
+                    Text(why).font(.caption2).foregroundStyle(.secondary).multilineTextAlignment(.trailing).frame(maxWidth: 290, alignment: .trailing)
+                }
             }
         }
         .frame(maxWidth: .infinity, alignment: m.mine ? .trailing : .leading)

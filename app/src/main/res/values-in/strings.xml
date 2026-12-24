@@ -155,6 +155,15 @@
     <string name="not_an_invite">Itu sepertinya bukan undangan Meshtastic</string>
     <string name="not_confirmed">Belum dikonfirmasi</string>
     <string name="not_confirmed_resend">Belum dikonfirmasi · Ketuk untuk kirim ulang</string>
+    <string name="fail_no_answer">Tidak ada jawaban. Mungkin node-nya mati atau di luar jangkauan.</string>
+    <string name="fail_not_relayed">Tidak ada node terdekat yang terdengar meneruskannya.</string>
+    <string name="fail_no_key_there">Node penerima belum punya kunci enkripsi Anda. Coba lagi dalam satu menit.</string>
+    <string name="fail_no_key_here">Node Anda belum punya kunci enkripsi penerima. Coba lagi setelah sinyalnya tertangkap.</string>
+    <string name="fail_not_decrypted">Pesan sampai ke node penerima, tetapi node itu tidak bisa mendekripsinya.</string>
+    <string name="fail_airtime">Node Anda sudah menghabiskan waktu siar legal untuk jam ini. Coba lagi nanti.</string>
+    <string name="fail_too_soon">Terkirim terlalu cepat setelah pesan terakhir. Tunggu beberapa detik.</string>
+    <string name="fail_tx_off">Node Anda hanya mendengarkan. Aktifkan “Pemancaran” di Pengaturan node → Radio.</string>
+    <string name="fail_code">Kode kesalahan %1$d</string>
     <string name="not_connected">Tidak terhubung</string>
     <string name="not_delivered">Tidak terkirim</string>
     <string name="not_delivered_retry">Tidak terkirim · Ketuk untuk coba lagi</string>

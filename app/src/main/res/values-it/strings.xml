@@ -155,6 +155,15 @@
     <string name="not_an_invite">Non sembra un invito Meshtastic</string>
     <string name="not_confirmed">Non confermato</string>
     <string name="not_confirmed_resend">Non confermato · Tocca per reinviare</string>
+    <string name="fail_no_answer">Nessuna risposta. Il destinatario potrebbe essere spento o fuori portata.</string>
+    <string name="fail_not_relayed">Nessun nodo vicino è stato sentito inoltrarlo.</string>
+    <string name="fail_no_key_there">Il nodo del destinatario non ha ancora la tua chiave di crittografia. Riprova tra un minuto.</string>
+    <string name="fail_no_key_here">Il tuo nodo non ha ancora la chiave di crittografia del destinatario. Riprova quando lo avrà ricevuto.</string>
+    <string name="fail_not_decrypted">È arrivato al nodo del destinatario, che però non è riuscito a decifrarlo.</string>
+    <string name="fail_airtime">Il tuo nodo ha esaurito il tempo di trasmissione legale per quest\'ora. Riprova più tardi.</string>
+    <string name="fail_too_soon">Inviato troppo presto dopo l\'ultimo messaggio. Attendi qualche secondo.</string>
+    <string name="fail_tx_off">Il tuo nodo ascolta soltanto. Attiva \"Trasmissione\" in Impostazioni nodo → Radio.</string>
+    <string name="fail_code">Codice di errore %1$d</string>
     <string name="not_connected">Non connesso</string>
     <string name="not_delivered">Non consegnato</string>
     <string name="not_delivered_retry">Non consegnato · Tocca per riprovare</string>

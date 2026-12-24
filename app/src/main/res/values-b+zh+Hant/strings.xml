@@ -155,6 +155,15 @@
     <string name="not_an_invite">這看起來不像 Meshtastic 邀請</string>
     <string name="not_confirmed">未確認</string>
     <string name="not_confirmed_resend">未確認 · 點一下重新傳送</string>
+    <string name="fail_no_answer">沒有回應。對方可能已關機或不在通訊範圍內。</string>
+    <string name="fail_not_relayed">沒有聽到附近節點轉發這則訊息。</string>
+    <string name="fail_no_key_there">對方的節點還沒有你的加密金鑰。請一分鐘後重試。</string>
+    <string name="fail_no_key_here">你的節點還沒有對方的加密金鑰。請在收到對方訊號後重試。</string>
+    <string name="fail_not_decrypted">訊息已到達對方的節點，但該節點無法解密。</string>
+    <string name="fail_airtime">你的節點已用完這個小時的法定發射時間。請稍後重試。</string>
+    <string name="fail_too_soon">距離上一則訊息太近。請等待幾秒鐘。</string>
+    <string name="fail_tx_off">你的節點只在接收。請在「節點設定 → 無線電」中開啟「發射」。</string>
+    <string name="fail_code">錯誤代碼 %1$d</string>
     <string name="not_connected">未連線</string>
     <string name="not_delivered">未送達</string>
     <string name="not_delivered_retry">未送達 · 點一下重試</string>

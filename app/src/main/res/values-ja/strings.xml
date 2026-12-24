@@ -155,6 +155,15 @@
     <string name="not_an_invite">Meshtasticの招待ではないようです</string>
     <string name="not_confirmed">未確認</string>
     <string name="not_confirmed_resend">未確認 · タップして再送信</string>
+    <string name="fail_no_answer">応答がありません。相手の電源が切れているか、圏外の可能性があります。</string>
+    <string name="fail_not_relayed">近くのノードによる中継を確認できませんでした。</string>
+    <string name="fail_no_key_there">相手のノードにあなたの暗号鍵がまだありません。1分後にもう一度お試しください。</string>
+    <string name="fail_no_key_here">あなたのノードに相手の暗号鍵がまだありません。相手の電波を受信してからもう一度お試しください。</string>
+    <string name="fail_not_decrypted">相手のノードに届きましたが、復号できませんでした。</string>
+    <string name="fail_airtime">ノードがこの1時間に法律で認められた送信時間を使い切りました。後でもう一度お試しください。</string>
+    <string name="fail_too_soon">前のメッセージの直後に送信されました。数秒お待ちください。</string>
+    <string name="fail_tx_off">ノードは受信専用になっています。ノード設定 → 無線で「送信」をオンにしてください。</string>
+    <string name="fail_code">エラーコード %1$d</string>
     <string name="not_connected">未接続</string>
     <string name="not_delivered">未配信</string>
     <string name="not_delivered_retry">未配信 · タップして再試行</string>

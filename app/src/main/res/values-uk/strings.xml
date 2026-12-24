@@ -155,6 +155,15 @@
     <string name="not_an_invite">Це не схоже на запрошення Meshtastic</string>
     <string name="not_confirmed">Не підтверджено</string>
     <string name="not_confirmed_resend">Не підтверджено · Торкніться, щоб надіслати знову</string>
+    <string name="fail_no_answer">Немає відповіді. Можливо, вузол отримувача вимкнено або він поза зоною зв\'язку.</string>
+    <string name="fail_not_relayed">Не чути, щоб хтось із найближчих вузлів передав його далі.</string>
+    <string name="fail_no_key_there">Вузол отримувача ще не має вашого ключа шифрування. Повторіть за хвилину.</string>
+    <string name="fail_no_key_here">Ваш вузол ще не має ключа шифрування отримувача. Повторіть, коли вузол його почує.</string>
+    <string name="fail_not_decrypted">Повідомлення дійшло до вузла отримувача, але він не зміг його розшифрувати.</string>
+    <string name="fail_airtime">Ваш вузол вичерпав дозволений законом час передавання на цю годину. Повторіть пізніше.</string>
+    <string name="fail_too_soon">Надіслано надто швидко після попереднього. Зачекайте кілька секунд.</string>
+    <string name="fail_tx_off">Ваш вузол лише слухає. Увімкніть «Передавання» в розділі «Налаштування вузла» → «Радіо».</string>
+    <string name="fail_code">Код помилки %1$d</string>
     <string name="not_connected">Немає підключення</string>
     <string name="not_delivered">Не доставлено</string>
     <string name="not_delivered_retry">Не доставлено · Торкніться, щоб повторити</string>

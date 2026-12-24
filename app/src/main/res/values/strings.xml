@@ -177,6 +177,15 @@
     <string name="sending">Sending</string>
     <string name="not_delivered_retry">Not delivered · Tap to retry</string>
     <string name="not_confirmed_resend">Not confirmed · Tap to resend</string>
+    <string name="fail_no_answer">No answer. They may be off or out of range.</string>
+    <string name="fail_not_relayed">No nearby node was heard passing it on.</string>
+    <string name="fail_no_key_there">Their node doesn\'t have your encryption key yet. Try again in a minute.</string>
+    <string name="fail_no_key_here">Your node doesn\'t have their encryption key yet. Try again once it hears from them.</string>
+    <string name="fail_not_decrypted">It reached their node, but the node couldn\'t decrypt it.</string>
+    <string name="fail_airtime">Your node used up its legal airtime for this hour. Try again later.</string>
+    <string name="fail_too_soon">Sent too soon after the last message. Wait a few seconds.</string>
+    <string name="fail_tx_off">Your node only listens. Turn on Transmit in Node settings → Radio.</string>
+    <string name="fail_code">Error code %1$d</string>
     <string name="cancel_sms_reply">Cancel SMS reply</string>
     <string name="text_phone_number">Text a phone number</string>
     <string name="waiting_for_node">Waiting for the node…</string>

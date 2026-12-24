@@ -155,6 +155,15 @@
     <string name="not_an_invite">Dat lijkt geen Meshtastic-uitnodiging</string>
     <string name="not_confirmed">Niet bevestigd</string>
     <string name="not_confirmed_resend">Niet bevestigd · Tik om opnieuw te sturen</string>
+    <string name="fail_no_answer">Geen antwoord. De ontvanger staat misschien uit of is buiten bereik.</string>
+    <string name="fail_not_relayed">Er is geen node in de buurt gehoord die het doorgaf.</string>
+    <string name="fail_no_key_there">De node van de ontvanger heeft je sleutel nog niet. Probeer het over een minuut opnieuw.</string>
+    <string name="fail_no_key_here">Je node heeft de sleutel van de ontvanger nog niet. Probeer het opnieuw zodra je node die heeft gehoord.</string>
+    <string name="fail_not_decrypted">Het kwam aan bij de node van de ontvanger, maar die kon het niet ontsleutelen.</string>
+    <string name="fail_airtime">Je node heeft de wettelijke zendtijd voor dit uur opgebruikt. Probeer het later opnieuw.</string>
+    <string name="fail_too_soon">Te snel na het vorige bericht verstuurd. Wacht een paar seconden.</string>
+    <string name="fail_tx_off">Je node luistert alleen. Zet \'Zenden\' aan in Node-instellingen → Radio.</string>
+    <string name="fail_code">Foutcode %1$d</string>
     <string name="not_connected">Niet verbonden</string>
     <string name="not_delivered">Niet afgeleverd</string>
     <string name="not_delivered_retry">Niet afgeleverd · Tik om opnieuw te proberen</string>

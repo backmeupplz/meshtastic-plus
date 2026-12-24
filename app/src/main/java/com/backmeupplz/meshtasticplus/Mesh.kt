@@ -51,8 +51,41 @@ data class Message(
     val mine: Boolean, val status: String = "", val from: Long = 0,
     val channel: Int = 0, val peer: Long = 0, // peer != 0: direct message with that node
     val me: Long = 0, // the node this message belongs to, so each node keeps its own history
+    val error: Int = 0, // why it failed: the firmware's Routing.Error, or TX_OFF; 0 = not known
 ) {
     val convo get() = convoKey(channel, peer)
+
+    /**
+     * The mesh's answer to sending this: [error] 0 = it got through, else why not. "✓✓" = the recipient's node has it;
+     * "✓" = only heard passed on by another node (all a room message can get; the firmware reports it as from our own node).
+     */
+    fun answered(error: Int, by: Long, txOff: Boolean): Message = when {
+        // Delivered stays delivered, and once relayed a room message stays relayed: one that reached the internet can still
+        // time out on the radio side. A relayed DM can still fail: nobody answers, or the recipient's node refuses it.
+        status == "✓✓" || status == "✓" && peer == 0L -> this
+        error == 0 -> copy(status = if (peer != 0L && by == peer) "✓✓" else "✓", error = 0)
+        // With Transmit off nothing went out: older firmware reports that as "no answer" (5), newer as "disabled" (34).
+        else -> copy(status = "✗", error = if (txOff && (error == 5 || error == DISABLED)) TX_OFF else error)
+    }
+}
+
+// The firmware drops a text that comes within 2 s of the last one, and up to 2.7 its "too soon" reply never reaches us.
+private const val TEXT_GAP = 2500L
+
+const val TX_OFF = -1
+private const val DISABLED = 34 // the firmware's ERRNO_DISABLED
+
+/** Why a message failed, in words (Routing.Error in the firmware's mesh.proto); null when it's not known. */
+@StringRes fun failReason(error: Int, dm: Boolean): Int? = when (error) {
+    0 -> null
+    TX_OFF -> R.string.fail_tx_off
+    1, 3, 5, 8 -> if (dm) R.string.fail_no_answer else R.string.fail_not_relayed
+    6 -> if (dm) R.string.fail_not_decrypted else R.string.fail_code
+    9 -> R.string.fail_airtime
+    35 -> R.string.fail_no_key_there
+    38 -> R.string.fail_too_soon
+    39 -> R.string.fail_no_key_here
+    else -> R.string.fail_code
 }
 
 fun convoKey(channel: Int, peer: Long) = if (peer != 0L) "dm:$peer" else "ch:$channel"
@@ -274,7 +307,7 @@ object Mesh {
             val a = JSONArray(file.readText())
             for (i in 0 until a.length()) a.getJSONObject(i).run {
                 all += Message(getLong("id"), getString("name"), getString("text"), getLong("time"),
-                    getBoolean("mine"), optString("status"), optLong("from"), optInt("channel"), optLong("peer"), optLong("me"))
+                    getBoolean("mine"), optString("status"), optLong("from"), optInt("channel"), optLong("peer"), optLong("me"), optInt("error"))
             }
         }
         runCatching { JSONObject(prefs().getString("read", "{}")!!).run { keys().forEach { lastRead[it] = getLong(it) } } }
@@ -588,6 +621,8 @@ object Mesh {
             Relay.flush() // SMS/calls that came in while the node was still connecting
         }
         fr.msg(2)?.let(::packet)
+        // QueueStatus: with Transmit off, newer firmware drops a message with only this, no routing reply.
+        fr.msg(11)?.let { q -> if (q.long(1) == DISABLED.toLong() && txOff()) answered(q.long(4), DISABLED, myNum) }
         // FromRadio.rebooted, sent by the node's serial API on every boot. Behind a USB-serial chip (CP210x/CH340) the
         // cable stays up while the node restarts, so nothing else tells us to sync again.
         if (fr.has(8)) {
@@ -650,15 +685,18 @@ object Mesh {
             }
             ROUTING_APP -> {
                 Log.i("Mesh", "routing reply for ${d.long(6)}: error ${Msg(payload).long(3)} from ${"%08x".format(from)}")
-                val i = all.indexOfFirst { it.mine && it.me == myNum && it.id == d.long(6) }
-                if (i >= 0) {
-                    // Broadcast: implicit ack = someone rebroadcast it. DM: real ack from the recipient. error_reason != 0 = gave up.
-                    // Once delivered stays delivered: a broadcast that reached the internet can still time out on the radio side.
-                    if (all[i].status != "✓") all[i] = all[i].copy(status = if (Msg(payload).long(3) == 0L) "✓" else "✗")
-                    save()
-                }
+                answered(d.long(6), Msg(payload).long(3).toInt(), from)
             }
         }
+    }
+
+    private fun txOff() = configs[6]?.let { Msg(it).long(9) == 0L } == true // Config.lora.tx_enabled
+
+    private fun answered(id: Long, error: Int, by: Long) {
+        val i = all.indexOfFirst { it.mine && it.me == myNum && it.id == id }
+        if (i < 0) return
+        all[i] = all[i].answered(error, by, txOff())
+        save()
     }
 
     private fun text(p: Msg, payload: ByteArray, dm: Boolean) {
@@ -692,10 +730,22 @@ object Mesh {
         val data = Pb().uint(1, TEXT_APP).str(2, text)
         val packet = Pb().fixed32(2, if (peer != 0L) peer else BROADCAST).uint(3, channel.toLong())
             .msg(4, data).fixed32(6, id).uint(10, 1) // want_ack
-        link?.send(Pb().msg(1, packet).build())
+        val bytes = Pb().msg(1, packet).build()
         add(Message(id, myLong, text, System.currentTimeMillis(), mine = true, status = "…", from = myNum, channel = channel, peer = peer, me = myNum))
         markRead(convoKey(channel, peer))
+        val to = link
+        val now = SystemClock.uptimeMillis()
+        val at = maxOf(now, nextText)
+        nextText = at + TEXT_GAP
+        if (at == now) to?.send(bytes) else main.postDelayed({
+            if (to === link && connected) to?.send(bytes) else { // the node went away meanwhile: offer to retry
+                val i = all.indexOfFirst { it.mine && it.id == id }
+                if (i >= 0) { all[i] = all[i].copy(status = "✗"); save() }
+            }
+        }, at - now)
     }
+
+    private var nextText = 0L // when the node takes the next text (uptime)
 
     fun retry(m: Message) {
         all.remove(m)
@@ -1017,7 +1067,7 @@ object Mesh {
         all.forEach {
             a.put(JSONObject().put("id", it.id).put("name", it.name).put("text", it.text).put("time", it.time)
                 .put("mine", it.mine).put("status", it.status).put("from", it.from)
-                .put("channel", it.channel).put("peer", it.peer).put("me", it.me))
+                .put("channel", it.channel).put("peer", it.peer).put("me", it.me).put("error", it.error))
         }
         file.writeText(a.toString())
     }

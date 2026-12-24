@@ -155,6 +155,15 @@
     <string name="not_an_invite">นี่ไม่ใช่คำเชิญของ Meshtastic</string>
     <string name="not_confirmed">ยังไม่ยืนยัน</string>
     <string name="not_confirmed_resend">ยังไม่ยืนยัน · แตะเพื่อส่งอีกครั้ง</string>
+    <string name="fail_no_answer">ไม่มีการตอบกลับ ผู้รับอาจปิดเครื่องหรืออยู่นอกระยะ</string>
+    <string name="fail_not_relayed">ไม่ได้ยินโหนดใกล้เคียงส่งต่อข้อความนี้</string>
+    <string name="fail_no_key_there">โหนดของผู้รับยังไม่มีคีย์เข้ารหัสของคุณ ลองอีกครั้งในหนึ่งนาที</string>
+    <string name="fail_no_key_here">โหนดของคุณยังไม่มีคีย์เข้ารหัสของผู้รับ ลองอีกครั้งหลังจากได้รับสัญญาณจากผู้รับ</string>
+    <string name="fail_not_decrypted">ข้อความไปถึงโหนดของผู้รับแล้ว แต่โหนดถอดรหัสไม่ได้</string>
+    <string name="fail_airtime">โหนดของคุณใช้เวลาออกอากาศตามกฎหมายของชั่วโมงนี้หมดแล้ว ลองอีกครั้งภายหลัง</string>
+    <string name="fail_too_soon">ส่งเร็วเกินไปหลังข้อความก่อนหน้า รอสักครู่</string>
+    <string name="fail_tx_off">โหนดของคุณรับฟังอย่างเดียว เปิด “ส่งสัญญาณ” ใน การตั้งค่าโหนด → วิทยุ</string>
+    <string name="fail_code">รหัสข้อผิดพลาด %1$d</string>
     <string name="not_connected">ไม่ได้เชื่อมต่อ</string>
     <string name="not_delivered">ส่งไม่ถึง</string>
     <string name="not_delivered_retry">ส่งไม่ถึง · แตะเพื่อลองอีกครั้ง</string>

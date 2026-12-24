@@ -12570,6 +12570,148 @@
         }
       }
     },
+    "Error code %lld" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رمز الخطأ %lld"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fehlercode %lld"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Error code %lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código de error %lld"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código de error %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code d'erreur %lld"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "त्रुटि कोड %lld"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kode kesalahan %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codice di errore %lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "エラーコード %lld"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오류 코드 %lld"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foutcode %lld"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kod błędu %lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código de erro %lld"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código de erro %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Код ошибки %lld"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Felkod %lld"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รหัสข้อผิดพลาด %lld"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hata kodu %lld"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Код помилки %lld"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mã lỗi %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "错误代码 %lld"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "錯誤代碼 %lld"
+          }
+        }
+      }
+    },
     "Europe & UK 433 MHz" : {
       "localizations" : {
         "ar" : {
@@ -19100,6 +19242,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "它會從「我的裝置」中消失。節點本身不會變更，仍與這支手機保持配對，你的訊息也會保留。若要再次使用，請透過「加入裝置」找到它。"
+          }
+        }
+      }
+    },
+    "It reached their node, but the node couldn't decrypt it." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وصلت إلى عقدة المستلم، لكنها لم تتمكن من فك تشفيرها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sie kam beim Knoten des Empfängers an, aber er konnte sie nicht entschlüsseln."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It reached their node, but the node couldn't decrypt it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Llegó al nodo del destinatario, pero este no pudo descifrarlo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Llegó al nodo del destinatario, pero este no pudo descifrarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le message a atteint le nœud du destinataire, qui n'a pas pu le déchiffrer."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह उनके नोड तक पहुँचा, लेकिन नोड इसे डिक्रिप्ट नहीं कर सका।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesan sampai ke node penerima, tetapi node itu tidak bisa mendekripsinya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "È arrivato al nodo del destinatario, che però non è riuscito a decifrarlo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相手のノードに届きましたが、復号できませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "상대방 노드에 도착했지만 노드가 복호화하지 못했습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het kwam aan bij de node van de ontvanger, maar die kon het niet ontsleutelen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dotarła do węzła odbiorcy, ale nie udało mu się jej odszyfrować."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chegou ao nó do destinatário, mas ele não conseguiu descriptografar."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chegou ao nó do destinatário, mas este não conseguiu desencriptá-la."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сообщение дошло до узла получателя, но он не смог его расшифровать."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det nådde mottagarens nod, men den kunde inte dekryptera det."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ข้อความไปถึงโหนดของผู้รับแล้ว แต่โหนดถอดรหัสไม่ได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesaj alıcının düğümüne ulaştı ama düğüm şifresini çözemedi."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повідомлення дійшло до вузла отримувача, але він не зміг його розшифрувати."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tin đã đến node của người nhận nhưng node đó không giải mã được."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "消息已到达对方的节点，但该节点无法解密。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "訊息已到達對方的節點，但該節點無法解密。"
           }
         }
       }
@@ -26917,6 +27201,148 @@
         }
       }
     },
+    "No answer. They may be off or out of range." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يوجد رد. ربما تكون العقدة مطفأة أو خارج النطاق."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Antwort. Der Empfänger ist vielleicht aus oder außer Reichweite."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No answer. They may be off or out of range."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin respuesta. Puede que esté apagado o fuera de alcance."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin respuesta. Puede que esté apagado o fuera de alcance."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas de réponse. Le destinataire est peut-être éteint ou hors de portée."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोई जवाब नहीं। हो सकता है उनका नोड बंद हो या रेंज से बाहर हो।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak ada jawaban. Mungkin node-nya mati atau di luar jangkauan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna risposta. Il destinatario potrebbe essere spento o fuori portata."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "応答がありません。相手の電源が切れているか、圏外の可能性があります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "응답이 없습니다. 상대방이 꺼져 있거나 범위를 벗어났을 수 있습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen antwoord. De ontvanger staat misschien uit of is buiten bereik."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak odpowiedzi. Odbiorca może być wyłączony lub poza zasięgiem."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem resposta. O destinatário pode estar desligado ou fora de alcance."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem resposta. O destinatário pode estar desligado ou fora de alcance."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет ответа. Возможно, узел получателя выключен или вне зоны связи."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inget svar. Mottagaren kan vara avstängd eller utom räckvidd."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไม่มีการตอบกลับ ผู้รับอาจปิดเครื่องหรืออยู่นอกระยะ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yanıt yok. Alıcı kapalı veya kapsama alanı dışında olabilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Немає відповіді. Можливо, вузол отримувача вимкнено або він поза зоною зв'язку."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không có phản hồi. Người nhận có thể đang tắt máy hoặc ngoài vùng phủ sóng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有回应。对方可能已关机或不在通信范围内。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "沒有回應。對方可能已關機或不在通訊範圍內。"
+          }
+        }
+      }
+    },
     "No Meshtastic service: the node may be waiting in update mode." : {
       "localizations" : {
         "ar" : {
@@ -27055,6 +27481,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "找不到 Meshtastic 服務：節點可能正在更新模式中等待。"
+          }
+        }
+      }
+    },
+    "No nearby node was heard passing it on." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم تُسمع أي عقدة قريبة تعيد إرسالها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Knoten in der Nähe hat sie hörbar weitergegeben."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No nearby node was heard passing it on."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se oyó a ningún nodo cercano retransmitirlo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se escuchó a ningún nodo cercano retransmitirlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun nœud à proximité n'a été entendu le relayer."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आसपास का कोई नोड इसे आगे भेजता नहीं सुनाई दिया।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak ada node terdekat yang terdengar meneruskannya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun nodo vicino è stato sentito inoltrarlo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "近くのノードによる中継を確認できませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "주변 노드가 전달하는 것이 확인되지 않았습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er is geen node in de buurt gehoord die het doorgaf."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie usłyszano, by jakiś pobliski węzeł przekazał ją dalej."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum nó próximo foi ouvido retransmitindo a mensagem."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não se ouviu nenhum nó próximo a retransmitir a mensagem."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не слышно, чтобы кто-то из ближайших узлов передал его дальше."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen nod i närheten hördes skicka det vidare."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไม่ได้ยินโหนดใกล้เคียงส่งต่อข้อความนี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yakındaki hiçbir düğümün mesajı ilettiği duyulmadı."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не чути, щоб хтось із найближчих вузлів передав його далі."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không nghe thấy node nào gần đây chuyển tiếp tin này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有听到附近节点转发这条消息。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "沒有聽到附近節點轉發這則訊息。"
           }
         }
       }
@@ -41471,6 +42039,148 @@
         }
       }
     },
+    "Sent too soon after the last message. Wait a few seconds." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أُرسلت بعد الرسالة السابقة مباشرةً. انتظر بضع ثوانٍ."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu kurz nach der letzten Nachricht gesendet. Warte ein paar Sekunden."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sent too soon after the last message. Wait a few seconds."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviado demasiado pronto tras el último mensaje. Espera unos segundos."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se envió demasiado pronto después del último mensaje. Espera unos segundos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyé trop vite après le dernier message. Attendez quelques secondes."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पिछले मैसेज के तुरंत बाद भेजा गया। कुछ सेकंड रुकें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terkirim terlalu cepat setelah pesan terakhir. Tunggu beberapa detik."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inviato troppo presto dopo l'ultimo messaggio. Attendi qualche secondo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前のメッセージの直後に送信されました。数秒お待ちください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 메시지 직후에 보냈습니다. 몇 초 기다리세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te snel na het vorige bericht verstuurd. Wacht een paar seconden."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wysłano zbyt szybko po poprzedniej wiadomości. Odczekaj kilka sekund."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviada logo depois da última mensagem. Aguarde alguns segundos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviada logo a seguir à última mensagem. Aguarde alguns segundos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправлено слишком быстро после предыдущего. Подождите несколько секунд."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skickat för snabbt efter förra meddelandet. Vänta några sekunder."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ส่งเร็วเกินไปหลังข้อความก่อนหน้า รอสักครู่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son mesajdan hemen sonra gönderildi. Birkaç saniye bekle."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Надіслано надто швидко після попереднього. Зачекайте кілька секунд."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gửi quá sớm sau tin nhắn trước. Hãy chờ vài giây."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "距离上一条消息太近。请等待几秒钟。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "距離上一則訊息太近。請等待幾秒鐘。"
+          }
+        }
+      }
+    },
     "Server" : {
       "localizations" : {
         "ar" : {
@@ -47861,6 +48571,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此人的訊息和私訊已在這支手機上隱藏。開發者已收到通知，會在 24 小時內審查。"
+          }
+        }
+      }
+    },
+    "Their node doesn't have your encryption key yet. Try again in a minute." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عقدة المستلم لا تملك مفتاح التشفير الخاص بك بعد. حاول مجددًا بعد دقيقة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Knoten des Empfängers hat deinen Schlüssel noch nicht. Versuch es in einer Minute erneut."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Their node doesn't have your encryption key yet. Try again in a minute."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El nodo del destinatario aún no tiene tu clave de cifrado. Inténtalo de nuevo en un minuto."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El nodo del destinatario aún no tiene tu clave de cifrado. Intenta de nuevo en un minuto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le nœud du destinataire n'a pas encore votre clé de chiffrement. Réessayez dans une minute."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "उनके नोड के पास अभी आपकी एन्क्रिप्शन कुंजी नहीं है। एक मिनट बाद फिर कोशिश करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Node penerima belum punya kunci enkripsi Anda. Coba lagi dalam satu menit."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il nodo del destinatario non ha ancora la tua chiave di crittografia. Riprova tra un minuto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相手のノードにあなたの暗号鍵がまだありません。1分後にもう一度お試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "상대방 노드에 아직 내 암호화 키가 없습니다. 1분 후 다시 시도하세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De node van de ontvanger heeft je sleutel nog niet. Probeer het over een minuut opnieuw."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Węzeł odbiorcy nie ma jeszcze Twojego klucza szyfrowania. Spróbuj ponownie za minutę."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O nó do destinatário ainda não tem sua chave de criptografia. Tente de novo em um minuto."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O nó do destinatário ainda não tem a sua chave de encriptação. Tente novamente dentro de um minuto."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У узла получателя ещё нет вашего ключа шифрования. Повторите через минуту."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mottagarens nod har inte din krypteringsnyckel än. Försök igen om en minut."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "โหนดของผู้รับยังไม่มีคีย์เข้ารหัสของคุณ ลองอีกครั้งในหนึ่งนาที"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alıcının düğümünde şifreleme anahtarın henüz yok. Bir dakika sonra yeniden dene."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вузол отримувача ще не має вашого ключа шифрування. Повторіть за хвилину."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Node của người nhận chưa có khóa mã hóa của bạn. Hãy thử lại sau một phút."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "对方的节点还没有你的加密密钥。请一分钟后重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "對方的節點還沒有你的加密金鑰。請一分鐘後重試。"
           }
         }
       }
@@ -54681,6 +55533,148 @@
         }
       }
     },
+    "Your node doesn't have their encryption key yet. Try again once it hears from them." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عقدتك لا تملك مفتاح تشفير المستلم بعد. حاول مجددًا بعد أن تلتقط إشارة منه."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Knoten hat den Schlüssel des Empfängers noch nicht. Versuch es erneut, sobald er ihn gehört hat."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your node doesn't have their encryption key yet. Try again once it hears from them."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu nodo aún no tiene la clave de cifrado del destinatario. Inténtalo de nuevo cuando lo reciba."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu nodo aún no tiene la clave de cifrado del destinatario. Intenta de nuevo cuando lo reciba."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre nœud n'a pas encore la clé de chiffrement du destinataire. Réessayez quand il l'aura capté."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके नोड के पास अभी उनकी एन्क्रिप्शन कुंजी नहीं है। उनका सिग्नल मिलने के बाद फिर कोशिश करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Node Anda belum punya kunci enkripsi penerima. Coba lagi setelah sinyalnya tertangkap."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo nodo non ha ancora la chiave di crittografia del destinatario. Riprova quando lo avrà ricevuto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あなたのノードに相手の暗号鍵がまだありません。相手の電波を受信してからもう一度お試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 노드에 아직 상대방의 암호화 키가 없습니다. 상대방 신호를 수신한 후 다시 시도하세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je node heeft de sleutel van de ontvanger nog niet. Probeer het opnieuw zodra je node die heeft gehoord."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twój węzeł nie ma jeszcze klucza szyfrowania odbiorcy. Spróbuj ponownie, gdy go usłyszy."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu nó ainda não tem a chave de criptografia do destinatário. Tente de novo quando ele captar o sinal dele."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O seu nó ainda não tem a chave de encriptação do destinatário. Tente novamente quando captar o sinal dele."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У вашего узла ещё нет ключа шифрования получателя. Повторите, когда узел его услышит."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Din nod har inte mottagarens krypteringsnyckel än. Försök igen när den har hört mottagaren."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "โหนดของคุณยังไม่มีคีย์เข้ารหัสของผู้รับ ลองอีกครั้งหลังจากได้รับสัญญาณจากผู้รับ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Düğümünde alıcının şifreleme anahtarı henüz yok. Düğümün alıcıyı duyduktan sonra yeniden dene."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш вузол ще не має ключа шифрування отримувача. Повторіть, коли вузол його почує."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Node của bạn chưa có khóa mã hóa của người nhận. Hãy thử lại sau khi bắt được tín hiệu của họ."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的节点还没有对方的加密密钥。请在收到对方信号后重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的節點還沒有對方的加密金鑰。請在收到對方訊號後重試。"
+          }
+        }
+      }
+    },
     "Your node forgets every other node it has heard, except favorites. They reappear as they're heard again. Handy when the list is full of nodes from far away." : {
       "localizations" : {
         "ar" : {
@@ -54819,6 +55813,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的節點會忘記收到過的所有其他節點，最愛除外。再次收到時，它們會重新出現。當列表塞滿遠方節點時很實用。"
+          }
+        }
+      }
+    },
+    "Your node only listens. Turn on Transmit in Node settings → Radio." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عقدتك تستمع فقط. فعّل «الإرسال» في إعدادات العقدة ← الراديو."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Knoten hört nur zu. Schalte „Senden“ unter Knoteneinstellungen → Funk ein."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your node only listens. Turn on Transmit in Node settings → Radio."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu nodo solo escucha. Activa «Transmitir» en Ajustes del nodo → Radio."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu nodo solo escucha. Activa \"Transmitir\" en Configuración del nodo → Radio."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre nœud ne fait qu'écouter. Activez « Émission » dans Réglages du nœud → Radio."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपका नोड सिर्फ़ सुन रहा है। नोड सेटिंग्ज़ → रेडियो में “ट्रांसमिट” चालू करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Node Anda hanya mendengarkan. Aktifkan “Pemancaran” di Pengaturan node → Radio."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo nodo ascolta soltanto. Attiva \"Trasmissione\" in Impostazioni nodo → Radio."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノードは受信専用になっています。ノード設定 → 無線で「送信」をオンにしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "노드가 수신만 하고 있습니다. 노드 설정 → 무선에서 ‘송신’을 켜세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je node luistert alleen. Zet 'Zenden' aan in Node-instellingen → Radio."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twój węzeł tylko nasłuchuje. Włącz „Nadawanie” w Ustawienia węzła → Radio."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu nó só escuta. Ative \"Transmitir\" em Configurações do nó → Rádio."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O seu nó só escuta. Ative \"Transmitir\" em Definições do nó → Rádio."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш узел только слушает. Включите «Передача» в разделе «Настройки узла» → «Радио»."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Din nod lyssnar bara. Slå på ”Sändning” i Nodinställningar → Radio."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "โหนดของคุณรับฟังอย่างเดียว เปิด “ส่งสัญญาณ” ใน การตั้งค่าโหนด → วิทยุ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Düğümün yalnızca dinliyor. Düğüm ayarları → Telsiz bölümünde “Gönderim” ayarını aç."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш вузол лише слухає. Увімкніть «Передавання» в розділі «Налаштування вузла» → «Радіо»."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Node của bạn chỉ đang nghe. Bật “Phát” trong Cài đặt node → Radio."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的节点只在接收。请在“节点设置 → 无线电”中打开“发射”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的節點只在接收。請在「節點設定 → 無線電」中開啟「發射」。"
           }
         }
       }
@@ -55671,6 +56807,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "伺服器停止回應"
+          }
+        }
+      }
+    },
+    "Your node used up its legal airtime for this hour. Try again later." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استنفدت عقدتك وقت البث المسموح به قانونيًا لهذه الساعة. حاول لاحقًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Knoten hat die erlaubte Sendezeit für diese Stunde aufgebraucht. Versuch es später erneut."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your node used up its legal airtime for this hour. Try again later."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu nodo ha agotado el tiempo de emisión legal de esta hora. Inténtalo más tarde."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu nodo agotó el tiempo de transmisión legal de esta hora. Intenta más tarde."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre nœud a épuisé son temps d'émission légal pour cette heure. Réessayez plus tard."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके नोड ने इस घंटे का कानूनी प्रसारण समय इस्तेमाल कर लिया है। बाद में फिर कोशिश करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Node Anda sudah menghabiskan waktu siar legal untuk jam ini. Coba lagi nanti."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo nodo ha esaurito il tempo di trasmissione legale per quest'ora. Riprova più tardi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノードがこの1時間に法律で認められた送信時間を使い切りました。後でもう一度お試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "노드가 이번 시간에 법적으로 허용된 송신 시간을 모두 사용했습니다. 나중에 다시 시도하세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je node heeft de wettelijke zendtijd voor dit uur opgebruikt. Probeer het later opnieuw."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twój węzeł wykorzystał dozwolony prawem czas nadawania w tej godzinie. Spróbuj później."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu nó esgotou o tempo de transmissão permitido por lei nesta hora. Tente mais tarde."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O seu nó esgotou o tempo de emissão permitido por lei nesta hora. Tente mais tarde."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш узел исчерпал разрешённое законом время передачи на этот час. Повторите позже."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Din nod har använt upp sin lagliga sändningstid för den här timmen. Försök igen senare."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "โหนดของคุณใช้เวลาออกอากาศตามกฎหมายของชั่วโมงนี้หมดแล้ว ลองอีกครั้งภายหลัง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Düğümün bu saat için yasal yayın süresini doldurdu. Daha sonra yeniden dene."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш вузол вичерпав дозволений законом час передавання на цю годину. Повторіть пізніше."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Node của bạn đã dùng hết thời gian phát sóng hợp pháp trong giờ này. Hãy thử lại sau."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的节点已用完本小时的法定发射时长。请稍后重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的節點已用完這個小時的法定發射時間。請稍後重試。"
           }
         }
       }

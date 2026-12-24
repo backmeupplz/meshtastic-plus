@@ -155,6 +155,15 @@
     <string name="not_an_invite">Isto não parece um convite Meshtastic</string>
     <string name="not_confirmed">Não confirmada</string>
     <string name="not_confirmed_resend">Não confirmada · Toque para reenviar</string>
+    <string name="fail_no_answer">Sem resposta. O destinatário pode estar desligado ou fora de alcance.</string>
+    <string name="fail_not_relayed">Não se ouviu nenhum nó próximo a retransmitir a mensagem.</string>
+    <string name="fail_no_key_there">O nó do destinatário ainda não tem a sua chave de encriptação. Tente novamente dentro de um minuto.</string>
+    <string name="fail_no_key_here">O seu nó ainda não tem a chave de encriptação do destinatário. Tente novamente quando captar o sinal dele.</string>
+    <string name="fail_not_decrypted">Chegou ao nó do destinatário, mas este não conseguiu desencriptá-la.</string>
+    <string name="fail_airtime">O seu nó esgotou o tempo de emissão permitido por lei nesta hora. Tente mais tarde.</string>
+    <string name="fail_too_soon">Enviada logo a seguir à última mensagem. Aguarde alguns segundos.</string>
+    <string name="fail_tx_off">O seu nó só escuta. Ative \"Transmitir\" em Definições do nó → Rádio.</string>
+    <string name="fail_code">Código de erro %1$d</string>
     <string name="not_connected">Sem ligação</string>
     <string name="not_delivered">Não entregue</string>
     <string name="not_delivered_retry">Não entregue · Toque para tentar novamente</string>

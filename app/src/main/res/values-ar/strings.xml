@@ -155,6 +155,15 @@
     <string name="not_an_invite">لا يبدو أن هذه دعوة Meshtastic</string>
     <string name="not_confirmed">لم يتم التأكيد</string>
     <string name="not_confirmed_resend">لم يتم التأكيد · اضغط لإعادة الإرسال</string>
+    <string name="fail_no_answer">لا يوجد رد. ربما تكون العقدة مطفأة أو خارج النطاق.</string>
+    <string name="fail_not_relayed">لم تُسمع أي عقدة قريبة تعيد إرسالها.</string>
+    <string name="fail_no_key_there">عقدة المستلم لا تملك مفتاح التشفير الخاص بك بعد. حاول مجددًا بعد دقيقة.</string>
+    <string name="fail_no_key_here">عقدتك لا تملك مفتاح تشفير المستلم بعد. حاول مجددًا بعد أن تلتقط إشارة منه.</string>
+    <string name="fail_not_decrypted">وصلت إلى عقدة المستلم، لكنها لم تتمكن من فك تشفيرها.</string>
+    <string name="fail_airtime">استنفدت عقدتك وقت البث المسموح به قانونيًا لهذه الساعة. حاول لاحقًا.</string>
+    <string name="fail_too_soon">أُرسلت بعد الرسالة السابقة مباشرةً. انتظر بضع ثوانٍ.</string>
+    <string name="fail_tx_off">عقدتك تستمع فقط. فعّل «الإرسال» في إعدادات العقدة ← الراديو.</string>
+    <string name="fail_code">رمز الخطأ %1$d</string>
     <string name="not_connected">غير متصل</string>
     <string name="not_delivered">لم يتم التسليم</string>
     <string name="not_delivered_retry">لم يتم التسليم · اضغط لإعادة المحاولة</string>

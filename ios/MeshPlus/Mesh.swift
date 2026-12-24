@@ -15,7 +15,42 @@ struct Message: Codable, Equatable {
     var channel = 0
     var peer: Int64 = 0 // != 0: direct message with that node
     var me: Int64 = 0 // the node this message belongs to, so each node keeps its own history
+    // Why it failed: the firmware's Routing.Error, or TX_OFF. Optional, or a history saved without it wouldn't load.
+    var error: Int?
     var convo: String { convoKey(channel, peer) }
+
+    /// The mesh's answer to sending this: `error` 0 = it got through, else why not. "✓✓" = the recipient's node has it;
+    /// "✓" = only heard passed on by another node (all a room message can get; the firmware reports it as from our own node).
+    mutating func answered(_ error: Int, by: Int64, txOff: Bool) {
+        // Delivered stays delivered, and once relayed a room message stays relayed: one that reached the internet can still
+        // time out on the radio side. A relayed DM can still fail: nobody answers, or the recipient's node refuses it.
+        if status == "✓✓" || status == "✓" && peer == 0 { return }
+        if error == 0 { status = peer != 0 && by == peer ? "✓✓" : "✓"; self.error = nil; return }
+        status = "✗"
+        // With Transmit off nothing went out: older firmware reports that as "no answer" (5), newer as "disabled" (34).
+        self.error = txOff && (error == 5 || error == DISABLED) ? TX_OFF : error
+    }
+}
+
+// The firmware drops a text that comes within 2 s of the last one, and up to 2.7 its "too soon" reply never reaches us.
+private let TEXT_GAP = 2.5
+
+let TX_OFF = -1
+private let DISABLED = 34 // the firmware's ERRNO_DISABLED
+
+/// Why a message failed, in words (Routing.Error in the firmware's mesh.proto); nil when it's not known.
+func failReason(_ error: Int?, dm: Bool) -> String? {
+    switch error ?? 0 {
+    case 0: return nil
+    case TX_OFF: return String(localized: "Your node only listens. Turn on Transmit in Node settings → Radio.")
+    case 1, 3, 5, 8: return dm ? String(localized: "No answer. They may be off or out of range.") : String(localized: "No nearby node was heard passing it on.")
+    case 6 where dm: return String(localized: "It reached their node, but the node couldn't decrypt it.")
+    case 9: return String(localized: "Your node used up its legal airtime for this hour. Try again later.")
+    case 35: return String(localized: "Their node doesn't have your encryption key yet. Try again in a minute.")
+    case 38: return String(localized: "Sent too soon after the last message. Wait a few seconds.")
+    case 39: return String(localized: "Your node doesn't have their encryption key yet. Try again once it hears from them.")
+    case let code: return String(localized: "Error code \(code)")
+    }
 }
 
 func convoKey(_ channel: Int, _ peer: Int64) -> String { peer != 0 ? "dm:\(peer)" : "ch:\(channel)" }
@@ -127,6 +162,7 @@ final class Mesh: ObservableObject {
 
     private let defaults = UserDefaults.standard
     private var link: RadioLink?
+    private var nextText = 0.0 // when the node takes the next text (system uptime)
     private var heartbeat: Timer?
     private let file = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         .appendingPathComponent("messages.json")
@@ -369,6 +405,8 @@ final class Mesh: ObservableObject {
             syncMqtt()
         }
         if let p = fr.msg(2) { packet(p) }
+        // QueueStatus: with Transmit off, newer firmware drops a message with only this, no routing reply.
+        if let q = fr.msg(11), q.long(1) == DISABLED, txOff { answered(q.long(4), DISABLED, by: myNum) }
     }
 
     /// DeviceMetrics: battery level and voltage.
@@ -425,13 +463,17 @@ final class Mesh: ObservableObject {
         case TELEMETRY_APP:
             if let dm = Msg(payload)?.msg(2), var n = nodes[from] { metrics(&n, dm); nodes[from] = n }
         case ROUTING_APP:
-            if let i = all.firstIndex(where: { $0.mine && $0.me == myNum && $0.id == d.long(6) }) {
-                // Broadcast: implicit ack = someone rebroadcast it. DM: real ack from the recipient. error_reason != 0 = gave up.
-                all[i].status = (Msg(payload)?.long(3) ?? 0) == 0 ? "✓" : "✗"
-                save()
-            }
+            answered(d.long(6), Int(Msg(payload)?.long(3) ?? 0), by: from)
         default: break
         }
+    }
+
+    private var txOff: Bool { configs[6].flatMap { Msg($0) }.map { $0.long(9) == 0 } ?? false } // Config.lora.tx_enabled
+
+    private func answered(_ id: Int64, _ error: Int, by: Int64) {
+        guard let i = all.firstIndex(where: { $0.mine && $0.me == myNum && $0.id == id }) else { return }
+        all[i].answered(error, by: by, txOff: txOff)
+        save()
     }
 
     private func text(_ p: Msg, _ payload: [UInt8], dm: Bool) {
@@ -464,9 +506,17 @@ final class Mesh: ObservableObject {
         let id = randomId()
         let data = Pb().uint(1, TEXT_APP).str(2, text)
         let packet = Pb().fixed32(2, peer != 0 ? peer : BROADCAST).uint(3, Int64(channel)).msg(4, data).fixed32(6, id).uint(10, 1) // want_ack
-        link?.send(Pb().msg(1, packet).build)
+        let bytes = Pb().msg(1, packet).build
         add(Message(id: id, name: myLong, text: text, time: nowMs(), mine: true, status: "…", from: myNum, channel: channel, peer: peer, me: myNum))
         markRead(convoKey(channel, peer))
+        let to = link, now = ProcessInfo.processInfo.systemUptime, at = max(now, nextText)
+        nextText = at + TEXT_GAP
+        if at == now { to?.send(bytes); return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + (at - now)) { [self] in
+            if to === link && connected { to?.send(bytes); return }
+            // the node went away meanwhile: offer to retry
+            if let i = all.firstIndex(where: { $0.mine && $0.id == id }) { all[i].status = "✗"; save() }
+        }
     }
 
     func retry(_ m: Message) {

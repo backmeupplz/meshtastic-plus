@@ -1,0 +1,1 @@
+When a message doesn't get through, Mesh+ now tells you why: no answer, a missing encryption key, the hourly airtime limit and more. One check means another node passed your message on; two checks mean it reached the other person's node. Several quick messages in a row now all go out.

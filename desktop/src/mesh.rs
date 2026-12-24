@@ -4,7 +4,7 @@ use crate::links::{self, Event, Link, Sink};
 use crate::mqtt::{Proxy, Target};
 use crate::proto::{Msg, Pb, invite_link, invite_rooms, lat_lon};
 use serde::{Deserialize, Serialize};
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, VecDeque};
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
@@ -25,11 +25,51 @@ pub struct Message {
     pub peer: i64, // != 0: direct message with that node
     #[serde(default)]
     pub me: i64, // the node this message belongs to, so each node keeps its own history
+    #[serde(default)]
+    pub error: i64, // why it failed: the firmware's Routing.Error, or TX_OFF; 0 = not known
 }
+
+/// The firmware drops a text that comes within 2 s of the last one, and up to 2.7 its "too soon" reply never reaches us.
+const TEXT_GAP: Duration = Duration::from_millis(2500);
+
+const TX_OFF: i64 = -1;
+const DISABLED: i64 = 34; // the firmware's ERRNO_DISABLED
 
 impl Message {
     pub fn convo(&self) -> String {
         convo_key(self.channel, self.peer)
+    }
+
+    /// The mesh's answer to sending this: `error` 0 = it got through, else why not. "✓✓" = the recipient's node has it;
+    /// "✓" = only heard passed on by another node (all a room message can get; the firmware reports it as from our own node).
+    fn answered(&mut self, error: i64, by: i64, tx_off: bool) {
+        // Delivered stays delivered, and once relayed a room message stays relayed: one that reached the internet can still
+        // time out on the radio side. A relayed DM can still fail: nobody answers, or the recipient's node refuses it.
+        if self.status == "✓✓" || self.status == "✓" && self.peer == 0 { return; }
+        if error == 0 {
+            (self.status, self.error) = (if self.peer != 0 && by == self.peer { "✓✓" } else { "✓" }.into(), 0);
+        } else {
+            // With Transmit off nothing went out: older firmware reports that as "no answer" (5), newer as "disabled" (34).
+            let off = tx_off && (error == 5 || error == DISABLED);
+            (self.status, self.error) = ("✗".into(), if off { TX_OFF } else { error });
+        }
+    }
+
+    /// Why it failed, in words (Routing.Error in the firmware's mesh.proto); None when it's not known.
+    pub fn fail_reason(&self) -> Option<String> {
+        let dm = self.peer != 0;
+        Some(match self.error {
+            0 => return None,
+            TX_OFF => tr("Your node only listens. Turn on Transmit in Node settings → Radio."),
+            1 | 3 | 5 | 8 if dm => tr("No answer. They may be off or out of range."),
+            1 | 3 | 5 | 8 => tr("No nearby node was heard passing it on."),
+            6 if dm => tr("It reached their node, but the node couldn't decrypt it."),
+            9 => tr("Your node used up its legal airtime for this hour. Try again later."),
+            35 => tr("Their node doesn't have your encryption key yet. Try again in a minute."),
+            38 => tr("Sent too soon after the last message. Wait a few seconds."),
+            39 => tr("Your node doesn't have their encryption key yet. Try again once it hears from them."),
+            code => return Some(trf("Error code {}", &[&code.to_string()])),
+        }.into())
     }
 }
 
@@ -189,6 +229,8 @@ pub struct Mesh {
     /// sections at MODULE + field (101 MQTT, 104 Store & Forward)
     pub configs: HashMap<u32, Vec<u8>>,
     link: Option<Link>,
+    texts: VecDeque<(i64, Vec<u8>)>, // waiting their turn: message id, ToRadio
+    next_text: Instant, // when the node takes the next one
     next_id: u64,
     sink: Sink,
     heartbeat: Instant,
@@ -216,7 +258,7 @@ impl Mesh {
             store, file, sink, nodes: BTreeMap::new(), rooms: BTreeMap::new(), status: String::new(), current: None, target: None,
             active: false, ready: false, connected: false, ask_name: false, region: -1, my_num: 0, my_long: String::new(),
             my_short: String::new(), firmware: String::new(), hw_model: 0, pio_env: String::new(), has_wifi: false, configs: HashMap::new(),
-            link: None, next_id: 0, heartbeat: Instant::now(), last_rx: Instant::now(), up_at: None, restart_at: None, leave_at: None,
+            link: None, texts: VecDeque::new(), next_text: Instant::now(), next_id: 0, heartbeat: Instant::now(), last_rx: Instant::now(), up_at: None, restart_at: None, leave_at: None,
             mqtt: Proxy::default(),
         };
         if let Some(last) = m.store.last.clone() { m.connect(&last); }
@@ -295,6 +337,7 @@ impl Mesh {
         self.active = false;
         self.ready = false;
         self.connected = false;
+        self.send_texts(); // none left waiting for another node
         self.status.clear();
         self.rooms.clear();
         self.configs.clear();
@@ -369,6 +412,7 @@ impl Mesh {
     /// Timers, called by the UI about once a second.
     pub fn tick(&mut self) {
         self.mqtt.sync(self.mqtt_target(), &self.sink); // follows the link, the MQTT settings and the rooms' internet switches
+        self.send_texts();
         if self.link.is_none() { return; }
         if let Some((_, why, forget)) = self.leave_at.take_if(|l| l.0.elapsed() > Duration::from_millis(1500)) {
             if let (true, Some(key)) = (forget, self.current.clone()) { self.forget_saved(&key); }
@@ -463,6 +507,8 @@ impl Mesh {
             }
         }
         if let Some(p) = fr.msg(2) { self.packet(&p); }
+        // QueueStatus: with Transmit off, newer firmware drops a message with only this, no routing reply.
+        if let Some(q) = fr.msg(11) { if q.long(1) == DISABLED && self.tx_off() { self.answered(q.long(4), DISABLED, self.my_num); } }
         // MqttClientProxyMessage: the node's uplink, for its MQTT server
         if let Some(m) = fr.msg(14) { self.mqtt.publish(&m.str(1), m.bytes(2).or(m.bytes(3)).unwrap_or_default(), m.long(4) == 1); }
     }
@@ -504,15 +550,20 @@ impl Mesh {
             TELEMETRY_APP => if let (Some(dm), Some(n)) = (Msg::parse(payload).and_then(|t| t.msg(2)), self.nodes.get_mut(&from)) {
                 metrics(n, &dm)
             },
-            ROUTING_APP => {
-                let (id, me) = (d.long(6), self.my_num);
-                if let Some(m) = self.store.messages.iter_mut().find(|m| m.mine && m.me == me && m.id == id) {
-                    // Room: someone relayed it. DM: the recipient got it. error_reason != 0: gave up.
-                    m.status = if Msg::parse(payload).map_or(0, |r| r.long(3)) == 0 { "✓" } else { "✗" }.into();
-                    self.save();
-                }
-            }
+            ROUTING_APP => self.answered(d.long(6), Msg::parse(payload).map_or(0, |r| r.long(3)), from),
             _ => {}
+        }
+    }
+
+    fn tx_off(&self) -> bool { // Config.lora.tx_enabled
+        self.configs.get(&6).and_then(|l| Msg::parse(l)).is_some_and(|l| l.long(9) == 0)
+    }
+
+    fn answered(&mut self, id: i64, error: i64, by: i64) {
+        let (me, tx_off) = (self.my_num, self.tx_off());
+        if let Some(m) = self.store.messages.iter_mut().find(|m| m.mine && m.me == me && m.id == id) {
+            m.answered(error, by, tx_off);
+            self.save();
         }
     }
 
@@ -525,7 +576,7 @@ impl Mesh {
         let name = self.nodes.get(&from).map_or_else(|| hex_id(from), |n| n.name());
         self.store.messages.push(Message {
             id, name, text: String::from_utf8_lossy(payload).into_owned(), time: if rx > 1.6e12 { rx } else { now_ms() },
-            mine: from == me, status: String::new(), from, channel: if dm { 0 } else { p.long(3) as i32 }, peer: if dm { from } else { 0 }, me,
+            mine: from == me, status: String::new(), from, channel: if dm { 0 } else { p.long(3) as i32 }, peer: if dm { from } else { 0 }, me, error: 0,
         });
         self.save();
     }
@@ -543,11 +594,27 @@ impl Mesh {
         let id = random_id();
         let data = Pb::default().uint(1, TEXT_APP).str(2, text);
         let packet = Pb::default().fixed32(2, if peer != 0 { peer } else { BROADCAST }).uint(3, channel as i64).msg(4, data).fixed32(6, id).uint(10, 1);
-        self.send(Pb::default().msg(1, packet).build());
+        self.texts.push_back((id, Pb::default().msg(1, packet).build()));
         self.store.messages.push(Message {
-            id, name: self.my_long.clone(), text: text.into(), time: now_ms(), mine: true, status: "…".into(), from: self.my_num, channel, peer, me: self.my_num,
+            id, name: self.my_long.clone(), text: text.into(), time: now_ms(), mine: true, status: "…".into(), from: self.my_num, channel, peer, me: self.my_num, error: 0,
         });
         self.mark_read(&convo_key(channel, peer));
+        self.send_texts();
+    }
+
+    fn send_texts(&mut self) {
+        if self.texts.is_empty() { return; }
+        if !self.connected { // the node went away before their turn: offer to retry
+            for (id, _) in std::mem::take(&mut self.texts) {
+                if let Some(m) = self.store.messages.iter_mut().find(|m| m.mine && m.id == id) { m.status = "✗".into(); }
+            }
+            return self.save();
+        }
+        if self.next_text > Instant::now() { return; }
+        if let Some((_, bytes)) = self.texts.pop_front() {
+            self.send(bytes);
+            self.next_text = Instant::now() + TEXT_GAP;
+        }
     }
 
     pub fn retry(&mut self, m: &Message) {
@@ -873,6 +940,34 @@ mod tests {
     fn old_state_loads() {
         let s: Store = serde_json::from_str(r#"{"messages":[],"read":{},"saved":[["tcp:10.0.0.2","Base"]],"last":null,"named":true,"filter":false}"#).unwrap();
         assert!(s.blocked.is_empty() && s.theme == 0 && !s.filter && s.saved.len() == 1);
+    }
+
+    /// Same checks as the phone apps' FailReasonTest(s); an old message without `error` loads.
+    #[test]
+    fn answers() {
+        let by = |error, peer, was: &str, by, tx_off| {
+            let mut m: Message = serde_json::from_str(r#"{"id":1,"name":"","text":"hi","time":0,"mine":true}"#).unwrap();
+            (m.peer, m.status) = (peer, was.into());
+            m.answered(error, by, tx_off);
+            (m.status.clone(), m.error, m.fail_reason())
+        };
+        let after = |error, peer, was: &str, tx_off| by(error, peer, was, 2, tx_off);
+        // Only the recipient's own node can say a DM got there; 2 is our node, reporting a relay.
+        assert_eq!(after(0, 7, "…", false), ("✓".into(), 0, None));
+        assert_eq!(by(0, 7, "…", 7, false).0, "✓✓");
+        assert_eq!(by(0, 7, "✓", 7, false).0, "✓✓");
+        assert_eq!(after(0, 7, "✓✓", false).0, "✓✓");
+        assert_eq!(after(5, 7, "✓✓", false).0, "✓✓");
+        assert_eq!(by(0, 0, "…", 7, false).0, "✓");
+        assert_eq!(after(5, 7, "…", false).2.unwrap(), "No answer. They may be off or out of range.");
+        assert_eq!(after(5, 0, "…", false).2.unwrap(), "No nearby node was heard passing it on.");
+        assert_eq!(after(5, 7, "…", true).1, TX_OFF);
+        assert_eq!(after(34, 0, "…", true).1, TX_OFF);
+        assert_eq!(after(9, 7, "…", true).1, 9);
+        // A relayed room message stays relayed; a DM a relay confirmed can still be refused by the recipient's node.
+        assert_eq!(after(5, 0, "✓", false).0, "✓");
+        assert_eq!(after(35, 7, "✓", false), ("✗".into(), 35, Some("Their node doesn't have your encryption key yet. Try again in a minute.".into())));
+        assert_eq!(after(99, 7, "…", false).2.unwrap(), "Error code 99");
     }
 
     #[test]

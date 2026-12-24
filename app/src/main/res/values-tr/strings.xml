@@ -155,6 +155,15 @@
     <string name="not_an_invite">Bu bir Meshtastic daveti gibi görünmüyor</string>
     <string name="not_confirmed">Onaylanmadı</string>
     <string name="not_confirmed_resend">Onaylanmadı · Yeniden göndermek için dokun</string>
+    <string name="fail_no_answer">Yanıt yok. Alıcı kapalı veya kapsama alanı dışında olabilir.</string>
+    <string name="fail_not_relayed">Yakındaki hiçbir düğümün mesajı ilettiği duyulmadı.</string>
+    <string name="fail_no_key_there">Alıcının düğümünde şifreleme anahtarın henüz yok. Bir dakika sonra yeniden dene.</string>
+    <string name="fail_no_key_here">Düğümünde alıcının şifreleme anahtarı henüz yok. Düğümün alıcıyı duyduktan sonra yeniden dene.</string>
+    <string name="fail_not_decrypted">Mesaj alıcının düğümüne ulaştı ama düğüm şifresini çözemedi.</string>
+    <string name="fail_airtime">Düğümün bu saat için yasal yayın süresini doldurdu. Daha sonra yeniden dene.</string>
+    <string name="fail_too_soon">Son mesajdan hemen sonra gönderildi. Birkaç saniye bekle.</string>
+    <string name="fail_tx_off">Düğümün yalnızca dinliyor. Düğüm ayarları → Telsiz bölümünde “Gönderim” ayarını aç.</string>
+    <string name="fail_code">Hata kodu %1$d</string>
     <string name="not_connected">Bağlı değil</string>
     <string name="not_delivered">İletilemedi</string>
     <string name="not_delivered_retry">İletilemedi · Yeniden denemek için dokun</string>

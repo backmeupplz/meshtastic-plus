@@ -155,6 +155,15 @@
     <string name="not_an_invite">To nie wygląda na zaproszenie Meshtastic</string>
     <string name="not_confirmed">Niepotwierdzona</string>
     <string name="not_confirmed_resend">Niepotwierdzona · Stuknij, aby wysłać ponownie</string>
+    <string name="fail_no_answer">Brak odpowiedzi. Odbiorca może być wyłączony lub poza zasięgiem.</string>
+    <string name="fail_not_relayed">Nie usłyszano, by jakiś pobliski węzeł przekazał ją dalej.</string>
+    <string name="fail_no_key_there">Węzeł odbiorcy nie ma jeszcze Twojego klucza szyfrowania. Spróbuj ponownie za minutę.</string>
+    <string name="fail_no_key_here">Twój węzeł nie ma jeszcze klucza szyfrowania odbiorcy. Spróbuj ponownie, gdy go usłyszy.</string>
+    <string name="fail_not_decrypted">Dotarła do węzła odbiorcy, ale nie udało mu się jej odszyfrować.</string>
+    <string name="fail_airtime">Twój węzeł wykorzystał dozwolony prawem czas nadawania w tej godzinie. Spróbuj później.</string>
+    <string name="fail_too_soon">Wysłano zbyt szybko po poprzedniej wiadomości. Odczekaj kilka sekund.</string>
+    <string name="fail_tx_off">Twój węzeł tylko nasłuchuje. Włącz „Nadawanie” w Ustawienia węzła → Radio.</string>
+    <string name="fail_code">Kod błędu %1$d</string>
     <string name="not_connected">Brak połączenia</string>
     <string name="not_delivered">Niedostarczona</string>
     <string name="not_delivered_retry">Niedostarczona · Stuknij, aby ponowić</string>
