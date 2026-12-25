@@ -4,6 +4,7 @@
 # version to the F-Droid merge request while it's open (once merged,
 # F-Droid follows new tags itself and ships meshplus.apk only if its own build matches it), and the Windows and Linux
 # app (desktop/) as meshplus-windows-x86_64.exe and meshplus-linux-x86_64.tar.gz on both releases.
+# The GitHub release becomes "latest", which meshplus.app's download links follow, once it has all of RELEASE_FILES.
 # A previous version still waiting for review or in review is replaced on both stores.
 # Before releasing: bump versionName/versionCode in app/build.gradle.kts and add
 # fastlane/metadata/android/en-US/changelogs/<versionCode>.txt, the notes Play, the App Store and F-Droid all show.
@@ -47,6 +48,10 @@ env:
   FDROID_FORK: backmeupplz/fdroiddata
   FDROID_BRANCH: com.borodutch.meshplus
   FDROID_GRADLE: fdroid # the flavor whose APK the release attaches (assembleFdroidRelease)
+  # Every file of a full release, from the android, desktop and ios jobs (.github/scripts/attach.sh)
+  RELEASE_FILES: >-
+    meshplus.apk meshplus-macos.dmg meshplus-windows-x86_64.exe meshplus-x86_64.AppImage
+    meshplus-linux-x86_64.deb meshplus-linux-x86_64.rpm meshplus-linux-x86_64.tar.gz
 jobs:
   version:
     runs-on: ubuntu-latest
@@ -115,7 +120,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_MIRROR_TOKEN }}
           RELEASE_TITLE: ${{ github.event.release.name }}
           RELEASE_NOTES: ${{ github.event.release.body }}
-          RELEASE_PRERELEASE: ${{ github.event.release.prerelease }}
         run: |
           cp app/build/outputs/apk/fdroid/release/app-fdroid-release.apk meshplus.apk
           .github/scripts/attach.sh "$TAG" meshplus.apk
@@ -132,9 +136,7 @@ jobs:
   # The Windows and Linux app (desktop/), attached to the release here and on the GitHub mirror, where meshplus.app links
   # releases/latest/download/meshplus-windows-x86_64.exe and meshplus-linux-x86_64.tar.gz
   desktop:
-    # after android, whose attach step creates the GitHub release: two jobs creating it at once would collide
-    needs: [version, android]
-    if: ${{ !cancelled() && needs.version.result == 'success' }}
+    needs: version
     runs-on: ubuntu-22.04
     timeout-minutes: 60 # 19-35 min so far; a busy runner took more than 40 (0.8.15)
     steps:
@@ -146,14 +148,12 @@ jobs:
           MESHPLUS_VERSION: ${{ needs.version.outputs.name }}
         run: desktop/build.sh
       - name: Attach the Windows and Linux apps
-        # only next to the APK: a GitHub release made without it would become "latest" and break meshplus.apk downloads
-        if: (env.MODE == 'full' && needs.android.result == 'success') || env.MODE == 'desktop-only'
+        if: env.MODE == 'full' || env.MODE == 'desktop-only'
         env:
           FORGEJO_TOKEN: ${{ github.token }}
           GH_TOKEN: ${{ secrets.GH_MIRROR_TOKEN }}
           RELEASE_TITLE: ${{ github.event.release.name }}
           RELEASE_NOTES: ${{ github.event.release.body }}
-          RELEASE_PRERELEASE: ${{ github.event.release.prerelease }}
         run: .github/scripts/attach.sh "$TAG" desktop/dist/*
 
   ios:
@@ -244,10 +244,12 @@ jobs:
           ASC_PLATFORM: MAC_OS
         run: SUBMIT_UNTIL=$MAC_SUBMIT_UNTIL python3 .github/scripts/appstore.py "$VERSION" "$CODE" "$NOTES_DIR/$CODE.txt" ${{ env.MODE == 'dry-run' && '--dry-run' || '' }}
       # The Mac download: the same Mac archive signed with the Developer ID certificate, notarized, as meshplus-macos.dmg
-      # on both releases, where meshplus.app links to it. Last, so a slow notarization can't hold up the App Store steps
+      # on both releases, where meshplus.app links to it. Last, so a slow notarization can't hold up the App Store steps.
+      # It needs only the archive, not the upload: Apple refuses a build number it already has, so when this job runs again
+      # both uploads fail and the .dmg still gets made
       - name: Mac download (.dmg)
         id: dmg
-        if: ${{ !cancelled() && steps.mac.outcome == 'success' && env.MODE != 'testflight-only' }}
+        if: ${{ !cancelled() && steps.mac.outcome != 'skipped' && env.MODE != 'testflight-only' }}
         timeout-minutes: 75
         env:
           DEVID_P12: ${{ secrets.DEVID_P12 }}
@@ -263,7 +265,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_MIRROR_TOKEN }}
           RELEASE_TITLE: ${{ github.event.release.name }}
           RELEASE_NOTES: ${{ github.event.release.body }}
-          RELEASE_PRERELEASE: ${{ github.event.release.prerelease }}
         run: .github/scripts/attach.sh "$TAG" ios/build/meshplus-macos.dmg
       - name: Remove the key
         if: always() && env.API_PRIVATE_KEYS_DIR
