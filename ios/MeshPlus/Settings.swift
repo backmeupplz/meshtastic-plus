@@ -148,10 +148,10 @@ var SETTINGS: [SettingGroup] { [
         // Slot, override and power belong to the region: hidden while a new one waits to be saved, which resets them.
         // The firmware ignores the slot while an override is set.
         Setting(section: 6, field: 11, title: String(localized: "Frequency slot"), info:
-            String(localized: "Which of your region's frequencies the node uses, counted from 1. Normally your primary channel's name picks it. Set one only to join a network that agreed on its own slot: every node in it needs the same one. Leave it empty for the usual slot. Changing the region clears it."),
+            String(localized: "Which of your region's frequencies the node uses, counted from 1. Normally your main room's name picks it. Set one only to join a network that agreed on its own slot: every node in it needs the same one. Leave it empty for the usual slot. Changing the region clears it."),
             number: true, visible: { $0(6, 14) == 0 && sameRegion($0) }),
         Setting(section: 6, field: 14, title: String(localized: "Frequency override"), info:
-            String(localized: "Sends on this exact frequency, in MHz, instead of the one your region and channel pick. Use it only to join a network that agreed on its own frequency: every node in it needs the same one, and it must be legal where you are. Leave it empty for the usual frequency. Changing the region clears it."),
+            String(localized: "Sends on this exact frequency, in MHz, instead of the one your region and main room pick. Use it only to join a network that agreed on its own frequency: every node in it needs the same one, and it must be legal where you are. Leave it empty for the usual frequency. Changing the region clears it."),
             mhz: true, visible: sameRegion),
         Setting(section: 6, field: 2, title: String(localized: "Speed vs. range"), info:
             String(localized: "The radio preset: slower presets reach farther, faster ones carry more messages. Every node has to use the same preset to hear each other, so only change this if your local mesh uses a different one. Almost everyone uses Long range, fast."),
@@ -172,7 +172,7 @@ var SETTINGS: [SettingGroup] { [
             String(localized: "Lets gateways that bridge the mesh to the internet (MQTT) forward your messages there. Off asks them not to."), toggle: true),
         Setting(section: 6, field: 104, title: String(localized: "Ignore internet messages"), info:
             String(localized: "Ignores messages that reached the mesh from the internet through MQTT gateways."), toggle: true),
-    ]),
+    ], note: { String(localized: "Looking for channels? They're called rooms here: you'll find them in Chats.") }),
     SettingGroup(title: String(localized: "Location"), settings: [
         Setting(section: 2, field: 13, title: String(localized: "GPS"), info:
             String(localized: "Whether the node uses its GPS chip. Off saves a lot of battery. Choose Not present when the board has no GPS."),

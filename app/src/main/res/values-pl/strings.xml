@@ -298,9 +298,9 @@
     <string name="s_how_often_the_node_wakes">Jak często węzeł wybudza GPS, aby ustalić pozycję. Rzadziej oszczędza baterię.</string>
     <string name="s_how_strongly_the_node_transmits">Z jaką mocą nadaje węzeł. Maksimum to najwyższa moc dozwolona w Twoim regionie i obsługiwana przez płytkę. Niższa oszczędza baterię, ale zmniejsza zasięg.</string>
     <string name="s_frequency_override">Własna częstotliwość</string>
-    <string name="s_frequency_override_info">Nadaje na tej dokładnej częstotliwości w MHz zamiast tej, którą wybierają region i kanał. Używaj tylko, by dołączyć do sieci, która ustaliła własną częstotliwość: każdy węzeł w niej musi mieć tę samą, i musi być ona legalna tam, gdzie jesteś. Zostaw puste dla zwykłej częstotliwości. Zmiana regionu ją czyści.</string>
+    <string name="s_frequency_override_info">Nadaje na tej dokładnej częstotliwości w MHz zamiast tej, którą wybierają region i główny pokój. Używaj tylko, by dołączyć do sieci, która ustaliła własną częstotliwość: każdy węzeł w niej musi mieć tę samą, i musi być ona legalna tam, gdzie jesteś. Zostaw puste dla zwykłej częstotliwości. Zmiana regionu ją czyści.</string>
     <string name="s_frequency_slot">Slot częstotliwości</string>
-    <string name="s_frequency_slot_info">Której z częstotliwości twojego regionu używa węzeł, licząc od 1. Zwykle wybiera ją nazwa głównego kanału. Ustawiaj tylko, by dołączyć do sieci, która ustaliła własny slot: każdy węzeł w niej musi mieć ten sam. Zostaw puste dla zwykłego slotu. Zmiana regionu go czyści.</string>
+    <string name="s_frequency_slot_info">Której z częstotliwości twojego regionu używa węzeł, licząc od 1. Zwykle wybiera ją nazwa głównego pokoju. Ustawiaj tylko, by dołączyć do sieci, która ustaliła własny slot: każdy węzeł w niej musi mieć ten sam. Zostaw puste dla zwykłego slotu. Zmiana regionu go czyści.</string>
     <string name="s_default">Domyślnie</string>
     <string name="s_ignore_internet_messages">Ignoruj wiadomości z internetu</string>
     <string name="s_ignores_messages_that_reached_the">Ignoruje wiadomości, które trafiły do sieci z internetu przez bramki MQTT.</string>
@@ -336,6 +336,7 @@
     <string name="s_power_saving">Oszczędzanie energii</string>
     <string name="s_powers_the_node_off_this">Wyłącza węzeł po tym czasie od odłączenia od USB lub panelu słonecznego. Opcja Nigdy pozostawia go włączonego na baterii.</string>
     <string name="s_radio">Radio</string>
+    <string name="s_radio_note">Szukasz kanałów? Tutaj nazywają się „Pokoje” i są w zakładce „Czaty”.</string>
     <string name="s_region">Region</string>
     <string name="s_relaying">Przekazywanie</string>
     <string name="s_role">Rola</string>

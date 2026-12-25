@@ -147,7 +147,7 @@ val SETTINGS get() = listOf(
             toggle = true),
         Setting(6, 104, string(R.string.s_ignore_internet_messages),
             string(R.string.s_ignores_messages_that_reached_the), toggle = true),
-    )),
+    ), note = { string(R.string.s_radio_note) }),
     Group(string(R.string.s_location), listOf(
         Setting(2, 13, string(R.string.gps),
             string(R.string.s_whether_the_node_uses_its),

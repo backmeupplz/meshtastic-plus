@@ -298,9 +298,9 @@
     <string name="s_how_often_the_node_wakes">Seberapa sering node mengaktifkan GPS untuk menentukan posisi. Lebih jarang berarti lebih hemat baterai.</string>
     <string name="s_how_strongly_the_node_transmits">Seberapa kuat node memancar. Maksimum menggunakan daya terkuat yang legal di wilayah Anda dan didukung board. Daya lebih rendah menghemat baterai tetapi memperpendek jangkauan.</string>
     <string name="s_frequency_override">Frekuensi sendiri</string>
-    <string name="s_frequency_override_info">Mengirim di frekuensi persis ini, dalam MHz, bukan yang dipilih wilayah dan saluran Anda. Gunakan hanya untuk bergabung dengan jaringan yang menyepakati frekuensinya sendiri: setiap node di dalamnya perlu frekuensi yang sama, dan harus legal di tempat Anda. Biarkan kosong untuk frekuensi biasa. Mengganti wilayah menghapusnya.</string>
+    <string name="s_frequency_override_info">Mengirim di frekuensi persis ini, dalam MHz, bukan yang dipilih wilayah dan ruang utama Anda. Gunakan hanya untuk bergabung dengan jaringan yang menyepakati frekuensinya sendiri: setiap node di dalamnya perlu frekuensi yang sama, dan harus legal di tempat Anda. Biarkan kosong untuk frekuensi biasa. Mengganti wilayah menghapusnya.</string>
     <string name="s_frequency_slot">Slot frekuensi</string>
-    <string name="s_frequency_slot_info">Frekuensi mana dari wilayah Anda yang dipakai node, dihitung dari 1. Biasanya nama saluran utama Anda yang memilihnya. Atur hanya untuk bergabung dengan jaringan yang menyepakati slotnya sendiri: setiap node di dalamnya perlu slot yang sama. Biarkan kosong untuk slot biasa. Mengganti wilayah menghapusnya.</string>
+    <string name="s_frequency_slot_info">Frekuensi mana dari wilayah Anda yang dipakai node, dihitung dari 1. Biasanya nama ruang utama Anda yang memilihnya. Atur hanya untuk bergabung dengan jaringan yang menyepakati slotnya sendiri: setiap node di dalamnya perlu slot yang sama. Biarkan kosong untuk slot biasa. Mengganti wilayah menghapusnya.</string>
     <string name="s_default">Default</string>
     <string name="s_ignore_internet_messages">Abaikan pesan internet</string>
     <string name="s_ignores_messages_that_reached_the">Mengabaikan pesan yang masuk ke mesh dari internet melalui gateway MQTT.</string>
@@ -336,6 +336,7 @@
     <string name="s_power_saving">Hemat daya</string>
     <string name="s_powers_the_node_off_this">Mematikan node setelah selama ini dilepas dari USB atau panel surya. Tidak pernah berarti node tetap menyala dengan baterai.</string>
     <string name="s_radio">Radio</string>
+    <string name="s_radio_note">Mencari saluran? Di sini namanya “Ruang”, ada di “Obrolan”.</string>
     <string name="s_region">Wilayah</string>
     <string name="s_relaying">Penerusan</string>
     <string name="s_role">Peran</string>

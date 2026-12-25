@@ -170,9 +170,9 @@ fn settings(mesh: &Mesh) -> Vec<(&'static str, Vec<Setting>)> {
         (tr("Radio"), vec![
             options(6, 7, tr("Region"), tr("The radio band. It has to match your country's rules, and nodes on different regions can't hear each other."), regions),
             // the firmware ignores the slot while an override is set
-            set(6, 11, tr("Frequency slot"), tr("Which of your region's frequencies the node uses, counted from 1. Normally your primary channel's name picks it. Set one only to join a network that agreed on its own slot: every node in it needs the same one. Leave it empty for the usual slot. Changing the region clears it."),
+            set(6, 11, tr("Frequency slot"), tr("Which of your region's frequencies the node uses, counted from 1. Normally your main room's name picks it. Set one only to join a network that agreed on its own slot: every node in it needs the same one. Leave it empty for the usual slot. Changing the region clears it."),
                 Kind::Number).shown(|v| v.get(6, 14) == 0 && v.same_region()),
-            set(6, 14, tr("Frequency override"), tr("Sends on this exact frequency, in MHz, instead of the one your region and channel pick. Use it only to join a network that agreed on its own frequency: every node in it needs the same one, and it must be legal where you are. Leave it empty for the usual frequency. Changing the region clears it."),
+            set(6, 14, tr("Frequency override"), tr("Sends on this exact frequency, in MHz, instead of the one your region and main room pick. Use it only to join a network that agreed on its own frequency: every node in it needs the same one, and it must be legal where you are. Leave it empty for the usual frequency. Changing the region clears it."),
                 Kind::Mhz).shown(|v| v.same_region()),
             Setting { also: Some((1, 1)), ..options(6, 2, tr("Speed vs. range"), tr("The radio preset: slower presets reach farther, faster ones carry more messages. Every node has to use the same preset to hear each other, so only change this if your local mesh uses a different one. Almost everyone uses Long range, fast."),
                 opts(&[(0, tr("Long range, fast")), (7, tr("Long range, moderate")), (9, tr("Long range, turbo")), (3, tr("Medium range, slow")), (4, tr("Medium range, fast")), (5, tr("Short range, slow")), (6, tr("Short range, fast")), (8, tr("Short range, turbo"))])) }, // use_preset
@@ -350,6 +350,7 @@ impl NodeSettings {
             if shown.is_empty() { continue; }
             crate::section(ui, title);
             for s in shown { self.row(ui, mesh, s); }
+            if *title == tr("Radio") { ui.label(RichText::new(tr("Looking for channels? They're called rooms here: you'll find them in Chats.")).weak()); }
             if *title == tr("Internet (MQTT)") && let Some((note, _)) = mesh.mqtt_note() { ui.label(RichText::new(note).weak()); }
         }
         crate::section(ui, tr("Reset"));
