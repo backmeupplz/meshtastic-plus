@@ -27,10 +27,10 @@ sys-locale = "0.3"
 
 [target.'cfg(target_os = "linux")'.dependencies]
 # D-Bus, for pairing before the first connection with our own PIN agent; accesskit already brings it in
-zbus = { version = "5", default-features = false, features = ["async-io"] }
+zbus = { version = "6", default-features = false, features = ["async-io"] }
 
 [target.'cfg(target_os = "linux")'.dev-dependencies]
-zbus = { version = "5", default-features = false, features = ["async-io", "p2p"] } # a test talks to the PIN agent without a bus
+zbus = { version = "6", default-features = false, features = ["async-io", "p2p"] } # a test talks to the PIN agent without a bus
 
 [profile.release]
 opt-level = "s"
