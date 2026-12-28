@@ -26,11 +26,12 @@ rustls-platform-verifier = "0.7" # MQTT over TLS, checked against the system's c
 sys-locale = "0.3"
 
 [target.'cfg(target_os = "linux")'.dependencies]
-# D-Bus, for pairing before the first connection with our own PIN agent; accesskit already brings it in
-zbus = { version = "6", default-features = false, features = ["async-io"] }
+# D-Bus, for pairing before the first connection with our own PIN agent. Needs the tokio feature (or default-rt, zbus's own
+# runtime): without either it still compiles, but connecting fails and the app never asks for the PIN
+zbus = { version = "6", default-features = false, features = ["tokio", "proxy", "service"] }
 
 [target.'cfg(target_os = "linux")'.dev-dependencies]
-zbus = { version = "6", default-features = false, features = ["async-io", "p2p"] } # a test talks to the PIN agent without a bus
+zbus = { version = "6", default-features = false, features = ["p2p"] } # a test talks to the PIN agent without a bus
 
 [profile.release]
 opt-level = "s"

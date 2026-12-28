@@ -364,19 +364,19 @@ impl Agent {
 #[zbus::interface(name = "org.bluez.Agent1")]
 impl Agent {
     /// LE passkey entry, how Meshtastic nodes pair: the node shows a 6-digit PIN
-    async fn request_passkey(&self, _device: zbus::zvariant::OwnedObjectPath) -> Result<u32, AgentError> {
+    async fn request_passkey(&self, _device: zbus::OwnedObjectPath) -> Result<u32, AgentError> {
         let pin = self.ask().await?;
         pin.parse().map_err(|_| AgentError::Rejected(format!("not a PIN: {pin}")))
     }
-    async fn request_pin_code(&self, _device: zbus::zvariant::OwnedObjectPath) -> Result<String, AgentError> {
+    async fn request_pin_code(&self, _device: zbus::OwnedObjectPath) -> Result<String, AgentError> {
         self.ask().await
     }
     // The user picked this node in the app, which is what these ask
-    fn request_confirmation(&self, _device: zbus::zvariant::OwnedObjectPath, _passkey: u32) {}
-    fn request_authorization(&self, _device: zbus::zvariant::OwnedObjectPath) {}
-    fn authorize_service(&self, _device: zbus::zvariant::OwnedObjectPath, _uuid: String) {}
-    fn display_passkey(&self, _device: zbus::zvariant::OwnedObjectPath, _passkey: u32, _entered: u16) {}
-    fn display_pin_code(&self, _device: zbus::zvariant::OwnedObjectPath, _pin: String) {}
+    fn request_confirmation(&self, _device: zbus::OwnedObjectPath, _passkey: u32) {}
+    fn request_authorization(&self, _device: zbus::OwnedObjectPath) {}
+    fn authorize_service(&self, _device: zbus::OwnedObjectPath, _uuid: String) {}
+    fn display_passkey(&self, _device: zbus::OwnedObjectPath, _passkey: u32, _entered: u16) {}
+    fn display_pin_code(&self, _device: zbus::OwnedObjectPath, _pin: String) {}
     fn cancel(&self) {
         self.pairing.stop.notify_waiters();
     }
@@ -389,7 +389,7 @@ impl Agent {
 /// agent wasn't asked, a failed authentication is passed on, so a node that turns out to need no PIN still connects.
 #[cfg(target_os = "linux")]
 async fn pair(p: &Peripheral, sink: &Sink, closed: &AtomicBool) -> Result<Option<String>, End> {
-    use zbus::{Proxy, zvariant::ObjectPath};
+    use zbus::{ObjectPath, Proxy};
     const AGENT: ObjectPath<'static> = ObjectPath::from_static_str_unchecked("/app/meshplus/Agent");
     let path = format!("/org/bluez/{}", p.id()); // btleplug's id is BlueZ's object path, minus /org/bluez/
     if closed.load(Ordering::SeqCst) { return Err(End::Dropped); } // cancelled while looking for the node
@@ -524,13 +524,13 @@ mod tests {
         let pairing = Arc::new(Pairing::default());
         let agent = Agent { sink, pairing: pairing.clone() };
         let (_server, bluez) = futures::try_join!(
-            zbus::connection::Builder::async_io_unix_stream(a).server(zbus::Guid::generate()).unwrap().p2p().serve_at("/agent", agent).unwrap().build(),
-            zbus::connection::Builder::async_io_unix_stream(b).p2p().build(),
+            zbus::connection::Builder::unix_stream(a).server(zbus::Guid::generate()).p2p().serve_at("/agent", agent).build(),
+            zbus::connection::Builder::unix_stream(b).p2p().build(),
         ).unwrap();
         let call = |method: &'static str| {
             let bluez = bluez.clone();
             tokio::spawn(async move {
-                let path = zbus::zvariant::ObjectPath::from_static_str_unchecked("/org/bluez/hci0/dev_00_11_22_33_44_55");
+                let path = zbus::ObjectPath::from_static_str_unchecked("/org/bluez/hci0/dev_00_11_22_33_44_55");
                 let body = if method == "Cancel" { bluez.call_method(None::<&str>, "/agent", Some("org.bluez.Agent1"), method, &()).await }
                     else { bluez.call_method(None::<&str>, "/agent", Some("org.bluez.Agent1"), method, &(path,)).await };
                 body.map(|m| m.body().deserialize::<u32>().ok()).map_err(|e| match e {
