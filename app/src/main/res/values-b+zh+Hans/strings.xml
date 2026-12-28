@@ -512,4 +512,13 @@
     <string name="wifi_off_use_bluetooth">节点的 Wi-Fi 已关闭，已恢复蓝牙。请通过蓝牙连接。</string>
     <string name="s_store_forward">Store &amp; Forward</string>
     <string name="s_store_forward_info">保存节点收到的消息，并在这部手机重新连接时交给它，这样你离开节点期间收到的消息也不会错过。需要带 PSRAM 的 ESP32 开发板，例如 LILYGO T-Beam、T-Deck 或 Station G2；其他开发板会忽略此设置。关闭时，节点只为手机保留最近几条消息。</string>
+    <string name="switch_radio_title">切换到群组的无线电设置？</string>
+    <string name="switch_radio_body">你已加入，但你们还无法互相收到消息：群组使用%1$s，你的节点使用%2$s。切换后，你的节点会离开当前所在的 Mesh 网络。你可以在“节点设置”中改回来。</string>
+    <string name="switch_radio_out_of_band">群组的频率超出了你所在地区的频段。仅在你获准使用该频率时才切换。</string>
+    <string name="switch_radio">切换</string>
+    <string name="dont_switch_radio">不切换</string>
+    <string name="other_region_title">群组在另一个地区</string>
+    <string name="other_region_body">你已加入，但你们可能无法互相收到消息：群组的地区是%1$s，你的节点的地区是%2$s。地区必须符合你所在国家/地区的规定。如果你的节点地区不对，请在“节点设置”中更改，然后重新打开邀请。</string>
+    <string name="old_firmware_title">你的节点需要更新的固件</string>
+    <string name="old_firmware_body">你已加入，但你们还无法互相收到消息：群组使用%s，而你的节点的固件不支持。请更新固件，然后重新打开邀请。</string>
 </resources>

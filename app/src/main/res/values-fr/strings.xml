@@ -524,4 +524,13 @@
     <string name="wifi_off_use_bluetooth">Le Wi-Fi du nœud est maintenant désactivé, il est de nouveau joignable en Bluetooth. Connectez-vous en Bluetooth.</string>
     <string name="s_store_forward">Store &amp; Forward</string>
     <string name="s_store_forward_info">Enregistre les messages que capte le nœud et les transmet à ce téléphone quand il se reconnecte : vous ne manquez rien de ce qui est arrivé pendant que vous étiez loin du nœud. Nécessite une carte ESP32 avec PSRAM, comme un LILYGO T-Beam, un T-Deck ou un Station G2 ; les autres cartes l’ignorent. Sans cela, le nœud ne garde pour le téléphone que les derniers messages.</string>
+    <string name="switch_radio_title">Passer aux réglages radio du groupe ?</string>
+    <string name="switch_radio_body">Vous avez rejoint le groupe, mais vous ne pouvez pas encore vous entendre : le groupe utilise %1$s et votre nœud %2$s. En changeant, votre nœud quitte le réseau mesh où il se trouve. Vous pourrez revenir en arrière dans Réglages du nœud.</string>
+    <string name="switch_radio_out_of_band">La fréquence du groupe est en dehors de la bande de votre région. Ne changez que si vous avez le droit de l\'utiliser.</string>
+    <string name="switch_radio">Changer</string>
+    <string name="dont_switch_radio">Ne pas changer</string>
+    <string name="other_region_title">Le groupe est dans une autre région</string>
+    <string name="other_region_body">Vous avez rejoint le groupe, mais vous risquez de ne pas vous entendre : la région du groupe est %1$s et celle de votre nœud %2$s. La région doit respecter la réglementation de votre pays. Si celle de votre nœud n\'est pas la bonne, changez-la dans Réglages du nœud, puis ouvrez à nouveau l\'invitation.</string>
+    <string name="old_firmware_title">Votre nœud a besoin d\'un firmware plus récent</string>
+    <string name="old_firmware_body">Vous avez rejoint le groupe, mais vous ne pouvez pas encore vous entendre : le groupe utilise %s, que le firmware de votre nœud ne prend pas en charge. Mettez le firmware à jour, puis ouvrez à nouveau l\'invitation.</string>
 </resources>

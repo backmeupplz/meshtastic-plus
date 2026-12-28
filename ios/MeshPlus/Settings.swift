@@ -65,6 +65,19 @@ private func ascii(_ s: String) -> String {
 /// Override frequency (LoRaConfig.override_frequency) from its fixed32 bits: "868.919".
 private func mhz(_ bits: Int64) -> String { "\(Float(bitPattern: UInt32(truncatingIfNeeded: bits)))" }
 
+/// Radio presets by ModemPreset number.
+private let SPEEDS: [(Int64, String)] = [
+    (0, String(localized: "Long range, fast")), (7, String(localized: "Long range, moderate")), (9, String(localized: "Long range, turbo")),
+    (3, String(localized: "Medium range, slow")), (4, String(localized: "Medium range, fast")), (5, String(localized: "Short range, slow")),
+    (6, String(localized: "Short range, fast")), (8, String(localized: "Short range, turbo")),
+]
+
+/// "Long range, fast (906.875 MHz)"; "SF9, 125 kHz (906.875 MHz)" for custom settings.
+func radioName(_ r: Radio) -> String {
+    let speed = r.preset.map { p in SPEEDS.first { $0.0 == p }?.1 ?? PRESETS[Int(p)].name } ?? "SF\(r.sf), \(r.khz.formatted(.number.grouping(.never))) kHz"
+    return speed + String(format: " (%.3f MHz)", r.mhz)
+}
+
 private let BT_WARNING = "\n\n" + String(localized: "Changing this can drop the Bluetooth connection while the node restarts.")
 
 /// Meshtastic RegionCode values (config.proto), minus the amateur-radio bands that need a license.
@@ -155,8 +168,7 @@ var SETTINGS: [SettingGroup] { [
             mhz: true, visible: sameRegion),
         Setting(section: 6, field: 2, title: String(localized: "Speed vs. range"), info:
             String(localized: "The radio preset: slower presets reach farther, faster ones carry more messages. Every node has to use the same preset to hear each other, so only change this if your local mesh uses a different one. Almost everyone uses Long range, fast."),
-            options: [(0, String(localized: "Long range, fast")), (7, String(localized: "Long range, moderate")), (9, String(localized: "Long range, turbo")), (3, String(localized: "Medium range, slow")),
-                      (4, String(localized: "Medium range, fast")), (5, String(localized: "Short range, slow")), (6, String(localized: "Short range, fast")), (8, String(localized: "Short range, turbo"))],
+            options: SPEEDS,
             also: (1, 1)), // use_preset
         Setting(section: 6, field: 8, title: String(localized: "Max hops"), info:
             String(localized: "How many times a message may be passed along on its way. 3 is the default and plenty for most meshes; higher values add traffic for everyone."),
@@ -413,10 +425,10 @@ struct NodeSettingsView: View {
             Button("OK") {
                 guard let s = editing else { return }
                 if s.mhz {
-                    // Empty = off, else what the radio tunes to (2.4 GHz on LORA_24, 13; sub-GHz otherwise): the firmware takes any number and the radio fails on a typo.
+                    // Empty = off, else what the radio tunes to: a typo would stop it.
                     let t = ascii(draft)
                     if t.isEmpty { set(s, .int(0)) }
-                    else if let f = Float(t), (mesh.region == 13 ? 2400...2500 : 137...1020).contains(f) { set(s, .int(Int64(f.bitPattern))) }
+                    else if let f = Float(t), tunable(Int64(mesh.region)).contains(f) { set(s, .int(Int64(f.bitPattern))) }
                 } else if s.number {
                     let t = ascii(draft)
                     if t.isEmpty { set(s, .int(0)) } else if let n = Int64(t), (1...9999).contains(n) { set(s, .int(n)) }

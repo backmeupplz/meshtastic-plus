@@ -518,4 +518,13 @@
     <string name="wifi_off_use_bluetooth">De wifi van de node staat nu uit, dus hij is weer via bluetooth bereikbaar. Verbind via bluetooth.</string>
     <string name="s_store_forward">Store &amp; Forward</string>
     <string name="s_store_forward_info">Bewaart de berichten die de node ontvangt en geeft ze aan deze telefoon zodra die weer verbindt, zodat je niets mist van wat binnenkwam terwijl je niet bij de node was. Vereist een ESP32-bord met PSRAM, zoals een LILYGO T-Beam, T-Deck of Station G2; andere borden negeren het. Zonder dit bewaart de node alleen de laatste paar berichten voor de telefoon.</string>
+    <string name="switch_radio_title">Overschakelen naar de radio-instellingen van de groep?</string>
+    <string name="switch_radio_body">Je doet mee, maar jullie kunnen elkaar nog niet horen: de groep gebruikt %1$s en je node %2$s. Als je overschakelt, verlaat je node de mesh waar hij nu in zit. Je kunt dit terugzetten in Node-instellingen.</string>
+    <string name="switch_radio_out_of_band">De frequentie van de groep valt buiten de band van je regio. Schakel alleen over als je die mag gebruiken.</string>
+    <string name="switch_radio">Overschakelen</string>
+    <string name="dont_switch_radio">Niet overschakelen</string>
+    <string name="other_region_title">De groep zit in een andere regio</string>
+    <string name="other_region_body">Je doet mee, maar misschien horen jullie elkaar niet: de regio van de groep is %1$s en die van je node %2$s. De regio moet passen bij de regels in je land. Klopt die van je node niet, wijzig hem dan in Node-instellingen en open de uitnodiging opnieuw.</string>
+    <string name="old_firmware_title">Je node heeft nieuwere firmware nodig</string>
+    <string name="old_firmware_body">Je doet mee, maar jullie kunnen elkaar nog niet horen: de groep gebruikt %s, en dat ondersteunt de firmware van je node niet. Werk de firmware bij en open de uitnodiging opnieuw.</string>
 </resources>

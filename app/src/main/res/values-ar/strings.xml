@@ -542,4 +542,13 @@
     <string name="wifi_off_use_bluetooth">أصبح Wi-Fi العقدة متوقفًا، فعادت متاحة عبر البلوتوث. اتصل عبر البلوتوث.</string>
     <string name="s_store_forward">Store &amp; Forward</string>
     <string name="s_store_forward_info">يحفظ الرسائل التي تلتقطها العقدة ويسلّمها إلى هذا الهاتف عندما يتصل مجددًا، فلا يفوتك ما وصل وأنت بعيد عن العقدة. يحتاج إلى لوحة ESP32 مع PSRAM، مثل LILYGO T-Beam أو T-Deck أو Station G2؛ وتتجاهله اللوحات الأخرى. من دونه تحتفظ العقدة للهاتف بآخر بضع رسائل فقط.</string>
+    <string name="switch_radio_title">هل تريد التبديل إلى إعدادات راديو المجموعة؟</string>
+    <string name="switch_radio_body">لقد انضممت، لكن لا يمكن لأحدكما سماع الآخر بعد: المجموعة على %1$s، وعقدتك على %2$s. التبديل يُخرج عقدتك من الشبكة التي هي عليها الآن. يمكنك إعادتها من إعدادات العقدة.</string>
+    <string name="switch_radio_out_of_band">تردد المجموعة خارج نطاق منطقتك. لا تبدّل إلا إذا كان مسموحًا لك باستخدامه.</string>
+    <string name="switch_radio">تبديل</string>
+    <string name="dont_switch_radio">عدم التبديل</string>
+    <string name="other_region_title">المجموعة في منطقة أخرى</string>
+    <string name="other_region_body">لقد انضممت، لكن قد لا يسمع أحدكما الآخر: منطقة المجموعة هي %1$s، ومنطقة عقدتك هي %2$s. يجب أن تتوافق المنطقة مع أنظمة بلدك. إذا كانت منطقة عقدتك غير صحيحة، فغيّرها في إعدادات العقدة، ثم افتح الدعوة مرة أخرى.</string>
+    <string name="old_firmware_title">تحتاج عقدتك إلى برنامج ثابت أحدث</string>
+    <string name="old_firmware_body">لقد انضممت، لكن لا يمكن لأحدكما سماع الآخر بعد: المجموعة على %s، والبرنامج الثابت لعقدتك لا يدعم ذلك. حدّث البرنامج الثابت، ثم افتح الدعوة مرة أخرى.</string>
 </resources>

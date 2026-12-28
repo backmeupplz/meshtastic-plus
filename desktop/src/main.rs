@@ -7,11 +7,13 @@ mod map;
 mod mesh;
 mod mqtt;
 mod proto;
+mod radio;
 mod settings;
 
 use eframe::egui::{self, Align, Color32, Layout, RichText};
 use i18n::{tr, trf};
 use links::Event;
+use radio::Mismatch;
 use mesh::{Mesh, Message, REGIONS, clean, convo_key, fit_bytes, hex_id, now_ms, region_name};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, mpsc};
@@ -680,6 +682,7 @@ impl App {
             });
         }
         self.block_report_invite(ui.ctx());
+        self.mismatch_dialog(ui.ctx());
         let Some((name, link, msg)) = self.room_dialog.as_mut() else { return };
         let mut close = false;
         let mut result: Option<(String, Option<i32>)> = None;
@@ -724,6 +727,49 @@ impl App {
 }
 
 impl App {
+    /// The rooms of an invite are joined, but the group's radio settings keep this node from hearing it. Never switched
+    /// silently: that cuts the node off from the mesh it's on.
+    fn mismatch_dialog(&mut self, ctx: &egui::Context) {
+        let Some(mismatch) = self.mesh.mismatch.clone() else { return };
+        let mut switch = None;
+        let m = egui::Modal::new(egui::Id::unique("mismatch")).show(ctx, |ui| {
+            ui.set_width(400.0);
+            match &mismatch {
+                Mismatch::Radio { mine, theirs, .. } => {
+                    ui.heading(tr("Switch to the group's radio settings?"));
+                    ui.label(trf("You've joined, but you can't hear each other yet: the group is on {}, and your node is on {}. Switching takes your node off the mesh it's on now. You can change it back in Node settings.",
+                        &[&settings::radio_name(theirs), &settings::radio_name(mine)]));
+                    if !theirs.in_band {
+                        ui.add_space(6.0);
+                        ui.label(tr("The group's frequency is outside your region's band. Switch only if you're allowed to use it."));
+                    }
+                    ui.add_space(8.0);
+                    ui.horizontal(|ui| {
+                        if ui.add_enabled(self.mesh.connected, egui::Button::new(tr("Switch"))).clicked() { switch = Some(true); }
+                        if ui.button(tr("Don't switch")).clicked() { switch = Some(false); }
+                    });
+                }
+                Mismatch::Firmware(theirs) => {
+                    ui.heading(tr("Your node needs newer firmware"));
+                    ui.label(trf("You've joined, but you can't hear each other yet: the group is on {}, which your node's firmware doesn't support. Update the firmware, then open the invite again.",
+                        &[&settings::radio_name(theirs)]));
+                    ui.add_space(8.0);
+                    if ui.button(tr("OK")).clicked() { switch = Some(false); }
+                }
+                Mismatch::Region(code) => {
+                    let name = |code: i64| if REGIONS.iter().any(|r| r.0 == code) { region_name(code).to_string() } else { format!("{} {code}", tr("Region")) };
+                    ui.heading(tr("The group is in another region"));
+                    ui.label(trf("You've joined, but you may not hear each other: the group's region is {}, and your node's is {}. The region has to match your country's rules. If your node's is wrong, change it in Node settings, then open the invite again.",
+                        &[&name(*code), &name(self.mesh.region)]));
+                    ui.add_space(8.0);
+                    if ui.button(tr("OK")).clicked() { switch = Some(false); }
+                }
+            }
+        });
+        if switch.is_some() || m.should_close() { self.mesh.mismatch = None; }
+        if let (Some(true), Mismatch::Radio { change, .. }) = (switch, mismatch) { self.mesh.save_settings([(6, change)].into()); }
+    }
+
     fn block_report_invite(&mut self, ctx: &egui::Context) {
         if let Some(num) = self.block {
             let mut done = None;

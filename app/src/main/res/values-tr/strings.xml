@@ -518,4 +518,13 @@
     <string name="wifi_off_use_bluetooth">Düğümün Wi-Fi\'ı artık kapalı, yani yeniden Bluetooth\'ta. Bluetooth ile bağlan.</string>
     <string name="s_store_forward">Store &amp; Forward</string>
     <string name="s_store_forward_info">Düğümün aldığı mesajları saklar ve bu telefon yeniden bağlandığında ona iletir; böylece düğümden uzaktayken gelenleri kaçırmazsınız. PSRAM\'li bir ESP32 kartı gerekir, örneğin LILYGO T-Beam, T-Deck veya Station G2; diğer kartlar bunu yok sayar. Kapalıyken düğüm telefon için yalnızca son birkaç mesajı tutar.</string>
+    <string name="switch_radio_title">Grubun telsiz ayarlarına geçilsin mi?</string>
+    <string name="switch_radio_body">Katıldın, ama henüz birbirinizi duyamıyorsunuz: grup %1$s kullanıyor, senin düğümün ise %2$s. Geçersen düğümün şu an bulunduğu mesh ağından ayrılır. Düğüm ayarları\'ndan geri alabilirsin.</string>
+    <string name="switch_radio_out_of_band">Grubun frekansı bölgenin bandının dışında. Yalnızca kullanma iznin varsa geç.</string>
+    <string name="switch_radio">Geç</string>
+    <string name="dont_switch_radio">Geçme</string>
+    <string name="other_region_title">Grup başka bir bölgede</string>
+    <string name="other_region_body">Katıldın, ama birbirinizi duyamayabilirsiniz: grubun bölgesi %1$s, düğümünün bölgesi ise %2$s. Bölge, ülkendeki kurallara uygun olmalı. Düğümünün bölgesi yanlışsa Düğüm ayarları\'ndan değiştir, sonra daveti yeniden aç.</string>
+    <string name="old_firmware_title">Düğümünün daha yeni bir donanım yazılımına ihtiyacı var</string>
+    <string name="old_firmware_body">Katıldın, ama henüz birbirinizi duyamıyorsunuz: grup %s kullanıyor, düğümünün donanım yazılımı ise bunu desteklemiyor. Donanım yazılımını güncelle, sonra daveti yeniden aç.</string>
 </resources>

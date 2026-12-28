@@ -271,6 +271,7 @@ fun App() {
             ProfileSheet(num, onDismiss = { profile = null }, onMessage = { profile = null; open = convoKey(0, num) })
         }
         pendingInvite.value?.let { link -> JoinDialog(link) { joined -> pendingInvite.value = null; joined?.let { open = it; profile = null } } }
+        Mesh.mismatch?.let { MismatchDialog(it) { Mesh.mismatch = null } }
     }
 }
 
@@ -1343,6 +1344,42 @@ fun JoinDialog(link: String, onDone: (String?) -> Unit) {
         icon = { Icon(Icons.Rounded.PersonAdd, null) },
         title = { Text(stringResource(R.string.join_rooms_title, names.joinToString(", "))) },
         text = { Text(stringResource(R.string.join_body)) },
+    )
+}
+
+/**
+ * An invite's rooms are joined, but the group's radio settings keep this node from hearing it. Never switched silently:
+ * that cuts the node off from the mesh it's on.
+ */
+@Composable
+fun MismatchDialog(mismatch: Mismatch, onDone: () -> Unit) = when (mismatch) {
+    is Mismatch.Settings -> AlertDialog(
+        onDone,
+        confirmButton = {
+            TextButton({ Mesh.saveSettings(mapOf(6 to mismatch.change)); onDone() }, enabled = Mesh.connected) { Text(stringResource(R.string.switch_radio)) }
+        },
+        dismissButton = { TextButton(onDone) { Text(stringResource(R.string.dont_switch_radio)) } },
+        title = { Text(stringResource(R.string.switch_radio_title)) },
+        text = {
+            Text(
+                stringResource(R.string.switch_radio_body, radioName(mismatch.theirs), radioName(mismatch.mine)) +
+                    if (mismatch.theirs.inBand) "" else "\n\n" + stringResource(R.string.switch_radio_out_of_band),
+                Modifier.verticalScroll(rememberScrollState()),
+            )
+        },
+    )
+    is Mismatch.Firmware -> AlertDialog(
+        onDone, { TextButton(onDone) { Text(stringResource(R.string.ok)) } },
+        title = { Text(stringResource(R.string.old_firmware_title)) },
+        text = { Text(stringResource(R.string.old_firmware_body, radioName(mismatch.theirs)), Modifier.verticalScroll(rememberScrollState())) },
+    )
+    is Mismatch.Region -> AlertDialog(
+        onDone, { TextButton(onDone) { Text(stringResource(R.string.ok)) } },
+        title = { Text(stringResource(R.string.other_region_title)) },
+        text = {
+            val name = @Composable { code: Int -> REGIONS.firstOrNull { it.first == code }?.second ?: "${stringResource(R.string.s_region)} $code" }
+            Text(stringResource(R.string.other_region_body, name(mismatch.code.toInt()), name(Mesh.region)), Modifier.verticalScroll(rememberScrollState()))
+        },
     )
 }
 

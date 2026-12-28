@@ -93,13 +93,28 @@ func base64url(_ b: [UInt8]) -> String {
         .replacingOccurrences(of: "=", with: "")
 }
 
-/// Channel settings inside a meshtastic.org/e/#... invite link (a base64url-encoded ChannelSet).
-func inviteRooms(_ link: String) -> [[UInt8]] {
+/// The ChannelSet in a meshtastic.org/e/#... invite link, base64url-encoded. Older official apps put `?add=true` after it.
+private func channelSet(_ link: String) -> Msg? {
     let trimmed = link.trimmingCharacters(in: .whitespacesAndNewlines)
-    guard let hash = trimmed.firstIndex(of: "#") else { return [] }
-    var s = trimmed[trimmed.index(after: hash)...].replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
-    if s.isEmpty { return [] }
+    guard let hash = trimmed.firstIndex(of: "#") else { return nil }
+    var s = trimmed[trimmed.index(after: hash)...].prefix { $0 != "?" }.replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
     s += String(repeating: "=", count: (4 - s.count % 4) % 4)
-    guard let data = Data(base64Encoded: s), let set = Msg(Array(data)) else { return [] }
-    return set.all(1)
+    return Data(base64Encoded: s).flatMap { Msg(Array($0)) }
+}
+
+/// Channel settings inside an invite link.
+func inviteRooms(_ link: String) -> [[UInt8]] { channelSet(link).map(rooms) ?? [] }
+
+private func rooms(_ set: Msg) -> [[UInt8]] { set.all(1).filter { Msg($0) != nil } }
+
+/// The LoRaConfig in an invite link and the name of the group's primary room, the first one in it. Nil when it has no
+/// radio settings, or only adds rooms (`add=true`): the official apps leave the radio alone then.
+func inviteRadio(_ link: String) -> (lora: [UInt8], primary: String)? {
+    guard !link.contains("add=true"), let set = channelSet(link), let bytes = set.bytes(2), let lora = Msg(bytes), !lora.fields.isEmpty,
+          let first = rooms(set).first.flatMap(Msg.init) else { return nil }
+    // Mesh+ up to 0.8.18 shares any room alone and without the slot. A room made in it has no module_settings (7), unlike the
+    // official apps' and the firmware's: it's a side room, and the primary one is most likely public, without a name.
+    // ponytail: a side room from another app, shared from Mesh+ that old, still passes for the primary one.
+    let side = rooms(set).count == 1 && !first.has(7) && lora.long(11) == 0 && lora.long(14) == 0
+    return (bytes, side ? "" : first.str(3))
 }

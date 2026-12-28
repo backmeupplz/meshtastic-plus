@@ -512,4 +512,13 @@
     <string name="wifi_off_use_bluetooth">ノードのWi-Fiがオフになったため、Bluetoothに戻りました。Bluetoothで接続してください。</string>
     <string name="s_store_forward">Store &amp; Forward</string>
     <string name="s_store_forward_info">ノードが受信したメッセージを保存し、このスマートフォンが再接続したときに渡します。ノードから離れている間に届いたメッセージも見逃しません。PSRAM搭載のESP32ボード（LILYGO T-Beam、T-Deck、Station G2など）が必要で、ほかのボードでは無視されます。オフのとき、ノードがスマートフォン用に保持するのは直近の数件だけです。</string>
+    <string name="switch_radio_title">グループの無線設定に切り替えますか？</string>
+    <string name="switch_radio_body">参加しましたが、まだ互いに通信できません。グループは%1$s、あなたのノードは%2$sを使っています。切り替えると、ノードは今のメッシュから離れます。ノード設定で元に戻せます。</string>
+    <string name="switch_radio_out_of_band">グループの周波数は、あなたの地域の周波数帯の外にあります。使用が許可されている場合にのみ切り替えてください。</string>
+    <string name="switch_radio">切り替える</string>
+    <string name="dont_switch_radio">切り替えない</string>
+    <string name="other_region_title">グループは別の地域に設定されています</string>
+    <string name="other_region_body">参加しましたが、互いに通信できない可能性があります。グループの地域は「%1$s」、あなたのノードの地域は「%2$s」です。地域は国の規則に合わせる必要があります。ノードの地域が間違っている場合は、ノード設定で変更してから、もう一度招待を開いてください。</string>
+    <string name="old_firmware_title">ノードのファームウェアを更新する必要があります</string>
+    <string name="old_firmware_body">参加しましたが、まだ互いに通信できません。グループは%sを使っていますが、あなたのノードのファームウェアは対応していません。ファームウェアをアップデートしてから、もう一度招待を開いてください。</string>
 </resources>

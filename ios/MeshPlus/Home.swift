@@ -537,11 +537,41 @@ struct NewRoomSheet: View {
     @State private var name = ""
     @State private var error = ""
     @State private var scanning = false
+    @State private var scanned: String?
+    @State private var joined = 0
+    @State private var mismatch: Mismatch? // of the group just joined: its room opens once the user has read it
     @ObservedObject private var mesh = Mesh.shared
 
     private func join(_ link: String) {
         let (message, index) = Mesh.shared.join(link)
-        if let index { dismiss(); onOpen(convoKey(index, 0)) } else { error = message }
+        guard let index else { error = message; return }
+        joined = index
+        mismatch = mesh.radioMismatch(link)
+        if mismatch == nil { openJoined() }
+    }
+
+    private func openJoined() { dismiss(); onOpen(convoKey(joined, 0)) }
+
+    private var mismatchTitle: String {
+        switch mismatch {
+        case .region: return String(localized: "The group is in another region")
+        case .firmware: return String(localized: "Your node needs newer firmware")
+        default: return String(localized: "Switch to the group's radio settings?")
+        }
+    }
+
+    private var mismatchText: String {
+        switch mismatch {
+        case .radio(let mine, let theirs, _):
+            return String(localized: "You've joined, but you can't hear each other yet: the group is on \(radioName(theirs)), and your node is on \(radioName(mine)). Switching takes your node off the mesh it's on now. You can change it back in Node settings.")
+                + (theirs.inBand ? "" : "\n\n" + String(localized: "The group's frequency is outside your region's band. Switch only if you're allowed to use it."))
+        case .firmware(let theirs):
+            return String(localized: "You've joined, but you can't hear each other yet: the group is on \(radioName(theirs)), which your node's firmware doesn't support. Update the firmware, then open the invite again.")
+        case .region(let code):
+            func name(_ code: Int) -> String { REGIONS.first { $0.0 == code }?.1 ?? String(localized: "Region") + " \(code)" }
+            return String(localized: "You've joined, but you may not hear each other: the group's region is \(name(Int(code))), and your node's is \(name(mesh.region)). The region has to match your country's rules. If your node's is wrong, change it in Node settings, then open the invite again.")
+        case nil: return ""
+        }
     }
 
     private func create() {
@@ -580,9 +610,19 @@ struct NewRoomSheet: View {
         }
         .padding(24) }
         .halfSheet()
-        .sheet(isPresented: $scanning) {
+        // Never switched silently: that cuts the node off from the mesh it's on.
+        .alert(mismatchTitle, isPresented: Binding(get: { mismatch != nil }, set: { if !$0 { mismatch = nil } })) {
+            if case .radio(_, _, let change) = mismatch {
+                Button("Switch") { mesh.saveSettings([6: change]); openJoined() }.disabled(!mesh.connected)
+                Button("Don't switch", role: .cancel) { openJoined() }
+            } else {
+                Button("OK") { openJoined() }
+            }
+        } message: { Text(mismatchText) }
+        // Joins once the scanner is gone: an alert can't come up while it closes.
+        .sheet(isPresented: $scanning, onDismiss: { if let link = scanned { scanned = nil; join(link) } }) {
             NavStack {
-                QRScanner { code in scanning = false; join(code) }
+                QRScanner { code in scanned = code; scanning = false }
                     .ignoresSafeArea()
                     .navigationTitle("Scan an invite")
                     .navigationBarTitleDisplayMode(.inline)

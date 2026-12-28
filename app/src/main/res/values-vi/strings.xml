@@ -512,4 +512,13 @@
     <string name="wifi_off_use_bluetooth">Wi-Fi của node đã tắt nên node đã quay lại Bluetooth. Hãy kết nối bằng Bluetooth.</string>
     <string name="s_store_forward">Store &amp; Forward</string>
     <string name="s_store_forward_info">Lưu các tin nhắn mà node nhận được và chuyển cho điện thoại này khi kết nối lại, để bạn không bỏ lỡ những gì đến trong lúc ở xa node. Cần bo mạch ESP32 có PSRAM, như LILYGO T-Beam, T-Deck hoặc Station G2; các bo khác sẽ bỏ qua. Nếu tắt, node chỉ giữ vài tin nhắn gần nhất cho điện thoại.</string>
+    <string name="switch_radio_title">Chuyển sang cài đặt radio của nhóm?</string>
+    <string name="switch_radio_body">Bạn đã tham gia, nhưng hai bên chưa nghe được nhau: nhóm dùng %1$s, còn node của bạn dùng %2$s. Khi chuyển, node của bạn sẽ rời mạng mesh hiện tại. Bạn có thể đổi lại trong Cài đặt node.</string>
+    <string name="switch_radio_out_of_band">Tần số của nhóm nằm ngoài băng tần của khu vực bạn. Chỉ chuyển nếu bạn được phép dùng tần số này.</string>
+    <string name="switch_radio">Chuyển</string>
+    <string name="dont_switch_radio">Không chuyển</string>
+    <string name="other_region_title">Nhóm ở khu vực khác</string>
+    <string name="other_region_body">Bạn đã tham gia, nhưng hai bên có thể không nghe được nhau: khu vực của nhóm là %1$s, còn của node bạn là %2$s. Khu vực phải phù hợp với quy định của quốc gia bạn. Nếu khu vực của node bạn chưa đúng, hãy đổi trong Cài đặt node rồi mở lại lời mời.</string>
+    <string name="old_firmware_title">Node của bạn cần firmware mới hơn</string>
+    <string name="old_firmware_body">Bạn đã tham gia, nhưng hai bên chưa nghe được nhau: nhóm dùng %s, mà firmware của node bạn không hỗ trợ. Hãy cập nhật firmware rồi mở lại lời mời.</string>
 </resources>

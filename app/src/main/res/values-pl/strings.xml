@@ -530,4 +530,13 @@
     <string name="wifi_off_use_bluetooth">Wi-Fi węzła jest teraz wyłączone, więc znów działa przez Bluetooth. Połącz się przez Bluetooth.</string>
     <string name="s_store_forward">Store &amp; Forward</string>
     <string name="s_store_forward_info">Zapisuje wiadomości odbierane przez węzeł i przekazuje je temu telefonowi, gdy znów się połączy, więc nie przegapisz tego, co przyszło, gdy byłeś z dala od węzła. Wymaga płytki ESP32 z PSRAM, np. LILYGO T-Beam, T-Deck lub Station G2; inne płytki to ignorują. Bez tego węzeł przechowuje dla telefonu tylko kilka ostatnich wiadomości.</string>
+    <string name="switch_radio_title">Przełączyć na ustawienia radia grupy?</string>
+    <string name="switch_radio_body">Udało się dołączyć, ale jeszcze się nie słyszycie: grupa używa ustawień %1$s, a Twój węzeł %2$s. Po przełączeniu Twój węzeł opuści sieć, w której teraz jest. Możesz to cofnąć w Ustawieniach węzła.</string>
+    <string name="switch_radio_out_of_band">Częstotliwość grupy jest poza pasmem Twojego regionu. Przełącz tylko, jeśli wolno Ci jej używać.</string>
+    <string name="switch_radio">Przełącz</string>
+    <string name="dont_switch_radio">Nie przełączaj</string>
+    <string name="other_region_title">Grupa jest w innym regionie</string>
+    <string name="other_region_body">Udało się dołączyć, ale możecie się nie słyszeć: region grupy to %1$s, a Twojego węzła %2$s. Region musi być zgodny z przepisami w Twoim kraju. Jeśli region Twojego węzła jest błędny, zmień go w Ustawieniach węzła, a potem otwórz zaproszenie jeszcze raz.</string>
+    <string name="old_firmware_title">Twój węzeł potrzebuje nowszego firmware’u</string>
+    <string name="old_firmware_body">Udało się dołączyć, ale jeszcze się nie słyszycie: grupa używa ustawień %s, których firmware Twojego węzła nie obsługuje. Zaktualizuj firmware, a potem otwórz zaproszenie jeszcze raz.</string>
 </resources>

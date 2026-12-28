@@ -116,10 +116,6 @@ private let PRESET_NAMES: Set<String> = ["LongFast", "LongSlow", "LongMod", "Lon
 private let INVITE = "https://meshtastic.org/e/#"
 let DEMO = "demo" // `Mesh.current` while the simulated node is in use
 let MODULE = 100 // `Mesh.configs` key offset for ModuleConfig sections
-/// Config.LoRaConfig.ModemPreset → the name the firmware uses for the unnamed primary room's MQTT topic (DisplayFormatters;
-/// none for the retired VERY_LONG_SLOW).
-private let PRESET_IDS = ["LongFast", "LongSlow", "", "MediumSlow", "MediumFast", "ShortSlow", "ShortFast", "LongMod", "ShortTurbo", "LongTurbo",
-                          "LiteFast", "LiteSlow", "NarrowFast", "NarrowSlow", "TinyFast", "TinySlow", "MediumTurbo"]
 
 func randomId() -> Int64 { Int64.random(in: 1...0xFFFF_FFFF) }
 
@@ -648,7 +644,7 @@ final class Mesh: ObservableObject {
         if !room.name.isEmpty { return room.name }
         guard let l = lora.flatMap(Msg.init), l.long(1) == 1 else { return "Custom" }
         let i = Int(l.long(2))
-        return i < PRESET_IDS.count && !PRESET_IDS[i].isEmpty ? PRESET_IDS[i] : "Invalid"
+        return i < PRESETS.count && !PRESETS[i].name.isEmpty ? PRESETS[i].name : "Invalid"
     }
 
     /// Where the phone connects for the node in client proxy mode, or nil when it shouldn't. Mirrors the firmware's PubSubConfig.
@@ -696,8 +692,18 @@ final class Mesh: ObservableObject {
     /// Invite link in the format every Meshtastic app understands (meshtastic.org/e/#ChannelSet).
     func inviteLink(_ room: Room) -> String {
         var set = Pb().bytes(1, room.settings)
-        if let lora { set = set.bytes(2, lora) }
+        // Meshtastic apps take an invite's first room for the group's primary one, whose name picks the frequency: any room
+        // but the public one carries the slot this node is on.
+        if let lora { set = set.bytes(2, room.primary && room.name.isEmpty ? lora : withSlot(lora, primary: primaryName, firmware: firmware)) }
         return INVITE + base64url(set.build)
+    }
+
+    private var primaryName: String { rooms.values.first(where: \.primary)?.name ?? "" }
+
+    /// Why this node can't hear the group in an invite, if so: for the user to decide after joining.
+    func radioMismatch(_ link: String) -> Mismatch? {
+        guard let invite = inviteRadio(link), let lora else { return nil }
+        return mismatch(invite, lora, primary: primaryName, firmware: firmware)
     }
 
     /// Adds the rooms from an invite link. Returns a message for the user and the first joined room, if any.

@@ -143,10 +143,6 @@ interface Link {
 
 const val BROADCAST = 0xFFFFFFFFL
 const val MODULE = 100 // [Mesh.configs] key offset for ModuleConfig sections
-// Config.LoRaConfig.ModemPreset → the name the firmware uses for the unnamed primary room's MQTT topic (DisplayFormatters;
-// none for the retired VERY_LONG_SLOW).
-private val PRESET_IDS = listOf("LongFast", "LongSlow", "", "MediumSlow", "MediumFast", "ShortSlow", "ShortFast", "LongMod", "ShortTurbo", "LongTurbo",
-    "LiteFast", "LiteSlow", "NarrowFast", "NarrowSlow", "TinyFast", "TinySlow", "MediumTurbo")
 private const val TEXT_APP = 1L
 private const val NODEINFO_APP = 4L
 private const val ROUTING_APP = 5L
@@ -258,6 +254,7 @@ object Mesh {
     var ready by mutableStateOf(false) // synced with the node at least once on this link
     var connected by mutableStateOf(false) // link is up right now
     var askName by mutableStateOf(false) // node still has its factory name: offer to pick one
+    var mismatch by mutableStateOf<Mismatch?>(null) // the invite just joined is for a group this node can't hear
     var region by mutableIntStateOf(-1) // LoRa region code, 0 = unset (radio won't transmit), -1 = not known yet
     var myNum by mutableStateOf(0L)
     var myLong by mutableStateOf("")
@@ -489,6 +486,7 @@ object Mesh {
         firmware = ""; hwModel = 0; pioEnv = ""; hasWifi = false; hasEthernet = false
         nodes.clear() // each node has its own node list and favorites
         myNum = 0
+        mismatch = null
     }
 
     /** User pressed Disconnect: also forget the node so we don't auto-reconnect next launch. */
@@ -978,7 +976,7 @@ object Mesh {
     private fun globalId(room: Room): String = room.name.ifEmpty {
         val l = lora?.let(::Msg)
         if (l == null || l.long(1) != 1L) "Custom"
-        else PRESET_IDS.getOrNull(l.long(2).toInt())?.ifEmpty { null } ?: "Invalid"
+        else PRESETS.getOrNull(l.long(2).toInt())?.name?.ifEmpty { null } ?: "Invalid"
     }
 
     /** Where the phone connects for the node in client proxy mode, or null when it shouldn't. Mirrors the firmware's PubSubConfig. */
@@ -1028,24 +1026,37 @@ object Mesh {
 
     /** Invite link in the format every Meshtastic app understands (meshtastic.org/e/#ChannelSet). */
     fun inviteLink(room: Room): String {
-        val set = Pb().bytes(1, room.settings).also { p -> lora?.let { p.bytes(2, it) } }
+        // Meshtastic apps take an invite's first room for the group's primary one, whose name picks the frequency: any room
+        // but the public one carries the slot this node is on.
+        val set = Pb().bytes(1, room.settings).also { p ->
+            lora?.let { p.bytes(2, if (room.index == 0 && room.name.isEmpty()) it else withSlot(it, primaryName(), firmware)) }
+        }
         return INVITE + java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(set.build())
     }
 
-    /** Adds the rooms from an invite link. Returns a message for the user and the first joined room, if any. */
+    private fun primaryName() = rooms[0]?.name.orEmpty()
+
+    /**
+     * Adds the rooms from an invite link. Returns a message for the user and the first joined room, if any. When the group's
+     * radio settings keep this node from hearing it, [mismatch] says so for the user to decide.
+     */
     fun join(link: String): Pair<String, Int?> {
         val settings = inviteRooms(link)
         if (settings.isEmpty()) return string(R.string.not_an_invite) to null
         var first: Int? = null
+        var said = R.string.joined
         for (s in settings) {
             val r = room(0, s, false)
             val existing = rooms.values.firstOrNull { it.name == r.name && it.psk.contentEquals(r.psk) }
             if (existing != null) { first = first ?: existing.index; continue }
-            val index = freeSlot() ?: return string(R.string.rooms_full) to first
+            val index = freeSlot()
+            if (index == null) { said = R.string.rooms_full; break }
             setRoom(index, s, 2)
             first = first ?: index
         }
-        return string(R.string.joined) to first
+        val own = lora
+        if (first != null && own != null) mismatch = inviteRadio(link)?.let { mismatch(it, own, primaryName(), firmware) }
+        return string(said) to first
     }
 
     fun nameAsked() {

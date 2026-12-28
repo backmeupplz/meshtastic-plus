@@ -512,4 +512,13 @@
     <string name="wifi_off_use_bluetooth">Wi-Fi node kini mati, jadi node kembali lewat Bluetooth. Hubungkan dengan Bluetooth.</string>
     <string name="s_store_forward">Store &amp; Forward</string>
     <string name="s_store_forward_info">Menyimpan pesan yang diterima node dan menyerahkannya ke ponsel ini saat tersambung lagi, jadi Anda tidak melewatkan pesan yang masuk selama jauh dari node. Butuh papan ESP32 dengan PSRAM, misalnya LILYGO T-Beam, T-Deck, atau Station G2; papan lain mengabaikannya. Tanpa ini, node hanya menyimpan beberapa pesan terakhir untuk ponsel.</string>
+    <string name="switch_radio_title">Beralih ke pengaturan radio grup?</string>
+    <string name="switch_radio_body">Anda sudah bergabung, tetapi belum bisa saling mendengar: grup memakai %1$s, sedangkan node Anda memakai %2$s. Jika beralih, node Anda keluar dari mesh yang sekarang. Anda bisa mengembalikannya di Pengaturan node.</string>
+    <string name="switch_radio_out_of_band">Frekuensi grup berada di luar pita wilayah Anda. Beralihlah hanya jika Anda diizinkan memakainya.</string>
+    <string name="switch_radio">Beralih</string>
+    <string name="dont_switch_radio">Jangan beralih</string>
+    <string name="other_region_title">Grup ada di wilayah lain</string>
+    <string name="other_region_body">Anda sudah bergabung, tetapi mungkin tidak bisa saling mendengar: wilayah grup adalah %1$s, sedangkan wilayah node Anda %2$s. Wilayah harus sesuai dengan peraturan di negara Anda. Jika wilayah node Anda salah, ubah di Pengaturan node, lalu buka undangannya lagi.</string>
+    <string name="old_firmware_title">Node Anda perlu firmware yang lebih baru</string>
+    <string name="old_firmware_body">Anda sudah bergabung, tetapi belum bisa saling mendengar: grup memakai %s, yang tidak didukung firmware node Anda. Perbarui firmware, lalu buka undangannya lagi.</string>
 </resources>

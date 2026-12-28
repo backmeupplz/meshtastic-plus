@@ -176,11 +176,34 @@ pub fn invite_link(channel_set: &[u8]) -> String {
     format!("{INVITE}{}", URL_SAFE_NO_PAD.encode(channel_set))
 }
 
-/// Channel settings inside a meshtastic.org/e/#... invite link.
+/// The ChannelSet in a meshtastic.org/e/#... invite link. Older official apps put `?add=true` after it.
+fn channel_set(link: &str) -> Option<Msg> {
+    let encoded = link.trim().split_once('#')?.1.split('?').next()?.replace('+', "-").replace('/', "_").replace('=', "");
+    Msg::parse(&URL_SAFE_NO_PAD.decode(encoded).ok()?)
+}
+
+/// Channel settings inside an invite link.
 pub fn invite_rooms(link: &str) -> Vec<Vec<u8>> {
-    let Some((_, encoded)) = link.trim().split_once('#') else { return vec![] };
-    let encoded = encoded.replace('+', "-").replace('/', "_").replace('=', "");
-    URL_SAFE_NO_PAD.decode(encoded).ok().and_then(|b| Msg::parse(&b)).map(|m| m.all(1)).unwrap_or_default()
+    channel_set(link).map(|s| rooms(&s)).unwrap_or_default()
+}
+
+fn rooms(set: &Msg) -> Vec<Vec<u8>> {
+    set.all(1).into_iter().filter(|r| Msg::parse(r).is_some()).collect()
+}
+
+/// The LoRaConfig in an invite link and the name of the group's primary room, the first one in it. None when it has no
+/// radio settings, or only adds rooms (`add=true`): the official apps leave the radio alone then.
+pub fn invite_radio(link: &str) -> Option<(Vec<u8>, String)> {
+    if link.contains("add=true") { return None; }
+    let set = channel_set(link)?;
+    let (bytes, rooms) = (set.bytes(2)?.to_vec(), rooms(&set));
+    let (lora, first) = (Msg::parse(&bytes)?, Msg::parse(rooms.first()?)?);
+    if lora.fields.is_empty() { return None; }
+    // Mesh+ up to 0.8.18 shares any room alone and without the slot. A room made in it has no module_settings (7), unlike the
+    // official apps' and the firmware's: it's a side room, and the primary one is most likely public, without a name.
+    // ponytail: a side room from another app, shared from Mesh+ that old, still passes for the primary one.
+    let side = rooms.len() == 1 && !first.has(7) && lora.long(11) == 0 && lora.long(14) == 0;
+    Some((bytes, if side { String::new() } else { first.str(3) }))
 }
 
 #[cfg(test)]
@@ -226,5 +249,6 @@ mod tests {
         let link = invite_link(&Pb::default().bytes(1, &settings).build());
         assert_eq!(invite_rooms(&link), vec![settings]);
         assert!(invite_rooms("nonsense").is_empty());
+        assert!(invite_rooms("https://meshtastic.org/e/#CgIKfw").is_empty()); // a room that ends too early
     }
 }

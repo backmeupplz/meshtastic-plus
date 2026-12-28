@@ -524,4 +524,13 @@
     <string name="wifi_off_use_bluetooth">O Wi-Fi do nó está desligado agora, então ele voltou ao Bluetooth. Conecte com Bluetooth.</string>
     <string name="s_store_forward">Store &amp; Forward</string>
     <string name="s_store_forward_info">Guarda as mensagens que o nó recebe e as entrega a este celular quando ele se conecta de novo, para você não perder o que chegou enquanto estava longe do nó. Precisa de uma placa ESP32 com PSRAM, como LILYGO T-Beam, T-Deck ou Station G2; as outras placas ignoram. Sem isso, o nó guarda para o celular só as últimas mensagens.</string>
+    <string name="switch_radio_title">Mudar para as configurações de rádio do grupo?</string>
+    <string name="switch_radio_body">Você entrou, mas vocês ainda não conseguem se ouvir: o grupo usa %1$s e o seu nó usa %2$s. Ao mudar, o seu nó sai da mesh em que está agora. Você pode voltar atrás em Configurações do nó.</string>
+    <string name="switch_radio_out_of_band">A frequência do grupo está fora da faixa da sua região. Mude só se você tiver permissão para usá-la.</string>
+    <string name="switch_radio">Mudar</string>
+    <string name="dont_switch_radio">Não mudar</string>
+    <string name="other_region_title">O grupo está em outra região</string>
+    <string name="other_region_body">Você entrou, mas talvez vocês não consigam se ouvir: a região do grupo é %1$s e a do seu nó é %2$s. A região precisa seguir as regras do seu país. Se a do seu nó estiver errada, mude-a em Configurações do nó e abra o convite de novo.</string>
+    <string name="old_firmware_title">Seu nó precisa de um firmware mais novo</string>
+    <string name="old_firmware_body">Você entrou, mas vocês ainda não conseguem se ouvir: o grupo usa %s, que o firmware do seu nó não suporta. Atualize o firmware e abra o convite de novo.</string>
 </resources>

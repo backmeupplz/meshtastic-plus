@@ -108,11 +108,31 @@ class Deframer(private val onFrame: (ByteArray) -> Unit, private val onText: (St
     }
 }
 
-/** Channel settings inside a meshtastic.org/e/#... invite link (a base64url-encoded ChannelSet). */
-fun inviteRooms(link: String): List<ByteArray> {
-    val encoded = link.trim().substringAfter('#', "").replace('+', '-').replace('/', '_')
-    if (encoded.isEmpty()) return emptyList()
-    return runCatching {
-        Msg(java.util.Base64.getUrlDecoder().decode(encoded)).fields[1]?.filterIsInstance<ByteArray>()
-    }.getOrNull().orEmpty()
+/** The ChannelSet in a meshtastic.org/e/#... invite link, base64url-encoded. Older official apps put `?add=true` after it. */
+private fun channelSet(link: String): Msg? {
+    val encoded = link.trim().substringAfter('#', "").substringBefore('?').replace('+', '-').replace('/', '_')
+    return runCatching { Msg(java.util.Base64.getUrlDecoder().decode(encoded)) }.getOrNull()
 }
+
+private fun rooms(set: Msg?) = set?.fields?.get(1)?.filterIsInstance<ByteArray>().orEmpty().filter { runCatching { Msg(it) }.isSuccess }
+
+/** Channel settings inside an invite link. */
+fun inviteRooms(link: String): List<ByteArray> = rooms(channelSet(link))
+
+/**
+ * The LoRaConfig in an invite link and the name of the group's primary room, the first one in it. Null when it has no radio
+ * settings, or only adds rooms (`add=true`): the official apps leave the radio alone then.
+ */
+fun inviteRadio(link: String): Pair<ByteArray, String>? = runCatching {
+    if ("add=true" in link) return null
+    val set = channelSet(link)
+    val bytes = set?.bytes(2) ?: return null
+    val lora = Msg(bytes)
+    val first = Msg(rooms(set).firstOrNull() ?: return null)
+    if (lora.fields.isEmpty()) return null
+    // Mesh+ up to 0.8.18 shares any room alone and without the slot. A room made in it has no module_settings (7), unlike the
+    // official apps' and the firmware's: it's a side room, and the primary one is most likely public, without a name.
+    // ponytail: a side room from another app, shared from Mesh+ that old, still passes for the primary one.
+    val side = rooms(set).size == 1 && !first.has(7) && lora.long(11) == 0L && lora.long(14) == 0L
+    bytes to if (side) "" else first.str(3)
+}.getOrNull()

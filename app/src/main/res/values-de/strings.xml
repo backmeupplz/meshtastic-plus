@@ -518,4 +518,13 @@
     <string name="wifi_off_use_bluetooth">Das WLAN des Knotens ist jetzt aus, er ist wieder über Bluetooth erreichbar. Verbinde dich per Bluetooth.</string>
     <string name="s_store_forward">Store &amp; Forward</string>
     <string name="s_store_forward_info">Speichert die Nachrichten, die der Knoten empfängt, und gibt sie an dieses Telefon weiter, sobald es sich wieder verbindet. So verpasst du nichts, was ankam, während du nicht beim Knoten warst. Braucht ein ESP32-Board mit PSRAM, etwa LILYGO T-Beam, T-Deck oder Station G2; andere Boards ignorieren es. Ohne das hält der Knoten nur die letzten paar Nachrichten für das Telefon bereit.</string>
+    <string name="switch_radio_title">Zu den Funkeinstellungen der Gruppe wechseln?</string>
+    <string name="switch_radio_body">Du bist beigetreten, aber ihr hört euch noch nicht: Die Gruppe nutzt %1$s, dein Knoten %2$s. Beim Wechsel verlässt dein Knoten das Mesh, in dem er jetzt ist. In den Knoteneinstellungen kannst du es wieder zurückstellen.</string>
+    <string name="switch_radio_out_of_band">Die Frequenz der Gruppe liegt außerhalb des Bands deiner Region. Wechsle nur, wenn du sie nutzen darfst.</string>
+    <string name="switch_radio">Wechseln</string>
+    <string name="dont_switch_radio">Nicht wechseln</string>
+    <string name="other_region_title">Die Gruppe ist in einer anderen Region</string>
+    <string name="other_region_body">Du bist beigetreten, aber ihr hört euch vielleicht nicht: Die Region der Gruppe ist %1$s, die deines Knotens %2$s. Die Region muss den Vorschriften deines Landes entsprechen. Wenn die deines Knotens falsch ist, ändere sie in den Knoteneinstellungen und öffne die Einladung dann noch einmal.</string>
+    <string name="old_firmware_title">Dein Knoten braucht neuere Firmware</string>
+    <string name="old_firmware_body">Du bist beigetreten, aber ihr hört euch noch nicht: Die Gruppe nutzt %s, und das unterstützt die Firmware deines Knotens nicht. Aktualisiere die Firmware und öffne die Einladung dann noch einmal.</string>
 </resources>

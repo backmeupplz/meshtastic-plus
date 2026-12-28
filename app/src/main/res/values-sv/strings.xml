@@ -518,4 +518,13 @@
     <string name="wifi_off_use_bluetooth">Nodens Wi-Fi är nu avstängt, så den nås via Bluetooth igen. Anslut med Bluetooth.</string>
     <string name="s_store_forward">Store &amp; Forward</string>
     <string name="s_store_forward_info">Sparar meddelandena som noden tar emot och lämnar över dem till den här telefonen när den ansluter igen, så att du inte missar det som kom medan du var borta från noden. Kräver ett ESP32-kort med PSRAM, till exempel LILYGO T-Beam, T-Deck eller Station G2; andra kort ignorerar det. Utan det sparar noden bara de senaste meddelandena åt telefonen.</string>
+    <string name="switch_radio_title">Byta till gruppens radioinställningar?</string>
+    <string name="switch_radio_body">Du har gått med, men ni kan inte höra varandra än: gruppen använder %1$s och din nod %2$s. Om du byter lämnar din nod mesh-nätet den är i nu. Du kan ändra tillbaka i Nodinställningar.</string>
+    <string name="switch_radio_out_of_band">Gruppens frekvens ligger utanför din regions band. Byt bara om du får använda den.</string>
+    <string name="switch_radio">Byt</string>
+    <string name="dont_switch_radio">Byt inte</string>
+    <string name="other_region_title">Gruppen är i en annan region</string>
+    <string name="other_region_body">Du har gått med, men ni kanske inte hör varandra: gruppens region är %1$s och din nods är %2$s. Regionen måste följa reglerna i ditt land. Om din nods region är fel ändrar du den i Nodinställningar och öppnar sedan inbjudan igen.</string>
+    <string name="old_firmware_title">Din nod behöver nyare firmware</string>
+    <string name="old_firmware_body">Du har gått med, men ni kan inte höra varandra än: gruppen använder %s, som din nods firmware inte stöder. Uppdatera firmware och öppna sedan inbjudan igen.</string>
 </resources>

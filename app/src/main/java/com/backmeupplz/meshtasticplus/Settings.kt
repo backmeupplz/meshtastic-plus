@@ -94,6 +94,20 @@ private fun sameRegion(get: (Int, Int) -> Long) = get(6, 7) == Mesh.region.toLon
 /** Override frequency (LoRaConfig.override_frequency) from its fixed32 bits: "868.919 MHz". */
 private fun mhz(bits: Long) = "${Float.fromBits(bits.toInt())} MHz"
 
+/** Radio presets by ModemPreset number. */
+private fun speeds() = listOf(
+    0L to string(R.string.s_long_range_fast), 7L to string(R.string.s_long_range_moderate), 9L to string(R.string.s_long_range_turbo),
+    3L to string(R.string.s_medium_range_slow), 4L to string(R.string.s_medium_range_fast), 5L to string(R.string.s_short_range_slow),
+    6L to string(R.string.s_short_range_fast), 8L to string(R.string.s_short_range_turbo),
+)
+
+/** "Long range, fast (906.875 MHz)"; "SF9, 125 kHz (906.875 MHz)" for custom settings. */
+fun radioName(r: Radio): String {
+    val speed = r.preset?.let { p -> speeds().firstOrNull { it.first == p }?.second ?: PRESETS[p.toInt()].name }
+        ?: "SF${r.sf}, ${r.khz.toBigDecimal().stripTrailingZeros().toPlainString()} kHz"
+    return speed + " (%.3f MHz)".format(java.util.Locale.ROOT, r.mhz)
+}
+
 private val BT_WARNING get() = "\n\n" + string(R.string.bt_warning)
 
 /** A getter, so labels follow the phone's current language. */
@@ -127,9 +141,7 @@ val SETTINGS get() = listOf(
             string(R.string.s_frequency_override_info), mhz = true, visible = ::sameRegion),
         Setting(6, 2, string(R.string.s_speed_vs_range),
             string(R.string.s_the_radio_preset_slower_presets),
-            options = listOf(0L to string(R.string.s_long_range_fast), 7L to string(R.string.s_long_range_moderate), 9L to string(R.string.s_long_range_turbo),
-                3L to string(R.string.s_medium_range_slow), 4L to string(R.string.s_medium_range_fast), 5L to string(R.string.s_short_range_slow),
-                6L to string(R.string.s_short_range_fast), 8L to string(R.string.s_short_range_turbo)),
+            options = speeds(),
             also = 1 to 1L), // use_preset
         Setting(6, 8, string(R.string.s_max_hops),
             string(R.string.s_how_many_times_a_message),
@@ -434,12 +446,12 @@ fun EditDialog(s: Setting, current: Any, onDismiss: () -> Unit, onPick: (Any) ->
         return
     }
     var text by rememberSaveable { mutableStateOf(if (current == 0L) "" else if (s.mhz) Float.fromBits((current as Long).toInt()).toString() else current.toString()) }
-    // MHz: empty = off, else what the radio tunes to (2.4 GHz on LORA_24, 13; sub-GHz otherwise): the firmware takes any number and the radio fails on a typo.
+    // MHz: empty = off, else what the radio tunes to: a typo would stop it.
     val ascii = text.trim().map { c -> c.digitToIntOrNull()?.digitToChar() ?: if (c == ',' || c == '٫') '.' else c }.joinToString("") // ٨٦٨٫٩ too
     val freq = ascii.toFloatOrNull()
     val n = ascii.toLongOrNull()
     val ok = when {
-        s.mhz -> text.isBlank() || freq != null && freq in (if (Mesh.region == 13) 2400f..2500f else 137f..1020f)
+        s.mhz -> text.isBlank() || freq != null && freq in tunable(Mesh.region.toLong())
         s.number -> text.isBlank() || n != null && n in 1..9999
         s.pin -> text.length == 6 && text.all { it.isDigit() } && text[0] != '0'
         else -> text.toByteArray().size <= s.max

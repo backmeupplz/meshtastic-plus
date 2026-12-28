@@ -57094,6 +57094,1284 @@
           }
         }
       }
+    },
+    "Switch to the group's radio settings?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تريد التبديل إلى إعدادات راديو المجموعة؟"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu den Funkeinstellungen der Gruppe wechseln?"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switch to the group's radio settings?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Cambiar a los ajustes de radio del grupo?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Cambiar a la configuración de radio del grupo?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passer aux réglages radio du groupe ?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ग्रुप की रेडियो सेटिंग्ज़ पर स्विच करें?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beralih ke pengaturan radio grup?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passare alle impostazioni radio del gruppo?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "グループの無線設定に切り替えますか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "그룹의 무선 설정으로 전환할까요?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overschakelen naar de radio-instellingen van de groep?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przełączyć na ustawienia radia grupy?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mudar para as configurações de rádio do grupo?"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mudar para as definições de rádio do grupo?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти на настройки радио группы?"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Byta till gruppens radioinställningar?"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "สลับไปใช้การตั้งค่าวิทยุของกลุ่มไหม"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grubun telsiz ayarlarına geçilsin mi?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти на налаштування радіо групи?"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chuyển sang cài đặt radio của nhóm?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切换到群组的无线电设置？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切換到群組的無線電設定？"
+          }
+        }
+      }
+    },
+    "You've joined, but you can't hear each other yet: the group is on %@, and your node is on %@. Switching takes your node off the mesh it's on now. You can change it back in Node settings." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لقد انضممت، لكن لا يمكن لأحدكما سماع الآخر بعد: المجموعة على %@، وعقدتك على %@. التبديل يُخرج عقدتك من الشبكة التي هي عليها الآن. يمكنك إعادتها من إعدادات العقدة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du bist beigetreten, aber ihr hört euch noch nicht: Die Gruppe nutzt %@, dein Knoten %@. Beim Wechsel verlässt dein Knoten das Mesh, in dem er jetzt ist. In den Knoteneinstellungen kannst du es wieder zurückstellen."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You've joined, but you can't hear each other yet: the group is on %@, and your node is on %@. Switching takes your node off the mesh it's on now. You can change it back in Node settings."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te has unido, pero todavía no os oís: el grupo usa %@ y tu nodo usa %@. Al cambiar, tu nodo deja la red mesh en la que está ahora. Puedes volver atrás en Ajustes del nodo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te uniste, pero todavía no se oyen entre sí: el grupo usa %@ y tu nodo usa %@. Al cambiar, tu nodo deja la red mesh en la que está ahora. Puedes volver atrás en Configuración del nodo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous avez rejoint le groupe, mais vous ne pouvez pas encore vous entendre : le groupe utilise %@ et votre nœud %@. En changeant, votre nœud quitte le réseau mesh où il se trouve. Vous pourrez revenir en arrière dans Réglages du nœud."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आप जुड़ गए हैं, लेकिन अभी आप एक-दूसरे को नहीं सुन सकते: ग्रुप %@ पर है और आपका नोड %@ पर। स्विच करने पर आपका नोड अपने मौजूदा मेश से हट जाएगा। आप इसे नोड सेटिंग्ज़ में वापस बदल सकते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anda sudah bergabung, tetapi belum bisa saling mendengar: grup memakai %@, sedangkan node Anda memakai %@. Jika beralih, node Anda keluar dari mesh yang sekarang. Anda bisa mengembalikannya di Pengaturan node."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sei entrato, ma non potete ancora sentirvi: il gruppo usa %@ e il tuo nodo %@. Se cambi, il tuo nodo lascia la rete mesh in cui si trova ora. Puoi tornare indietro in Impostazioni nodo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "参加しましたが、まだ互いに通信できません。グループは%@、あなたのノードは%@を使っています。切り替えると、ノードは今のメッシュから離れます。ノード設定で元に戻せます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "참여했지만 아직 서로 통신할 수 없습니다. 그룹은 %@, 내 노드는 %@ 설정을 쓰고 있습니다. 전환하면 노드가 지금 있는 메시에서 나가게 됩니다. 노드 설정에서 되돌릴 수 있습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je doet mee, maar jullie kunnen elkaar nog niet horen: de groep gebruikt %@ en je node %@. Als je overschakelt, verlaat je node de mesh waar hij nu in zit. Je kunt dit terugzetten in Node-instellingen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Udało się dołączyć, ale jeszcze się nie słyszycie: grupa używa ustawień %@, a Twój węzeł %@. Po przełączeniu Twój węzeł opuści sieć, w której teraz jest. Możesz to cofnąć w Ustawieniach węzła."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você entrou, mas vocês ainda não conseguem se ouvir: o grupo usa %@ e o seu nó usa %@. Ao mudar, o seu nó sai da mesh em que está agora. Você pode voltar atrás em Configurações do nó."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Já entrou, mas ainda não se conseguem ouvir: o grupo usa %@ e o seu nó usa %@. Ao mudar, o seu nó sai da mesh em que está agora. Pode voltar atrás em Definições do nó."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы вошли, но пока не слышите друг друга: группа использует %@, а ваш узел — %@. После перехода узел уйдёт из сети, в которой он сейчас. Вернуть всё можно в настройках узла."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du har gått med, men ni kan inte höra varandra än: gruppen använder %@ och din nod %@. Om du byter lämnar din nod mesh-nätet den är i nu. Du kan ändra tillbaka i Nodinställningar."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คุณเข้าร่วมแล้ว แต่ยังไม่ได้ยินกัน กลุ่มใช้ %@ ส่วนโหนดของคุณใช้ %@ ถ้าสลับ โหนดของคุณจะออกจากเครือข่ายเมชที่อยู่ตอนนี้ คุณเปลี่ยนกลับได้ในการตั้งค่าโหนด"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Katıldın, ama henüz birbirinizi duyamıyorsunuz: grup %@ kullanıyor, senin düğümün ise %@. Geçersen düğümün şu an bulunduğu mesh ağından ayrılır. Düğüm ayarları'ndan geri alabilirsin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ви приєдналися, але поки не чуєте одне одного: група використовує %@, а ваш вузол — %@. Після переходу вузол вийде з мережі, у якій він зараз. Повернути все можна в налаштуваннях вузла."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn đã tham gia, nhưng hai bên chưa nghe được nhau: nhóm dùng %@, còn node của bạn dùng %@. Khi chuyển, node của bạn sẽ rời mạng mesh hiện tại. Bạn có thể đổi lại trong Cài đặt node."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你已加入，但你们还无法互相收到消息：群组使用%@，你的节点使用%@。切换后，你的节点会离开当前所在的 Mesh 网络。你可以在“节点设置”中改回来。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你已加入，但你們還無法互相收到訊息：群組使用%@，你的節點使用%@。切換後，你的節點會離開目前所在的 Mesh 網路。你可以在「節點設定」中改回來。"
+          }
+        }
+      }
+    },
+    "The group's frequency is outside your region's band. Switch only if you're allowed to use it." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تردد المجموعة خارج نطاق منطقتك. لا تبدّل إلا إذا كان مسموحًا لك باستخدامه."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Frequenz der Gruppe liegt außerhalb des Bands deiner Region. Wechsle nur, wenn du sie nutzen darfst."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The group's frequency is outside your region's band. Switch only if you're allowed to use it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La frecuencia del grupo está fuera de la banda de tu región. Cambia solo si tienes permiso para usarla."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La frecuencia del grupo está fuera de la banda de tu región. Cambia solo si tienes permiso para usarla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fréquence du groupe est en dehors de la bande de votre région. Ne changez que si vous avez le droit de l'utiliser."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ग्रुप की फ़्रीक्वेंसी आपके क्षेत्र के बैंड से बाहर है। तभी स्विच करें जब आपको इसे इस्तेमाल करने की अनुमति हो।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frekuensi grup berada di luar pita wilayah Anda. Beralihlah hanya jika Anda diizinkan memakainya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La frequenza del gruppo è fuori dalla banda della tua regione. Cambia solo se sei autorizzato a usarla."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "グループの周波数は、あなたの地域の周波数帯の外にあります。使用が許可されている場合にのみ切り替えてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "그룹의 주파수가 내 지역의 대역을 벗어납니다. 사용이 허용된 경우에만 전환하세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De frequentie van de groep valt buiten de band van je regio. Schakel alleen over als je die mag gebruiken."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Częstotliwość grupy jest poza pasmem Twojego regionu. Przełącz tylko, jeśli wolno Ci jej używać."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A frequência do grupo está fora da faixa da sua região. Mude só se você tiver permissão para usá-la."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A frequência do grupo está fora da banda da sua região. Mude só se tiver autorização para a usar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Частота группы вне диапазона вашего региона. Переходите, только если вам разрешено её использовать."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gruppens frekvens ligger utanför din regions band. Byt bara om du får använda den."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ความถี่ของกลุ่มอยู่นอกย่านความถี่ของภูมิภาคคุณ สลับเฉพาะเมื่อคุณได้รับอนุญาตให้ใช้ความถี่นี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grubun frekansı bölgenin bandının dışında. Yalnızca kullanma iznin varsa geç."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Частота групи поза діапазоном вашого регіону. Переходьте, лише якщо вам дозволено її використовувати."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tần số của nhóm nằm ngoài băng tần của khu vực bạn. Chỉ chuyển nếu bạn được phép dùng tần số này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "群组的频率超出了你所在地区的频段。仅在你获准使用该频率时才切换。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "群組的頻率超出了你所在地區的頻段。僅在你獲准使用該頻率時才切換。"
+          }
+        }
+      }
+    },
+    "Switch" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تبديل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wechseln"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switch"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changer"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्विच करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beralih"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambia"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切り替える"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전환"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overschakelen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przełącz"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mudar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mudar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Byt"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "สลับ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geç"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chuyển"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切换"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切換"
+          }
+        }
+      }
+    },
+    "Don't switch" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عدم التبديل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht wechseln"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don't switch"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No cambiar"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No cambiar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne pas changer"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्विच न करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jangan beralih"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non cambiare"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切り替えない"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전환 안 함"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet overschakelen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie przełączaj"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não mudar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não mudar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не переходить"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Byt inte"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไม่สลับ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geçme"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не переходити"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không chuyển"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不切换"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不切換"
+          }
+        }
+      }
+    },
+    "The group is in another region" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المجموعة في منطقة أخرى"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Gruppe ist in einer anderen Region"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The group is in another region"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El grupo está en otra región"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El grupo está en otra región"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le groupe est dans une autre région"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ग्रुप दूसरे क्षेत्र में है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grup ada di wilayah lain"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il gruppo è in un'altra regione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "グループは別の地域に設定されています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "그룹의 지역이 다릅니다"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De groep zit in een andere regio"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grupa jest w innym regionie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O grupo está em outra região"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O grupo está noutra região"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Группа в другом регионе"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gruppen är i en annan region"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กลุ่มอยู่ในภูมิภาคอื่น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grup başka bir bölgede"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Група в іншому регіоні"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhóm ở khu vực khác"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "群组在另一个地区"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "群組在另一個地區"
+          }
+        }
+      }
+    },
+    "You've joined, but you may not hear each other: the group's region is %@, and your node's is %@. The region has to match your country's rules. If your node's is wrong, change it in Node settings, then open the invite again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لقد انضممت، لكن قد لا يسمع أحدكما الآخر: منطقة المجموعة هي %@، ومنطقة عقدتك هي %@. يجب أن تتوافق المنطقة مع أنظمة بلدك. إذا كانت منطقة عقدتك غير صحيحة، فغيّرها في إعدادات العقدة، ثم افتح الدعوة مرة أخرى."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du bist beigetreten, aber ihr hört euch vielleicht nicht: Die Region der Gruppe ist %@, die deines Knotens %@. Die Region muss den Vorschriften deines Landes entsprechen. Wenn die deines Knotens falsch ist, ändere sie in den Knoteneinstellungen und öffne die Einladung dann noch einmal."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You've joined, but you may not hear each other: the group's region is %@, and your node's is %@. The region has to match your country's rules. If your node's is wrong, change it in Node settings, then open the invite again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te has unido, pero puede que no os oigáis: la región del grupo es %@ y la de tu nodo es %@. La región tiene que cumplir las normas de tu país. Si la de tu nodo no es la correcta, cámbiala en Ajustes del nodo y vuelve a abrir la invitación."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te uniste, pero puede que no se oigan entre sí: la región del grupo es %@ y la de tu nodo es %@. La región tiene que cumplir las normas de tu país. Si la de tu nodo no es la correcta, cámbiala en Configuración del nodo y vuelve a abrir la invitación."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous avez rejoint le groupe, mais vous risquez de ne pas vous entendre : la région du groupe est %@ et celle de votre nœud %@. La région doit respecter la réglementation de votre pays. Si celle de votre nœud n'est pas la bonne, changez-la dans Réglages du nœud, puis ouvrez à nouveau l'invitation."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आप जुड़ गए हैं, लेकिन हो सकता है कि आप एक-दूसरे को न सुन पाएँ: ग्रुप का क्षेत्र %@ है और आपके नोड का %@। क्षेत्र आपके देश के नियमों के मुताबिक होना चाहिए। अगर आपके नोड का क्षेत्र गलत है, तो उसे नोड सेटिंग्ज़ में बदलें, फिर आमंत्रण दोबारा खोलें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anda sudah bergabung, tetapi mungkin tidak bisa saling mendengar: wilayah grup adalah %@, sedangkan wilayah node Anda %@. Wilayah harus sesuai dengan peraturan di negara Anda. Jika wilayah node Anda salah, ubah di Pengaturan node, lalu buka undangannya lagi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sei entrato, ma potreste non sentirvi: la regione del gruppo è %@ e quella del tuo nodo è %@. La regione deve rispettare le norme del tuo paese. Se quella del tuo nodo è sbagliata, cambiala in Impostazioni nodo, poi apri di nuovo l'invito."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "参加しましたが、互いに通信できない可能性があります。グループの地域は「%@」、あなたのノードの地域は「%@」です。地域は国の規則に合わせる必要があります。ノードの地域が間違っている場合は、ノード設定で変更してから、もう一度招待を開いてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "참여했지만 서로 통신하지 못할 수 있습니다. 그룹의 지역은 %@, 내 노드의 지역은 %@입니다. 지역은 국가 규정에 맞아야 합니다. 내 노드의 지역이 잘못되었다면 노드 설정에서 바꾼 다음 초대를 다시 여세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je doet mee, maar misschien horen jullie elkaar niet: de regio van de groep is %@ en die van je node %@. De regio moet passen bij de regels in je land. Klopt die van je node niet, wijzig hem dan in Node-instellingen en open de uitnodiging opnieuw."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Udało się dołączyć, ale możecie się nie słyszeć: region grupy to %@, a Twojego węzła %@. Region musi być zgodny z przepisami w Twoim kraju. Jeśli region Twojego węzła jest błędny, zmień go w Ustawieniach węzła, a potem otwórz zaproszenie jeszcze raz."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você entrou, mas talvez vocês não consigam se ouvir: a região do grupo é %@ e a do seu nó é %@. A região precisa seguir as regras do seu país. Se a do seu nó estiver errada, mude-a em Configurações do nó e abra o convite de novo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Já entrou, mas podem não se conseguir ouvir: a região do grupo é %@ e a do seu nó é %@. A região tem de cumprir as regras do seu país. Se a do seu nó estiver errada, altere-a em Definições do nó e abra o convite novamente."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы вошли, но можете не слышать друг друга: регион группы — %@, а вашего узла — %@. Регион должен соответствовать правилам вашей страны. Если у вашего узла он неверный, смените его в настройках узла и откройте приглашение ещё раз."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du har gått med, men ni kanske inte hör varandra: gruppens region är %@ och din nods är %@. Regionen måste följa reglerna i ditt land. Om din nods region är fel ändrar du den i Nodinställningar och öppnar sedan inbjudan igen."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คุณเข้าร่วมแล้ว แต่อาจไม่ได้ยินกัน ภูมิภาคของกลุ่มคือ %@ ส่วนของโหนดคุณคือ %@ ภูมิภาคต้องตรงตามกฎของประเทศคุณ ถ้าภูมิภาคของโหนดคุณไม่ถูกต้อง ให้เปลี่ยนในการตั้งค่าโหนด แล้วเปิดคำเชิญอีกครั้ง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Katıldın, ama birbirinizi duyamayabilirsiniz: grubun bölgesi %@, düğümünün bölgesi ise %@. Bölge, ülkendeki kurallara uygun olmalı. Düğümünün bölgesi yanlışsa Düğüm ayarları'ndan değiştir, sonra daveti yeniden aç."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ви приєдналися, але можете не чути одне одного: регіон групи — %@, а вашого вузла — %@. Регіон має відповідати правилам вашої країни. Якщо у вашого вузла він неправильний, змініть його в налаштуваннях вузла й відкрийте запрошення ще раз."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn đã tham gia, nhưng hai bên có thể không nghe được nhau: khu vực của nhóm là %@, còn của node bạn là %@. Khu vực phải phù hợp với quy định của quốc gia bạn. Nếu khu vực của node bạn chưa đúng, hãy đổi trong Cài đặt node rồi mở lại lời mời."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你已加入，但你们可能无法互相收到消息：群组的地区是%@，你的节点的地区是%@。地区必须符合你所在国家/地区的规定。如果你的节点地区不对，请在“节点设置”中更改，然后重新打开邀请。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你已加入，但你們可能無法互相收到訊息：群組的地區是%@，你的節點的地區是%@。地區必須符合你所在國家或地區的法規。如果你的節點地區不對，請在「節點設定」中變更，然後重新開啟邀請。"
+          }
+        }
+      }
+    },
+    "Your node needs newer firmware" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحتاج عقدتك إلى برنامج ثابت أحدث"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Knoten braucht neuere Firmware"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your node needs newer firmware"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu nodo necesita un firmware más nuevo"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu nodo necesita un firmware más nuevo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre nœud a besoin d'un firmware plus récent"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके नोड को नया फ़र्मवेयर चाहिए"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Node Anda perlu firmware yang lebih baru"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo nodo ha bisogno di un firmware più recente"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノードのファームウェアを更新する必要があります"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 노드에 더 새로운 펌웨어가 필요합니다"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je node heeft nieuwere firmware nodig"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twój węzeł potrzebuje nowszego firmware’u"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu nó precisa de um firmware mais novo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O seu nó precisa de um firmware mais recente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вашему узлу нужна прошивка поновее"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Din nod behöver nyare firmware"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "โหนดของคุณต้องใช้เฟิร์มแวร์ที่ใหม่กว่านี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Düğümünün daha yeni bir donanım yazılımına ihtiyacı var"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вашому вузлу потрібна новіша прошивка"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Node của bạn cần firmware mới hơn"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的节点需要更新的固件"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的節點需要較新的韌體"
+          }
+        }
+      }
+    },
+    "You've joined, but you can't hear each other yet: the group is on %@, which your node's firmware doesn't support. Update the firmware, then open the invite again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لقد انضممت، لكن لا يمكن لأحدكما سماع الآخر بعد: المجموعة على %@، والبرنامج الثابت لعقدتك لا يدعم ذلك. حدّث البرنامج الثابت، ثم افتح الدعوة مرة أخرى."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du bist beigetreten, aber ihr hört euch noch nicht: Die Gruppe nutzt %@, und das unterstützt die Firmware deines Knotens nicht. Aktualisiere die Firmware und öffne die Einladung dann noch einmal."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You've joined, but you can't hear each other yet: the group is on %@, which your node's firmware doesn't support. Update the firmware, then open the invite again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te has unido, pero todavía no os oís: el grupo usa %@, y el firmware de tu nodo no lo admite. Actualiza el firmware y vuelve a abrir la invitación."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te uniste, pero todavía no se oyen entre sí: el grupo usa %@, y el firmware de tu nodo no lo admite. Actualiza el firmware y vuelve a abrir la invitación."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous avez rejoint le groupe, mais vous ne pouvez pas encore vous entendre : le groupe utilise %@, que le firmware de votre nœud ne prend pas en charge. Mettez le firmware à jour, puis ouvrez à nouveau l'invitation."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आप जुड़ गए हैं, लेकिन अभी आप एक-दूसरे को नहीं सुन सकते: ग्रुप %@ पर है, जो आपके नोड का फ़र्मवेयर सपोर्ट नहीं करता। फ़र्मवेयर अपडेट करें, फिर आमंत्रण दोबारा खोलें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anda sudah bergabung, tetapi belum bisa saling mendengar: grup memakai %@, yang tidak didukung firmware node Anda. Perbarui firmware, lalu buka undangannya lagi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sei entrato, ma non potete ancora sentirvi: il gruppo usa %@, che il firmware del tuo nodo non supporta. Aggiorna il firmware, poi apri di nuovo l'invito."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "参加しましたが、まだ互いに通信できません。グループは%@を使っていますが、あなたのノードのファームウェアは対応していません。ファームウェアをアップデートしてから、もう一度招待を開いてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "참여했지만 아직 서로 통신할 수 없습니다. 그룹은 %@ 설정을 쓰고 있는데, 내 노드의 펌웨어가 지원하지 않습니다. 펌웨어를 업데이트한 다음 초대를 다시 여세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je doet mee, maar jullie kunnen elkaar nog niet horen: de groep gebruikt %@, en dat ondersteunt de firmware van je node niet. Werk de firmware bij en open de uitnodiging opnieuw."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Udało się dołączyć, ale jeszcze się nie słyszycie: grupa używa ustawień %@, których firmware Twojego węzła nie obsługuje. Zaktualizuj firmware, a potem otwórz zaproszenie jeszcze raz."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você entrou, mas vocês ainda não conseguem se ouvir: o grupo usa %@, que o firmware do seu nó não suporta. Atualize o firmware e abra o convite de novo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Já entrou, mas ainda não se conseguem ouvir: o grupo usa %@, que o firmware do seu nó não suporta. Atualize o firmware e abra o convite novamente."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы вошли, но пока не слышите друг друга: группа использует %@, а прошивка вашего узла это не поддерживает. Обновите прошивку и откройте приглашение ещё раз."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du har gått med, men ni kan inte höra varandra än: gruppen använder %@, som din nods firmware inte stöder. Uppdatera firmware och öppna sedan inbjudan igen."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คุณเข้าร่วมแล้ว แต่ยังไม่ได้ยินกัน กลุ่มใช้ %@ ซึ่งเฟิร์มแวร์ของโหนดคุณไม่รองรับ อัปเดตเฟิร์มแวร์ แล้วเปิดคำเชิญอีกครั้ง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Katıldın, ama henüz birbirinizi duyamıyorsunuz: grup %@ kullanıyor, düğümünün donanım yazılımı ise bunu desteklemiyor. Donanım yazılımını güncelle, sonra daveti yeniden aç."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ви приєдналися, але поки не чуєте одне одного: група використовує %@, а прошивка вашого вузла це не підтримує. Оновіть прошивку й відкрийте запрошення ще раз."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn đã tham gia, nhưng hai bên chưa nghe được nhau: nhóm dùng %@, mà firmware của node bạn không hỗ trợ. Hãy cập nhật firmware rồi mở lại lời mời."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你已加入，但你们还无法互相收到消息：群组使用%@，而你的节点的固件不支持。请更新固件，然后重新打开邀请。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你已加入，但你們還無法互相收到訊息：群組使用%@，而你的節點的韌體不支援。請更新韌體，然後重新開啟邀請。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

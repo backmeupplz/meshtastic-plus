@@ -3,6 +3,7 @@
 use crate::i18n::{tr, trf};
 use crate::mesh::{MODULE, Mesh, REGIONS, hex_id};
 use crate::proto::{Msg, Pb};
+use crate::radio::{PRESETS, Radio, tunable};
 use eframe::egui::{self, Align, Layout, RichText};
 use std::collections::BTreeMap;
 
@@ -128,7 +129,7 @@ pub fn board(mesh: &Mesh) -> Option<Board> {
 }
 
 /// True when `latest` is a higher x.y.z than `installed` (a commit hash after them is ignored).
-fn is_newer(latest: &str, installed: &str) -> bool {
+pub fn is_newer(latest: &str, installed: &str) -> bool {
     let parts = |v: &str| { let mut p: Vec<i64> = v.trim_start_matches('v').split('.').take(3).map(|x| x.parse().unwrap_or(0)).collect(); p.resize(3, 0); p };
     parts(latest) > parts(installed)
 }
@@ -153,6 +154,21 @@ impl View<'_> {
     }
 }
 
+fn presets() -> Vec<(i64, String)> {
+    opts(&[(0, tr("Long range, fast")), (7, tr("Long range, moderate")), (9, tr("Long range, turbo")),
+        (3, tr("Medium range, slow")), (4, tr("Medium range, fast")), (5, tr("Short range, slow")),
+        (6, tr("Short range, fast")), (8, tr("Short range, turbo"))])
+}
+
+/// "Long range, fast (906.875 MHz)"; "SF9, 125 kHz (906.875 MHz)" for custom settings.
+pub fn radio_name(r: &Radio) -> String {
+    let speed = match r.preset {
+        Some(p) => presets().into_iter().find(|o| o.0 == p).map_or(PRESETS[p as usize].0.into(), |o| o.1),
+        None => format!("SF{}, {} kHz", r.sf, r.khz),
+    };
+    format!("{speed} ({:.3} MHz)", r.mhz)
+}
+
 fn settings(mesh: &Mesh) -> Vec<(&'static str, Vec<Setting>)> {
     let regions = REGIONS.iter().map(|r| (r.0, tr(r.1).to_string())).collect();
     let mqtt_on: fn(&View) -> bool = |v| v.get(MQTT, 1) == 1;
@@ -175,7 +191,7 @@ fn settings(mesh: &Mesh) -> Vec<(&'static str, Vec<Setting>)> {
             set(6, 14, tr("Frequency override"), tr("Sends on this exact frequency, in MHz, instead of the one your region and main room pick. Use it only to join a network that agreed on its own frequency: every node in it needs the same one, and it must be legal where you are. Leave it empty for the usual frequency. Changing the region clears it."),
                 Kind::Mhz).shown(|v| v.same_region()),
             Setting { also: Some((1, 1)), ..options(6, 2, tr("Speed vs. range"), tr("The radio preset: slower presets reach farther, faster ones carry more messages. Every node has to use the same preset to hear each other, so only change this if your local mesh uses a different one. Almost everyone uses Long range, fast."),
-                opts(&[(0, tr("Long range, fast")), (7, tr("Long range, moderate")), (9, tr("Long range, turbo")), (3, tr("Medium range, slow")), (4, tr("Medium range, fast")), (5, tr("Short range, slow")), (6, tr("Short range, fast")), (8, tr("Short range, turbo"))])) }, // use_preset
+                presets()) }, // use_preset
             options(6, 8, tr("Max hops"), tr("How many times a message may be passed along on its way. 3 is the default and plenty for most meshes; higher values add traffic for everyone."),
                 [(0, trf(tr("Default ({})"), &["3"]))].into_iter().chain((1..=7).map(|h| (h, h.to_string()))).collect()),
             options(6, 10, tr("Transmit power"), tr("How strongly the node transmits. Maximum uses the strongest power that's legal in your region and that the board supports. Lower saves battery but shortens range."),
@@ -437,11 +453,11 @@ impl NodeSettings {
             if m.inner || m.should_close() { self.info = None; }
         }
         if let Some((key, mut text)) = self.editing.take() && let Some(s) = all.iter().find(|s| s.key() == key) {
-            // MHz: what the radio tunes to (2.4 GHz on LORA_24): the firmware takes any number and the radio fails on a typo
+            // MHz: only what the radio tunes to
             let ascii: String = text.trim().chars().map(|c| if c == ',' || c == '٫' { '.' } else { c }).collect();
             let (freq, n) = (ascii.parse::<f32>().ok(), ascii.parse::<i64>().ok());
             let ok = match s.kind {
-                Kind::Mhz => text.trim().is_empty() || freq.is_some_and(|f| if mesh.region == 13 { (2400.0..=2500.0).contains(&f) } else { (137.0..=1020.0).contains(&f) }),
+                Kind::Mhz => text.trim().is_empty() || freq.is_some_and(|f| tunable(mesh.region).contains(&f)),
                 Kind::Number => text.trim().is_empty() || n.is_some_and(|n| (1..=9999).contains(&n)),
                 Kind::Pin => text.len() == 6 && text.bytes().all(|b| b.is_ascii_digit()) && !text.starts_with('0'),
                 Kind::Text { max, .. } => text.len() <= max,

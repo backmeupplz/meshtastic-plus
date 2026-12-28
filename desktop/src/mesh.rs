@@ -2,7 +2,8 @@
 use crate::i18n::{tr, trf};
 use crate::links::{self, Event, Link, Sink};
 use crate::mqtt::{Proxy, Target};
-use crate::proto::{Msg, Pb, invite_link, invite_rooms, lat_lon};
+use crate::proto::{Msg, Pb, invite_link, invite_radio, invite_rooms, lat_lon};
+use crate::radio::{Mismatch, PRESETS, mismatch, with_slot};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap, VecDeque};
 use std::path::PathBuf;
@@ -154,9 +155,6 @@ const ADMIN_APP: i64 = 6;
 const STORE_FORWARD_APP: i64 = 65;
 const TELEMETRY_APP: i64 = 67;
 
-/// MQTT topic names of the LoRa presets, by ModemPreset number (the firmware's, for the unnamed primary room)
-const PRESET_IDS: &[&str] = &["LongFast", "LongSlow", "VLongSlow", "MediumSlow", "MediumFast", "ShortSlow", "ShortFast", "LongMod", "ShortTurbo", "LongTurbo"];
-
 pub const REGIONS: &[(i64, &str)] = &[
     (1, "United States, Canada, Mexico"), (3, "Europe & UK 868 MHz"), (2, "Europe & UK 433 MHz"), (6, "Australia / New Zealand"),
     (11, "New Zealand 865 MHz"), (22, "Australia / New Zealand 433 MHz"), (26, "Brazil"), (4, "China"), (10, "India"), (5, "Japan"),
@@ -217,6 +215,7 @@ pub struct Mesh {
     pub ready: bool,             // synced with the node at least once on this link
     pub connected: bool,         // link is up right now
     pub ask_name: bool,
+    pub mismatch: Option<Mismatch>, // the invite just joined is for a group this node can't hear
     pub region: i64, // 0 = unset (the radio won't transmit), -1 = not known yet
     pub my_num: i64,
     pub my_long: String,
@@ -256,7 +255,7 @@ impl Mesh {
         };
         let mut m = Mesh {
             store, file, sink, nodes: BTreeMap::new(), rooms: BTreeMap::new(), status: String::new(), current: None, target: None,
-            active: false, ready: false, connected: false, ask_name: false, region: -1, my_num: 0, my_long: String::new(),
+            active: false, ready: false, connected: false, ask_name: false, mismatch: None, region: -1, my_num: 0, my_long: String::new(),
             my_short: String::new(), firmware: String::new(), hw_model: 0, pio_env: String::new(), has_wifi: false, configs: HashMap::new(),
             link: None, texts: VecDeque::new(), next_text: Instant::now(), next_id: 0, heartbeat: Instant::now(), last_rx: Instant::now(), up_at: None, restart_at: None, leave_at: None,
             mqtt: Proxy::default(),
@@ -351,6 +350,7 @@ impl Mesh {
         self.up_at = None;
         self.restart_at = None;
         self.leave_at = None;
+        self.mismatch = None;
     }
 
     /// The user disconnected: don't reconnect on the next launch either.
@@ -798,7 +798,7 @@ impl Mesh {
     fn global_id(&self, room: &Room) -> String {
         if !room.name.is_empty() { return room.name.clone(); }
         match self.configs.get(&6).and_then(|l| Msg::parse(l)) {
-            Some(l) if l.long(1) == 1 => PRESET_IDS.get(l.long(2) as usize).filter(|p| !p.is_empty()).unwrap_or(&"Invalid").to_string(),
+            Some(l) if l.long(1) == 1 => PRESETS.get(l.long(2) as usize).map(|p| p.0).filter(|p| !p.is_empty()).unwrap_or("Invalid").to_string(),
             _ => "Custom".into(),
         }
     }
@@ -860,26 +860,39 @@ impl Mesh {
 
     pub fn invite(&self, room: &Room) -> String {
         let mut set = Pb::default().bytes(1, &room.settings);
-        if let Some(lora) = self.configs.get(&6) { set = set.bytes(2, lora); }
+        if let Some(lora) = self.configs.get(&6) {
+            // Meshtastic apps take an invite's first room for the group's primary one, whose name picks the frequency: any
+            // room but the public one carries the slot this node is on.
+            set = if room.index == 0 && room.name.is_empty() { set.bytes(2, lora) } else { set.bytes(2, &with_slot(lora, &self.primary_name(), &self.firmware)) };
+        }
         invite_link(&set.build())
     }
 
-    /// Adds the rooms in an invite link: a message for the user and the first room joined.
+    fn primary_name(&self) -> String {
+        self.rooms.get(&0).map(|r| r.name.clone()).unwrap_or_default()
+    }
+
+    /// Adds the rooms in an invite link: a message for the user and the first room joined. When the group's radio settings
+    /// keep this node from hearing it, `mismatch` says so for the user to decide.
     pub fn join(&mut self, link: &str) -> (String, Option<i32>) {
         let settings = invite_rooms(link);
         if settings.is_empty() { return (tr("That doesn't look like a Meshtastic invite").into(), None); }
-        let mut first = None;
+        let (mut first, mut said) = (None, tr("Joined"));
         for s in settings {
             let r = Room::new(0, &s);
             if let Some(existing) = self.rooms.values().find(|x| x.name == r.name && x.psk == r.psk) {
                 first = first.or(Some(existing.index));
                 continue;
             }
-            let Some(index) = self.free_slot() else { return (tr("Your node already has 8 rooms. Leave one first.").into(), first) };
+            let Some(index) = self.free_slot() else { said = tr("Your node already has 8 rooms. Leave one first."); break };
             self.set_room(index, &s, 2);
             first = first.or(Some(index));
         }
-        (tr("Joined").into(), first)
+        if first.is_some() {
+            self.mismatch = invite_radio(link).zip(self.configs.get(&6))
+                .and_then(|((lora, name), own)| mismatch((&lora, &name), own, &self.primary_name(), &self.firmware));
+        }
+        (said.into(), first)
     }
 }
 
@@ -1072,4 +1085,37 @@ fn live_mqtt_proxy() {
     let since = now_ms();
     wait(&mut mesh, "a node from the internet", 300, &|m| m.nodes.values().any(|n| n.num != m.my_num && n.last_heard > since));
     println!("ok: heard {}", mesh.nodes.values().filter(|n| n.last_heard > since).map(|n| n.name()).collect::<Vec<_>>().join(", "));
+}
+
+/// Joins a group on other radio settings: MESHPLUS_NODE is a node, MESHPLUS_INVITE an invite made for another one, which
+/// answers what it hears ("ping") with "pong".
+///   MESHPLUS_NODE=tcp:127.0.0.1:14403 MESHPLUS_INVITE=https://meshtastic.org/e/#... cargo test -- --ignored live_invite
+#[test]
+#[ignore]
+fn live_invite() {
+    let (key, link) = (std::env::var("MESHPLUS_NODE").expect("MESHPLUS_NODE=tcp:host:port"), std::env::var("MESHPLUS_INVITE").expect("MESHPLUS_INVITE"));
+    let (tx, rx) = std::sync::mpsc::channel();
+    let mut mesh = Mesh::new(std::sync::Arc::new(move |e| { let _ = tx.send(e); }));
+    mesh.file = std::env::temp_dir().join("meshplus-live-test.json");
+    mesh.store = Store { filter: true, ..Default::default() };
+    let wait = |mesh: &mut Mesh, what: &str, done: &dyn Fn(&Mesh) -> bool| {
+        let start = Instant::now();
+        while !done(mesh) {
+            assert!(start.elapsed() < Duration::from_secs(60), "timed out waiting for {what}: {}", mesh.status);
+            if let Ok(e) = rx.recv_timeout(Duration::from_millis(200)) { mesh.event(e); }
+            mesh.tick();
+        }
+    };
+    mesh.connect(&key);
+    wait(&mut mesh, "sync", &|m| m.connected);
+    let (said, room) = mesh.join(&link);
+    let room = room.expect(&said);
+    let Some(Mismatch::Radio { mine, theirs, change }) = mesh.mismatch.take() else { panic!("no switch offered") };
+    println!("{} -> {}", crate::settings::radio_name(&mine), crate::settings::radio_name(&theirs));
+    mesh.save_settings(BTreeMap::from([(6, change)]));
+    wait(&mut mesh, "the restart", &|m| !m.connected);
+    wait(&mut mesh, "the resync", &|m| m.connected);
+    assert!(mesh.join(&link).1 == Some(room) && mesh.mismatch.is_none(), "not on the group's settings: {:?}", mesh.mismatch);
+    mesh.send_text("ping", room, 0);
+    wait(&mut mesh, "the answer", &|m| m.messages().any(|x| !x.mine && x.channel == room && x.text == "pong"));
 }

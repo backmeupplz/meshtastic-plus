@@ -520,4 +520,13 @@
     <string name="wifi_off_use_bluetooth">The node\'s Wi-Fi is off now, so it\'s back on Bluetooth. Connect with Bluetooth.</string>
     <string name="s_store_forward">Store &amp; Forward</string>
     <string name="s_store_forward_info">Saves the messages the node hears and hands them to this phone when it connects again, so you don\'t miss what came in while you were away from the node. Needs an ESP32 board with PSRAM, such as a LILYGO T-Beam, T-Deck or Station G2; other boards ignore it. Without it, the node keeps only the last few messages for the phone.</string>
+    <string name="switch_radio_title">Switch to the group\'s radio settings?</string>
+    <string name="switch_radio_body">You\'ve joined, but you can\'t hear each other yet: the group is on %1$s, and your node is on %2$s. Switching takes your node off the mesh it\'s on now. You can change it back in Node settings.</string>
+    <string name="switch_radio_out_of_band">The group\'s frequency is outside your region\'s band. Switch only if you\'re allowed to use it.</string>
+    <string name="switch_radio">Switch</string>
+    <string name="dont_switch_radio">Don\'t switch</string>
+    <string name="other_region_title">The group is in another region</string>
+    <string name="other_region_body">You\'ve joined, but you may not hear each other: the group\'s region is %1$s, and your node\'s is %2$s. The region has to match your country\'s rules. If your node\'s is wrong, change it in Node settings, then open the invite again.</string>
+    <string name="old_firmware_title">Your node needs newer firmware</string>
+    <string name="old_firmware_body">You\'ve joined, but you can\'t hear each other yet: the group is on %s, which your node\'s firmware doesn\'t support. Update the firmware, then open the invite again.</string>
 </resources>

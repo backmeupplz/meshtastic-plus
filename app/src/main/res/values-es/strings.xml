@@ -524,4 +524,13 @@
     <string name="wifi_off_use_bluetooth">La Wi-Fi del nodo está apagada, así que vuelve a estar en Bluetooth. Conéctate con Bluetooth.</string>
     <string name="s_store_forward">Store &amp; Forward</string>
     <string name="s_store_forward_info">Guarda los mensajes que recibe el nodo y se los entrega a este móvil cuando vuelve a conectarse, así no te pierdes lo que llegó mientras estabas lejos del nodo. Necesita una placa ESP32 con PSRAM, como LILYGO T-Beam, T-Deck o Station G2; las demás placas lo ignoran. Sin esto, el nodo guarda para el móvil solo los últimos mensajes.</string>
+    <string name="switch_radio_title">¿Cambiar a los ajustes de radio del grupo?</string>
+    <string name="switch_radio_body">Te has unido, pero todavía no os oís: el grupo usa %1$s y tu nodo usa %2$s. Al cambiar, tu nodo deja la red mesh en la que está ahora. Puedes volver atrás en Ajustes del nodo.</string>
+    <string name="switch_radio_out_of_band">La frecuencia del grupo está fuera de la banda de tu región. Cambia solo si tienes permiso para usarla.</string>
+    <string name="switch_radio">Cambiar</string>
+    <string name="dont_switch_radio">No cambiar</string>
+    <string name="other_region_title">El grupo está en otra región</string>
+    <string name="other_region_body">Te has unido, pero puede que no os oigáis: la región del grupo es %1$s y la de tu nodo es %2$s. La región tiene que cumplir las normas de tu país. Si la de tu nodo no es la correcta, cámbiala en Ajustes del nodo y vuelve a abrir la invitación.</string>
+    <string name="old_firmware_title">Tu nodo necesita un firmware más nuevo</string>
+    <string name="old_firmware_body">Te has unido, pero todavía no os oís: el grupo usa %s, y el firmware de tu nodo no lo admite. Actualiza el firmware y vuelve a abrir la invitación.</string>
 </resources>
